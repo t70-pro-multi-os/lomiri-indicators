@@ -17,6 +17,7 @@
 
 set_source_files_properties(
     "${DATA_DIR}/nm-device.xml"
+    "${DATA_DIR}/nm-device-statistics.xml"
     "${DATA_DIR}/nm-device-wifi.xml"
     "${DATA_DIR}/nm-access-point.xml"
     "${DATA_DIR}/nm-active-connection.xml"
@@ -26,6 +27,7 @@ set_source_files_properties(
     "${DATA_DIR}/org.freedesktop.URfkill.Device.xml"
     "${DATA_DIR}/org.freedesktop.URfkill.Killswitch.xml"
     "${DATA_DIR}/com.lomiri.Repowerd.xml"
+    "${DATA_DIR}/org.freedesktop.DBus.Properties.xml"
     PROPERTIES
     NO_NAMESPACE YES
 )
@@ -68,6 +70,18 @@ qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-device.xml"
     NetworkManagerDeviceInterface
+)
+
+qt_add_dbus_interface(
+    CONNECTIVITY_BACKEND_SRC
+    "${DATA_DIR}/nm-device-statistics.xml"
+    NetworkManagerDeviceStatisticsInterface
+)
+
+qt_add_dbus_interface(
+    CONNECTIVITY_BACKEND_SRC
+    "${DATA_DIR}/nm-device-ethernet.xml"
+    NetworkManagerDeviceWiredInterface
 )
 
 qt_add_dbus_interface(
@@ -128,6 +142,12 @@ qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/com.lomiri.Repowerd.xml"
     PowerdInterface
+)
+
+qt_add_dbus_interface(
+    CONNECTIVITY_BACKEND_SRC
+    "${DATA_DIR}/org.freedesktop.DBus.Properties.xml"
+    PropertiesInterface
 )
 
 add_library(

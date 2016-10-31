@@ -19,8 +19,6 @@ src/connectivity-api/connectivity-qml-ubuntu-compat/plugin.cpp
 src/connectivity-api/connectivity-qml-ubuntu-compat/plugin.h
 src/connectivity-api/connectivity-qt/connectivityqt/connectivity.cpp
 src/connectivity-api/connectivity-qt/connectivityqt/connectivity.h
-src/connectivity-api/connectivity-qt/connectivityqt/internal/dbus-property-cache.cpp
-src/connectivity-api/connectivity-qt/connectivityqt/internal/dbus-property-cache.h
 src/connectivity-api/connectivity-qt/connectivityqt/internal/modems-list-model-parameters.h
 src/connectivity-api/connectivity-qt/connectivityqt/internal/sims-list-model-parameters.h
 src/connectivity-api/connectivity-qt/connectivityqt/internal/vpn-connection-list-model-parameters.h
@@ -200,6 +198,8 @@ src/sniffer/urfkillswitch.cpp
 src/sniffer/urfkillswitch.h
 src/url-dispatcher-cpp/url-dispatcher.cpp
 src/url-dispatcher-cpp/url-dispatcher.h
+src/util/dbus-property-cache.cpp
+src/util/dbus-property-cache.h
 src/util/dbus-utils.cpp
 src/util/dbus-utils.h
 src/util/localisation.h

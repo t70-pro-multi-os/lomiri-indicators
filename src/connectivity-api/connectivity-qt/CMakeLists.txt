@@ -20,11 +20,8 @@ install(
 
 set(SYMBOL_MAP "${DATA_DIR}/lomiri-connectivity-qt.map")
 
-include_directories("${CMAKE_SOURCE_DIR}/src/qdbus-stubs")
-
 set(
     CONNECTIVITY_QT_SRC
-    connectivityqt/internal/dbus-property-cache.cpp
     connectivityqt/connectivity.cpp
     connectivityqt/modem.cpp
     connectivityqt/modems-list-model.cpp
@@ -38,7 +35,6 @@ set(
 )
 
 set_source_files_properties(
-    "${DATA_DIR}/org.freedesktop.DBus.Properties.xml"
     "${DATA_DIR}/com.lomiri.connectivity1.NetworkingStatus.xml"
     "${DATA_DIR}/com.lomiri.connectivity1.Private.xml"
     "${DATA_DIR}/com.lomiri.connectivity1.Modem.xml"
@@ -114,6 +110,7 @@ target_link_libraries(
 target_link_libraries(
     ${CONNECTIVITY_QT_LIB_TARGET}
     qdbus-stubs
+    util
 )
 
 set(SO_VERSION ${CONNECTIVITY_QT_VERSION_MAJOR})
