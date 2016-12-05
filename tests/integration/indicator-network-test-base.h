@@ -99,6 +99,12 @@ public:
         disconnected
     };
 
+    enum class Toggle
+    {
+        enabled,
+        disabled
+    };
+
     IndicatorNetworkTestBase();
 
     ~IndicatorNetworkTestBase();
@@ -116,6 +122,8 @@ protected:
     void startIndicator();
 
     QString createEthernetDevice(int state, const QString& id = "0");
+
+    QString createEthernetConnection(const QString& name, const QString& device);
 
     QString createWiFiDevice(int state, const QString& id = "0");
 
@@ -140,7 +148,7 @@ protected:
 
     void removeWifiConnection(const QString& device, const QString& connection);
 
-    QString createActiveConnection(const QString& id, const QString& device, const QString& connection, const QString& specificObject);
+    QString createActiveConnection(const QString& id, const QString& device, const QString& connection, const QString& specificObject = "/");
 
     void removeActiveConnection(const QString& device, const QString& active_connection);
 
@@ -213,7 +221,16 @@ protected:
                 bool locked = false,
                 const std::string& connectivityIcon = "");
 
+    static lomiri::gmenuharness::MenuItemMatcher ethernetInfo(const std::string& label,
+                                                             const std::string& status,
+                                                             Toggle autoConnect = Toggle::enabled);
+
+    static lomiri::gmenuharness::MenuItemMatcher radio(const std::string& label,
+                                                      Toggle toggled);
+
     static lomiri::gmenuharness::MenuItemMatcher cellularSettings();
+
+    static lomiri::gmenuharness::MenuItemMatcher ethernetSettings();
 
     static lomiri::gmenuharness::MenuItemMatcher vpnSettings();
 

@@ -18,6 +18,7 @@
 set_source_files_properties(
     "${DATA_DIR}/nm-device.xml"
     "${DATA_DIR}/nm-device-statistics.xml"
+    "${DATA_DIR}/nm-device-ethernet.xml"
     "${DATA_DIR}/nm-device-wifi.xml"
     "${DATA_DIR}/nm-access-point.xml"
     "${DATA_DIR}/nm-active-connection.xml"

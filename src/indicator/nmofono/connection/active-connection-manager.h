@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include <QDBusObjectPath>
 #include <QObject>
 #include <QSet>
 
@@ -40,6 +41,8 @@ public:
     ~ActiveConnectionManager() = default;
 
     QSet<ActiveConnection::SPtr> connections() const;
+
+    ActiveConnection::SPtr connection(const QDBusObjectPath& path) const;
 
     bool deactivate(ActiveConnection::SPtr activeConnection);
 

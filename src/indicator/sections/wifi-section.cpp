@@ -30,10 +30,12 @@
 #include "menumodel-cpp/menu-merger.h"
 
 #include <util/localisation.h>
+#include <util/qhash-sharedptr.h>
 
 #include <glib.h>
 
 using namespace nmofono;
+using namespace std;
 
 class WifiSection::Private : public QObject
 {
@@ -42,87 +44,112 @@ public:
     Manager::Ptr m_manager;
 
     ActionGroupMerger::Ptr m_actionGroupMerger;
+
     Menu::Ptr m_menu;
     Menu::Ptr m_settingsMenu;
 
     SwitchItem::Ptr m_switch;
 
-    WifiLinkItem::Ptr m_wifiLink;
+    QMap<wifi::WifiLink::SPtr, WifiLinkItem::Ptr> m_items;
     TextItem::Ptr m_openWifiSettings;
 
     Private(Manager::Ptr manager, SwitchItem::Ptr wifiSwitch)
         : m_manager{manager}, m_switch{wifiSwitch}
     {
-        m_actionGroupMerger = std::make_shared<ActionGroupMerger>();
-        m_menu = std::make_shared<Menu>();
-        m_settingsMenu = std::make_shared<Menu>();
+        m_actionGroupMerger = make_shared<ActionGroupMerger>();
+        m_menu = make_shared<Menu>();
+        m_settingsMenu = make_shared<Menu>();
 
-        m_openWifiSettings = std::make_shared<TextItem>(_("Wi-Fi settings…"), "wifi", "settings");
+        m_openWifiSettings = make_shared<TextItem>(_("Wi-Fi settings…"), "wifi", "settings");
         connect(m_openWifiSettings.get(), &TextItem::activated, this, &Private::openWiFiSettings);
         m_actionGroupMerger->add(m_openWifiSettings->actionGroup());
 
-        const char* user = g_get_user_name();
-        if (!user || std::string(user) != "lightdm") {
-            m_menu->append(m_openWifiSettings->menuItem());
-        }
-
-        showOrHideWifiSwitch();
-
-        // We have this last because the menu item insertion location
-        // depends on the presence of the WiFi settings item.
         updateLinks();
 
-        connect(m_manager.get(), &Manager::hasWifiUpdated, this, &Private::showOrHideWifiSwitch);
+        connect(m_manager.get(), &Manager::hasWifiUpdated, this, &Private::updateLinks);
         connect(m_manager.get(), &Manager::linksUpdated, this, &Private::updateLinks);
     }
 
 public Q_SLOTS:
     void openWiFiSettings()
     {
-        UrlDispatcher::send("settings:///system/wifi", [](std::string url, bool success){
+        UrlDispatcher::send("settings:///system/wifi", [](string url, bool success){
             if (!success)
-                std::cerr << "URL Dispatcher failed on " << url << std::endl;
+                cerr << "URL Dispatcher failed on " << url << endl;
         });
     }
 
     void updateLinks()
     {
-        // remove all and recreate. we have top 1 now anyway
-        if (m_wifiLink) {
-            m_actionGroupMerger->remove(m_wifiLink->actionGroup());
-            m_menu->removeAll(m_wifiLink->menuItem());
-            m_settingsMenu->removeAll(m_wifiLink->menuItem());
-            m_wifiLink.reset();
+        auto links = m_manager->wifiLinks();
+        auto current(m_items.keys().toSet());
+
+        auto removed(current);
+        removed.subtract(links);
+
+        auto added(links);
+        added.subtract(current);
+
+        if (removed.isEmpty() && added.isEmpty())
+        {
+            return;
         }
 
-        for (auto wifi_link : m_manager->wifiLinks()) {
-            m_wifiLink = std::make_shared<WifiLinkItem>(wifi_link);
-
-            m_actionGroupMerger->add(m_wifiLink->actionGroup());
-            auto comp = [this](MenuItem::Ptr, MenuItem::Ptr other)
-            {
-                return other == m_openWifiSettings->menuItem();
-            };
-            m_menu->insert(m_wifiLink->menuItem(), comp);
-            m_settingsMenu->insert(m_wifiLink->menuItem(), comp);
-
-            // just take the first one
-            break;
+        for (auto link : removed)
+        {
+            m_actionGroupMerger->remove(m_items[link]->actionGroup());
+            m_items.remove(link);
         }
-    }
 
-private:
-    void showOrHideWifiSwitch()
-    {
-        if (m_manager->hasWifi()) {
-            m_menu->insert(m_switch->menuItem(), m_menu->begin());
-            m_settingsMenu->insert(m_switch->menuItem(), m_settingsMenu->begin());
-        } else {
+        for (auto link : added)
+        {
+            auto item = make_shared<WifiLinkItem>(link);
+            m_items[link] = item;
+            m_actionGroupMerger->add(item->actionGroup());
+        }
+
+        m_menu->clear();
+
+        const char* user = g_get_user_name();
+        if (!user || std::string(user) != "lightdm") {
+            m_menu->append(m_openWifiSettings->menuItem());
+        }
+
+        multimap<Link::Id, WifiLinkItem::Ptr> sorted;
+        QMapIterator<wifi::WifiLink::SPtr, WifiLinkItem::Ptr> it(m_items);
+        while (it.hasNext())
+        {
+            it.next();
+            sorted.insert(make_pair(it.key()->id(), it.value()));
+        }
+
+        const auto comp = [&](MenuItem::Ptr, MenuItem::Ptr other) {
+            return other == m_openWifiSettings->menuItem();
+        };
+
+        for (auto pair : sorted)
+        {
+            m_menu->insert(pair.second->menuItem(), comp);
+            m_settingsMenu->insert(pair.second->menuItem(), comp);
+        }
+
+        if (links.isEmpty())
+        {
             m_menu->removeAll(m_switch->menuItem());
             m_settingsMenu->removeAll(m_switch->menuItem());
         }
+        else
+        {
+            if (m_menu->find(m_switch->menuItem()) == m_menu->end())
+            {
+                m_menu->insert(m_switch->menuItem(), m_menu->begin());
+            }
+            if (m_settingsMenu->find(m_switch->menuItem()) == m_settingsMenu->end())
+            {
+                m_settingsMenu->insert(m_switch->menuItem(), m_settingsMenu->begin());
+            }
+        }
     }
-
 };
 
 WifiSection::WifiSection(Manager::Ptr manager, SwitchItem::Ptr wifiSwitch)
