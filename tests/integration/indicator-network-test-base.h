@@ -132,6 +132,8 @@ protected:
 
     static lomiri::gmenuharness::MenuMatcher::Parameters phoneParameters();
 
+    static lomiri::gmenuharness::MenuMatcher::Parameters phoneWifiSettingsParameters();
+
     static lomiri::gmenuharness::MenuMatcher::Parameters unlockSimParameters(std::string const& busName, int exportId);
 
     void startIndicator();
