@@ -92,8 +92,6 @@ src/indicator/nmofono/connectivity-service-settings.cpp
 src/indicator/nmofono/connectivity-service-settings.h
 src/indicator/nmofono/hotspot-manager.cpp
 src/indicator/nmofono/hotspot-manager.h
-src/indicator/nmofono/kill-switch.cpp
-src/indicator/nmofono/kill-switch.h
 src/indicator/nmofono/link.h
 src/indicator/nmofono/manager.cpp
 src/indicator/nmofono/manager.h

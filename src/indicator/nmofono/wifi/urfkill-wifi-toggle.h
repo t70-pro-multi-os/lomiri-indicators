@@ -1,5 +1,5 @@
 /*
- * Copyright © 2014 Canonical Ltd.
+ * Copyright © 2014-2016 Canonical Ltd.
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Lesser General Public License version 3,
@@ -16,50 +16,39 @@
  * Authors:
  *     Antti Kaijanmäki <antti.kaijanmaki@canonical.com>
  *     Marcus Tomlinson <marcus.tomlinson@canonical.com>
+ *     Pete Woods <pete.woods@canonical.com>
  */
 
 #pragma once
 
-#include <exception>
-#include <memory>
+#include <nmofono/wifi/wifi-toggle.h>
 
 #include <QDBusConnection>
 
-namespace nmofono {
-
-class KillSwitch : public QObject
+namespace nmofono
 {
-    Q_OBJECT
+namespace wifi
+{
 
+class UrfkillWifiToggle : public WifiToggle
+{
+public:
+    LOMIRI_DEFINES_PTRS(UrfkillWifiToggle);
+
+    UrfkillWifiToggle(const QDBusConnection& systemConnection);
+
+    ~UrfkillWifiToggle();
+
+    State state() const override;
+
+    bool isEnabled() const override;
+
+    void setEnabled(bool block) override;
+
+protected:
     class Private;
     std::unique_ptr<Private> d;
-
-public:
-    typedef std::shared_ptr<KillSwitch> Ptr;
-
-    enum class State
-    {
-        not_available = -1,
-        first_ = not_available,
-        unblocked = 0,
-        soft_blocked = 1,
-        hard_blocked = 2,
-        last_ = hard_blocked
-    };
-
-    KillSwitch(const QDBusConnection& systemBus);
-    ~KillSwitch();
-
-    void setBlock(bool block);
-
-    State state() const;
-    bool flightMode(bool enable);
-    bool isFlightMode();
-
-Q_SIGNALS:
-    void stateChanged(State);
-    void flightModeChanged(bool);
-
 };
 
+}
 }
