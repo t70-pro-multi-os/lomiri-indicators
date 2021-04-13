@@ -6,4 +6,4 @@ MimeType=text/plain;
 Terminal=false
 Type=Application
 StartupNotify=true
-X-Ubuntu-Touch=true
+X-Lomiri-Touch=true
