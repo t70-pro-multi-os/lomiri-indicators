@@ -86,26 +86,26 @@ void IndicatorNetworkTestBase::SetUp()
                         QDBusConnection::SystemBus);
 
     dbusMock.registerCustomMock(
-                        "com.canonical.URLDispatcher",
-                        "/com/canonical/URLDispatcher",
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
+                        "/com/lomiri/URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         QDBusConnection::SessionBus);
 
     dbusTestRunner.startServices();
 
     // Set up a basic URL dispatcher mock
     auto& urlDispatcher = dbusMock.mockInterface(
-                        "com.canonical.URLDispatcher",
-                        "/com/canonical/URLDispatcher",
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
+                        "/com/lomiri/URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         QDBusConnection::SessionBus);
     urlDispatcher.AddMethod(
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         "DispatchURL", "ss", "",
                         ""
                      ).waitForFinished();
     urlDispatcher.AddMethod(
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         "TestURL", "as", "as",
                         "ret = args[0]"
                      ).waitForFinished();

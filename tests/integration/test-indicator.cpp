@@ -1970,9 +1970,9 @@ TEST_F(TestIndicator, EnterpriseWifiConnect)
 
     // interface to the URL dispatcher
     auto& urlDispatcher = dbusMock.mockInterface(
-                        "com.canonical.URLDispatcher",
-                        "/com/canonical/URLDispatcher",
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
+                        "/com/lomiri/URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         QDBusConnection::SessionBus);
 
    // Wait for method calls on the URL dispatcher

@@ -85,7 +85,7 @@ include_directories(${Qt5DBus_INCLUDE_DIRS})
 pkg_check_modules(NM REQUIRED NetworkManager REQUIRED)
 include_directories(${NM_INCLUDE_DIRS})
 
-pkg_check_modules(URL_DISPATCHER REQUIRED url-dispatcher-1)
+pkg_check_modules(URL_DISPATCHER REQUIRED lomiri-url-dispatcher)
 include_directories(${URL_DISPATCHER_INCLUDE_DIRS})
 
 set(CMAKE_AUTOMOC ON)
