@@ -73,8 +73,8 @@ Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
 Recommends: indicator-network (>= ${source:Version}),
-Description: Ubuntu Connectivity Qt API
- Ubuntu Connectivity API - Qt bindings
+Description: Lomiri Connectivity Qt API
+ Lomiri Connectivity API - Qt bindings
 
 Package: libconnectivity-qt1-dev
 Section: libdevel
@@ -86,30 +86,30 @@ Depends: ${misc:Depends},
          libconnectivity-qt1 (= ${binary:Version}),
          qtbase5-dev
 Suggests: connectivity-doc,
-Description: Ubuntu Connectivity Qt API - development files
- Ubuntu Connectivity API - Qt bindings
+Description: Lomiri Connectivity Qt API - development files
+ Lomiri Connectivity API - Qt bindings
  .
  This package contains development files to develop against the Qt library.
 
-Package: qml-module-ubuntu-connectivity
+Package: qml-module-lomiri-connectivity
 Architecture: any
 Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
          libconnectivity-qt1 (= ${binary:Version}),
-Description: Ubuntu Connectivity API QML Components
- Ubuntu Connectivity API - QML bindings
+Description: Lomiri Connectivity API QML Components
+ Lomiri Connectivity API - QML bindings
  .
- This package contains the qtdeclarative bindings for Ubuntu connectivity API.
+ This package contains the qtdeclarative bindings for Lomiri connectivity API.
 
 Package: connectivity-doc
 Section: doc
 Architecture: all
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-Description: Unity Action API - documentation
- Ubuntu Connectivity API
+Description: Lomiri Connectivity API - documentation
+ Lomiri Connectivity API
  .
  This package contains developer documentation.
 

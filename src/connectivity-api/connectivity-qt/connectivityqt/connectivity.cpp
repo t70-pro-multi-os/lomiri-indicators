@@ -55,9 +55,9 @@ public:
 
     internal::DBusPropertyCache::SPtr m_writePropertyCache;
 
-    shared_ptr<ComUbuntuConnectivity1NetworkingStatusInterface> m_readInterface;
+    shared_ptr<ComLomiriConnectivity1NetworkingStatusInterface> m_readInterface;
 
-    shared_ptr<ComUbuntuConnectivity1PrivateInterface> m_writeInterface;
+    shared_ptr<ComLomiriConnectivity1PrivateInterface> m_writeInterface;
 
     VpnConnectionsListModel::SPtr m_vpnConnectionsModel;
 
@@ -227,11 +227,11 @@ Connectivity::Connectivity(const std::function<void(QObject*)>& objectOwner,
     d->m_objectOwner = objectOwner;
 
     d->m_readInterface = make_shared<
-            ComUbuntuConnectivity1NetworkingStatusInterface>(
+            ComLomiriConnectivity1NetworkingStatusInterface>(
             DBusTypes::DBUS_NAME, DBusTypes::SERVICE_PATH,
             d->m_sessionConnection);
 
-    d->m_writeInterface = make_shared<ComUbuntuConnectivity1PrivateInterface>(
+    d->m_writeInterface = make_shared<ComLomiriConnectivity1PrivateInterface>(
             DBusTypes::DBUS_NAME, DBusTypes::PRIVATE_PATH,
             d->m_sessionConnection);
 
@@ -257,7 +257,7 @@ Connectivity::Connectivity(const std::function<void(QObject*)>& objectOwner,
 
 
     connect(d->m_writeInterface.get(),
-            &ComUbuntuConnectivity1PrivateInterface::ReportError, this,
+            &ComLomiriConnectivity1PrivateInterface::ReportError, this,
             &Connectivity::reportError);
 }
 

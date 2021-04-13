@@ -1,18 +1,18 @@
 /*!
 \page index.html overview
-\title Ubuntu Connectivity API
+\title Lomiri Connectivity API
 
-\contentspage {Ubuntu Connectivity API} {Contents}
+\contentspage {Lomiri Connectivity API} {Contents}
 
 \part Introduction
 
-Ubuntu Connectivity API offers a way to access the connectivity related information of the system.
+Lomiri Connectivity API offers a way to access the connectivity related information of the system.
 Qt C++ API version of this API also exists (see the C++ documentation).
 
 \part Components
 Available through:
 \code
-    import Ubuntu.Connectivity 1.0
+    import Lomiri.Connectivity 1.0
 \endcode
 
 \part Items

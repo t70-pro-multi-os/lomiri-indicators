@@ -1,11 +1,11 @@
 /*!
-\mainpage Ubuntu Connectivity API
+\mainpage Lomiri Connectivity API
 
 \tableofcontents
 
 \section sec_introduction Introduction
 
-Ubuntu Connectivity API offers a way to access the connectivity related information of the system.
+Lomiri Connectivity API offers a way to access the connectivity related information of the system.
 
 \section sec_general General Topics
 

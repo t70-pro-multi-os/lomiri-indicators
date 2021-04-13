@@ -62,7 +62,7 @@ public Q_SLOTS:
 public:
     VpnConnection& p;
 
-    unique_ptr<ComUbuntuConnectivity1VpnVpnConnectionInterface> m_vpnInterface;
+    unique_ptr<ComLomiriConnectivity1VpnVpnConnectionInterface> m_vpnInterface;
 
     internal::DBusPropertyCache::UPtr m_propertyCache;
 };
@@ -71,13 +71,13 @@ VpnConnection::VpnConnection(const QDBusObjectPath& path, const QDBusConnection&
         QObject(parent), d(new Priv(*this))
 {
     d->m_vpnInterface = make_unique<
-            ComUbuntuConnectivity1VpnVpnConnectionInterface>(
+            ComLomiriConnectivity1VpnVpnConnectionInterface>(
             DBusTypes::DBUS_NAME, path.path(), connection);
 
     d->m_propertyCache =
             make_unique<internal::DBusPropertyCache>(
                     DBusTypes::DBUS_NAME,
-                    ComUbuntuConnectivity1VpnVpnConnectionInterface::staticInterfaceName(),
+                    ComLomiriConnectivity1VpnVpnConnectionInterface::staticInterfaceName(),
                     path.path(), connection);
 
     connect(d->m_propertyCache.get(),

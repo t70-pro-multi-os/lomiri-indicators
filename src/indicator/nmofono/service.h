@@ -20,7 +20,7 @@
 #ifndef PLATFORM_NMOFONO_SERVICE
 #define PLATFORM_NMOFONO_SERVICE
 
-#include <com/ubuntu/connectivity/networking/service.h>
+#include <com/lomiri/connectivity/networking/service.h>
 
 namespace platform {
 namespace nmofono {

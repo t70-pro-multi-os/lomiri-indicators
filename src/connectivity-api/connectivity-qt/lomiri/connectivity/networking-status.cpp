@@ -17,14 +17,14 @@
  *     Antti Kaijanmäki <antti.kaijanmaki@canonical.com>
  */
 
-#include <ubuntu/connectivity/networking-status.h>
+#include <lomiri/connectivity/networking-status.h>
 #include <connectivityqt/connectivity.h>
 
 #include <QDebug>
 
 using namespace std;
 
-namespace ubuntu
+namespace lomiri
 {
 namespace connectivity
 {
@@ -68,9 +68,9 @@ NetworkingStatus::NetworkingStatus(QObject *parent)
         : QObject(parent),
           d{new Private{*this}}
 {
-    qRegisterMetaType<ubuntu::connectivity::NetworkingStatus::Limitations>();
-    qRegisterMetaType<QVector<ubuntu::connectivity::NetworkingStatus::Limitations>>();
-    qRegisterMetaType<ubuntu::connectivity::NetworkingStatus::Status>();
+    qRegisterMetaType<lomiri::connectivity::NetworkingStatus::Limitations>();
+    qRegisterMetaType<QVector<lomiri::connectivity::NetworkingStatus::Limitations>>();
+    qRegisterMetaType<lomiri::connectivity::NetworkingStatus::Status>();
 }
 
 NetworkingStatus::~NetworkingStatus()

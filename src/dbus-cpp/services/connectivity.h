@@ -29,16 +29,16 @@
 #include <core/dbus/types/stl/tuple.h>
 #include <core/dbus/types/stl/vector.h>
 
-#define UBUNTU_CONNECTIVITY_DBUS_API_VERSION "1"
-#define UBUNTU_CONNECTIVITY_NAME_BASE "com.ubuntu.connectivity" UBUNTU_CONNECTIVITY_DBUS_API_VERSION
-#define UBUNTU_CONNECTIVITY_PATH_BASE "/com/ubuntu/connectivity" UBUNTU_CONNECTIVITY_DBUS_API_VERSION
+#define LOMIRI_CONNECTIVITY_DBUS_API_VERSION "1"
+#define LOMIRI_CONNECTIVITY_NAME_BASE "com.lomiri.connectivity" LOMIRI_CONNECTIVITY_DBUS_API_VERSION
+#define LOMIRI_CONNECTIVITY_PATH_BASE "/com/lomiri/connectivity" LOMIRI_CONNECTIVITY_DBUS_API_VERSION
 
-#define UBUNTU_CONNECTIVITY_SERVICE_NAME UBUNTU_CONNECTIVITY_NAME_BASE
-#define UBUNTU_CONNECTIVITY_SERVICE_PATH UBUNTU_CONNECTIVITY_PATH_BASE
+#define LOMIRI_CONNECTIVITY_SERVICE_NAME LOMIRI_CONNECTIVITY_NAME_BASE
+#define LOMIRI_CONNECTIVITY_SERVICE_PATH LOMIRI_CONNECTIVITY_PATH_BASE
 
 namespace com
 {
-namespace ubuntu
+namespace lomiri
 {
 namespace connectivity
 {
@@ -49,12 +49,12 @@ struct Interface
     {
         static const std::string& name()
         {
-            static const std::string s{UBUNTU_CONNECTIVITY_NAME_BASE ".NetworkingStatus"};
+            static const std::string s{LOMIRI_CONNECTIVITY_NAME_BASE ".NetworkingStatus"};
             return s;
         }
         static const std::string& path()
         {
-            static const std::string s{UBUNTU_CONNECTIVITY_PATH_BASE "/NetworkingStatus"};
+            static const std::string s{LOMIRI_CONNECTIVITY_PATH_BASE "/NetworkingStatus"};
             return s;
         }
 
@@ -103,12 +103,12 @@ struct Interface
     {
         static const std::string& name()
         {
-            static const std::string s{UBUNTU_CONNECTIVITY_NAME_BASE ".Private"};
+            static const std::string s{LOMIRI_CONNECTIVITY_NAME_BASE ".Private"};
             return s;
         }
         static const std::string& path()
         {
-            static const std::string s{UBUNTU_CONNECTIVITY_PATH_BASE "/Private"};
+            static const std::string s{LOMIRI_CONNECTIVITY_PATH_BASE "/Private"};
             return s;
         }
 
@@ -166,7 +166,7 @@ struct Service
 
     static const std::string& name()
     {
-        static const std::string s{UBUNTU_CONNECTIVITY_SERVICE_NAME};
+        static const std::string s{LOMIRI_CONNECTIVITY_SERVICE_NAME};
         return s;
     }
 

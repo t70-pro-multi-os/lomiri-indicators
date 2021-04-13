@@ -1,6 +1,6 @@
-Service		com.ubuntu.connectivity1
-Interface	com.ubuntu.connectivity1.NetworkingStatus
-Object path	/com/ubuntu/connectivity1/NetworkingStatus
+Service		com.lomiri.connectivity1
+Interface	com.lomiri.connectivity1.NetworkingStatus
+Object path	/com/lomiri/connectivity1/NetworkingStatus
 Policy group	connectivity
 Supports	org.freedesktop.DBus.Introspectable
 		org.freedesktop.DBus.Properties

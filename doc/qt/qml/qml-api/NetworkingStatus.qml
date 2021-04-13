@@ -26,7 +26,7 @@ import QtQuick 2.0
 
  This is the top-level class for accessing networking information.
 
- This class inherits the Qt C++ ubuntu::connectivity::NetworkingStatus
+ This class inherits the Qt C++ lomiri::connectivity::NetworkingStatus
  and provides two utility properties online and limitedBandwith for easier
  QML usage.
 

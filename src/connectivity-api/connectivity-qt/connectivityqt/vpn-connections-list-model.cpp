@@ -87,7 +87,7 @@ public:
             p.beginInsertRows(QModelIndex(), m_vpnConnections.size(), m_vpnConnections.size() + toAdd.size() - 1);
             for (const auto& path: toAdd)
             {
-                ComUbuntuConnectivity1VpnVpnConnectionInterface vpnInterface(
+                ComLomiriConnectivity1VpnVpnConnectionInterface vpnInterface(
                         DBusTypes::DBUS_NAME, path.path(), m_propertyCache->connection());
 
                 VpnConnection::SPtr vpnConnection;
@@ -218,7 +218,7 @@ public:
 
     function<void(QObject*)> m_objectOwner;
 
-    shared_ptr<ComUbuntuConnectivity1PrivateInterface> m_writeInterface;
+    shared_ptr<ComLomiriConnectivity1PrivateInterface> m_writeInterface;
 
     DBusPropertyCache::SPtr m_propertyCache;
 

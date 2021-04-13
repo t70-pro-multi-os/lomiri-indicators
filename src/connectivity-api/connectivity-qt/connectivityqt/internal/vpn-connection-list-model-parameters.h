@@ -35,7 +35,7 @@ struct VpnConnectionsListModelParameters
 {
     std::function<void(QObject*)> objectOwner;
 
-    std::shared_ptr<ComUbuntuConnectivity1PrivateInterface> writeInterface;
+    std::shared_ptr<ComLomiriConnectivity1PrivateInterface> writeInterface;
 
     std::shared_ptr<internal::DBusPropertyCache> propertyCache;
 };

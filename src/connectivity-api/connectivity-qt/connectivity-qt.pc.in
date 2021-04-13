@@ -6,5 +6,5 @@ Requires: Qt5DBus
 Libs: @ABSOLUTE_SO_FILE@
 
 Name: connectivity-qt1
-Description: Ubuntu Connectivity API
+Description: Lomiri Connectivity API
 Version: @CONNECTIVITY_QT_VERSION_MAJOR@.@CONNECTIVITY_QT_VERSION_MINOR@

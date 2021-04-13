@@ -68,7 +68,7 @@ public Q_SLOTS:
 public:
     Sim& p;
 
-    unique_ptr<ComUbuntuConnectivity1SimInterface> m_simInterface;
+    unique_ptr<ComLomiriConnectivity1SimInterface> m_simInterface;
 
     internal::DBusPropertyCache::UPtr m_propertyCache;
 };
@@ -77,13 +77,13 @@ Sim::Sim(const QDBusObjectPath& path, const QDBusConnection& connection, QObject
         QObject(parent), d(new Priv(*this))
 {
     d->m_simInterface = make_unique<
-            ComUbuntuConnectivity1SimInterface>(
+            ComLomiriConnectivity1SimInterface>(
             DBusTypes::DBUS_NAME, path.path(), connection);
 
     d->m_propertyCache =
             make_unique<internal::DBusPropertyCache>(
                     DBusTypes::DBUS_NAME,
-                    ComUbuntuConnectivity1SimInterface::staticInterfaceName(),
+                    ComLomiriConnectivity1SimInterface::staticInterfaceName(),
                     path.path(), connection);
 
     connect(d->m_propertyCache.get(),
