@@ -15,14 +15,14 @@
  */
 
 import QtQuick 2.4
-import Ubuntu.Components 1.3
-import Ubuntu.Connectivity 1.0
+import Lomiri.Components 1.3
+import Lomiri.Connectivity 1.0
 import "DialogFile"
 
 MainView {
     id: root
     objectName: "mainView"
-    applicationName: "com.ubuntu.developer.pete-woods.vpn-editor"
+    applicationName: "com.lomiri.developer.pete-woods.vpn-editor"
 
     width: units.gu(40)
     height: units.gu(60)

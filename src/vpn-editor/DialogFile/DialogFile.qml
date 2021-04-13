@@ -16,9 +16,9 @@
 
 import QtQuick 2.4
 import QtQuick.Layouts 1.1
-import Ubuntu.Components 1.3
-import Ubuntu.Components.ListItems 1.3 as ListItems
-import Ubuntu.Components.Popups 1.3
+import Lomiri.Components 1.3
+import Lomiri.Components.ListItems 1.3 as ListItems
+import Lomiri.Components.Popups 1.3
 import Qt.labs.folderlistmodel 2.1
 import "."
 
@@ -155,7 +155,7 @@ Dialog {
                 Layout.fillWidth: true
                 text: i18n.tr("Cancel")
                 onClicked: rejectFunc()
-                color: UbuntuColors.red
+                color: LomiriColors.red
             }
 
             Button {
@@ -163,7 +163,7 @@ Dialog {
                 enabled: currentFilePath !== ""
                 text: i18n.tr("Accept")
                 onClicked: acceptFunc()
-                color: UbuntuColors.green
+                color: LomiriColors.green
             }
         }
     }

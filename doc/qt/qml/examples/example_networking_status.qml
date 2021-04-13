@@ -16,8 +16,8 @@
 
 
 import QtQuick 2.0
-import Ubuntu.Components 0.1
-import Ubuntu.Connectivity 1.0
+import Lomiri.Components 0.1
+import Lomiri.Connectivity 1.0
 
 MainView {
     id: root
