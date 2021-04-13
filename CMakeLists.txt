@@ -52,10 +52,10 @@ pkg_check_modules(
 include_directories(${GLIB_INCLUDE_DIRS})
 
 pkg_check_modules(
-  UNITY_API REQUIRED
-  libunity-api
+  LOMIRI_API REQUIRED
+  liblomiri-api
 )
-include_directories(${UNITY_API_INCLUDE_DIRS})
+include_directories(${LOMIRI_API_INCLUDE_DIRS})
 
 set(OFONO_REQUIRED_VERSION 1.12)
 pkg_check_modules(
