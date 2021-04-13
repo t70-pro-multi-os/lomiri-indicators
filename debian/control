@@ -1,8 +1,7 @@
 Source: indicator-network
 Section: gnome
 Priority: optional
-Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
-XSBC-Original-Maintainer: Ken VanDine <ken.vandine@canonical.com>
+Maintainer: UBports Developers <developers@ubports.com>
 Build-Depends: cmake,
                cmake-extras (>= 0.4),
                dbus,
@@ -34,12 +33,9 @@ Build-Depends: cmake,
                valgrind [amd64 armhf i386 powerpc],
                systemd,
 Standards-Version: 3.9.5
-# If you aren't a member of ~indicator-applet-developers but need to upload
-# packaging changes, just go ahead. ~indicator-applet-developers will notice
-# and sync up the code again.
-Vcs-Bzr: https://code.launchpad.net/~indicator-applet-developers/indicator-network/trunk.14.10
-Vcs-Browser: https://bazaar.launchpad.net/~indicator-applet-developers/indicator-network/trunk.14.10/files
-Homepage: https://launchpad.net/indicator-network
+Vcs-Bzr: https://gitlab.com/ubports/core/indicator-network
+Vcs-Browser: https://gitlab.com/ubports/core/indicator-network
+Homepage: https://gitlab.com/ubports/core/indicator-network
 X-Ubuntu-Use-Langpack: yes
 
 Package: indicator-network
@@ -51,15 +47,15 @@ Depends: ${misc:Depends},
          network-manager,
          network-manager-openvpn,
          network-manager-pptp,
-         ubuntu-mobile-icons (>= 13.04+13.10.20131014),
+         suru-icon-theme,
 Suggests: ofono,
           urfkill
 Conflicts: chewie,
            indicators-client-plugin-network,
-           indicator-network-autopilot (<< 0.8.0+16.10.20160817.2-0ubuntu1),
-           indicator-network-tools (<< 0.8.0+16.10.20160817.2-0ubuntu1),
-Replaces: indicator-network-autopilot (<< 0.8.0+16.10.20160817.2-0ubuntu1),
-          indicator-network-tools (<< 0.8.0+16.10.20160817.2-0ubuntu1),
+           indicator-network-autopilot,
+           indicator-network-tools,
+Replaces: indicator-network-autopilot,
+          indicator-network-tools,
 Provides: indicator-network-autopilot,
           indicator-network-tools,
 Description: Systems settings menu service - Network indicator
@@ -112,4 +108,3 @@ Description: Lomiri Connectivity API - documentation
  Lomiri Connectivity API
  .
  This package contains developer documentation.
-
