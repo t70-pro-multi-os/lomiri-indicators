@@ -232,6 +232,8 @@ protected:
 
     static lomiri::gmenuharness::MenuItemMatcher vpnSettings();
 
+    static std::vector<std::string> getThemedIcon(const std::string& name);
+
     static lomiri::gmenuharness::MenuItemMatcher vpnConnection(const std::string& name, ConnectionStatus connected = ConnectionStatus::disconnected);
 
     static connectivityqt::Sim* getModemSim(const QAbstractItemModel& model, int idx)

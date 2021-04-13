@@ -5,6 +5,9 @@ include_directories(
     "${CMAKE_SOURCE_DIR}/src/connectivity-api/connectivity-qt"
     "${CMAKE_SOURCE_DIR}/src/qdbus-stubs"
     "${CMAKE_BINARY_DIR}/src/qdbus-stubs"
+
+    # For GObjectDeleter
+    "${CMAKE_SOURCE_DIR}/src/menumodel-cpp"
 )
 
 set(

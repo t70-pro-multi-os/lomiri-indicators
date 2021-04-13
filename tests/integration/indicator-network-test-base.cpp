@@ -23,6 +23,8 @@
 #include <NetworkManagerSettingsConnectionInterface.h>
 #include <NetworkManagerSettingsInterface.h>
 
+#include <gio-helpers/util.h>
+
 using namespace QtDBusTest;
 using namespace QtDBusMock;
 using namespace std;
@@ -649,11 +651,32 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::vpnSettings()
         .action("indicator.vpn.settings");
 }
 
+vector<string> IndicatorNetworkTestBase::getThemedIcon(const string& name)
+{
+    GError *error = nullptr;
+    auto gicon = shared_ptr<GIcon>(g_icon_new_for_string(name.c_str(), &error), GObjectDeleter());
+    if (error)
+    {
+        qWarning() << error->message;
+        g_error_free(error);
+    }
+
+    g_icon_serialize(gicon.get());
+
+    auto iconNames = g_themed_icon_get_names(G_THEMED_ICON(gicon.get()));
+    vector<std::string> icons;
+    for (auto i = 0; iconNames[i] != NULL; i++) {
+        icons.push_back(iconNames[i]);
+    }
+
+    return icons;
+}
+
 mh::MenuItemMatcher IndicatorNetworkTestBase::vpnConnection(const string& name, ConnectionStatus connected)
 {
     return mh::MenuItemMatcher::checkbox()
         .label(name)
-        .themed_icon("icon", {"network-vpn"})
+        .themed_icon("icon", getThemedIcon("network-vpn"))
         .toggled(connected == ConnectionStatus::connected);
 }
 
