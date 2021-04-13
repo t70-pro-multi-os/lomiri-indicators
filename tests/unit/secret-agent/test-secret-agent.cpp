@@ -232,19 +232,19 @@ TEST_P(TestSecretAgentGetSecrets, ProvidesPasswordForWpaPsk) {
 					GetParam().password), result);
 }
 
-INSTANTIATE_TEST_CASE_P(WpaPsk, TestSecretAgentGetSecrets,
+INSTANTIATE_TEST_SUITE_P(WpaPsk, TestSecretAgentGetSecrets,
 		Values(TestSecretAgentParams( { SecretAgent::NM_KEY_MGMT_WPA_PSK,
 				SecretAgent::NM_WIRELESS_SECURITY_PSK, "hard-coded-password" })));
 
-INSTANTIATE_TEST_CASE_P(WpaPskLongPassword, TestSecretAgentGetSecrets,
+INSTANTIATE_TEST_SUITE_P(WpaPskLongPassword, TestSecretAgentGetSecrets,
 		Values(TestSecretAgentParams( { SecretAgent::NM_KEY_MGMT_WPA_PSK,
 				SecretAgent::NM_WIRELESS_SECURITY_PSK, "123456789012345678901234567890123456789012345678901234" })));
 
-INSTANTIATE_TEST_CASE_P(WpaNone, TestSecretAgentGetSecrets,
+INSTANTIATE_TEST_SUITE_P(WpaNone, TestSecretAgentGetSecrets,
 		Values(TestSecretAgentParams( { SecretAgent::NM_KEY_MGMT_WPA_NONE,
 				SecretAgent::NM_WIRELESS_SECURITY_PSK, "hard-coded-password" })));
 
-INSTANTIATE_TEST_CASE_P(None, TestSecretAgentGetSecrets,
+INSTANTIATE_TEST_SUITE_P(None, TestSecretAgentGetSecrets,
 		Values(
 				TestSecretAgentParams( { SecretAgent::NM_KEY_MGMT_NONE,
 						SecretAgent::NM_WIRELESS_SECURITY_WEP_KEY0,
