@@ -22,9 +22,9 @@ add_definitions(
 )
 
 find_package(PkgConfig REQUIRED)
-include(EnableCoverageReport)
 include(GNUInstallDirs)
-include(UseGSettings)
+find_package(CoverageReport)
+find_package(GSettings)
 
 set(PROJECT_VERSION "16.10.0")
 set(PACKAGE ${CMAKE_PROJECT_NAME})
