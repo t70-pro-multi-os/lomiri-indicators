@@ -16,6 +16,8 @@
  * Author: Pete Woods <pete.woods@canonical.com>
  */
 
+#include <memory>
+
 #include <indicator-network-test-base.h>
 #include <dbus-types.h>
 
@@ -651,22 +653,27 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::vpnSettings()
         .action("indicator.vpn.settings");
 }
 
+// This function exists because GLib might do it's own mangling of icon list
+// behind our back. For example, recently GLib starts adding fallback of
+// "non-preferred style", which makes the list differs between different
+// GLib versions [1].
+//
+// [1] https://gitlab.gnome.org/GNOME/glib/-/commit/e0f2671a4adca4b09bd84de186955d13a090ff49
+
 vector<string> IndicatorNetworkTestBase::getThemedIcon(const string& name)
 {
     GError *error = nullptr;
-    auto gicon = shared_ptr<GIcon>(g_icon_new_for_string(name.c_str(), &error), GObjectDeleter());
+    auto gicon = unique_ptr<GIcon, GObjectDeleter>(g_icon_new_for_string(name.c_str(), &error));
     if (error)
     {
         qWarning() << error->message;
         g_error_free(error);
     }
 
-    g_icon_serialize(gicon.get());
-
     auto iconNames = g_themed_icon_get_names(G_THEMED_ICON(gicon.get()));
     vector<std::string> icons;
     for (auto i = 0; iconNames[i] != NULL; i++) {
-        icons.push_back(iconNames[i]);
+        icons.emplace_back(iconNames[i]);
     }
 
     return icons;
