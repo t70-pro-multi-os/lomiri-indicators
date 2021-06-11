@@ -511,7 +511,7 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::accessPoint(const string& ssid, Se
 {
     return mh::MenuItemMatcher::checkbox()
         .label(ssid)
-        .widget("unity.widgets.systemsettings.tablet.accesspoint")
+        .widget("lomiri.widgets.systemsettings.tablet.accesspoint")
         .toggled(connectionStatus == ConnectionStatus::connected)
         .pass_through_attribute(
             "x-canonical-wifi-ap-strength-action",
