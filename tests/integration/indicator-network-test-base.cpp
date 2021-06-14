@@ -668,6 +668,7 @@ vector<string> IndicatorNetworkTestBase::getThemedIcon(const string& name)
     {
         qWarning() << error->message;
         g_error_free(error);
+        return std::vector<std::string>{};
     }
 
     auto iconNames = g_themed_icon_get_names(G_THEMED_ICON(gicon.get()));
