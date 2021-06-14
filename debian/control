@@ -35,7 +35,7 @@ Build-Depends: cmake,
                valgrind [amd64 armhf i386 powerpc],
                systemd,
 Standards-Version: 3.9.5
-Vcs-Bzr: https://gitlab.com/ubports/core/indicator-network
+Vcs-Git: https://gitlab.com/ubports/core/indicator-network.git
 Vcs-Browser: https://gitlab.com/ubports/core/indicator-network
 Homepage: https://gitlab.com/ubports/core/indicator-network
 X-Ubuntu-Use-Langpack: yes
