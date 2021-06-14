@@ -50,6 +50,6 @@ HTML.footer = \
     "	<div>\n" \
     "		<nav role=\"navigation\" class=\"clearfix\">\n" \
     "		</nav>\n" \
-    "		<p>&copy; 2021 UBports Foundation.</p>\n" \
+    "		<p>&copy; 2014 Canonical Ltd. &copy; 2021 UBports Foundation.</p>\n" \
     "	</div>\n" \
     "</footer>\n"
