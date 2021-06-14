@@ -7,3 +7,7 @@ Wants=indicator-network-secret-agent.service
 [Service]
 ExecStart=@NETWORK_SERVICE@
 Restart=on-failure
+
+[Install]
+# FIXME: use the Ayatana's target once we're fully an Ayatana indicator
+WantedBy=indicators-pre.target
