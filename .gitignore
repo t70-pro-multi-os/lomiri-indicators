@@ -25,3 +25,11 @@ CMakeUserPresets.json
 build
 build-*
 /obj-*
+
+/debian/*.substvars
+/debian/*.log
+/debian/.debhelper/
+
+/debian/*/DEBIAN
+/debian/*/usr
+/debian/*/etc
