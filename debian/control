@@ -64,7 +64,7 @@ Description: Systems settings menu service - Network indicator
  The Lomiri-indicator-network service is responsible for exporting the system settings
  menu through dbus.
 
-Package: libconnectivity-qt1
+Package: liblomiri-connectivity-qt1
 Architecture: any
 Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
@@ -74,14 +74,14 @@ Recommends: indicator-network (>= ${source:Version}),
 Description: Lomiri Connectivity Qt API
  Lomiri Connectivity API - Qt bindings
 
-Package: libconnectivity-qt1-dev
+Package: liblomiri-connectivity-qt1-dev
 Section: libdevel
 Architecture: any
 Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         libconnectivity-qt1 (= ${binary:Version}),
+         liblomiri-connectivity-qt1 (= ${binary:Version}),
          qtbase5-dev
 Suggests: connectivity-doc,
 Description: Lomiri Connectivity Qt API - development files
@@ -95,7 +95,7 @@ Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         libconnectivity-qt1 (= ${binary:Version}),
+         liblomiri-connectivity-qt1 (= ${binary:Version}),
 Description: Lomiri Connectivity API QML Components
  Lomiri Connectivity API - QML bindings
  .
