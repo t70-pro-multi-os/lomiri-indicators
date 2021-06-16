@@ -10,7 +10,7 @@ set(
 )
 
 install(
-  FILES "com.canonical.indicator.network"
+  FILES "com.lomiri.indicator.network"
   DESTINATION "${INDICATOR_DIR}"
 )
 
@@ -99,7 +99,7 @@ install (
 # GSettings
 ###########################
 
-add_schema ("com.canonical.indicator.network.gschema.xml")
+add_schema ("com.lomiri.indicator.network.gschema.xml")
 
 ###########################
 # XDG Autostart File

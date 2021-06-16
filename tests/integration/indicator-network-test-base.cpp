@@ -162,17 +162,17 @@ void IndicatorNetworkTestBase::SetUp()
 mh::MenuMatcher::Parameters IndicatorNetworkTestBase::phoneParameters()
 {
     return mh::MenuMatcher::Parameters(
-            "com.canonical.indicator.network",
-            { { "indicator", "/com/canonical/indicator/network" } },
-            "/com/canonical/indicator/network/phone");
+            "com.lomiri.indicator.network",
+            { { "indicator", "/com/lomiri/indicator/network" } },
+            "/com/lomiri/indicator/network/phone");
 }
 
 mh::MenuMatcher::Parameters IndicatorNetworkTestBase::unlockSimParameters(std::string const& busName, int exportId)
 {
     return mh::MenuMatcher::Parameters(
             busName,
-            { { "notifications", "/com/canonical/indicator/network/unlocksim" + to_string(exportId) } },
-            "/com/canonical/indicator/network/unlocksim" + to_string(exportId));
+            { { "notifications", "/com/lomiri/indicator/network/unlocksim" + to_string(exportId) } },
+            "/com/lomiri/indicator/network/unlocksim" + to_string(exportId));
 }
 
 void IndicatorNetworkTestBase::startIndicator()

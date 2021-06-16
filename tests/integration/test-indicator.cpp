@@ -2261,13 +2261,13 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
         ASSERT_TRUE(menuInfo.contains("busName"));
         ASSERT_TRUE(menuInfo.contains("menuPath"));
         busName = menuInfo["busName"].toString().toStdString();
-        EXPECT_EQ("/com/canonical/indicator/network/unlocksim0", menuInfo["menuPath"]);
+        EXPECT_EQ("/com/lomiri/indicator/network/unlocksim0", menuInfo["menuPath"]);
 
         QVariantMap actions;
         ASSERT_TRUE(qDBusArgumentToMap(menuInfo["actions"], actions));
         ASSERT_EQ(1, actions.size());
         ASSERT_TRUE(actions.contains("notifications"));
-        EXPECT_EQ("/com/canonical/indicator/network/unlocksim0", actions["notifications"]);
+        EXPECT_EQ("/com/lomiri/indicator/network/unlocksim0", actions["notifications"]);
     }
     notificationsSpy.clear();
 
