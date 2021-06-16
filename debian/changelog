@@ -1,3 +1,8 @@
+lomiri-indicator-network (1.0.0) UNRELEASED; urgency=medium
+
+
+ -- Ratchanan Srirattanamet <ratchanan@ubports.com>  Thu, 17 Jun 2021 01:08:24 +0700
+
 indicator-network (0.8.1+ubports1) xenial; urgency=medium
 
   * Update Jenkinsfile

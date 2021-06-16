@@ -1,5 +1,5 @@
 
-add_definitions(-DNETWORK_SERVICE_BIN="${CMAKE_BINARY_DIR}/src/indicator/indicator-network-service")
+add_definitions(-DNETWORK_SERVICE_BIN="${CMAKE_BINARY_DIR}/src/indicator/lomiri-indicator-network-service")
 
 include_directories(
     "${CMAKE_SOURCE_DIR}/src/connectivity-api/connectivity-qt"

@@ -1,4 +1,4 @@
-project(indicator-network C CXX)
+project(lomiri-indicator-network C CXX)
 cmake_minimum_required(VERSION 2.8.9)
 
 string(TOLOWER "${CMAKE_BUILD_TYPE}" build_type_lower)
@@ -28,7 +28,7 @@ find_package(GSettings)
 
 set(PROJECT_VERSION "16.10.0")
 set(PACKAGE ${CMAKE_PROJECT_NAME})
-set(GETTEXT_PACKAGE indicator-network)
+set(GETTEXT_PACKAGE lomiri-indicator-network)
 add_definitions (
     -DGETTEXT_PACKAGE="${GETTEXT_PACKAGE}"
     -DGNOMELOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}"
@@ -124,7 +124,7 @@ ADD_CUSTOM_TARGET(
 
 enable_coverage_report(
   TARGETS
-    indicator-network-service
+    lomiri-indicator-network-service
     menumodel_cpp
     notify_cpp
     qdbus-stubs

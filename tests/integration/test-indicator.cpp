@@ -2237,7 +2237,7 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
         EXPECT_EQ("Notify", call.at(0));
         QVariantList const& args(call.at(1).toList());
         ASSERT_EQ(8, args.size());
-        EXPECT_EQ("indicator-network", args.at(0));
+        EXPECT_EQ("lomiri-indicator-network", args.at(0));
         EXPECT_EQ(0, args.at(1));
         EXPECT_EQ("", args.at(2));
         EXPECT_EQ("Enter SIM PIN", args.at(3));

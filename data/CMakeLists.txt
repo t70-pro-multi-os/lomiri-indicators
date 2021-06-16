@@ -1,6 +1,6 @@
 
 ###########################
-# Indicator-network service
+# Lomiri-indicator-network service
 ###########################
 
 set(
@@ -15,47 +15,47 @@ install(
 )
 
 ###########################
-# Indicator-network upstart job
+# Lomiri-indicator-network upstart job
 ###########################
 
 set(
   NETWORK_SERVICE
-  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/indicator-network/indicator-network-service"
+  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-service"
 )
 
 configure_file (
-  indicator-network.conf.in
-  indicator-network.conf
+  lomiri-indicator-network.conf.in
+  lomiri-indicator-network.conf
   @ONLY
 )
 
 install (
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/indicator-network.conf"
+  FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network.conf"
   DESTINATION "${CMAKE_INSTALL_DATADIR}/upstart/sessions/"
 )
 
 ###########################
-# indicator-network-secret-agent upstart job
+# lomiri-indicator-network-secret-agent upstart job
 ###########################
 
 set(
   AGENT_SERVICE
-  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/indicator-network/indicator-network-secret-agent"
+  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-secret-agent"
 )
 
 configure_file (
-  indicator-network-secret-agent.conf.in
-  indicator-network-secret-agent.conf
+  lomiri-indicator-network-secret-agent.conf.in
+  lomiri-indicator-network-secret-agent.conf
   @ONLY
 )
 
 install (
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/indicator-network-secret-agent.conf"
+  FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network-secret-agent.conf"
   DESTINATION "${CMAKE_INSTALL_DATADIR}/upstart/sessions/"
 )
 
 ###########################
-# Indicator-network systemd jobs
+# Lomiri-indicator-network systemd jobs
 ###########################
 
 # Uncomment when we drop Vivid
@@ -64,34 +64,34 @@ set (SYSTEMD_USER_DIR "/usr/lib/systemd/user")
 message (STATUS "${SYSTEMD_USER_DIR} is the systemd user unit file install dir")
 
 configure_file (
-  indicator-network-secret-agent.service.in
-  indicator-network-secret-agent.service
+  lomiri-indicator-network-secret-agent.service.in
+  lomiri-indicator-network-secret-agent.service
   @ONLY
 )
 
 configure_file (
-  indicator-network.service.in
-  indicator-network.service
+  lomiri-indicator-network.service.in
+  lomiri-indicator-network.service
   @ONLY
 )
 
 install (
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/indicator-network-secret-agent.service"
+  FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network-secret-agent.service"
   DESTINATION ${SYSTEMD_USER_DIR}
 )
 
 install (
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/indicator-network.service"
+  FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network.service"
   DESTINATION ${SYSTEMD_USER_DIR}
 )
 
 ###########################
-# Indicator-network systemd Upstart overrides
+# Lomiri-indicator-network systemd Upstart overrides
 ###########################
 
 set (SYSTEMD_UPSTART_DIR "${CMAKE_INSTALL_FULL_DATADIR}/upstart/systemd-session/upstart")
 install (
-  FILES indicator-network.override indicator-network-secret-agent.override
+  FILES lomiri-indicator-network.override lomiri-indicator-network-secret-agent.override
   DESTINATION ${SYSTEMD_UPSTART_DIR}
 )
 

@@ -72,7 +72,7 @@ qt5_use_modules(
 target_link_libraries(
     unit-tests
     test-utils
-    indicator-network-service-static
+    lomiri-indicator-network-service-static
     ${TEST_DEPENDENCIES_LDFLAGS}
     ${GLIB_LDFLAGS}
     ${GTEST_LIBRARIES}

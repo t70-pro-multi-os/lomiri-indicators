@@ -259,7 +259,7 @@ public Q_SLOTS:
             update_grouped_access_points();
         } catch(const exception &e) {
             /// @bug dbus-cpp internal logic exploded
-            // If this happens, indicator-network is in an unknown state with no clear way of
+            // If this happens, lomiri-indicator-network is in an unknown state with no clear way of
             // recovering. The only reasonable way out is a graceful exit.
             cerr << " Failed to run dbus service: " << e.what() << endl;
         }
@@ -522,7 +522,7 @@ WifiLinkImpl::connect_to(AccessPoint::Ptr accessPoint)
         d->m_connecting = false;
     } catch(const exception &e) {
         // @bug default timeout expired: LP(#1361642)
-        // If this happens, indicator-network is in an unknown state with no clear way of
+        // If this happens, lomiri-indicator-network is in an unknown state with no clear way of
         // recovering. The only reasonable way out is a graceful exit.
         qWarning() << " Failed to activate connection: " << e.what();
     }

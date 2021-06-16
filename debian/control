@@ -1,4 +1,4 @@
-Source: indicator-network
+Source: lomiri-indicator-network
 Section: gnome
 Priority: optional
 Maintainer: UBports Developers <developers@ubports.com>
@@ -40,7 +40,7 @@ Vcs-Browser: https://gitlab.com/ubports/core/indicator-network
 Homepage: https://gitlab.com/ubports/core/indicator-network
 X-Ubuntu-Use-Langpack: yes
 
-Package: indicator-network
+Package: lomiri-indicator-network
 Architecture: any
 Multi-Arch: foreign
 Depends: ${misc:Depends},
@@ -61,7 +61,7 @@ Replaces: indicator-network-autopilot,
 Provides: indicator-network-autopilot,
           indicator-network-tools,
 Description: Systems settings menu service - Network indicator
- The Indicator-network service is responsible for exporting the system settings
+ The Lomiri-indicator-network service is responsible for exporting the system settings
  menu through dbus.
 
 Package: libconnectivity-qt1

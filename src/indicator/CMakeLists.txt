@@ -126,13 +126,13 @@ qt5_add_dbus_adaptor(
 )
 
 add_library(
-  indicator-network-service-static
+  lomiri-indicator-network-service-static
   STATIC
   ${NETWORK_SERVICE_SOURCES}
 )
 
 target_link_libraries(
-    indicator-network-service-static
+    lomiri-indicator-network-service-static
     menumodel_cpp
     notify_cpp
     url_dispatcher_cpp
@@ -150,13 +150,13 @@ target_link_libraries(
 ###########################
 
 add_executable(
-  indicator-network-service
+  lomiri-indicator-network-service
   main.cpp
 )
 
 target_link_libraries(
-    indicator-network-service
-    indicator-network-service-static
+    lomiri-indicator-network-service
+    lomiri-indicator-network-service-static
     Qt5::Core
     Qt5::DBus
 )
@@ -167,6 +167,6 @@ target_link_libraries(
 
 install(
   TARGETS
-    indicator-network-service
-  RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/indicator-network/"
+    lomiri-indicator-network-service
+  RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/lomiri-indicator-network/"
 )
