@@ -543,13 +543,13 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::modemInfo(const string& simIdentif
           const string& connectivityIcon)
 {
     return mh::MenuItemMatcher()
-        .widget("com.canonical.indicator.network.modeminfoitem")
-        .pass_through_string_attribute("x-canonical-modem-sim-identifier-label-action", simIdentifier)
-        .pass_through_string_attribute("x-canonical-modem-connectivity-icon-action", connectivityIcon)
-        .pass_through_string_attribute("x-canonical-modem-status-label-action", label)
-        .pass_through_string_attribute("x-canonical-modem-status-icon-action", statusIcon)
-        .pass_through_boolean_attribute("x-canonical-modem-roaming-action", false)
-        .pass_through_boolean_attribute("x-canonical-modem-locked-action", locked);
+        .widget("com.lomiri.indicator.network.modeminfoitem")
+        .pass_through_string_attribute("x-lomiri-modem-sim-identifier-label-action", simIdentifier)
+        .pass_through_string_attribute("x-lomiri-modem-connectivity-icon-action", connectivityIcon)
+        .pass_through_string_attribute("x-lomiri-modem-status-label-action", label)
+        .pass_through_string_attribute("x-lomiri-modem-status-icon-action", statusIcon)
+        .pass_through_boolean_attribute("x-lomiri-modem-roaming-action", false)
+        .pass_through_boolean_attribute("x-lomiri-modem-locked-action", locked);
 }
 
 mh::MenuItemMatcher IndicatorNetworkTestBase::cellularSettings()
