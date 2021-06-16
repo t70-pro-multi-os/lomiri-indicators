@@ -101,7 +101,7 @@ Description: Lomiri Connectivity API QML Components
  .
  This package contains the qtdeclarative bindings for Lomiri connectivity API.
 
-Package: connectivity-doc
+Package: lomiri-connectivity-doc
 Section: doc
 Architecture: all
 Depends: ${misc:Depends},

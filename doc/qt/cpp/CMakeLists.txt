@@ -6,7 +6,7 @@ find_package(DoxygenBuilder REQUIRED)
 add_doxygen(
     qtdoc
     PROJECT_NAME
-        "connectivity-api"
+        "lomiri-connectivity-api"
     INPUT
         "${CMAKE_SOURCE_DIR}/src/connectivity-api/connectivity-qt"
         "${CMAKE_CURRENT_SOURCE_DIR}/pages"
