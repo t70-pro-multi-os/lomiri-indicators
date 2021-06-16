@@ -128,7 +128,7 @@ public Q_SLOTS:
 		Q_UNUSED(oldOwner)
 		if (!newOwner.isEmpty()) {
 			auto reply = m_agentManager.RegisterWithCapabilities(
-					"com.canonical.indicator.SecretAgent",
+					"com.lomiri.indicator.network.SecretAgent",
 					NM_SECRET_AGENT_CAPABILITY_NONE);
 			reply.waitForFinished();
 			if (reply.isError()) {
@@ -172,7 +172,7 @@ SecretAgent::SecretAgent(notify::NotificationManager::SPtr notificationManager,
 			d.get(), &Priv::serviceOwnerChanged);
 
 	auto reply = d->m_agentManager.RegisterWithCapabilities(
-						"com.canonical.indicator.SecretAgent",
+						"com.lomiri.indicator.network.SecretAgent",
 						NM_SECRET_AGENT_CAPABILITY_NONE);
 	reply.waitForFinished();
 	if (reply.isError()) {
