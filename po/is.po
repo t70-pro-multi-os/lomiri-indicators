@@ -1,13 +1,13 @@
-# translation of po_indicator-network-is.po to icelandic
-# Icelandic translation for indicator-network
+# translation of po_lomiri-indicator-network-is.po to icelandic
+# Icelandic translation for lomiri-indicator-network
 # Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
-# This file is distributed under the same license as the indicator-network package.
+# This file is distributed under the same license as the lomiri-indicator-network package.
 #
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
 # Sveinn í Felli <sv1@fellsnet.is>, 2014.
 msgid ""
 msgstr ""
-"Project-Id-Version: po_indicator-network-is\n"
+"Project-Id-Version: po_lomiri-indicator-network-is\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-29 12:38+0300\n"
 "PO-Revision-Date: 2016-02-15 17:40+0000\n"

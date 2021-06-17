@@ -1,11 +1,11 @@
-# Nepali translation for indicator-network
+# Nepali translation for lomiri-indicator-network
 # Copyright (c) 2016 Rosetta Contributors and Canonical Ltd 2016
-# This file is distributed under the same license as the indicator-network package.
+# This file is distributed under the same license as the lomiri-indicator-network package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2016.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: indicator-network\n"
+"Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-29 12:38+0300\n"
 "PO-Revision-Date: 2016-04-26 13:05+0000\n"
