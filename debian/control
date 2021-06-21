@@ -70,7 +70,7 @@ Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-Recommends: indicator-network (>= ${source:Version}),
+Recommends: lomiri-indicator-network (>= ${source:Version}),
 Description: Lomiri Connectivity Qt API
  Lomiri Connectivity API - Qt bindings
 
