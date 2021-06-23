@@ -70,7 +70,7 @@ public:
     Sim::SPtr m_sim;
     SimsListModel::SPtr m_sims;
 
-    unique_ptr<ComUbuntuConnectivity1ModemInterface> m_modemInterface;
+    unique_ptr<ComLomiriConnectivity1ModemInterface> m_modemInterface;
 
     internal::DBusPropertyCache::UPtr m_propertyCache;
 };
@@ -83,13 +83,13 @@ Modem::Modem(const QDBusObjectPath& path,
 {
     d->m_sims = sims;
     d->m_modemInterface = make_unique<
-            ComUbuntuConnectivity1ModemInterface>(
+            ComLomiriConnectivity1ModemInterface>(
             DBusTypes::DBUS_NAME, path.path(), connection);
 
     d->m_propertyCache =
             make_unique<internal::DBusPropertyCache>(
                     DBusTypes::DBUS_NAME,
-                    ComUbuntuConnectivity1ModemInterface::staticInterfaceName(),
+                    ComLomiriConnectivity1ModemInterface::staticInterfaceName(),
                     path.path(), connection);
 
     connect(d->m_propertyCache.get(),

@@ -171,8 +171,8 @@ public:
 
         /// @todo atomic
         static int exportId = 0;
-        std::string actionPath = "/com/canonical/indicator/network/unlocksim" + std::to_string(exportId);
-        std::string menuPath = "/com/canonical/indicator/network/unlocksim" + std::to_string(exportId);
+        std::string actionPath = "/com/lomiri/indicator/network/unlocksim" + std::to_string(exportId);
+        std::string menuPath = "/com/lomiri/indicator/network/unlocksim" + std::to_string(exportId);
         ++exportId;
 
         QVariantMap modelActions;

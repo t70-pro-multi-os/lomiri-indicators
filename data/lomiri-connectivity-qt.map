@@ -5,7 +5,7 @@ global:
         typeinfo*for?connectivityqt::OpenvpnConnection;
         typeinfo*for?connectivityqt::VpnConnection;
         typeinfo*for?connectivityqt::VpnConnectionsListModel;
-        typeinfo*for?ubuntu::connectivity::NetworkingStatus;
+        typeinfo*for?lomiri::connectivity::NetworkingStatus;
         typeinfo*for?connectivityqt::Modem;
         typeinfo*for?connectivityqt::ModemsListModel;
         typeinfo*for?connectivityqt::Sim;
@@ -14,7 +14,7 @@ global:
         VTT?for?connectivityqt::OpenvpnConnection;
         VTT?for?connectivityqt::VpnConnection;
         VTT?for?connectivityqt::VpnConnectionsListModel;
-        VTT?for?ubuntu::connectivity::NetworkingStatus;
+        VTT?for?lomiri::connectivity::NetworkingStatus;
         VTT?for?connectivityqt::Modem;
         VTT?for?connectivityqt::ModemsListModel;
         VTT?for?connectivityqt::Sim;
@@ -23,7 +23,7 @@ global:
         virtual?thunk?to?connectivityqt::OpenvpnConnection;
         virtual?thunk?to?connectivityqt::VpnConnection;
         virtual?thunk?to?connectivityqt::VpnConnectionsListModel;
-        virtual?thunk?to?ubuntu::connectivity::NetworkingStatus;
+        virtual?thunk?to?lomiri::connectivity::NetworkingStatus;
         virtual?thunk?to?connectivityqt::Modem;
         virtual?thunk?to?connectivityqt::ModemsListModel;
         virtual?thunk?to?connectivityqt::Sim;
@@ -32,7 +32,7 @@ global:
         vtable?for?connectivityqt::OpenvpnConnection;
         vtable?for?connectivityqt::VpnConnection;
         vtable?for?connectivityqt::VpnConnectionsListModel;
-        vtable?for?ubuntu::connectivity::NetworkingStatus;
+        vtable?for?lomiri::connectivity::NetworkingStatus;
         vtable?for?connectivityqt::Modem;
         vtable?for?connectivityqt::ModemsListModel;
         vtable?for?connectivityqt::Sim;
@@ -41,7 +41,7 @@ global:
         connectivityqt::OpenvpnConnection::[!P]*;
         connectivityqt::VpnConnection::[!P]*;
         connectivityqt::VpnConnectionsListModel::[!P]*;
-        ubuntu::connectivity::NetworkingStatus::[!P]*;
+        lomiri::connectivity::NetworkingStatus::[!P]*;
         connectivityqt::Modem::[!P]*;
         connectivityqt::ModemsListModel::[!P]*;
         connectivityqt::Sim::[!P]*;

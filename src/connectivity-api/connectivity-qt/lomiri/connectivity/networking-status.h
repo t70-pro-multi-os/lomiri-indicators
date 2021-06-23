@@ -24,7 +24,7 @@
 #include <QScopedPointer>
 #include <QVector>
 
-namespace ubuntu {
+namespace lomiri {
 namespace connectivity {
 
 /**
@@ -70,7 +70,7 @@ class Q_DECL_DEPRECATED Q_DECL_EXPORT NetworkingStatus : public QObject
      *
      * \snippet example_networking_status.cpp status
      */
-    Q_PROPERTY(ubuntu::connectivity::NetworkingStatus::Status status
+    Q_PROPERTY(lomiri::connectivity::NetworkingStatus::Status status
                READ status
                NOTIFY statusChanged)
 
@@ -128,8 +128,8 @@ private:
 }
 }
 
-Q_DECLARE_METATYPE(ubuntu::connectivity::NetworkingStatus::Limitations)
-Q_DECLARE_METATYPE(QVector<ubuntu::connectivity::NetworkingStatus::Limitations>)
-Q_DECLARE_METATYPE(ubuntu::connectivity::NetworkingStatus::Status)
+Q_DECLARE_METATYPE(lomiri::connectivity::NetworkingStatus::Limitations)
+Q_DECLARE_METATYPE(QVector<lomiri::connectivity::NetworkingStatus::Limitations>)
+Q_DECLARE_METATYPE(lomiri::connectivity::NetworkingStatus::Status)
 
 #endif // CONNECTIVITY_NETWORKING_STATUS_H

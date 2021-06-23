@@ -16,7 +16,7 @@
  * Authored by: Thomas Voß <thomas.voss@canonical.com>
  */
 
-//#include <com/ubuntu/location/connectivity/manager.h>
+//#include <com/lomiri/location/connectivity/manager.h>
 
 #include "nm.h"
 #include "ofono.h"

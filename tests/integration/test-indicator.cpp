@@ -25,7 +25,7 @@
 using namespace std;
 using namespace testing;
 using namespace connectivityqt;
-namespace mh = unity::gmenuharness;
+namespace mh = lomiri::gmenuharness;
 
 namespace
 {
@@ -348,7 +348,7 @@ TEST_F(TestIndicator, SimStates_LockedSIM)
                 .section()
                 .item(mobileDataSwitch(false))
                 .item(modemInfo("", "SIM Locked", "simcard-locked", true)
-                      .string_attribute("x-canonical-modem-locked-action", "indicator.modem.1::locked")
+                      .string_attribute("x-lomiri-modem-locked-action", "indicator.modem.1::locked")
                 )
                 .item(cellularSettings())
             )
@@ -1970,9 +1970,9 @@ TEST_F(TestIndicator, EnterpriseWifiConnect)
 
     // interface to the URL dispatcher
     auto& urlDispatcher = dbusMock.mockInterface(
-                        "com.canonical.URLDispatcher",
-                        "/com/canonical/URLDispatcher",
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
+                        "/com/lomiri/URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         QDBusConnection::SessionBus);
 
    // Wait for method calls on the URL dispatcher
@@ -2216,7 +2216,7 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
                 .section()
                 .item(mobileDataSwitch())
                 .item(modemInfo("", "SIM Locked", "simcard-locked", true)
-                      .pass_through_activate("x-canonical-modem-locked-action")
+                      .pass_through_activate("x-lomiri-modem-locked-action")
                 )
                 .item(cellularSettings())
             )
@@ -2237,7 +2237,7 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
         EXPECT_EQ("Notify", call.at(0));
         QVariantList const& args(call.at(1).toList());
         ASSERT_EQ(8, args.size());
-        EXPECT_EQ("indicator-network", args.at(0));
+        EXPECT_EQ("lomiri-indicator-network", args.at(0));
         EXPECT_EQ(0, args.at(1));
         EXPECT_EQ("", args.at(2));
         EXPECT_EQ("Enter SIM PIN", args.at(3));
@@ -2261,13 +2261,13 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
         ASSERT_TRUE(menuInfo.contains("busName"));
         ASSERT_TRUE(menuInfo.contains("menuPath"));
         busName = menuInfo["busName"].toString().toStdString();
-        EXPECT_EQ("/com/canonical/indicator/network/unlocksim0", menuInfo["menuPath"]);
+        EXPECT_EQ("/com/lomiri/indicator/network/unlocksim0", menuInfo["menuPath"]);
 
         QVariantMap actions;
         ASSERT_TRUE(qDBusArgumentToMap(menuInfo["actions"], actions));
         ASSERT_EQ(1, actions.size());
         ASSERT_TRUE(actions.contains("notifications"));
-        EXPECT_EQ("/com/canonical/indicator/network/unlocksim0", actions["notifications"]);
+        EXPECT_EQ("/com/lomiri/indicator/network/unlocksim0", actions["notifications"]);
     }
     notificationsSpy.clear();
 
@@ -2309,7 +2309,7 @@ TEST_F(TestIndicator, UnlockSIM_Cancel)
                 .section()
                 .item(mobileDataSwitch())
                 .item(modemInfo("", "SIM Locked", "simcard-locked", true)
-                      .pass_through_activate("x-canonical-modem-locked-action")
+                      .pass_through_activate("x-lomiri-modem-locked-action")
                 )
                 .item(cellularSettings())
             )
@@ -2366,7 +2366,7 @@ TEST_F(TestIndicator, UnlockSIM_Cancel)
                 .section()
                 .item(mobileDataSwitch())
                 .item(modemInfo("", "SIM Locked", "simcard-locked", true)
-                      .pass_through_activate("x-canonical-modem-locked-action")
+                      .pass_through_activate("x-lomiri-modem-locked-action")
                 )
                 .item(cellularSettings())
             )
@@ -2434,7 +2434,7 @@ TEST_F(TestIndicator, UnlockSIM_CancelFirstUnlockSecond)
                 .section()
                 .item(mobileDataSwitch())
                 .item(modemInfo("SIM 1", "SIM Locked", "simcard-locked", true)
-                      .pass_through_activate("x-canonical-modem-locked-action")
+                      .pass_through_activate("x-lomiri-modem-locked-action")
                 )
                 .item(modemInfo("SIM 2", "SIM Locked", "simcard-locked", true))
                 .item(cellularSettings())
@@ -2493,7 +2493,7 @@ TEST_F(TestIndicator, UnlockSIM_CancelFirstUnlockSecond)
                 .item(mobileDataSwitch())
                 .item(modemInfo("SIM 1", "SIM Locked", "simcard-locked", true))
                 .item(modemInfo("SIM 2", "SIM Locked", "simcard-locked", true)
-                      .pass_through_activate("x-canonical-modem-locked-action")
+                      .pass_through_activate("x-lomiri-modem-locked-action")
                 )
                 .item(cellularSettings())
             )
@@ -2560,7 +2560,7 @@ TEST_F(TestIndicator, UnlockSIM_CorrectPin)
                 .section()
                 .item(mobileDataSwitch())
                 .item(modemInfo("", "SIM Locked", "simcard-locked", true)
-                      .pass_through_activate("x-canonical-modem-locked-action")
+                      .pass_through_activate("x-lomiri-modem-locked-action")
                 )
                 .item(cellularSettings())
             )
@@ -2645,7 +2645,7 @@ TEST_F(TestIndicator, UnlockSIM_IncorrectPin)
                 .section()
                 .item(mobileDataSwitch())
                 .item(modemInfo("", "SIM Locked", "simcard-locked", true)
-                      .pass_through_activate("x-canonical-modem-locked-action")
+                      .pass_through_activate("x-lomiri-modem-locked-action")
                 )
                 .item(cellularSettings())
             )
@@ -2930,7 +2930,7 @@ TEST_F(TestIndicator, UnlockSIM2_IncorrectPin)
                 .item(mobileDataSwitch())
                 .item(modemInfo("SIM 1", "fake.tel", "gsm-3g-full"))
                 .item(modemInfo("SIM 2", "SIM Locked", "simcard-locked", true)
-                      .pass_through_activate("x-canonical-modem-locked-action")
+                      .pass_through_activate("x-lomiri-modem-locked-action")
                 )
                 .item(cellularSettings())
             )

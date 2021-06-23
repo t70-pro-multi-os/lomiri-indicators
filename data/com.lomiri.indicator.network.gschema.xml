@@ -1,5 +1,5 @@
 <schemalist>
-  <schema id="com.canonical.indicator.network" path="/com/canonical/indicator/network/" gettext-domain="indicator-network">
+  <schema id="com.lomiri.indicator.network" path="/com/lomiri/indicator/network/" gettext-domain="indicator-network">
     <key name="prompt-on-new-wifi-ap" type="b">
       <default>true</default>
       <summary>Whether we should show a dialog when a possible Wi-Fi network appears</summary>

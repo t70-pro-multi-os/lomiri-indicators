@@ -1,4 +1,4 @@
-set(INSTALL_DOCDIR ${CMAKE_INSTALL_DATAROOTDIR}/doc/connectivity-api)
+set(INSTALL_DOCDIR ${CMAKE_INSTALL_DATAROOTDIR}/doc/lomiri-connectivity-doc)
 
 option(BUILD_DOC "Build documentation by default" TRUE)
 option(PRIVATE_DOCS "Build private documentation" FALSE)

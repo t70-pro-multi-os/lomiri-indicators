@@ -1,17 +1,17 @@
-# French (Canada) translation for indicator-network
+# French (Canada) translation for lomiri-indicator-network
 # Copyright (c) 2015 Rosetta Contributors and Canonical Ltd 2015
-# This file is distributed under the same license as the indicator-network package.
+# This file is distributed under the same license as the lomiri-indicator-network package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2015.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: indicator-network\n"
+"Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-29 12:38+0300\n"
 "PO-Revision-Date: 2020-02-21 13:21+0000\n"
 "Last-Translator: Ryan Argente <rargente@lonerider.one>\n"
 "Language-Team: French (Canada) <https://translate.ubports.com/projects/"
-"ubports/indicator-network/fr_CA/>\n"
+"ubports/lomiri-indicator-network/fr_CA/>\n"
 "Language: fr_CA\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"

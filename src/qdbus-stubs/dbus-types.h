@@ -43,21 +43,21 @@ namespace DBusTypes
     inline QString vpnConnectionPath()
     {
         static int counter {0};
-        static QString path{"/com/ubuntu/connectivity1/vpn/VpnConnection%1"};
+        static QString path{"/com/lomiri/connectivity1/vpn/VpnConnection%1"};
         return path.arg(counter++);
     }
 
     inline QString modemPath()
     {
         static int counter {0};
-        static QString path{"/com/ubuntu/connectivity1/modem/%1"};
+        static QString path{"/com/lomiri/connectivity1/modem/%1"};
         return path.arg(counter++);
     }
 
     inline QString simPath()
     {
         static int counter {0};
-        static QString path{"/com/ubuntu/connectivity1/sim/%1"};
+        static QString path{"/com/lomiri/connectivity1/sim/%1"};
         return path.arg(counter++);
     }
 
@@ -74,15 +74,15 @@ namespace DBusTypes
 
     static constexpr char const* POWERD_DBUS_PATH = "/com/canonical/powerd";
 
-    static constexpr char const* DBUS_NAME = "com.ubuntu.connectivity1";
+    static constexpr char const* DBUS_NAME = "com.lomiri.connectivity1";
 
-    static constexpr char const* SERVICE_INTERFACE = "com.ubuntu.connectivity1.NetworkingStatus";
+    static constexpr char const* SERVICE_INTERFACE = "com.lomiri.connectivity1.NetworkingStatus";
 
-    static constexpr char const* PRIVATE_INTERFACE = "com.ubuntu.connectivity1.Private";
+    static constexpr char const* PRIVATE_INTERFACE = "com.lomiri.connectivity1.Private";
 
-    static constexpr char const* SERVICE_PATH = "/com/ubuntu/connectivity1/NetworkingStatus";
+    static constexpr char const* SERVICE_PATH = "/com/lomiri/connectivity1/NetworkingStatus";
 
-    static constexpr char const* PRIVATE_PATH = "/com/ubuntu/connectivity1/Private";
+    static constexpr char const* PRIVATE_PATH = "/com/lomiri/connectivity1/Private";
 
     static constexpr char const* URFKILL_BUS_NAME = "org.freedesktop.URfkill";
 

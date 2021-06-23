@@ -71,7 +71,7 @@ set(NETWORK_SERVICE_SOURCES
 
 qt5_add_dbus_adaptor(
     NETWORK_SERVICE_SOURCES
-    "${DATA_DIR}/com.ubuntu.connectivity1.NetworkingStatus.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.NetworkingStatus.xml"
     connectivity-service/connectivity-service.h
     connectivity_service::ConnectivityService
     NetworkingStatusAdaptor
@@ -79,7 +79,7 @@ qt5_add_dbus_adaptor(
 
 qt5_add_dbus_adaptor(
     NETWORK_SERVICE_SOURCES
-    "${DATA_DIR}/com.ubuntu.connectivity1.Modem.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Modem.xml"
     connectivity-service/dbus-modem.h
     connectivity_service::DBusModem
     ModemAdaptor
@@ -87,7 +87,7 @@ qt5_add_dbus_adaptor(
 
 qt5_add_dbus_adaptor(
     NETWORK_SERVICE_SOURCES
-    "${DATA_DIR}/com.ubuntu.connectivity1.Sim.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Sim.xml"
     connectivity-service/dbus-sim.h
     connectivity_service::DBusSim
     SimAdaptor
@@ -95,7 +95,7 @@ qt5_add_dbus_adaptor(
 
 qt5_add_dbus_adaptor(
     NETWORK_SERVICE_SOURCES
-    "${DATA_DIR}/com.ubuntu.connectivity1.Private.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Private.xml"
     connectivity-service/connectivity-service.h
     connectivity_service::PrivateService
     NetworkingStatusPrivateAdaptor
@@ -103,7 +103,7 @@ qt5_add_dbus_adaptor(
 
 qt5_add_dbus_adaptor(
     NETWORK_SERVICE_SOURCES
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.xml"
     connectivity-service/dbus-vpn-connection.h
     connectivity_service::DBusVpnConnection
     VpnConnectionAdaptor
@@ -111,7 +111,7 @@ qt5_add_dbus_adaptor(
 
 qt5_add_dbus_adaptor(
     NETWORK_SERVICE_SOURCES
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.OpenVpn.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.OpenVpn.xml"
     connectivity-service/dbus-openvpn-connection.h
     connectivity_service::DBusOpenvpnConnection
     OpenVpnAdaptor
@@ -119,20 +119,20 @@ qt5_add_dbus_adaptor(
 
 qt5_add_dbus_adaptor(
     NETWORK_SERVICE_SOURCES
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.Pptp.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.Pptp.xml"
     connectivity-service/dbus-pptp-connection.h
     connectivity_service::DBusPptpConnection
     PptpAdaptor
 )
 
 add_library(
-  indicator-network-service-static
+  lomiri-indicator-network-service-static
   STATIC
   ${NETWORK_SERVICE_SOURCES}
 )
 
 target_link_libraries(
-    indicator-network-service-static
+    lomiri-indicator-network-service-static
     menumodel_cpp
     notify_cpp
     url_dispatcher_cpp
@@ -150,13 +150,13 @@ target_link_libraries(
 ###########################
 
 add_executable(
-  indicator-network-service
+  lomiri-indicator-network-service
   main.cpp
 )
 
 target_link_libraries(
-    indicator-network-service
-    indicator-network-service-static
+    lomiri-indicator-network-service
+    lomiri-indicator-network-service-static
     Qt5::Core
     Qt5::DBus
 )
@@ -167,6 +167,6 @@ target_link_libraries(
 
 install(
   TARGETS
-    indicator-network-service
-  RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/indicator-network/"
+    lomiri-indicator-network-service
+  RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/lomiri-indicator-network/"
 )

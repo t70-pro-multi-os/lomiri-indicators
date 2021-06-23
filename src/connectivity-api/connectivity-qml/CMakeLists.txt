@@ -1,5 +1,5 @@
  
-include(QmlPlugins)
+find_package(QmlPlugins)
 
 find_package(Qt5Quick REQUIRED)
 
@@ -26,9 +26,9 @@ qt5_use_modules(connectivity-qml
 
 
 add_qmlplugin(
-  Ubuntu.Connectivity
+  Lomiri.Connectivity
   1.0
-  Ubuntu/Connectivity
+  Lomiri/Connectivity
   TARGET_PREFIX Connectivity
   TARGETS connectivity-qml
 )

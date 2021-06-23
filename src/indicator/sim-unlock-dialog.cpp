@@ -30,7 +30,7 @@
 using namespace std;
 using namespace nmofono;
 
-namespace ubuntu {
+namespace lomiri {
 namespace i18n{
 
 std::string __argumentSubstitute(int /*depth*/, const std::string &format) // base function
@@ -141,14 +141,14 @@ public:
     void showLastPinAttemptPopup(std::function<void()> closed = std::function<void()>())
     {
         std::stringstream output;
-        output << ubuntu::i18n::argumentSubstitute(_("Sorry, incorrect %{1} PIN."),
+        output << lomiri::i18n::argumentSubstitute(_("Sorry, incorrect %{1} PIN."),
                                                    m_showSimIdentifiers ?
                                                        m_modem->simIdentifier().toStdString()
                                                      : "SIM");
         output << " ";
         output << _("This will be your last attempt.");
         output << " ";
-        output << ubuntu::i18n::argumentSubstitute(_("If %{1} PIN is entered incorrectly you will require your PUK code to unlock."),
+        output << lomiri::i18n::argumentSubstitute(_("If %{1} PIN is entered incorrectly you will require your PUK code to unlock."),
                                                    m_showSimIdentifiers ?
                                                        m_modem->simIdentifier().toStdString()
                                                      : "SIM");
@@ -158,7 +158,7 @@ public:
     void showPinBlockedPopup(std::function<void()> closed = std::function<void()>())
     {
         std::stringstream output;
-        output << ubuntu::i18n::argumentSubstitute(std::string{_("Sorry, your %{1} is now blocked.")},
+        output << lomiri::i18n::argumentSubstitute(std::string{_("Sorry, your %{1} is now blocked.")},
                                                    m_showSimIdentifiers ?
                                                        m_modem->simIdentifier().toStdString()
                                                      : "SIM");
@@ -289,7 +289,7 @@ SimUnlockDialog::Private::update()
             // we are done.
             return;
         case wwan::Modem::PinType::pin:
-            title = ubuntu::i18n::argumentSubstitute(_("Enter %{1} PIN"),
+            title = lomiri::i18n::argumentSubstitute(_("Enter %{1} PIN"),
                                                      m_showSimIdentifiers ?
                                                          m_modem->simIdentifier().toStdString()
                                                        : "SIM");
@@ -301,7 +301,7 @@ SimUnlockDialog::Private::update()
             }
             else
             {
-                title = ubuntu::i18n::argumentSubstitute(_("Enter PUK code for %{1}"),
+                title = lomiri::i18n::argumentSubstitute(_("Enter PUK code for %{1}"),
                                                            m_modem->simIdentifier().toStdString());
             }
             break;
@@ -323,7 +323,7 @@ SimUnlockDialog::Private::update()
     }
     case EnterPinStates::enterNewPin:
         m_sd->setBody("Create new PIN");
-        m_sd->setTitle(QString::fromStdString(ubuntu::i18n::argumentSubstitute(_("Enter new %{1} PIN"),
+        m_sd->setTitle(QString::fromStdString(lomiri::i18n::argumentSubstitute(_("Enter new %{1} PIN"),
                                                            m_showSimIdentifiers ?
                                                                m_modem->simIdentifier().toStdString()
                                                              : "SIM")));
@@ -331,7 +331,7 @@ SimUnlockDialog::Private::update()
         break;
     case EnterPinStates::confirmNewPin:
         m_sd->setBody("Create new PIN");
-        m_sd->setTitle(QString::fromStdString(ubuntu::i18n::argumentSubstitute(_("Confirm new %{1} PIN"),
+        m_sd->setTitle(QString::fromStdString(lomiri::i18n::argumentSubstitute(_("Confirm new %{1} PIN"),
                                                            m_showSimIdentifiers ?
                                                                m_modem->simIdentifier().toStdString()
                                                              : "SIM")));

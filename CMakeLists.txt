@@ -1,4 +1,4 @@
-project(indicator-network C CXX)
+project(lomiri-indicator-network C CXX)
 cmake_minimum_required(VERSION 2.8.9)
 
 string(TOLOWER "${CMAKE_BUILD_TYPE}" build_type_lower)
@@ -22,13 +22,13 @@ add_definitions(
 )
 
 find_package(PkgConfig REQUIRED)
-include(EnableCoverageReport)
 include(GNUInstallDirs)
-include(UseGSettings)
+find_package(CoverageReport)
+find_package(GSettings)
 
 set(PROJECT_VERSION "16.10.0")
 set(PACKAGE ${CMAKE_PROJECT_NAME})
-set(GETTEXT_PACKAGE indicator-network)
+set(GETTEXT_PACKAGE lomiri-indicator-network)
 add_definitions (
     -DGETTEXT_PACKAGE="${GETTEXT_PACKAGE}"
     -DGNOMELOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}"
@@ -52,10 +52,10 @@ pkg_check_modules(
 include_directories(${GLIB_INCLUDE_DIRS})
 
 pkg_check_modules(
-  UNITY_API REQUIRED
-  libunity-api
+  LOMIRI_API REQUIRED
+  liblomiri-api
 )
-include_directories(${UNITY_API_INCLUDE_DIRS})
+include_directories(${LOMIRI_API_INCLUDE_DIRS})
 
 set(OFONO_REQUIRED_VERSION 1.12)
 pkg_check_modules(
@@ -63,12 +63,6 @@ pkg_check_modules(
   ofono>=${OFONO_REQUIRED_VERSION}
 )
 include_directories(${OFONO_INCLUDE_DIRS})
-
-pkg_check_modules(
-    NETWORKMANAGER REQUIRED
-    NetworkManager
-)
-include_directories(${NETWORKMANAGER_INCLUDE_DIRS})
 
 pkg_check_modules(
   LIBSECRET REQUIRED
@@ -82,10 +76,10 @@ include_directories(${Qt5Core_INCLUDE_DIRS})
 find_package(Qt5DBus COMPONENTS Qt5DBusMacros REQUIRED)
 include_directories(${Qt5DBus_INCLUDE_DIRS})
 
-pkg_check_modules(NM REQUIRED NetworkManager REQUIRED)
+pkg_check_modules(NM REQUIRED libnm REQUIRED)
 include_directories(${NM_INCLUDE_DIRS})
 
-pkg_check_modules(URL_DISPATCHER REQUIRED url-dispatcher-1)
+pkg_check_modules(URL_DISPATCHER REQUIRED lomiri-url-dispatcher)
 include_directories(${URL_DISPATCHER_INCLUDE_DIRS})
 
 set(CMAKE_AUTOMOC ON)
@@ -109,7 +103,7 @@ configure_file(
 
 set(CONNECTIVITY_QT_VERSION_MAJOR 1)
 set(CONNECTIVITY_QT_VERSION_MINOR 0)
-set(CONNECTIVITY_QT_LIB_TARGET connectivity-qt${CONNECTIVITY_QT_VERSION_MAJOR})
+set(CONNECTIVITY_QT_LIB_TARGET lomiri-connectivity-qt${CONNECTIVITY_QT_VERSION_MAJOR})
 
 add_subdirectory(data)
 add_subdirectory(src)
@@ -130,7 +124,7 @@ ADD_CUSTOM_TARGET(
 
 enable_coverage_report(
   TARGETS
-    indicator-network-service
+    lomiri-indicator-network-service
     menumodel_cpp
     notify_cpp
     qdbus-stubs

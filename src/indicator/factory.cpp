@@ -218,7 +218,7 @@ SwitchItem::UPtr Factory::newMobileDataSwitch()
 SwitchItem::UPtr Factory::newHotspotSwitch()
 {
     // TODO Move this into a new class
-    auto hotspotSwitch = make_unique<SwitchItem>(dgettext("ubuntu-system-settings", "Hotspot"), "hotspot", "enable");
+    auto hotspotSwitch = make_unique<SwitchItem>(dgettext("lomiri-system-settings", "Hotspot"), "hotspot", "enable");
     auto manager = d->singletonNmofono();
     hotspotSwitch->setState(manager->hotspotEnabled());
     QObject::connect(manager.get(), &nmofono::Manager::hotspotEnabledChanged, hotspotSwitch.get(), &SwitchItem::setState);

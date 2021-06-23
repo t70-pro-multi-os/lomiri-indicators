@@ -16,6 +16,8 @@
  * Author: Pete Woods <pete.woods@canonical.com>
  */
 
+#include <memory>
+
 #include <indicator-network-test-base.h>
 #include <dbus-types.h>
 
@@ -23,12 +25,14 @@
 #include <NetworkManagerSettingsConnectionInterface.h>
 #include <NetworkManagerSettingsInterface.h>
 
+#include <gio-helpers/util.h>
+
 using namespace QtDBusTest;
 using namespace QtDBusMock;
 using namespace std;
 using namespace testing;
 using namespace connectivityqt;
-namespace mh = unity::gmenuharness;
+namespace mh = lomiri::gmenuharness;
 
 IndicatorNetworkTestBase::IndicatorNetworkTestBase() :
     dbusMock(dbusTestRunner)
@@ -86,26 +90,26 @@ void IndicatorNetworkTestBase::SetUp()
                         QDBusConnection::SystemBus);
 
     dbusMock.registerCustomMock(
-                        "com.canonical.URLDispatcher",
-                        "/com/canonical/URLDispatcher",
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
+                        "/com/lomiri/URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         QDBusConnection::SessionBus);
 
     dbusTestRunner.startServices();
 
     // Set up a basic URL dispatcher mock
     auto& urlDispatcher = dbusMock.mockInterface(
-                        "com.canonical.URLDispatcher",
-                        "/com/canonical/URLDispatcher",
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
+                        "/com/lomiri/URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         QDBusConnection::SessionBus);
     urlDispatcher.AddMethod(
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         "DispatchURL", "ss", "",
                         ""
                      ).waitForFinished();
     urlDispatcher.AddMethod(
-                        "com.canonical.URLDispatcher",
+                        "com.lomiri.URLDispatcher",
                         "TestURL", "as", "as",
                         "ret = args[0]"
                      ).waitForFinished();
@@ -158,17 +162,17 @@ void IndicatorNetworkTestBase::SetUp()
 mh::MenuMatcher::Parameters IndicatorNetworkTestBase::phoneParameters()
 {
     return mh::MenuMatcher::Parameters(
-            "com.canonical.indicator.network",
-            { { "indicator", "/com/canonical/indicator/network" } },
-            "/com/canonical/indicator/network/phone");
+            "com.lomiri.indicator.network",
+            { { "indicator", "/com/lomiri/indicator/network" } },
+            "/com/lomiri/indicator/network/phone");
 }
 
 mh::MenuMatcher::Parameters IndicatorNetworkTestBase::unlockSimParameters(std::string const& busName, int exportId)
 {
     return mh::MenuMatcher::Parameters(
             busName,
-            { { "notifications", "/com/canonical/indicator/network/unlocksim" + to_string(exportId) } },
-            "/com/canonical/indicator/network/unlocksim" + to_string(exportId));
+            { { "notifications", "/com/lomiri/indicator/network/unlocksim" + to_string(exportId) } },
+            "/com/lomiri/indicator/network/unlocksim" + to_string(exportId));
 }
 
 void IndicatorNetworkTestBase::startIndicator()
@@ -507,7 +511,7 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::accessPoint(const string& ssid, Se
 {
     return mh::MenuItemMatcher::checkbox()
         .label(ssid)
-        .widget("unity.widgets.systemsettings.tablet.accesspoint")
+        .widget("lomiri.widgets.systemsettings.tablet.accesspoint")
         .toggled(connectionStatus == ConnectionStatus::connected)
         .pass_through_attribute(
             "x-canonical-wifi-ap-strength-action",
@@ -539,13 +543,13 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::modemInfo(const string& simIdentif
           const string& connectivityIcon)
 {
     return mh::MenuItemMatcher()
-        .widget("com.canonical.indicator.network.modeminfoitem")
-        .pass_through_string_attribute("x-canonical-modem-sim-identifier-label-action", simIdentifier)
-        .pass_through_string_attribute("x-canonical-modem-connectivity-icon-action", connectivityIcon)
-        .pass_through_string_attribute("x-canonical-modem-status-label-action", label)
-        .pass_through_string_attribute("x-canonical-modem-status-icon-action", statusIcon)
-        .pass_through_boolean_attribute("x-canonical-modem-roaming-action", false)
-        .pass_through_boolean_attribute("x-canonical-modem-locked-action", locked);
+        .widget("com.lomiri.indicator.network.modeminfoitem")
+        .pass_through_string_attribute("x-lomiri-modem-sim-identifier-label-action", simIdentifier)
+        .pass_through_string_attribute("x-lomiri-modem-connectivity-icon-action", connectivityIcon)
+        .pass_through_string_attribute("x-lomiri-modem-status-label-action", label)
+        .pass_through_string_attribute("x-lomiri-modem-status-icon-action", statusIcon)
+        .pass_through_boolean_attribute("x-lomiri-modem-roaming-action", false)
+        .pass_through_boolean_attribute("x-lomiri-modem-locked-action", locked);
 }
 
 mh::MenuItemMatcher IndicatorNetworkTestBase::cellularSettings()
@@ -649,11 +653,38 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::vpnSettings()
         .action("indicator.vpn.settings");
 }
 
+// This function exists because GLib might do it's own mangling of icon list
+// behind our back. For example, recently GLib starts adding fallback of
+// "non-preferred style", which makes the list differs between different
+// GLib versions [1].
+//
+// [1] https://gitlab.gnome.org/GNOME/glib/-/commit/e0f2671a4adca4b09bd84de186955d13a090ff49
+
+vector<string> IndicatorNetworkTestBase::getThemedIcon(const string& name)
+{
+    GError *error = nullptr;
+    auto gicon = unique_ptr<GIcon, GObjectDeleter>(g_icon_new_for_string(name.c_str(), &error));
+    if (error)
+    {
+        qWarning() << error->message;
+        g_error_free(error);
+        return std::vector<std::string>{};
+    }
+
+    auto iconNames = g_themed_icon_get_names(G_THEMED_ICON(gicon.get()));
+    vector<std::string> icons;
+    for (auto i = 0; iconNames[i] != NULL; i++) {
+        icons.emplace_back(iconNames[i]);
+    }
+
+    return icons;
+}
+
 mh::MenuItemMatcher IndicatorNetworkTestBase::vpnConnection(const string& name, ConnectionStatus connected)
 {
     return mh::MenuItemMatcher::checkbox()
         .label(name)
-        .themed_icon("icon", {"network-vpn"})
+        .themed_icon("icon", getThemedIcon("network-vpn"))
         .toggled(connected == ConnectionStatus::connected);
 }
 

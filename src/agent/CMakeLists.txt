@@ -39,12 +39,12 @@ target_link_libraries(
 ###########################
 
 add_executable(
-  indicator-network-secret-agent
+  lomiri-indicator-network-secret-agent
   agent-main.cpp
 )
 
 target_link_libraries(
-    indicator-network-secret-agent
+    lomiri-indicator-network-secret-agent
     agent-static
     Qt5::Core
     Qt5::DBus
@@ -56,6 +56,6 @@ target_link_libraries(
 
 install(
   TARGETS
-    indicator-network-secret-agent
-  RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/indicator-network/"
+    lomiri-indicator-network-secret-agent
+  RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/lomiri-indicator-network/"
 )

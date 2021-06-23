@@ -1,2 +1,2 @@
-module Ubuntu.Connectivity
+module Lomiri.Connectivity
 plugin connectivity-qml

@@ -497,7 +497,7 @@ TEST_F(TestConnectivityApi, HotspotConfig)
 
     auto& nmSettingsMock = dbusMock.mockInterface(NM_DBUS_SERVICE,
                            NM_DBUS_PATH_SETTINGS,
-                           NM_DBUS_IFACE_SETTINGS,
+                           NM_DBUS_INTERFACE_SETTINGS,
                            QDBusConnection::SystemBus);
     QSignalSpy nmSettingsMockCallSpy(
                            &nmSettingsMock,
@@ -516,7 +516,7 @@ TEST_F(TestConnectivityApi, HotspotConfig)
     QSignalSpy enabledSpy(connectivity.get(), SIGNAL(hotspotEnabledUpdated(bool)));
     QSignalSpy passwordSpy(connectivity.get(), SIGNAL(hotspotPasswordUpdated(const QString&)));
 
-    EXPECT_EQ("Ubuntu", connectivity->hotspotSsid().toStdString());
+    EXPECT_EQ("Lomiri", connectivity->hotspotSsid().toStdString());
     EXPECT_EQ("wpa-psk", connectivity->hotspotAuth().toStdString());
     EXPECT_FALSE(connectivity->hotspotStored());
     EXPECT_FALSE(connectivity->hotspotEnabled());
@@ -568,7 +568,7 @@ TEST_F(TestConnectivityApi, HotspotConfig)
     // Connect to method calls on the newly added connection
     auto connectionPath = qvariant_cast<QDBusObjectPath>(settingsNewConnectionSpy.first().first());
     auto& connectionSettingsMock = dbusMock.mockInterface(NM_DBUS_SERVICE, connectionPath.path(),
-                           NM_DBUS_IFACE_SETTINGS_CONNECTION,
+                           NM_DBUS_INTERFACE_SETTINGS_CONNECTION,
                            QDBusConnection::SystemBus);
     QSignalSpy connectionSettingsMockCallSpy(
                            &connectionSettingsMock,
@@ -587,7 +587,7 @@ TEST_F(TestConnectivityApi, HotspotConfig)
         EXPECT_EQ(QVariantMap({
             {"mode", "ap"},
             {"security", "802-11-wireless-security"},
-            {"ssid", "Ubuntu"}
+            {"ssid", "Lomiri"}
         }), connection["802-11-wireless"]);
         EXPECT_EQ(QVariantMap({
             {"group", "ccmp"},
@@ -652,7 +652,7 @@ TEST_F(TestConnectivityApi, InsecureHotspotConfig)
 
     auto& nmSettingsMock = dbusMock.mockInterface(NM_DBUS_SERVICE,
                            NM_DBUS_PATH_SETTINGS,
-                           NM_DBUS_IFACE_SETTINGS,
+                           NM_DBUS_INTERFACE_SETTINGS,
                            QDBusConnection::SystemBus);
     QSignalSpy nmSettingsMockCallSpy(
                            &nmSettingsMock,
@@ -671,7 +671,7 @@ TEST_F(TestConnectivityApi, InsecureHotspotConfig)
     QSignalSpy enabledSpy(connectivity.get(), SIGNAL(hotspotEnabledUpdated(bool)));
     QSignalSpy authSpy(connectivity.get(), SIGNAL(hotspotAuthUpdated(const QString&)));
 
-    EXPECT_EQ("Ubuntu", connectivity->hotspotSsid().toStdString());
+    EXPECT_EQ("Lomiri", connectivity->hotspotSsid().toStdString());
     EXPECT_EQ("wpa-psk", connectivity->hotspotAuth().toStdString());
     EXPECT_FALSE(connectivity->hotspotStored());
     EXPECT_FALSE(connectivity->hotspotEnabled());
@@ -717,7 +717,7 @@ TEST_F(TestConnectivityApi, InsecureHotspotConfig)
     // Connect to method calls on the newly added connection
     auto connectionPath = qvariant_cast<QDBusObjectPath>(settingsNewConnectionSpy.first().first());
     auto& connectionSettingsMock = dbusMock.mockInterface(NM_DBUS_SERVICE, connectionPath.path(),
-                           NM_DBUS_IFACE_SETTINGS_CONNECTION,
+                           NM_DBUS_INTERFACE_SETTINGS_CONNECTION,
                            QDBusConnection::SystemBus);
     QSignalSpy connectionSettingsMockCallSpy(
                            &connectionSettingsMock,
@@ -730,7 +730,7 @@ TEST_F(TestConnectivityApi, InsecureHotspotConfig)
         qvariant_cast<QDBusArgument>(call.first()) >> connection;
         EXPECT_EQ(QVariantMap({
             {"mode", "ap"},
-            {"ssid", "Ubuntu"}
+            {"ssid", "Lomiri"}
         }), connection["802-11-wireless"]);
         EXPECT_EQ(QVariantMap(), connection["802-11-wireless-security"]);
         EXPECT_FALSE(connection["connection"]["autoconnect"].toBool());
@@ -747,7 +747,7 @@ TEST_F(TestConnectivityApi, HotspotModemAvailable)
 
     auto& nmSettingsMock = dbusMock.mockInterface(NM_DBUS_SERVICE,
                            NM_DBUS_PATH_SETTINGS,
-                           NM_DBUS_IFACE_SETTINGS,
+                           NM_DBUS_INTERFACE_SETTINGS,
                            QDBusConnection::SystemBus);
     QSignalSpy nmSettingsMockCallSpy(
                            &nmSettingsMock,

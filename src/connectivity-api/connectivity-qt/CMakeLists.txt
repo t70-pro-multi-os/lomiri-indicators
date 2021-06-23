@@ -4,7 +4,7 @@ set(CONNECTIVITY_QT_INCLUDE_DIR
 
 install(
   DIRECTORY
-    "ubuntu"
+    "lomiri"
     "connectivityqt"
   DESTINATION
     "${CONNECTIVITY_QT_INCLUDE_DIR}"
@@ -14,7 +14,7 @@ install(
 )
 
 
-set(SYMBOL_MAP "${DATA_DIR}/connectivity-qt.map")
+set(SYMBOL_MAP "${DATA_DIR}/lomiri-connectivity-qt.map")
 
 include_directories("${CMAKE_SOURCE_DIR}/src/qdbus-stubs")
 
@@ -30,61 +30,61 @@ set(
     connectivityqt/pptp-connection.cpp
     connectivityqt/vpn-connection.cpp
     connectivityqt/vpn-connections-list-model.cpp
-    ubuntu/connectivity/networking-status.cpp
+    lomiri/connectivity/networking-status.cpp
 )
 
 set_source_files_properties(
     "${DATA_DIR}/org.freedesktop.DBus.Properties.xml"
-    "${DATA_DIR}/com.ubuntu.connectivity1.NetworkingStatus.xml"
-    "${DATA_DIR}/com.ubuntu.connectivity1.Private.xml"
-    "${DATA_DIR}/com.ubuntu.connectivity1.Modem.xml"
-    "${DATA_DIR}/com.ubuntu.connectivity1.Sim.xml"
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.xml"
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.OpenVpn.xml"
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.Pptp.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.NetworkingStatus.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Private.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Modem.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Sim.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.OpenVpn.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.Pptp.xml"
     PROPERTIES
     NO_NAMESPACE YES
 )
 
 qt5_add_dbus_interface(
     CONNECTIVITY_QT_SRC
-    "${DATA_DIR}/com.ubuntu.connectivity1.NetworkingStatus.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.NetworkingStatus.xml"
     NetworkingStatusInterface
 )
 
 qt5_add_dbus_interface(
     CONNECTIVITY_QT_SRC
-    "${DATA_DIR}/com.ubuntu.connectivity1.Private.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Private.xml"
     NetworkingStatusPrivateInterface
 )
 
 qt5_add_dbus_interface(
     CONNECTIVITY_QT_SRC
-    "${DATA_DIR}/com.ubuntu.connectivity1.Modem.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Modem.xml"
     ModemInterface
 )
 
 qt5_add_dbus_interface(
     CONNECTIVITY_QT_SRC
-    "${DATA_DIR}/com.ubuntu.connectivity1.Sim.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.Sim.xml"
     SimInterface
 )
 
 qt5_add_dbus_interface(
     CONNECTIVITY_QT_SRC
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.xml"
     VpnConnectionInterface
 )
 
 qt5_add_dbus_interface(
     CONNECTIVITY_QT_SRC
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.OpenVpn.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.OpenVpn.xml"
     OpenVpnConnectionInterface
 )
 
 qt5_add_dbus_interface(
     CONNECTIVITY_QT_SRC
-    "${DATA_DIR}/com.ubuntu.connectivity1.vpn.VpnConnection.Pptp.xml"
+    "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.Pptp.xml"
     PptpConnectionInterface
 )
 
@@ -130,7 +130,7 @@ set(PC_FILE_TARGET "${CMAKE_BINARY_DIR}/${CONNECTIVITY_QT_LIB_TARGET}.pc")
 set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
 set(includedir "${CONNECTIVITY_QT_INCLUDE_DIR}")
 set(ABSOLUTE_SO_FILE "${CMAKE_INSTALL_FULL_LIBDIR}/lib${CONNECTIVITY_QT_LIB_TARGET}.so.${SO_VERSION}")
-configure_file("connectivity-qt.pc.in" ${PC_FILE_TARGET} @ONLY)
+configure_file("lomiri-connectivity-qt.pc.in" ${PC_FILE_TARGET} @ONLY)
 install(
   FILES ${PC_FILE_TARGET}
   DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig"

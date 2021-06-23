@@ -578,7 +578,7 @@ public:
     bool m_enabled = false;
     bool m_stored = false;
     QString m_password;
-    QByteArray m_ssid = "Ubuntu";
+    QByteArray m_ssid = "Lomiri";
 
     unique_ptr<ApDevice> m_device;
 

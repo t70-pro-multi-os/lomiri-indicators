@@ -105,7 +105,7 @@ public Q_SLOTS:
 public:
     PptpConnection& p;
 
-    unique_ptr<ComUbuntuConnectivity1VpnVpnConnectionPptpInterface> m_pptpInterface;
+    unique_ptr<ComLomiriConnectivity1VpnVpnConnectionPptpInterface> m_pptpInterface;
 
     internal::DBusPropertyCache::UPtr m_propertyCache;
 };
@@ -115,13 +115,13 @@ PptpConnection::PptpConnection(const QDBusObjectPath& path, const QDBusConnectio
         d(new Priv(*this))
 {
     d->m_pptpInterface = make_unique<
-            ComUbuntuConnectivity1VpnVpnConnectionPptpInterface>(
+            ComLomiriConnectivity1VpnVpnConnectionPptpInterface>(
             DBusTypes::DBUS_NAME, path.path(), connection);
 
     d->m_propertyCache =
             make_unique<internal::DBusPropertyCache>(
                     DBusTypes::DBUS_NAME,
-                    ComUbuntuConnectivity1VpnVpnConnectionPptpInterface::staticInterfaceName(),
+                    ComLomiriConnectivity1VpnVpnConnectionPptpInterface::staticInterfaceName(),
                     path.path(), connection);
 
     connect(d->m_propertyCache.get(),

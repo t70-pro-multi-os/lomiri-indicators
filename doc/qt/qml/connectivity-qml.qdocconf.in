@@ -1,5 +1,5 @@
 project = Connectivity
-description = Ubuntu Connectivity QML API
+description = Lomiri Connectivity QML API
 version = CONNECTIVITY_QT_VERSION_MAJOR@.@CONNECTIVITY_QT_VERSION_MINOR@
 
 outputencoding = UTF-8
@@ -50,6 +50,6 @@ HTML.footer = \
     "	<div>\n" \
     "		<nav role=\"navigation\" class=\"clearfix\">\n" \
     "		</nav>\n" \
-    "		<p>&copy; 2014 Canonical Ltd. Ubuntu and Canonical are registered trademarks of Canonical Ltd.</p>\n" \
+    "		<p>&copy; 2014 Canonical Ltd. &copy; 2021 UBports Foundation.</p>\n" \
     "	</div>\n" \
     "</footer>\n"

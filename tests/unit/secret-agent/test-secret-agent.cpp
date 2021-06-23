@@ -26,15 +26,15 @@
 #include <QSignalSpy>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
-#include <unity/gmenuharness/MatchUtils.h>
-#include <unity/gmenuharness/MenuMatcher.h>
+#include <lomiri/gmenuharness/MatchUtils.h>
+#include <lomiri/gmenuharness/MenuMatcher.h>
 
 using namespace std;
 using namespace testing;
 using namespace QtDBusTest;
 using namespace QtDBusMock;
 using namespace agent;
-namespace mh = unity::gmenuharness;
+namespace mh = lomiri::gmenuharness;
 
 namespace {
 
@@ -184,7 +184,7 @@ TEST_P(TestSecretAgentGetSecrets, ProvidesPasswordForWpaPsk) {
 	transform(args);
 
 	ASSERT_EQ(8, args.size());
-	EXPECT_EQ("indicator-network", args.at(0).toString().toStdString());
+	EXPECT_EQ("lomiri-indicator-network", args.at(0).toString().toStdString());
 	EXPECT_EQ("Connect to “the ssid”", args.at(3).toString().toStdString());
 
 	QVariantMap hints(args.at(6).toMap());
@@ -232,19 +232,19 @@ TEST_P(TestSecretAgentGetSecrets, ProvidesPasswordForWpaPsk) {
 					GetParam().password), result);
 }
 
-INSTANTIATE_TEST_CASE_P(WpaPsk, TestSecretAgentGetSecrets,
+INSTANTIATE_TEST_SUITE_P(WpaPsk, TestSecretAgentGetSecrets,
 		Values(TestSecretAgentParams( { SecretAgent::NM_KEY_MGMT_WPA_PSK,
 				SecretAgent::NM_WIRELESS_SECURITY_PSK, "hard-coded-password" })));
 
-INSTANTIATE_TEST_CASE_P(WpaPskLongPassword, TestSecretAgentGetSecrets,
+INSTANTIATE_TEST_SUITE_P(WpaPskLongPassword, TestSecretAgentGetSecrets,
 		Values(TestSecretAgentParams( { SecretAgent::NM_KEY_MGMT_WPA_PSK,
 				SecretAgent::NM_WIRELESS_SECURITY_PSK, "123456789012345678901234567890123456789012345678901234" })));
 
-INSTANTIATE_TEST_CASE_P(WpaNone, TestSecretAgentGetSecrets,
+INSTANTIATE_TEST_SUITE_P(WpaNone, TestSecretAgentGetSecrets,
 		Values(TestSecretAgentParams( { SecretAgent::NM_KEY_MGMT_WPA_NONE,
 				SecretAgent::NM_WIRELESS_SECURITY_PSK, "hard-coded-password" })));
 
-INSTANTIATE_TEST_CASE_P(None, TestSecretAgentGetSecrets,
+INSTANTIATE_TEST_SUITE_P(None, TestSecretAgentGetSecrets,
 		Values(
 				TestSecretAgentParams( { SecretAgent::NM_KEY_MGMT_NONE,
 						SecretAgent::NM_WIRELESS_SECURITY_WEP_KEY0,

@@ -167,7 +167,7 @@ public:
     QList<QDBusObjectPath> m_dbus_paths;
     QList<Sim::SPtr> m_sims;
 
-    shared_ptr<ComUbuntuConnectivity1PrivateInterface> m_writeInterface;
+    shared_ptr<ComLomiriConnectivity1PrivateInterface> m_writeInterface;
     internal::DBusPropertyCache::SPtr m_propertyCache;
 };
 
