@@ -37,10 +37,10 @@ SecretRequest::SecretRequest(SecretAgent &secretAgent,
 
     // indicate to the notification-daemon, that we want to use snap-decisions
     QVariantMap notificationHints;
-    notificationHints["x-canonical-snap-decisions"] = "true";
+    notificationHints["x-lomiri-snap-decisions"] = "true";
     notificationHints["x-canonical-private-button-tint"] = "true";
-    notificationHints["x-canonical-non-shaped-icon"] = "true";
-    notificationHints["x-canonical-snap-decisions-timeout"] = std::numeric_limits<std::int32_t>::max();
+    notificationHints["x-lomiri-non-shaped-icon"] = "true";
+    notificationHints["x-lomiri-snap-decisions-timeout"] = std::numeric_limits<std::int32_t>::max();
 
     QVariantMap menuModelActions;
     menuModelActions["notifications"] = m_menu.actionPath();

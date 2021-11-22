@@ -2249,10 +2249,10 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
         ASSERT_TRUE(qDBusArgumentToMap(args.at(6), hints));
         ASSERT_EQ(3, hints.size());
         ASSERT_TRUE(hints.contains("x-canonical-private-menu-model"));
-        ASSERT_TRUE(hints.contains("x-canonical-snap-decisions"));
-        ASSERT_TRUE(hints.contains("x-canonical-snap-decisions-timeout"));
-        EXPECT_EQ(true, hints["x-canonical-snap-decisions"]);
-        EXPECT_EQ(numeric_limits<int32_t>::max(), hints["x-canonical-snap-decisions-timeout"]);
+        ASSERT_TRUE(hints.contains("x-lomiri-snap-decisions"));
+        ASSERT_TRUE(hints.contains("x-lomiri-snap-decisions-timeout"));
+        EXPECT_EQ(true, hints["x-lomiri-snap-decisions"]);
+        EXPECT_EQ(numeric_limits<int32_t>::max(), hints["x-lomiri-snap-decisions-timeout"]);
 
         QVariantMap menuInfo;
         ASSERT_TRUE(qDBusArgumentToMap(hints["x-canonical-private-menu-model"], menuInfo));
