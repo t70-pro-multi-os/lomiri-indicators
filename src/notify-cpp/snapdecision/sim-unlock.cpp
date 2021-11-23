@@ -88,8 +88,8 @@ public Q_SLOTS:
     void resetNotification()
     {
         QVariantMap hints({
-            { "x-canonical-snap-decisions", "true" },
-            { "x-canonical-snap-decisions-timeout", numeric_limits<int32_t>::max() },
+            { "x-lomiri-snap-decisions", "true" },
+            { "x-lomiri-snap-decisions-timeout", numeric_limits<int32_t>::max() },
             { "x-canonical-private-menu-model", m_modelPaths }
         });
 
