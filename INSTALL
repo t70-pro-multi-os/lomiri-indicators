@@ -64,7 +64,7 @@ Installation
 What Gets Installed
 -------------------
   ${datadir}/dbus-1/indicator-location.service
-  ${datadir}/unity/indicators/com.canonical.indicator.location
+  ${datadir}/unity/indicators/com.lomiri.indicator.location
   ${libexecdir}/indicator-location/indicator-location-service
 
 
