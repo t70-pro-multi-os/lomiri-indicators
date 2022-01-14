@@ -55,7 +55,7 @@ private:
 
     static gboolean wait_for_signal__timeout(gpointer name)
     {
-        g_error("%s: timed out waiting for signal '%s'", G_STRLOC, name);
+        g_error("%s: timed out waiting for signal '%s'", G_STRLOC, (char *)name);
         return G_SOURCE_REMOVE;
     }
 
@@ -112,7 +112,7 @@ protected:
     {
         // wait for the signal or for timeout, whichever comes first
         const auto handler_id = g_signal_connect_swapped(o, signal, G_CALLBACK(g_main_loop_quit), loop);
-        const auto timeout_id = g_timeout_add_seconds(timeout_seconds, wait_for_signal__timeout, loop);
+        const auto timeout_id = g_timeout_add_seconds(timeout_seconds, wait_for_signal__timeout, (gpointer)signal);
         g_main_loop_run(loop);
         g_source_remove(timeout_id);
         g_signal_handler_disconnect(o, handler_id);
