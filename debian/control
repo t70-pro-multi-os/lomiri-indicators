@@ -1,30 +1,24 @@
 Source: indicator-location
 Section: misc
 Priority: optional
-Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Maintainer: UBports Developers <devs@ubports.com>
 Build-Depends: cmake,
                dbus,
-               debhelper (>= 9),
+               debhelper-compat (= 12),
                dh-translations,
-               intltool (>= 0.35.0), 
+               intltool (>= 0.35.0),
                libglib2.0-dev (>= 2.36),
                libgtest-dev,
-               libubuntu-app-launch2-dev,
+               liblomiri-app-launch-dev,
                liburl-dispatcher1-dev,
                python,
                libproperties-cpp-dev,
-# for code formatting
-               astyle,
-               clang-format-3.6,
-               dos2unix,
 # for systemd unit
                systemd,
 Standards-Version: 3.9.4
-Homepage: http://launchpad.net/indicator-location/
-# If you aren't a member of ~indicator-applet-developers but need to upload 
-# packaging changes, just go ahead.  ~indicator-applet-developers will notice and 
-# sync up the code again.
-Vcs-Bzr: https://code.launchpad.net/~indicator-applet-developers/indicator-location/trunk.14.10
+Homepage: https://gitlab.com/ubports/core/indicator-location
+Vcs-Bzr: https://gitlab.com/ubports/core/indicator-locatio.git
+Vcs-Browser: https://gitlab.com/ubports/core/indicator-location
 X-Ubuntu-Use-Langpack: yes
 
 Package: indicator-location
@@ -32,6 +26,6 @@ Architecture: any
 Depends: ${shlibs:Depends},
          ${misc:Depends},
          indicator-common,
-Description: Indicator to show when the system is using your
- physical location data and allow the user to toggle
- permissions on its use.
+Description: Indicator controlling access to physical location data
+ Indicator to show when the system is using your physical location data and
+ allow the user to toggle permissions on its use.

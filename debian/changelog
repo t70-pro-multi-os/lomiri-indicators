@@ -1,3 +1,14 @@
+indicator-location (13.10.1+ubports2) focal; urgency=medium
+
+  * Port to focal
+  * Switch to source format 3.0
+  * Update dependencies
+  * Update to dh version 12
+  * Improve description
+  * Update homepage, VCS URLs
+
+ -- Guido Berhoerster <guido+gitlab.com@berhoerster.name>  Fri, 14 Jan 2022 10:55:23 +0100
+
 indicator-location (13.10.1+ubports1) xenial; urgency=medium
 
   * Update Jenkinsfile
