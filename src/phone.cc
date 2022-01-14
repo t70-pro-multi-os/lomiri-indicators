@@ -22,7 +22,7 @@
 #include <glib/gi18n.h>
 
 #include <url-dispatcher.h>
-#include <ubuntu-app-launch.h>
+#include <lomiri-app-launch.h>
 
 #include "phone.h"
 #include "utils.h"  // GObjectDeleter
