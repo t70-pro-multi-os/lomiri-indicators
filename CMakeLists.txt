@@ -5,7 +5,7 @@ list (APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
 
 ##
 ##  GNU standard paths
-## 
+##
 include (GNUInstallDirs)
 
 set (PROJECT_VERSION "16.10.0")
@@ -39,7 +39,7 @@ find_package (PkgConfig REQUIRED)
 include (FindPkgConfig)
 pkg_check_modules (SERVICE_DEPS REQUIRED
                    lomiri-app-launch-0
-                   url-dispatcher-1
+                   lomiri-url-dispatcher
                    gio-unix-2.0>=2.36
                    glib-2.0>=2.36
                    properties-cpp>=0.0.1)
