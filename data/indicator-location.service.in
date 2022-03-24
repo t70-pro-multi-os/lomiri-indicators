@@ -1,8 +1,12 @@
 [Unit]
 Description=Indicator Location Backend
 PartOf=graphical-session.target
+PartOf=indicators-pre.target
 After=indicators-pre.target
 
 [Service]
 ExecStart=@pkglibexecdir@/indicator-location-service
 Restart=on-failure
+
+[Install]
+WantedBy=indicators-pre.target
