@@ -23,7 +23,7 @@ Compile-time build dependencies
  - lcov (lcov, 1.9 or later)
  - google test (libgtest-dev, 1.6.0 or later)
  - lomiri-app-launch (liblomiri-app-launch-dev)
- - url-dispatcher (liburl-dispatcher1-dev)
+ - lomiri-url-dispatcher (liblomiri-url-dispatcher-dev)
 
 Building the code
 -----------------
@@ -63,7 +63,8 @@ Installation
 
 What Gets Installed
 -------------------
-  ${datadir}/dbus-1/indicator-location.service
+  ${libdir}/systemd/user/indicator-location.service
+  ${sysconfdir}/xdg/autostart/indicator-location.desktop
   ${datadir}/unity/indicators/com.lomiri.indicator.location
   ${libexecdir}/indicator-location/indicator-location-service
 

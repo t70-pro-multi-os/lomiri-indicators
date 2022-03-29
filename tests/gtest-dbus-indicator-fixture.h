@@ -112,7 +112,7 @@ protected:
         const guint watch_id = g_bus_watch_name_on_connection(conn, INDICATOR_BUS_NAME, G_BUS_NAME_WATCHER_FLAGS_NONE,
                                                               on_name_appeared,  // quits the loop
                                                               nullptr, this, nullptr);
-        const guint timer_id = g_timeout_add_seconds(TIME_LIMIT_SEC, GSourceFunc(g_main_loop_quit), loop);
+        const guint timer_id = g_timeout_add_seconds(TIME_LIMIT_SEC, G_SOURCE_FUNC(g_main_loop_quit), loop);
         g_main_loop_run(loop);
         g_source_remove(timer_id);
         g_bus_unwatch_name(watch_id);

@@ -21,7 +21,7 @@
 
 #include <glib/gi18n.h>
 
-#include <url-dispatcher.h>
+#include <lomiri-url-dispatcher.h>
 #include <lomiri-app-launch.h>
 
 #include "phone.h"
@@ -255,8 +255,8 @@ void on_settings_activated(GSimpleAction* simple G_GNUC_UNUSED, GVariant* parame
 {
     const char* key = g_variant_get_string(parameter, nullptr);
     gchar* uri = g_strdup_printf("settings:///%s", key);
-    g_debug("%s calling url_dispatch_send '%s'", G_STRLOC, uri);
-    url_dispatch_send(uri, on_uri_dispatched, nullptr);
+    g_debug("%s calling lomiri_url_dispatch_send '%s'", G_STRLOC, uri);
+    lomiri_url_dispatch_send(uri, on_uri_dispatched, nullptr);
     g_free(uri);
 }
 }
