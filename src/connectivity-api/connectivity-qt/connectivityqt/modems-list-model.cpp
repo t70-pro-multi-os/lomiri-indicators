@@ -41,8 +41,11 @@ public:
 
     void updateModemDBusPaths(QList<QDBusObjectPath> values)
     {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto paths = values.toSet();
-
+#else
+        auto paths = QSet<QDBusObjectPath>(values.begin(), values.end());
+#endif
         QSet<QDBusObjectPath> current;
         for (const auto& m: m_modems)
         {

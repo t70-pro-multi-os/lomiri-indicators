@@ -64,8 +64,16 @@ public Q_SLOTS:
 
     void modemsChanged(const QStringList& value)
     {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         QSet<QString> modemPaths(value.toSet());
         QSet<QString> currentModemPaths(m_ofonoModems.keys().toSet());
+#else
+        QSet<QString> modemPaths(QSet<QString>(value.begin(), value.end()));
+
+        auto currentModemPathsList = m_ofonoModems.keys();
+        QSet<QString> currentModemPaths(
+            QSet<QString>(currentModemPathsList.begin(), currentModemPathsList.end()));
+#endif
 
         auto toRemove = currentModemPaths;
         toRemove.subtract(modemPaths);
@@ -118,7 +126,13 @@ public Q_SLOTS:
             return;
         }
 
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         QSet<QString> interfaces(modem->interfaces().toSet());
+#else
+        auto interfacesList = modem->interfaces();
+        QSet<QString> interfaces(
+            QSet<QString>(interfacesList.begin(), interfacesList.end()));
+#endif
         if (interfaces.contains(OFONO_SIM_MANAGER_INTERFACE))
         {
             if (!m_wrappers.contains(modem->modemPath()))

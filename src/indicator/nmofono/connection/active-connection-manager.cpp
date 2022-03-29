@@ -41,8 +41,17 @@ public:
 
     void updateConnections(const QList<QDBusObjectPath>& connectionsList)
     {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto current(m_connections.keys().toSet());
         auto connections(connectionsList.toSet());
+#else
+        auto currentList = m_connections.keys();
+        auto current(QSet<QDBusObjectPath>(currentList.begin(),
+                                         currentList.end()));
+
+        auto connections(QSet<QDBusObjectPath>(connectionsList.begin(),
+                                             connectionsList.end()));
+#endif
 
         auto toRemove(current);
         toRemove.subtract(connections);
@@ -62,7 +71,14 @@ public:
 
         if (!toRemove.isEmpty() || !toAdd.isEmpty())
         {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
             Q_EMIT p.connectionsChanged(m_connections.values().toSet());
+#else
+            auto updatedList = m_connections.values();
+            Q_EMIT p.connectionsChanged(
+                QSet<std::shared_ptr<nmofono::connection::ActiveConnection>>(
+                    updatedList.begin(), updatedList.end()));
+#endif
             Q_EMIT p.connectionsUpdated();
         }
     }
@@ -106,7 +122,13 @@ ActiveConnectionManager::ActiveConnectionManager(const QDBusConnection& systemCo
 
 QSet<ActiveConnection::SPtr> ActiveConnectionManager::connections() const
 {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
     return d->m_connections.values().toSet();
+#else
+    auto connectionsList = d->m_connections.values();
+    return QSet<std::shared_ptr<nmofono::connection::ActiveConnection>>(
+        connectionsList.begin(), connectionsList.end());
+#endif
 }
 
 bool ActiveConnectionManager::deactivate(ActiveConnection::SPtr activeConnection)

@@ -61,8 +61,15 @@ public Q_SLOTS:
     void vpnConnectionsChanged()
     {
         auto connectionsList = m_manager->connections();
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto connections = connectionsList.toSet();
         auto current(m_items.keys().toSet());
+#else
+        auto connections = QSet<std::shared_ptr<nmofono::vpn::VpnConnection>>(connectionsList.begin(), connectionsList.end());
+
+        auto currentList = m_items.keys();
+        auto current(QSet<std::shared_ptr<nmofono::vpn::VpnConnection>>(currentList.begin(), currentList.end()));
+#endif
 
         auto removed(current);
         removed.subtract(connections);

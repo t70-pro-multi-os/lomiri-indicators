@@ -215,7 +215,13 @@ QList<VpnConnection::SPtr> VpnManager::connections() const
 
 QSet<QDBusObjectPath> VpnManager::connectionPaths() const
 {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
     return d->m_connections.keys().toSet();
+#else
+    auto connectionPathsList = d->m_connections.keys();
+    return QSet<QDBusObjectPath>(connectionPathsList.begin(),
+                                 connectionPathsList.end());
+#endif
 }
 
 VpnConnection::SPtr VpnManager::connection(const QDBusObjectPath& path) const

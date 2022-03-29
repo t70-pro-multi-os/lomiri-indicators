@@ -188,18 +188,32 @@ public Q_SLOTS:
 
     void updateSims()
     {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto current_iccids = m_sims.keys().toSet();
+#else
+      auto current_iccids_list = m_sims.keys();
+      auto current_iccids = QSet<QString>(current_iccids_list.begin(), current_iccids_list.end());
+#endif
 
         QMap<QString, nmofono::wwan::Sim::Ptr> sims;
         for (auto i : m_manager->sims())
         {
             sims[i->iccid()] = i;
         }
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto toAdd(sims.keys().toSet());
+#else
+        auto new_iccids_list = sims.keys();
+        auto toAdd(QSet<QString>(new_iccids_list.begin(), new_iccids_list.end()));
+#endif
         toAdd.subtract(current_iccids);
 
         auto toRemove(current_iccids);
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         toRemove.subtract(sims.keys().toSet());
+#else
+        toRemove.subtract(QSet<QString>(new_iccids_list.begin(), new_iccids_list.end()));
+#endif
 
         for (auto iccid : toRemove)
         {
@@ -223,17 +237,31 @@ public Q_SLOTS:
 
     void updateModems()
     {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto current_serials = m_modems.keys().toSet();
+#else
+        auto current_serials_list = m_modems.keys();
+        auto current_serials = QSet<QString>(current_serials_list.begin(), current_serials_list.end());
+#endif
         QMap<QString, nmofono::wwan::Modem::Ptr> modems;
         for (auto i : m_manager->modems())
         {
             modems[i->serial()] = i;
         }
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto toAdd(modems.keys().toSet());
+#else
+        auto new_serials_list = modems.keys();
+        auto toAdd(QSet<QString>(new_serials_list.begin(), new_serials_list.end()));
+#endif
         toAdd.subtract(current_serials);
 
         auto toRemove(current_serials);
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         toRemove.subtract(modems.keys().toSet());
+#else
+        toRemove.subtract(QSet<QString>(new_serials_list.begin(), new_serials_list.end()));
+#endif
 
         for (auto serial : toRemove)
         {
@@ -331,7 +359,12 @@ public Q_SLOTS:
 
     void updateVpnList()
     {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto current = m_vpnConnections.keys().toSet();
+#else
+        auto currentList = m_vpnConnections.keys();
+        auto current = QSet<QDBusObjectPath>(currentList.begin(), currentList.end());
+#endif
         auto connections = m_vpnManager->connectionPaths();
 
         auto toAdd(connections);

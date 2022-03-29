@@ -87,8 +87,16 @@ RootState::Private::updateModems()
         modems[modem->index()] = modem;
     }
 
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
     QSet<int> current = m_cellularIcons.keys().toSet();
     QSet<int> updated = modems.keys().toSet();
+#else
+    auto currentList = m_cellularIcons.keys();
+    QSet<int> current = QSet<int>(currentList.begin(), currentList.end());
+
+    auto updatedList = modems.keys();
+    QSet<int> updated = QSet<int>(updatedList.begin(), updatedList.end());
+#endif
 
     QSet<int> removed(current);
     removed.subtract(updated);

@@ -364,8 +364,16 @@ public Q_SLOTS:
 
     void modems_changed(const QStringList& value)
     {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         QSet<QString> modemPaths(value.toSet());
         QSet<QString> currentModemPaths(m_ofonoLinks.keys().toSet());
+#else
+        QSet<QString> modemPaths(QSet<QString>(value.begin(), value.end()));
+
+        auto currentModemPathsList = m_ofonoLinks.keys();
+        QSet<QString> currentModemPaths(
+            QSet<QString>(currentModemPathsList.begin(), currentModemPathsList.end()));
+#endif
 
         auto toRemove = currentModemPaths;
         toRemove.subtract(modemPaths);
@@ -885,7 +893,13 @@ ManagerImpl::wifiLinks() const
 QSet<wwan::Modem::Ptr>
 ManagerImpl::modemLinks() const
 {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
     return d->m_ofonoLinks.values().toSet();
+#else
+    auto modemLinksList = d->m_ofonoLinks.values();
+    return QSet<std::shared_ptr<nmofono::wwan::Modem>>(
+        modemLinksList.begin(), modemLinksList.end());
+#endif
 }
 
 bool

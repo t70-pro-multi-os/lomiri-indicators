@@ -112,7 +112,13 @@ void
 WwanSection::Private::modemsChanged()
 {
     auto modems = m_manager->modemLinks();
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
     auto current(m_items.keys().toSet());
+#else
+    auto currentList = m_items.keys();
+    auto current(QSet<std::shared_ptr<nmofono::wwan::Modem>>(
+        currentList.begin(), currentList.end()));
+#endif
 
     auto removed(current);
     removed.subtract(modems);
