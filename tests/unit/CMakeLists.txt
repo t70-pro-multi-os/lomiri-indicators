@@ -20,9 +20,9 @@ add_executable(
     secret-agent/secret-agent-main.cpp
 )
 
-qt5_use_modules(
+target_link_libraries(
     secret-agent-test-bin
-    Core
+    Qt5::Core
 )
 
 target_link_libraries(
@@ -62,11 +62,11 @@ add_executable(
     ${UNIT_TESTS_SRC}
 )
 
-qt5_use_modules(
+target_link_libraries(
     unit-tests
-    Core
-    DBus
-    Test
+    Qt5::Core
+    Qt5::DBus
+    Qt5::Test
 )
 
 target_link_libraries(

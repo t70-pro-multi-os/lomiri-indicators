@@ -39,10 +39,10 @@ add_library(
 	${INDICATOR_SECRET_AGENT_SOURCES}
 )
 
-qt5_use_modules(
+target_link_libraries(
 	indicator-secret-agent
-	Core
-	DBus
+	Qt5::Core
+	Qt5::DBus
 )
 
 target_link_libraries(
@@ -61,9 +61,9 @@ set_target_properties(
 	OUTPUT_NAME indicator-secret-agent
 )
 
-qt5_use_modules(
+target_link_libraries(
 	indicator-secret-agent-bin
-	Core
+	Qt5::Core
 )
 
 target_link_libraries(

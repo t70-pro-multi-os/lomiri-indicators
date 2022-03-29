@@ -26,11 +26,11 @@ add_executable(
     ${INTEGRATION_TESTS_SRC}
 )
 
-qt5_use_modules(
+target_link_libraries(
     integration-tests
-    Core
-    DBus
-    Test
+    Qt5::Core
+    Qt5::DBus
+    Qt5::Test
 )
 
 target_link_libraries(
