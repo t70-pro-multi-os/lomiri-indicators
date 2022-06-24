@@ -83,7 +83,7 @@ Depends: ${misc:Depends},
          ${shlibs:Depends},
          liblomiri-connectivity-qt1 (= ${binary:Version}),
          qtbase5-dev
-Suggests: connectivity-doc,
+Suggests: lomiri-connectivity-doc,
 Description: Lomiri Connectivity Qt API - development files
  Lomiri Connectivity API - Qt bindings
  .
