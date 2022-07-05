@@ -12,6 +12,7 @@ endif()
 option(trace_messages "Print debug trace messages." ${TRACE_DEFAULT})
 option(REMOTE_BUILD "Remote build (skip docs, translations, tests)." FALSE)
 option(ENABLE_TESTS "Enable tests" TRUE)
+option(ENABLE_COVERAGE "Generate Coverage Reports" TRUE)
 
 if(${trace_messages})
   add_definitions(-DINDICATOR_NETWORK_TRACE_MESSAGES)
@@ -23,7 +24,6 @@ add_definitions(
 
 find_package(PkgConfig REQUIRED)
 include(GNUInstallDirs)
-find_package(CoverageReport)
 find_package(GSettings)
 
 set(PROJECT_VERSION "16.10.0")
@@ -117,22 +117,25 @@ ADD_CUSTOM_TARGET(
         ${CMAKE_CTEST_COMMAND} --force-new-ctest-process --output-on-failure
 )
 
-enable_coverage_report(
-  TARGETS
-    lomiri-indicator-network-service
-    menumodel_cpp
-    notify_cpp
-    qdbus-stubs
-    i-n-sniffer
-    url_dispatcher_cpp
-  TESTS
-    unit-tests
-    integration-tests
-    secret-agent-test-bin
-  FILTER
-    ${CMAKE_SOURCE_DIR}/tests/*
-    ${CMAKE_BINARY_DIR}/*
-)
+if(ENABLE_COVERAGE)
+  find_package(CoverageReport)
+  enable_coverage_report(
+    TARGETS
+      lomiri-indicator-network-service
+      menumodel_cpp
+      notify_cpp
+      qdbus-stubs
+      i-n-sniffer
+      url_dispatcher_cpp
+    TESTS
+      unit-tests
+      integration-tests
+      secret-agent-test-bin
+    FILTER
+      ${CMAKE_SOURCE_DIR}/tests/*
+      ${CMAKE_BINARY_DIR}/*
+  )
+endif()
 
 endif()
 
