@@ -154,7 +154,10 @@ TEST_F(TestIndicatorVpn, ActivatesConnection)
             )
         ).match());
 
-    WAIT_FOR_SIGNALS(networkManagerMockInterfaceSpy, 1);
+    // We care only about the first method called. The rest could come from NM mock calling
+    // its own methods to make the state consistent.
+    if (networkManagerMockInterfaceSpy.isEmpty())
+        networkManagerMockInterfaceSpy.wait();
     EXPECT_EQ(qVariantToString(
         QVariantList()
             << QVariant("ActivateConnection")
@@ -204,7 +207,10 @@ TEST_F(TestIndicatorVpn, DeactivatesConnection)
             )
         ).match());
 
-    WAIT_FOR_SIGNALS(networkManagerMockInterfaceSpy, 2);
+    // We care only about the first method called. The rest could come from NM mock calling
+    // its own methods to make the state consistent.
+    if (networkManagerMockInterfaceSpy.isEmpty())
+        networkManagerMockInterfaceSpy.wait();
     EXPECT_EQ(qVariantToString(
         QVariantList()
             << QVariant("DeactivateConnection")
