@@ -1,5 +1,5 @@
 project(lomiri-indicator-network C CXX)
-cmake_minimum_required(VERSION 2.8.9)
+cmake_minimum_required(VERSION 3.13)
 
 string(TOLOWER "${CMAKE_BUILD_TYPE}" build_type_lower)
 
