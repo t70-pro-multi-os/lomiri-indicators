@@ -82,6 +82,7 @@ Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
          liblomiri-connectivity-qt1 (= ${binary:Version}),
+         liblomiri-api-dev,
          qtbase5-dev
 Suggests: lomiri-connectivity-doc,
 Description: Lomiri Connectivity Qt API - development files
