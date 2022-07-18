@@ -335,6 +335,7 @@
 
     <signal name="PropertiesChanged">
       <annotation name="org.qtproject.QtDBus.QtTypeName.In0" value="QVariantMap"/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
       <tp:docstring>
         NetworkManager's properties changed.
       </tp:docstring>

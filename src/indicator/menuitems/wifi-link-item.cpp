@@ -126,8 +126,12 @@ public Q_SLOTS:
     {
         /// @todo previously connected
         /// @todo apply visibility policy.
-
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto old(m_accessPoints.keys().toSet());
+#else
+        auto oldList = m_accessPoints.keys();
+        auto old(QSet<std::shared_ptr<nmofono::wifi::AccessPoint>>(oldList.begin(), oldList.end()));
+#endif
 
         auto added(accessPoints);
         added.subtract(old);

@@ -41,44 +41,47 @@
     rowsInsertedSpy.clear();\
     dataChangedSpy.clear();
 
-struct SS {
-    QString iccid;
-    QString imsi;
-    QString primaryPhoneNumber;
-    bool locked;
-    bool present;
-    QString mcc;
-    QString mnc;
-    QList<QString> preferredLanguages;
-    bool dataRoamingEnabled;
+// Use anynomous namespace to avoid conflict with test-connectivity-api-modem.cpp
+namespace {
+    struct SS {
+        QString iccid;
+        QString imsi;
+        QString primaryPhoneNumber;
+        bool locked;
+        bool present;
+        QString mcc;
+        QString mnc;
+        QList<QString> preferredLanguages;
+        bool dataRoamingEnabled;
 
-    bool operator==(const SS& other) const
+        bool operator==(const SS& other) const
+        {
+            return iccid == other.iccid
+                    && imsi == other.imsi
+                    && primaryPhoneNumber == other.primaryPhoneNumber
+                    && locked == other.locked && present == other.present
+                    && mcc == other.mcc && mnc == other.mnc
+                    && preferredLanguages == other.preferredLanguages
+                    && dataRoamingEnabled == other.dataRoamingEnabled;
+        }
+    };
+    typedef QList<SS> SSL;
+
+    inline void PrintTo (const SS& simState, std::ostream* os)
     {
-        return iccid == other.iccid
-                && imsi == other.imsi
-                && primaryPhoneNumber == other.primaryPhoneNumber
-                && locked == other.locked && present == other.present
-                && mcc == other.mcc && mnc == other.mnc
-                && preferredLanguages == other.preferredLanguages
-                && dataRoamingEnabled == other.dataRoamingEnabled;
+        *os << "SS("
+                << "ICCID: " << simState.iccid.toStdString () << ", "
+                << "IMSI: " << simState.imsi.toStdString () << ", "
+                << "Phone #: " << simState.primaryPhoneNumber.toStdString () << ", "
+                << "Locked: " << (simState.locked ? "y" : "n") << ", "
+                << "Present: " << (simState.present ? "y" : "n") << ", "
+                << "MCC: " << simState.mcc.toStdString () << ", "
+                << "MNC: " << simState.mnc.toStdString () << ", "
+                << "Langs: " << QStringList(simState.preferredLanguages).join (",").toStdString () << ", "
+                << "Roaming: " << (simState.dataRoamingEnabled ? "y" : "n")
+                << ")";
     }
-};
-typedef QList<SS> SSL;
-
-inline void PrintTo (const SS& simState, std::ostream* os)
-{
-    *os << "SS("
-            << "ICCID: " << simState.iccid.toStdString () << ", "
-            << "IMSI: " << simState.imsi.toStdString () << ", "
-            << "Phone #: " << simState.primaryPhoneNumber.toStdString () << ", "
-            << "Locked: " << (simState.locked ? "y" : "n") << ", "
-            << "Present: " << (simState.present ? "y" : "n") << ", "
-            << "MCC: " << simState.mcc.toStdString () << ", "
-            << "MNC: " << simState.mnc.toStdString () << ", "
-            << "Langs: " << QStringList(simState.preferredLanguages).join (",").toStdString ()
-            << "Roaming: " << (simState.dataRoamingEnabled ? "y" : "n")
-            << ")";
-}
+} // anonymous namespace
 
 using namespace std;
 using namespace testing;

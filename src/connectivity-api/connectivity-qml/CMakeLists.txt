@@ -20,8 +20,8 @@ target_link_libraries(
 )
 
 
-qt5_use_modules(connectivity-qml
-  Qml
+target_link_libraries(connectivity-qml
+  Qt5::Qml
 )
 
 

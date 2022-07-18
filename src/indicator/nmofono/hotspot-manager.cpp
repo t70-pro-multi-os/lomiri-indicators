@@ -306,7 +306,8 @@ public:
         m_device.release();
         QString tetherIface = getTetheringInterface();
 
-        auto devices = QList<QDBusObjectPath>(m_manager->GetDevices()).toStdList();
+        auto devices = QList<QDBusObjectPath>(m_manager->GetDevices());
+
         // Iterate in reverse to attempt to minimise dbus calls (new device is likely at the end)
         for (auto path = devices.rbegin(); path != devices.rend(); ++path)
         {

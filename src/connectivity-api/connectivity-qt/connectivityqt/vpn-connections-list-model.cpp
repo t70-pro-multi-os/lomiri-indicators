@@ -51,7 +51,11 @@ public:
     {
         QList<QDBusObjectPath> tmp;
         qvariant_cast<QDBusArgument>(value) >> tmp;
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         auto paths = tmp.toSet();
+#else
+        auto paths = QSet<QDBusObjectPath>(tmp.begin(), tmp.end());
+#endif
 
         QSet<QDBusObjectPath> current;
         for (const auto& connection: m_vpnConnections)

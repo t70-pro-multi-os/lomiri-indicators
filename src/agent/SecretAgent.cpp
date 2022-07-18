@@ -153,6 +153,33 @@ public:
 	std::shared_ptr<SecretRequest> m_request;
 };
 
+// See https://stackoverflow.com/a/8016853, static's need definition somewhere, even constexpr's.
+// Apparently one said this won't be required in C++17.
+// To update: sed -n -E 's/.*static (.*) ([A-Z_]+) = .*;$/\1 SecretAgent::\2;/p' src/agent/SecretAgent.h
+constexpr char const* SecretAgent::NM_CONNECTION_SETTING_NAME;
+constexpr char const* SecretAgent::NM_CONNECTION_ID;
+constexpr char const* SecretAgent::NM_CONNECTION_UUID;
+constexpr char const* SecretAgent::NM_CONNECTION_TYPE;
+constexpr char const* SecretAgent::NM_ADSL_SETTING_NAME;
+constexpr char const* SecretAgent::NM_ADSL_PASSWORD;
+constexpr char const* SecretAgent::NM_GSM_SETTING_NAME;
+constexpr char const* SecretAgent::NM_GSM_PASSWORD;
+constexpr char const* SecretAgent::NM_GSM_PIN;
+constexpr char const* SecretAgent::NM_CDMA_SETTING_NAME;
+constexpr char const* SecretAgent::NM_CDMA_PASSWORD;
+constexpr char const* SecretAgent::NM_PPPOE_SETTING_NAME;
+constexpr char const* SecretAgent::NM_PPPOE_PASSWORD;
+constexpr char const* SecretAgent::NM_VPN_SETTING_NAME;
+constexpr char const* SecretAgent::NM_VPN_SERVICE_TYPE;
+constexpr char const* SecretAgent::NM_VPN_SECRETS;
+constexpr char const* SecretAgent::NM_WIRELESS_SECURITY_SETTING_NAME;
+constexpr char const* SecretAgent::NM_WIRELESS_SECURITY_KEY_MGMT;
+constexpr char const* SecretAgent::NM_WIRELESS_SECURITY_PSK;
+constexpr char const* SecretAgent::NM_WIRELESS_SECURITY_LEAP_PASSWORD;
+constexpr char const* SecretAgent::NM_KEY_MGMT_WPA_NONE;
+constexpr char const* SecretAgent::NM_KEY_MGMT_WPA_PSK;
+constexpr char const* SecretAgent::NM_KEY_MGMT_NONE;
+
 SecretAgent::SecretAgent(notify::NotificationManager::SPtr notificationManager,
 		agent::CredentialStore::SPtr credentialStore,
 		const QDBusConnection &systemConnection,

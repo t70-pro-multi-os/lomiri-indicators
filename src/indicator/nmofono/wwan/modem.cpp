@@ -562,7 +562,11 @@ public Q_SLOTS:
 
     void interfacesChanged(const QStringList& values)
     {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
         QSet<QString> interfaces(values.toSet());
+#else
+        QSet<QString> interfaces(QSet<QString>(values.begin(), values.end()));
+#endif
 
         auto toRemove = m_interfaces;
         toRemove.subtract(interfaces);

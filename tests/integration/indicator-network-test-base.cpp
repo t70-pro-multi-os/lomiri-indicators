@@ -230,7 +230,7 @@ QString IndicatorNetworkTestBase::randomMac()
         {
             hardwareAddress.append(":");
         }
-        int r = qrand() % ((high + 1) - low) + low;
+        int r = QRandomGenerator::global()->generate() % ((high + 1) - low) + low;
         hardwareAddress.append(QString("%1").arg(r, 2, 16, QChar('0')));
         first = false;
     }

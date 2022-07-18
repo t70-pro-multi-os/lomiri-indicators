@@ -41,47 +41,50 @@
     rowsInsertedSpy.clear();\
     dataChangedSpy.clear();
 
-struct SS {
-    QString iccid;
-    QString imsi;
-    QString primaryPhoneNumber;
-    bool locked;
-    bool present;
-    QString mcc;
-    QString mnc;
-    QList<QString> preferredLanguages;
+// Use anynomous namespace to avoid conflict with test-connectivity-api-sim.cpp
+namespace {
+    struct SS {
+        QString iccid;
+        QString imsi;
+        QString primaryPhoneNumber;
+        bool locked;
+        bool present;
+        QString mcc;
+        QString mnc;
+        QList<QString> preferredLanguages;
 
-    bool operator==(const SS& other) const
+        bool operator==(const SS& other) const
+        {
+            return iccid == other.iccid
+                    && imsi == other.imsi
+                    && primaryPhoneNumber == other.primaryPhoneNumber
+                    && locked == other.locked && present == other.present
+                    && mcc == other.mcc && mnc == other.mnc
+                    && preferredLanguages == other.preferredLanguages;
+        }
+    };
+    typedef QPair<int, SS> MS;
+    typedef QList<MS> MSL;
+
+    inline void PrintTo (const SS& simState, std::ostream* os)
     {
-        return iccid == other.iccid
-                && imsi == other.imsi
-                && primaryPhoneNumber == other.primaryPhoneNumber
-                && locked == other.locked && present == other.present
-                && mcc == other.mcc && mnc == other.mnc
-                && preferredLanguages == other.preferredLanguages;
+        *os << "SS("
+                << "ICCID: " << simState.iccid.toStdString () << ", "
+                << "IMSI: " << simState.imsi.toStdString () << ", "
+                << "Phone #: " << simState.primaryPhoneNumber.toStdString () << ", "
+                << "Locked: " << (simState.locked ? "y" : "n") << ", "
+                << "Present: " << (simState.present ? "y" : "n") << ", "
+                << "MCC: " << simState.mcc.toStdString () << ", "
+                << "MNC: " << simState.mnc.toStdString () << ", "
+                << "Langs: " << QStringList(simState.preferredLanguages).join (",").toStdString () << ")";
     }
-};
-typedef QPair<int, SS> MS;
-typedef QList<MS> MSL;
 
-inline void PrintTo (const SS& simState, std::ostream* os)
-{
-    *os << "SS("
-            << "ICCID: " << simState.iccid.toStdString () << ", "
-            << "IMSI: " << simState.imsi.toStdString () << ", "
-            << "Phone #: " << simState.primaryPhoneNumber.toStdString () << ", "
-            << "Locked: " << (simState.locked ? "y" : "n") << ", "
-            << "Present: " << (simState.present ? "y" : "n") << ", "
-            << "MCC: " << simState.mcc.toStdString () << ", "
-            << "MNC: " << simState.mnc.toStdString () << ", "
-            << "Langs: " << QStringList(simState.preferredLanguages).join (",").toStdString () << ")";
-}
-
-inline void PrintTo(const MS& modemState, std::ostream* os) {
-    *os << "MS(" << modemState.first << ", " ;
-    PrintTo(modemState.second, os);
-    *os << ")";
-}
+    inline void PrintTo(const MS& modemState, std::ostream* os) {
+        *os << "MS(" << modemState.first << ", " ;
+        PrintTo(modemState.second, os);
+        *os << ")";
+    }
+} // anonymous namespace
 
 using namespace std;
 using namespace testing;
