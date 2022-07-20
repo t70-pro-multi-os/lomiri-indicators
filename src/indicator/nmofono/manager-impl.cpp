@@ -1005,7 +1005,7 @@ ManagerImpl::setMtkWifiEnabled(bool enabled)
             const char newAdapterEnabledState = (enabled ? '1' : '0');
             qDebug() << "setMtkWifiEnabled() -> Opened the wmtWifi device for writing, configuring new state =" << newAdapterEnabledState;
             if (!wmtWifi_file.putChar(newAdapterEnabledState))
-                qWarning() << "setMtkWifiEnabled() -> An error occured while changing the wmtWifi adapter enabled state!";
+                qWarning() << "setMtkWifiEnabled() -> An error occurred while changing the wmtWifi adapter enabled state!";
             wmtWifi_file.close();
         } else
             qWarning() << "setMtkWifiEnabled() -> Couldn't open /dev/wmtWifi for writing! (insufficient permissions?)";

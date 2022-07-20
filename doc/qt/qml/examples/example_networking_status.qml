@@ -58,8 +58,8 @@ MainView {
                 fontSize: "large"
             }
             Label {
-                // use the limitedBandwith property
-                text: Connectivity.limitedBandwith ? "Bandwith limited" : "Bandwith not limited"
+                // use the limitedBandwidth property
+                text: Connectivity.limitedBandwidth ? "Bandwidth limited" : "Bandwidth not limited"
                 fontSize: "large"
             }
         }

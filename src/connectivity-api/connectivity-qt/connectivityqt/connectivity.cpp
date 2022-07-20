@@ -72,10 +72,9 @@ public:
         QVector<Limitations> result;
         for (const auto& limit : l)
         {
-            // FIXME KNOWN TYPO
-            if (limit == "bandwith")
+            if (limit == "bandwidth")
             {
-                result.push_back(Limitations::Bandwith);
+                result.push_back(Limitations::Bandwidth);
             }
         }
         return result;
@@ -137,7 +136,7 @@ public Q_SLOTS:
         {
             auto limitations = toLimitations(value);
             Q_EMIT p.limitationsUpdated(limitations);
-            Q_EMIT p.limitedBandwithUpdated(limitations.contains(Limitations::Bandwith));
+            Q_EMIT p.limitedBandwidthUpdated(limitations.contains(Limitations::Bandwidth));
         }
         else if (name == "Status")
         {
@@ -309,9 +308,9 @@ bool Connectivity::online() const
     return (status() ==  Status::Online);
 }
 
-bool Connectivity::limitedBandwith() const
+bool Connectivity::limitedBandwidth() const
 {
-    return limitations().contains(Limitations::Bandwith);
+    return limitations().contains(Limitations::Bandwidth);
 }
 
 bool Connectivity::isInitialized() const

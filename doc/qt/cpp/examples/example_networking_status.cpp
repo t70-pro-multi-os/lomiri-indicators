@@ -75,9 +75,9 @@ main(int argc, char *argv[])
         }
 
         qDebug() << "Limitations:";
-        if (ns->limitations().contains(Connectivity::Limitations::Bandwith))
+        if (ns->limitations().contains(Connectivity::Limitations::Bandwidth))
         {
-            qDebug() << "    - Bandwith";
+            qDebug() << "    - Bandwidth";
         }
     });
     //! [limitations]

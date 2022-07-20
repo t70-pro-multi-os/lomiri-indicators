@@ -11,11 +11,11 @@ Properties	array{string} Limitations [readonly]
 			on networking.
 
 			Currently available limitations are:
-				"bandwith"
+				"bandwidth"
 
-			"bandwith" - indicates that the bandwith of the
+			"bandwidth" - indicates that the bandwidth of the
 				Internet connection has limitations.
-				Applications should minimize their bandwith
+				Applications should minimize their bandwidth
 				usage if possible.
 
 		string Status [readonly]

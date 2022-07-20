@@ -85,8 +85,8 @@ public:
         is_volume_limited     = 1 << 1,
 
         /**
-         * The link has limited bandwith.
-         * Large transfer should be postponed until high bandwith link becomes available.
+         * The link has limited bandwidth.
+         * Large transfer should be postponed until high bandwidth link becomes available.
          */
         is_bandwidth_limited  = 1 << 2
     };

@@ -27,7 +27,7 @@ import QtQuick 2.0
  This is the top-level class for accessing networking information.
 
  This class inherits the Qt C++ lomiri::connectivity::NetworkingStatus
- and provides two utility properties online and limitedBandwith for easier
+ and provides two utility properties online and limitedBandwidth for easier
  QML usage.
 
  This object is exposed as a singleton.
@@ -52,15 +52,15 @@ QtObject {
     property bool online
 
     /*!
-       \qmlproperty bool NetworkingStatus::limitedBandwith
-       \b{true} if Internet connection is bandwith limited.
+       \qmlproperty bool NetworkingStatus::limitedBandwidth
+       \b{true} if Internet connection is bandwidth limited.
 
        shorthand for C++:
        \code
-           networkingStatus->limitations().contains(NetworkingStatus::Limitations::Bandwith)
+           networkingStatus->limitations().contains(NetworkingStatus::Limitations::Bandwidth)
        \endcode
      */
-    property bool limitedBandwith
+    property bool limitedBandwidth
 
     /*!
        \qmlproperty list<Limitations> NetworkingStatus::limitations

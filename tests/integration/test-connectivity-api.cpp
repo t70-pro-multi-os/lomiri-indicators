@@ -468,7 +468,7 @@ TEST_F(TestConnectivityApi, Limitations)
 
     // These methods will always return these values - i.e. are not implemented
     EXPECT_EQ(QVector<Connectivity::Limitations>(), connectivity->limitations());
-    EXPECT_FALSE(connectivity->limitedBandwith());
+    EXPECT_FALSE(connectivity->limitedBandwidth());
 }
 
 TEST_F(TestConnectivityApi, HotspotConfig)

@@ -85,10 +85,10 @@ public:
       */
     enum Limitations {
         /**
-         * indicates that the bandwith of the Internet connection has limitations.
-         * Applications should minimize their bandwith usage if possible.
+         * indicates that the bandwidth of the Internet connection has limitations.
+         * Applications should minimize their bandwidth usage if possible.
          */
-        Bandwith
+        Bandwidth
     };
 
     /**
