@@ -34,12 +34,6 @@ add_definitions (
     -DLOCALE_DIR="${CMAKE_INSTALL_FULL_LOCALEDIR}"
 )
 
-# Workaround for libexecdir on debian
-if (EXISTS "/etc/debian_version")
-  set(CMAKE_INSTALL_LIBEXECDIR ${CMAKE_INSTALL_LIBDIR})
-  set(CMAKE_INSTALL_FULL_LIBEXECDIR "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBEXECDIR}")
-endif()
-
 set(DATA_DIR "${CMAKE_SOURCE_DIR}/data")
 
 set(GLIB_REQUIRED_VERSION 2.26)
