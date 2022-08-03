@@ -1,3 +1,10 @@
+indicator-location (20.04.0) UNRELEASED; urgency=medium
+
+  * Port to lomiri-url-dispatcher
+  * Adapt to location-service DBus renaming
+
+ -- Guido Berhoerster <guido+ubports@berhoerster.name>  Wed, 03 Aug 2022 08:55:38 +0200
+
 indicator-location (13.10.1+ubports3) focal; urgency=medium
 
   * Rename com.canonical.indicator.location to com.lomiri.indicator.location
