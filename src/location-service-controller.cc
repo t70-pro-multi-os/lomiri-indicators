@@ -362,9 +362,9 @@ private:
     ****
     ***/
 
-    static constexpr const char* BUS_NAME{"com.ubuntu.location.Service"};
-    static constexpr const char* OBJECT_PATH{"/com/ubuntu/location/Service"};
-    static constexpr const char* LOC_IFACE_NAME{"com.ubuntu.location.Service"};
+    static constexpr const char* BUS_NAME{"com.lomiri.location.Service"};
+    static constexpr const char* OBJECT_PATH{"/com/lomiri/location/Service"};
+    static constexpr const char* LOC_IFACE_NAME{"com.lomiri.location.Service"};
     static constexpr const char* PROP_IFACE_NAME{"org.freedesktop.DBus.Properties"};
     static constexpr const char* PROP_KEY_LOC_ENABLED{"IsOnline"};
     static constexpr const char* PROP_KEY_GPS_ENABLED{"DoesSatelliteBasedPositioning"};
