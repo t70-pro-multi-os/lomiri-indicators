@@ -28,6 +28,9 @@
 
 
 #include <QtQml>
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(ldCategory, "lomiri.deprecations")
 
 namespace
 {
@@ -71,6 +74,10 @@ QmlConnectivityNetworkingPlugin::registerTypes(const char *uri)
     qmlRegisterUncreatableType<connectivityqt::Sim>(uri, 1, 0, "Sim", "");
     qmlRegisterUncreatableType<connectivityqt::ModemsListModel>(uri, 1, 0, "ModemsListModel", "");
     qmlRegisterUncreatableType<connectivityqt::ModemsListModel>(uri, 1, 0, "SimsListModel", "");
+
+    qCDebug(ldCategory, "Use of the Ubuntu.Connectivity namespace is "
+                        "deprecated, please consider updating your "
+                        "applications to import Lomiri.Connectivity instead.");
 }
 
 void
