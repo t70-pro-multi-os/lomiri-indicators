@@ -774,7 +774,7 @@ void HotspotManager::setMtkTetheringEnabled(bool value)
             const char newAdapterMode = (value ? 'A' : 'S');
             qDebug() << "setMtkTetheringEnabled() -> Opened the wmtWifi device for writing, configuring new mode =" << newAdapterMode;
             if (!wmtWifi_file.putChar(newAdapterMode))
-                qWarning() << "setMtkTetheringEnabled() -> An error occured while changing the wmtWifi adapter operating mode!";
+                qWarning() << "setMtkTetheringEnabled() -> An error occurred while changing the wmtWifi adapter operating mode!";
             wmtWifi_file.close();
             QThread::msleep(1000); // wait 1s for the interface(s) to become available again
         } else

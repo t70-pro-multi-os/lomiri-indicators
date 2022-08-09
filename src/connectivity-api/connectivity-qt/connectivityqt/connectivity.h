@@ -59,10 +59,10 @@ public:
     enum class Limitations
     {
         /**
-         * indicates that the bandwith of the Internet connection has limitations.
-         * Applications should minimize their bandwith usage if possible.
+         * indicates that the bandwidth of the Internet connection has limitations.
+         * Applications should minimize their bandwidth usage if possible.
          */
-        Bandwith
+        Bandwidth
     };
 
     /**
@@ -91,8 +91,8 @@ public:
     Q_PROPERTY(bool online READ online NOTIFY onlineUpdated)
     bool online() const;
 
-    Q_PROPERTY(bool limitedBandwith READ limitedBandwith NOTIFY limitedBandwithUpdated)
-    bool limitedBandwith() const;
+    Q_PROPERTY(bool limitedBandwidth READ limitedBandwidth NOTIFY limitedBandwidthUpdated)
+    bool limitedBandwidth() const;
 
     Q_PROPERTY(QVector<Limitations> Limitations READ limitations NOTIFY limitationsUpdated)
     QVector<Limitations> limitations() const;
@@ -188,7 +188,7 @@ Q_SIGNALS:
 
     void onlineUpdated(bool value);
 
-    void limitedBandwithUpdated(bool value);
+    void limitedBandwidthUpdated(bool value);
 
     void limitationsUpdated(const QVector<connectivityqt::Connectivity::Limitations>&);
 

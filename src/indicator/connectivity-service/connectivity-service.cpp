@@ -342,8 +342,7 @@ public Q_SLOTS:
         if ((characteristics
                 & Link::Characteristics::is_bandwidth_limited) != 0)
         {
-            // FIXME KNOWN TYPO
-            limitations.push_back("bandwith");
+            limitations.push_back("bandwidth");
         }
         m_limitations = limitations;
         if (old_limitations != m_limitations)
