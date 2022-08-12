@@ -15,9 +15,9 @@ Build-Depends: cmake,
 # for systemd unit
                systemd,
 Standards-Version: 3.9.4
-Homepage: https://gitlab.com/ubports/core/indicator-location
-Vcs-Bzr: https://gitlab.com/ubports/core/indicator-locatio.git
-Vcs-Browser: https://gitlab.com/ubports/core/indicator-location
+Homepage: https://gitlab.com/ubports/development/core/indicator-location
+Vcs-Git: https://gitlab.com/ubports/development/core/indicator-location.git
+Vcs-Browser: https://gitlab.com/ubports/development/core/indicator-location
 X-Ubuntu-Use-Langpack: yes
 
 Package: indicator-location
