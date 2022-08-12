@@ -188,7 +188,7 @@ TEST_P(TestSecretAgentGetSecrets, ProvidesPasswordForWpaPsk) {
 	EXPECT_EQ("Connect to “the ssid”", args.at(3).toString().toStdString());
 
 	QVariantMap hints(args.at(6).toMap());
-	QVariantMap menuInfo(hints["x-canonical-private-menu-model"].toMap());
+	QVariantMap menuInfo(hints["x-lomiri-private-menu-model"].toMap());
 
 	QString busName(menuInfo["busName"].toString());
 	QString menuPath(menuInfo["menuPath"].toString());

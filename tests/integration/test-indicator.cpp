@@ -2248,14 +2248,14 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
         QVariantMap hints;
         ASSERT_TRUE(qDBusArgumentToMap(args.at(6), hints));
         ASSERT_EQ(3, hints.size());
-        ASSERT_TRUE(hints.contains("x-canonical-private-menu-model"));
+        ASSERT_TRUE(hints.contains("x-lomiri-private-menu-model"));
         ASSERT_TRUE(hints.contains("x-lomiri-snap-decisions"));
         ASSERT_TRUE(hints.contains("x-lomiri-snap-decisions-timeout"));
         EXPECT_EQ(true, hints["x-lomiri-snap-decisions"]);
         EXPECT_EQ(numeric_limits<int32_t>::max(), hints["x-lomiri-snap-decisions-timeout"]);
 
         QVariantMap menuInfo;
-        ASSERT_TRUE(qDBusArgumentToMap(hints["x-canonical-private-menu-model"], menuInfo));
+        ASSERT_TRUE(qDBusArgumentToMap(hints["x-lomiri-private-menu-model"], menuInfo));
         ASSERT_EQ(3, menuInfo.size());
         ASSERT_TRUE(menuInfo.contains("actions"));
         ASSERT_TRUE(menuInfo.contains("busName"));
@@ -2272,7 +2272,7 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
     notificationsSpy.clear();
 
     ASSERT_FALSE(busName.empty());
-    // check contents of x-canonical-private-menu-model
+    // check contents of x-lomiri-private-menu-model
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
             .action("notifications.simunlock")
@@ -2327,7 +2327,7 @@ TEST_F(TestIndicator, UnlockSIM_Cancel)
         QVariantMap hints;
         QVariantMap menuInfo;
         ASSERT_TRUE(qDBusArgumentToMap(args.at(6), hints));
-        ASSERT_TRUE(qDBusArgumentToMap(hints["x-canonical-private-menu-model"], menuInfo));
+        ASSERT_TRUE(qDBusArgumentToMap(hints["x-lomiri-private-menu-model"], menuInfo));
         busName = menuInfo["busName"].toString().toStdString();
     }
     notificationsSpy.clear();
@@ -2453,7 +2453,7 @@ TEST_F(TestIndicator, UnlockSIM_CancelFirstUnlockSecond)
         QVariantMap hints;
         QVariantMap menuInfo;
         ASSERT_TRUE(qDBusArgumentToMap(args.at(6), hints));
-        ASSERT_TRUE(qDBusArgumentToMap(hints["x-canonical-private-menu-model"], menuInfo));
+        ASSERT_TRUE(qDBusArgumentToMap(hints["x-lomiri-private-menu-model"], menuInfo));
         busName = menuInfo["busName"].toString().toStdString();
     }
     notificationsSpy.clear();
@@ -2579,7 +2579,7 @@ TEST_F(TestIndicator, UnlockSIM_CorrectPin)
         QVariantMap hints;
         QVariantMap menuInfo;
         ASSERT_TRUE(qDBusArgumentToMap(args.at(6), hints));
-        ASSERT_TRUE(qDBusArgumentToMap(hints["x-canonical-private-menu-model"], menuInfo));
+        ASSERT_TRUE(qDBusArgumentToMap(hints["x-lomiri-private-menu-model"], menuInfo));
         busName = menuInfo["busName"].toString().toStdString();
     }
     notificationsSpy.clear();
@@ -2664,7 +2664,7 @@ TEST_F(TestIndicator, UnlockSIM_IncorrectPin)
         QVariantMap hints;
         QVariantMap menuInfo;
         ASSERT_TRUE(qDBusArgumentToMap(args.at(6), hints));
-        ASSERT_TRUE(qDBusArgumentToMap(hints["x-canonical-private-menu-model"], menuInfo));
+        ASSERT_TRUE(qDBusArgumentToMap(hints["x-lomiri-private-menu-model"], menuInfo));
         busName = menuInfo["busName"].toString().toStdString();
     }
     notificationsSpy.clear();
@@ -2949,7 +2949,7 @@ TEST_F(TestIndicator, UnlockSIM2_IncorrectPin)
         QVariantMap hints;
         QVariantMap menuInfo;
         ASSERT_TRUE(qDBusArgumentToMap(args.at(6), hints));
-        ASSERT_TRUE(qDBusArgumentToMap(hints["x-canonical-private-menu-model"], menuInfo));
+        ASSERT_TRUE(qDBusArgumentToMap(hints["x-lomiri-private-menu-model"], menuInfo));
         busName = menuInfo["busName"].toString().toStdString();
     }
     notificationsSpy.clear();

@@ -50,7 +50,7 @@ SecretRequest::SecretRequest(SecretAgent &secretAgent,
     menuModelPaths["menuPath"] = m_menu.menuPath();
     menuModelPaths["actions"] = menuModelActions;
 
-    notificationHints["x-canonical-private-menu-model"] = menuModelPaths;
+    notificationHints["x-lomiri-private-menu-model"] = menuModelPaths;
 
     const QVariantMap &conn = m_connection[SecretAgent::NM_CONNECTION_SETTING_NAME];
 
