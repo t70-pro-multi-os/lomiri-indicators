@@ -15,46 +15,6 @@ install(
 )
 
 ###########################
-# Lomiri-indicator-network upstart job
-###########################
-
-set(
-  NETWORK_SERVICE
-  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-service"
-)
-
-configure_file (
-  lomiri-indicator-network.conf.in
-  lomiri-indicator-network.conf
-  @ONLY
-)
-
-install (
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network.conf"
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/upstart/sessions/"
-)
-
-###########################
-# lomiri-indicator-network-secret-agent upstart job
-###########################
-
-set(
-  AGENT_SERVICE
-  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-secret-agent"
-)
-
-configure_file (
-  lomiri-indicator-network-secret-agent.conf.in
-  lomiri-indicator-network-secret-agent.conf
-  @ONLY
-)
-
-install (
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network-secret-agent.conf"
-  DESTINATION "${CMAKE_INSTALL_DATADIR}/upstart/sessions/"
-)
-
-###########################
 # Lomiri-indicator-network systemd jobs
 ###########################
 
@@ -86,16 +46,6 @@ install (
 )
 
 ###########################
-# Lomiri-indicator-network systemd Upstart overrides
-###########################
-
-set (SYSTEMD_UPSTART_DIR "${CMAKE_INSTALL_FULL_DATADIR}/upstart/systemd-session/upstart")
-install (
-  FILES lomiri-indicator-network.override lomiri-indicator-network-secret-agent.override
-  DESTINATION ${SYSTEMD_UPSTART_DIR}
-)
-
-###########################
 # GSettings
 ###########################
 
@@ -120,25 +70,3 @@ configure_file ("${XDG_AUTOSTART_FILE_IN}" "${XDG_AUTOSTART_FILE}")
 # install it
 install (FILES "${XDG_AUTOSTART_FILE}"
          DESTINATION "${XDG_AUTOSTART_DIR}")
-
-###########################
-# Upstart XDG Autostart Override
-###########################
-
-# where to install
-set (UPSTART_XDG_AUTOSTART_DIR "${CMAKE_INSTALL_FULL_DATAROOTDIR}/upstart/xdg/autostart")
-message (STATUS "${UPSTART_XDG_AUTOSTART_DIR} is the Upstart XDG autostart override dir")
-
-set (UPSTART_XDG_AUTOSTART_NAME "${CMAKE_PROJECT_NAME}.upstart.desktop")
-set (UPSTART_XDG_AUTOSTART_FILE "${CMAKE_CURRENT_BINARY_DIR}/${UPSTART_XDG_AUTOSTART_NAME}")
-set (UPSTART_XDG_AUTOSTART_FILE_IN "${CMAKE_CURRENT_SOURCE_DIR}/${UPSTART_XDG_AUTOSTART_NAME}.in")
-
-# build it
-set (pkglibexecdir "${CMAKE_INSTALL_FULL_PKGLIBEXECDIR}")
-configure_file ("${UPSTART_XDG_AUTOSTART_FILE_IN}" "${UPSTART_XDG_AUTOSTART_FILE}")
-
-# install it
-install (FILES "${UPSTART_XDG_AUTOSTART_FILE}"
-         DESTINATION "${UPSTART_XDG_AUTOSTART_DIR}"
-         RENAME "${XDG_AUTOSTART_NAME}")
-
