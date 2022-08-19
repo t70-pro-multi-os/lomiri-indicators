@@ -23,10 +23,20 @@ install(
 set (SYSTEMD_USER_DIR "/usr/lib/systemd/user")
 message (STATUS "${SYSTEMD_USER_DIR} is the systemd user unit file install dir")
 
+set(
+  AGENT_SERVICE
+  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-secret-agent"
+)
+
 configure_file (
   lomiri-indicator-network-secret-agent.service.in
   lomiri-indicator-network-secret-agent.service
   @ONLY
+)
+
+set(
+  NETWORK_SERVICE
+  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-service"
 )
 
 configure_file (
