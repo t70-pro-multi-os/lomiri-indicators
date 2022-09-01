@@ -111,3 +111,15 @@ Description: Lomiri Connectivity API - documentation
  Lomiri Connectivity API
  .
  This package contains developer documentation.
+
+Package: qml-module-ubuntu-connectivity
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Multi-Arch: same
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         liblomiri-connectivity-qt1 (= ${binary:Version}),
+Description: Ubuntu Connectivity API QML Components
+ Ubuntu Connectivity API - QML bindings
+ .
+ This package contains the qtdeclarative bindings for Ubuntu connectivity API.
