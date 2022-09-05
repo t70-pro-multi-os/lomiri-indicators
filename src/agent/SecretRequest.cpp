@@ -38,7 +38,7 @@ SecretRequest::SecretRequest(SecretAgent &secretAgent,
     // indicate to the notification-daemon, that we want to use snap-decisions
     QVariantMap notificationHints;
     notificationHints["x-lomiri-snap-decisions"] = "true";
-    notificationHints["x-canonical-private-button-tint"] = "true";
+    notificationHints["x-lomiri-private-affirmative-tint"] = "true";
     notificationHints["x-lomiri-non-shaped-icon"] = "true";
     notificationHints["x-lomiri-snap-decisions-timeout"] = std::numeric_limits<std::int32_t>::max();
 
