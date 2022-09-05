@@ -90,7 +90,7 @@ public Q_SLOTS:
         QVariantMap hints({
             { "x-lomiri-snap-decisions", "true" },
             { "x-lomiri-snap-decisions-timeout", numeric_limits<int32_t>::max() },
-            { "x-canonical-private-menu-model", m_modelPaths }
+            { "x-lomiri-private-menu-model", m_modelPaths }
         });
 
         if (m_notification)
