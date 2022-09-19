@@ -30,7 +30,7 @@
 #include <QtQml>
 #include <QLoggingCategory>
 
-Q_LOGGING_CATEGORY(ldCategory, "lomiri.deprecations")
+Q_LOGGING_CATEGORY(ldCategory, "lomiri.deprecations", QtWarningMsg)
 
 namespace
 {
