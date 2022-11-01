@@ -94,8 +94,8 @@ public:
     Q_PROPERTY(bool limitedBandwidth READ limitedBandwidth NOTIFY limitedBandwidthUpdated)
     bool limitedBandwidth() const;
 
-    Q_PROPERTY(QVector<Limitations> Limitations READ limitations NOTIFY limitationsUpdated)
-    QVector<Limitations> limitations() const;
+    Q_PROPERTY(QVector<connectivityqt::Connectivity::Limitations> Limitations READ limitations NOTIFY limitationsUpdated)
+    QVector<connectivityqt::Connectivity::Limitations> limitations() const;
 
     Q_PROPERTY(connectivityqt::Connectivity::Status status READ status NOTIFY statusUpdated)
     connectivityqt::Connectivity::Status status() const;
