@@ -514,11 +514,11 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::accessPoint(const string& ssid, Se
         .widget("lomiri.widgets.systemsettings.tablet.accesspoint")
         .toggled(connectionStatus == ConnectionStatus::connected)
         .pass_through_attribute(
-            "x-canonical-wifi-ap-strength-action",
+            "x-ayatana-wifi-ap-strength-action",
             shared_ptr<GVariant>(g_variant_new_byte(strength), &mh::gvariant_deleter))
-        .boolean_attribute("x-canonical-wifi-ap-is-secure", secure != Secure::insecure)
-        .boolean_attribute("x-canonical-wifi-ap-is-enterprise", secure == Secure::wpa_enterprise)
-        .boolean_attribute("x-canonical-wifi-ap-is-adhoc", apMode == ApMode::adhoc);
+        .boolean_attribute("x-ayatana-wifi-ap-is-secure", secure != Secure::insecure)
+        .boolean_attribute("x-ayatana-wifi-ap-is-enterprise", secure == Secure::wpa_enterprise)
+        .boolean_attribute("x-ayatana-wifi-ap-is-adhoc", apMode == ApMode::adhoc);
 }
 
 mh::MenuItemMatcher IndicatorNetworkTestBase::wifiEnableSwitch(bool toggled)

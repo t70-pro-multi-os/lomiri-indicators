@@ -74,7 +74,7 @@ IndicatorMenu::IndicatorMenu(RootState::Ptr rootState, const QString &prefix)
     d->m_rootItem = MenuItem::newSubmenu(d->m_subMenuMerger);
 
     d->m_rootItem->setAction("indicator." + prefix + ".network-status");
-    d->m_rootItem->setAttribute("x-canonical-type", TypedVariant<string>("com.canonical.indicator.root"));
+    d->m_rootItem->setAttribute("x-ayatana-type", TypedVariant<string>("com.canonical.indicator.root"));
     d->m_rootMenu->append(d->m_rootItem);
 }
 

@@ -58,11 +58,11 @@ public:
 
 
 
-        m_item->setAttribute("x-canonical-type", TypedVariant<std::string>("lomiri.widgets.systemsettings.tablet.accesspoint"));
-        m_item->setAttribute("x-canonical-wifi-ap-is-adhoc", TypedVariant<bool>(m_accessPoint->adhoc()));
-        m_item->setAttribute("x-canonical-wifi-ap-is-secure", TypedVariant<bool>(m_accessPoint->secured()));
-        m_item->setAttribute("x-canonical-wifi-ap-is-enterprise", TypedVariant<bool>(m_accessPoint->enterprise()));
-        m_item->setAttribute("x-canonical-wifi-ap-strength-action", TypedVariant<std::string>(("indicator." + strengthActionId).toStdString()));
+        m_item->setAttribute("x-ayatana-type", TypedVariant<std::string>("lomiri.widgets.systemsettings.tablet.accesspoint"));
+        m_item->setAttribute("x-ayatana-wifi-ap-is-adhoc", TypedVariant<bool>(m_accessPoint->adhoc()));
+        m_item->setAttribute("x-ayatana-wifi-ap-is-secure", TypedVariant<bool>(m_accessPoint->secured()));
+        m_item->setAttribute("x-ayatana-wifi-ap-is-enterprise", TypedVariant<bool>(m_accessPoint->enterprise()));
+        m_item->setAttribute("x-ayatana-wifi-ap-strength-action", TypedVariant<std::string>(("indicator." + strengthActionId).toStdString()));
 
         m_actionStrength = std::make_shared<Action>(strengthActionId,
                                                     nullptr,

@@ -85,7 +85,7 @@ PasswordMenu::PasswordMenu() :
 	GMenu *menu(g_menu_new());
 
 	GMenuItem *passwordItem(g_menu_item_new("", "notifications.password"));
-	g_menu_item_set_attribute_value(passwordItem, "x-canonical-type",
+	g_menu_item_set_attribute_value(passwordItem, "x-ayatana-type",
 			g_variant_new_string("com.canonical.snapdecision.textfield"));
 	g_menu_item_set_attribute_value(passwordItem, "x-echo-mode-password",
 			g_variant_new_boolean(true));

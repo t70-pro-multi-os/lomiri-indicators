@@ -75,11 +75,11 @@ TEST_F(TestAccessPointItem, ExportBasicActionsAndMenu)
     auto menuItem = accessPointItem->menuItem();
 
     EXPECT_EQ("the ssid", menuItem->label());
-    EXPECT_FALSE(bool_value(menuItem, "x-canonical-wifi-ap-is-adhoc"));
-    EXPECT_TRUE(bool_value(menuItem, "x-canonical-wifi-ap-is-secure"));
+    EXPECT_FALSE(bool_value(menuItem, "x-ayatana-wifi-ap-is-adhoc"));
+    EXPECT_TRUE(bool_value(menuItem, "x-ayatana-wifi-ap-is-secure"));
 
     QString strengthActionName = string_value(
-            menuItem, "x-canonical-wifi-ap-strength-action");
+            menuItem, "x-ayatana-wifi-ap-strength-action");
 
     auto strengthAction = findAction(accessPointItem->actionGroup(),
                                      strengthActionName);
