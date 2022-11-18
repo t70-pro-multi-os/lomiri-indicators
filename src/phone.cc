@@ -288,7 +288,7 @@ void Phone::create_menu()
 
     /* add the submenu to a new header */
     header = g_menu_item_new(nullptr, "indicator." HEADER_ACTION_KEY);
-    g_menu_item_set_attribute(header, "x-canonical-type", "s", "com.canonical.indicator.root");
+    g_menu_item_set_attribute(header, "x-ayatana-type", "s", "com.canonical.indicator.root");
     g_menu_item_set_submenu(header, G_MENU_MODEL(submenu.get()));
 
     /* add the header to a new menu */
@@ -302,7 +302,7 @@ void Phone::rebuild_submenu()
     g_menu_remove_all(submenu.get());
 
     GMenuItem* location = g_menu_item_new(_("Location detection"), "indicator." LOCATION_ACTION_KEY);
-    g_menu_item_set_attribute(location, "x-canonical-type", "s", "com.canonical.indicator.switch");
+    g_menu_item_set_attribute(location, "x-ayatana-type", "s", "com.canonical.indicator.switch");
     g_menu_append_item(submenu.get(), location);
     g_object_unref(location);
 
