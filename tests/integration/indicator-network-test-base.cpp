@@ -128,7 +128,7 @@ void IndicatorNetworkTestBase::SetUp()
                         ""
                      ).waitForFinished();
 
-    // Set up a basic powerd mock - only supports power states
+    // Set up a basic Repowerd mock - only supports power states
     auto& powerd = dbusMock.mockInterface(
                         DBusTypes::POWERD_DBUS_NAME,
                         DBusTypes::POWERD_DBUS_PATH,
