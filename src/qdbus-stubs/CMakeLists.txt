@@ -25,7 +25,7 @@ set_source_files_properties(
     "${DATA_DIR}/org.freedesktop.URfkill.xml"
     "${DATA_DIR}/org.freedesktop.URfkill.Device.xml"
     "${DATA_DIR}/org.freedesktop.URfkill.Killswitch.xml"
-    "${DATA_DIR}/com.canonical.powerd.xml"
+    "${DATA_DIR}/com.lomiri.Repowerd.xml"
     PROPERTIES
     NO_NAMESPACE YES
 )
@@ -126,7 +126,7 @@ qt5_add_dbus_interface(
 
 qt5_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
-    "${DATA_DIR}/com.canonical.powerd.xml"
+    "${DATA_DIR}/com.lomiri.Repowerd.xml"
     PowerdInterface
 )
 

@@ -26,7 +26,7 @@ using namespace std;
 class QPowerd::Priv
 {
 public:
-    shared_ptr<ComCanonicalPowerdInterface> m_powerd;
+    shared_ptr<ComLomiriRepowerdInterface> m_powerd;
 };
 
 class QPowerd::QSysStateRequest
@@ -52,7 +52,7 @@ protected:
 QPowerd::QPowerd(const QDBusConnection& connection) :
         d(new Priv)
 {
-    d->m_powerd = make_shared<ComCanonicalPowerdInterface>(
+    d->m_powerd = make_shared<ComLomiriRepowerdInterface>(
                 DBusTypes::POWERD_DBUS_NAME, DBusTypes::POWERD_DBUS_PATH,
                 connection);
 }

@@ -68,11 +68,11 @@ namespace DBusTypes
 
     static constexpr char const* WPASUPPLICANT_DBUS_PATH = "/fi/w1/wpa_supplicant1";
 
-    static constexpr char const* POWERD_DBUS_NAME = "com.canonical.powerd";
+    static constexpr char const* POWERD_DBUS_NAME = "com.lomiri.Repowerd";
 
-    static constexpr char const* POWERD_DBUS_INTERFACE = "com.canonical.powerd";
+    static constexpr char const* POWERD_DBUS_INTERFACE = "com.lomiri.Repowerd";
 
-    static constexpr char const* POWERD_DBUS_PATH = "/com/canonical/powerd";
+    static constexpr char const* POWERD_DBUS_PATH = "/com/lomiri/Repowerd";
 
     static constexpr char const* DBUS_NAME = "com.lomiri.connectivity1";
 
