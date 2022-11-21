@@ -17,22 +17,22 @@
  *     Pete Woods <pete.woods@canonical.com>
  */
 
-#include <qpowerd/qpowerd.h>
+#include <qrepowerd/qrepowerd.h>
 #include <dbus-types.h>
 #include <PowerdInterface.h>
 
 using namespace std;
 
-class QPowerd::Priv
+class QRepowerd::Priv
 {
 public:
     shared_ptr<ComLomiriRepowerdInterface> m_powerd;
 };
 
-class QPowerd::QSysStateRequest
+class QRepowerd::QSysStateRequest
 {
 public:
-    QSysStateRequest(QPowerd& parent, const QString& cookie)
+    QSysStateRequest(QRepowerd& parent, const QString& cookie)
             : m_parent(parent), m_cookie(cookie)
     {
 
@@ -44,12 +44,12 @@ public:
     }
 
 protected:
-    QPowerd m_parent;
+    QRepowerd m_parent;
 
     QString m_cookie;
 };
 
-QPowerd::QPowerd(const QDBusConnection& connection) :
+QRepowerd::QRepowerd(const QDBusConnection& connection) :
         d(new Priv)
 {
     d->m_powerd = make_shared<ComLomiriRepowerdInterface>(
@@ -57,11 +57,11 @@ QPowerd::QPowerd(const QDBusConnection& connection) :
                 connection);
 }
 
-QPowerd::~QPowerd()
+QRepowerd::~QRepowerd()
 {
 }
 
-QPowerd::RequestSPtr QPowerd::requestSysState(const QString& name, SysPowerState state)
+QRepowerd::RequestSPtr QRepowerd::requestSysState(const QString& name, SysPowerState state)
 {
     auto reply = d->m_powerd->requestSysState(name, static_cast<int>(state));
     QString cookie;

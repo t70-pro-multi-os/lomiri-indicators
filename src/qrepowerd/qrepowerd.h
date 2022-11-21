@@ -23,13 +23,13 @@
 #include <QObject>
 #include <memory>
 
-class QPowerd
+class QRepowerd
 {
 public:
     class QSysStateRequest;
 
-    typedef std::shared_ptr<QPowerd> UPtr;
-    typedef std::shared_ptr<QPowerd> SPtr;
+    typedef std::shared_ptr<QRepowerd> UPtr;
+    typedef std::shared_ptr<QRepowerd> SPtr;
     typedef std::shared_ptr<QSysStateRequest> RequestSPtr;
 
     enum class SysPowerState
@@ -42,9 +42,9 @@ public:
         num_power_states
     };
 
-    QPowerd(const QDBusConnection& connection);
+    QRepowerd(const QDBusConnection& connection);
 
-    ~QPowerd();
+    ~QRepowerd();
 
     RequestSPtr requestSysState(const QString &name, SysPowerState state);
 

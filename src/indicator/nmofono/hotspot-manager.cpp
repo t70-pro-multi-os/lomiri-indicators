@@ -19,7 +19,7 @@
 */
 
 #include <nmofono/hotspot-manager.h>
-#include <qpowerd/qpowerd.h>
+#include <qrepowerd/qrepowerd.h>
 #include <NetworkManagerActiveConnectionInterface.h>
 #include <NetworkManagerDeviceInterface.h>
 #include <NetworkManagerInterface.h>
@@ -199,7 +199,7 @@ public:
             if (value)
             {
                 m_wakelock = m_powerd->requestSysState(
-                        "connectivity-service", QPowerd::SysPowerState::active);
+                        "connectivity-service", QRepowerd::SysPowerState::active);
             }
             else
             {
@@ -583,8 +583,8 @@ public:
 
     unique_ptr<ApDevice> m_device;
 
-    QPowerd::UPtr m_powerd;
-    QPowerd::RequestSPtr m_wakelock;
+    QRepowerd::UPtr m_powerd;
+    QRepowerd::RequestSPtr m_wakelock;
 
     bool m_disconnectWifi = false;
 
@@ -623,7 +623,7 @@ HotspotManager::HotspotManager(connection::ActiveConnectionManager::SPtr activeC
     d->m_settings = make_unique<OrgFreedesktopNetworkManagerSettingsInterface>(
             NM_DBUS_SERVICE, NM_DBUS_PATH_SETTINGS, connection);
 
-    d->m_powerd = make_unique<QPowerd>(connection);
+    d->m_powerd = make_unique<QRepowerd>(connection);
 
     d->generatePassword();
 

@@ -137,7 +137,7 @@ target_link_libraries(
     notify_cpp
     url_dispatcher_cpp
     qdbus-stubs
-    qpowerd
+    qrepowerd
     util
     ${GLIB_LDFLAGS}
     ${QOFONO_LDFLAGS}
