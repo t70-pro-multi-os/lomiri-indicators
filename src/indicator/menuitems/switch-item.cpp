@@ -30,7 +30,7 @@ SwitchItem::SwitchItem(const QString &label, const QString &prefix, const QStrin
     connect(m_action.get(), &Action::stateUpdated, this, &SwitchItem::actionStateChanged);
 
     m_item = make_shared<MenuItem>(label, "indicator." + action_name);
-    m_item->setAttribute("x-canonical-type", TypedVariant<std::string>("com.canonical.indicator.switch"));
+    m_item->setAttribute("x-ayatana-type", TypedVariant<std::string>("com.canonical.indicator.switch"));
 }
 
 void

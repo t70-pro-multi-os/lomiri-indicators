@@ -184,10 +184,10 @@ public:
 
         m_menu = std::make_shared<Menu>();
         m_menuItem = std::make_shared<MenuItem>("", "notifications.simunlock");
-        m_menuItem->setAttribute("x-canonical-type", TypedVariant<std::string>("com.canonical.snapdecision.pinlock"));
-        m_menuItem->setAttribute("x-canonical-pin-min-max", TypedVariant<std::string>("notifications.pinMinMax"));
-        m_menuItem->setAttribute("x-canonical-pin-popup", TypedVariant<std::string>("notifications.popup"));
-        m_menuItem->setAttribute("x-canonical-pin-error", TypedVariant<std::string>("notifications.error"));
+        m_menuItem->setAttribute("x-ayatana-type", TypedVariant<std::string>("com.canonical.snapdecision.pinlock"));
+        m_menuItem->setAttribute("x-ayatana-pin-min-max", TypedVariant<std::string>("notifications.pinMinMax"));
+        m_menuItem->setAttribute("x-ayatana-pin-popup", TypedVariant<std::string>("notifications.popup"));
+        m_menuItem->setAttribute("x-ayatana-pin-error", TypedVariant<std::string>("notifications.error"));
         m_menu->append(m_menuItem);
 
         m_actionGroup = std::make_shared<ActionGroup>();

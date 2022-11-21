@@ -2276,10 +2276,10 @@ TEST_F(TestIndicator, UnlockSIM_MenuContents)
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
             .action("notifications.simunlock")
-            .string_attribute("x-canonical-type", "com.canonical.snapdecision.pinlock")
-            .string_attribute("x-canonical-pin-min-max", "notifications.pinMinMax")
-            .string_attribute("x-canonical-pin-popup", "notifications.popup")
-            .string_attribute("x-canonical-pin-error", "notifications.error")
+            .string_attribute("x-ayatana-type", "com.canonical.snapdecision.pinlock")
+            .string_attribute("x-ayatana-pin-min-max", "notifications.pinMinMax")
+            .string_attribute("x-ayatana-pin-popup", "notifications.popup")
+            .string_attribute("x-ayatana-pin-error", "notifications.error")
         ).match());
 }
 
@@ -2339,10 +2339,10 @@ TEST_F(TestIndicator, UnlockSIM_Cancel)
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
             .action("notifications.simunlock")
-            .string_attribute("x-canonical-type", "com.canonical.snapdecision.pinlock")
-            .string_attribute("x-canonical-pin-min-max", "notifications.pinMinMax")
-            .string_attribute("x-canonical-pin-popup", "notifications.popup")
-            .string_attribute("x-canonical-pin-error", "notifications.error")
+            .string_attribute("x-ayatana-type", "com.canonical.snapdecision.pinlock")
+            .string_attribute("x-ayatana-pin-min-max", "notifications.pinMinMax")
+            .string_attribute("x-ayatana-pin-popup", "notifications.popup")
+            .string_attribute("x-ayatana-pin-error", "notifications.error")
             .activate(shared_ptr<GVariant>(g_variant_new_boolean(false), &mh::gvariant_deleter))
         ).match());
 
@@ -2382,10 +2382,10 @@ TEST_F(TestIndicator, UnlockSIM_Cancel)
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
             .action("notifications.simunlock")
-            .string_attribute("x-canonical-type", "com.canonical.snapdecision.pinlock")
-            .string_attribute("x-canonical-pin-min-max", "notifications.pinMinMax")
-            .string_attribute("x-canonical-pin-popup", "notifications.popup")
-            .string_attribute("x-canonical-pin-error", "notifications.error")
+            .string_attribute("x-ayatana-type", "com.canonical.snapdecision.pinlock")
+            .string_attribute("x-ayatana-pin-min-max", "notifications.pinMinMax")
+            .string_attribute("x-ayatana-pin-popup", "notifications.popup")
+            .string_attribute("x-ayatana-pin-error", "notifications.error")
             .activate(shared_ptr<GVariant>(g_variant_new_boolean(false), &mh::gvariant_deleter))
         ).match());
 
@@ -2465,10 +2465,10 @@ TEST_F(TestIndicator, UnlockSIM_CancelFirstUnlockSecond)
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
             .action("notifications.simunlock")
-            .string_attribute("x-canonical-type", "com.canonical.snapdecision.pinlock")
-            .string_attribute("x-canonical-pin-min-max", "notifications.pinMinMax")
-            .string_attribute("x-canonical-pin-popup", "notifications.popup")
-            .string_attribute("x-canonical-pin-error", "notifications.error")
+            .string_attribute("x-ayatana-type", "com.canonical.snapdecision.pinlock")
+            .string_attribute("x-ayatana-pin-min-max", "notifications.pinMinMax")
+            .string_attribute("x-ayatana-pin-popup", "notifications.popup")
+            .string_attribute("x-ayatana-pin-error", "notifications.error")
             .activate(shared_ptr<GVariant>(g_variant_new_boolean(false), &mh::gvariant_deleter))
         ).match());
 
@@ -2511,10 +2511,10 @@ TEST_F(TestIndicator, UnlockSIM_CancelFirstUnlockSecond)
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
             .action("notifications.simunlock")
-            .string_attribute("x-canonical-type", "com.canonical.snapdecision.pinlock")
-            .string_attribute("x-canonical-pin-min-max", "notifications.pinMinMax")
-            .string_attribute("x-canonical-pin-popup", "notifications.popup")
-            .string_attribute("x-canonical-pin-error", "notifications.error")
+            .string_attribute("x-ayatana-type", "com.canonical.snapdecision.pinlock")
+            .string_attribute("x-ayatana-pin-min-max", "notifications.pinMinMax")
+            .string_attribute("x-ayatana-pin-popup", "notifications.popup")
+            .string_attribute("x-ayatana-pin-error", "notifications.error")
             .set_action_state(shared_ptr<GVariant>(g_variant_new_string("1234"), &mh::gvariant_deleter))
         ).match());
 
@@ -2594,10 +2594,10 @@ TEST_F(TestIndicator, UnlockSIM_CorrectPin)
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
             .action("notifications.simunlock")
-            .string_attribute("x-canonical-type", "com.canonical.snapdecision.pinlock")
-            .string_attribute("x-canonical-pin-min-max", "notifications.pinMinMax")
-            .string_attribute("x-canonical-pin-popup", "notifications.popup")
-            .string_attribute("x-canonical-pin-error", "notifications.error")
+            .string_attribute("x-ayatana-type", "com.canonical.snapdecision.pinlock")
+            .string_attribute("x-ayatana-pin-min-max", "notifications.pinMinMax")
+            .string_attribute("x-ayatana-pin-popup", "notifications.popup")
+            .string_attribute("x-ayatana-pin-error", "notifications.error")
             .set_action_state(shared_ptr<GVariant>(g_variant_new_string("1234"), &mh::gvariant_deleter))
         ).match());
 
@@ -2676,7 +2676,7 @@ TEST_F(TestIndicator, UnlockSIM_IncorrectPin)
 
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
             .set_action_state(shared_ptr<GVariant>(g_variant_new_string("4321"), &mh::gvariant_deleter))
         ).match());
 
@@ -2697,14 +2697,14 @@ TEST_F(TestIndicator, UnlockSIM_IncorrectPin)
     // close the error message
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "Sorry, incorrect PIN")
-            .pass_through_activate("x-canonical-pin-error")
+            .pass_through_string_attribute("x-ayatana-pin-error", "Sorry, incorrect PIN")
+            .pass_through_activate("x-ayatana-pin-error")
         ).match());
 
     // check that the error message is no longer displayed
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
         ).match());
 
     // enter incorrect pin again
@@ -2729,19 +2729,19 @@ TEST_F(TestIndicator, UnlockSIM_IncorrectPin)
     // close the error and popup
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "Sorry, incorrect PIN")
-            .pass_through_string_attribute("x-canonical-pin-popup",
+            .pass_through_string_attribute("x-ayatana-pin-error", "Sorry, incorrect PIN")
+            .pass_through_string_attribute("x-ayatana-pin-popup",
                 "Sorry, incorrect SIM PIN. This will be your last attempt. "
                 "If SIM PIN is entered incorrectly you will require your PUK code to unlock.")
-            .pass_through_activate("x-canonical-pin-error")
-            .pass_through_activate("x-canonical-pin-popup")
+            .pass_through_activate("x-ayatana-pin-error")
+            .pass_through_activate("x-ayatana-pin-popup")
         ).match());
 
     // check that the error and popup are no longer displayed
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
-            .pass_through_string_attribute("x-canonical-pin-popup", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-popup", "")
         ).match());
 
     // enter incorrect pin again
@@ -2779,19 +2779,19 @@ TEST_F(TestIndicator, UnlockSIM_IncorrectPin)
     // close the error and popup
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "Sorry, incorrect PIN")
-            .pass_through_string_attribute("x-canonical-pin-popup",
+            .pass_through_string_attribute("x-ayatana-pin-error", "Sorry, incorrect PIN")
+            .pass_through_string_attribute("x-ayatana-pin-popup",
                 "Sorry, your SIM is now blocked. Please enter your PUK code to unblock SIM card. "
                 "You may need to contact your network provider for PUK code.")
-            .pass_through_activate("x-canonical-pin-error")
-            .pass_through_activate("x-canonical-pin-popup")
+            .pass_through_activate("x-ayatana-pin-error")
+            .pass_through_activate("x-ayatana-pin-popup")
         ).match());
 
     // check that the error and popup are no longer displayed
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
-            .pass_through_string_attribute("x-canonical-pin-popup", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-popup", "")
         ).match());
 
     // enter incorrect puk
@@ -2841,14 +2841,14 @@ TEST_F(TestIndicator, UnlockSIM_IncorrectPin)
     // close the error message
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "Sorry, incorrect PUK")
-            .pass_through_activate("x-canonical-pin-error")
+            .pass_through_string_attribute("x-ayatana-pin-error", "Sorry, incorrect PUK")
+            .pass_through_activate("x-ayatana-pin-error")
         ).match());
 
     // check that the error message is no longer displayed
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
         ).match());
 
     // enter correct puk
@@ -2961,7 +2961,7 @@ TEST_F(TestIndicator, UnlockSIM2_IncorrectPin)
 
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
             .set_action_state(shared_ptr<GVariant>(g_variant_new_string("4321"), &mh::gvariant_deleter))
         ).match());
 
@@ -2982,14 +2982,14 @@ TEST_F(TestIndicator, UnlockSIM2_IncorrectPin)
     // close the error message
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "Sorry, incorrect PIN")
-            .pass_through_activate("x-canonical-pin-error")
+            .pass_through_string_attribute("x-ayatana-pin-error", "Sorry, incorrect PIN")
+            .pass_through_activate("x-ayatana-pin-error")
         ).match());
 
     // check that the error message is no longer displayed
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
         ).match());
 
     // enter incorrect pin again
@@ -3014,19 +3014,19 @@ TEST_F(TestIndicator, UnlockSIM2_IncorrectPin)
     // close the error and popup
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "Sorry, incorrect PIN")
-            .pass_through_string_attribute("x-canonical-pin-popup",
+            .pass_through_string_attribute("x-ayatana-pin-error", "Sorry, incorrect PIN")
+            .pass_through_string_attribute("x-ayatana-pin-popup",
                 "Sorry, incorrect SIM 2 PIN. This will be your last attempt. "
                 "If SIM 2 PIN is entered incorrectly you will require your PUK code to unlock.")
-            .pass_through_activate("x-canonical-pin-error")
-            .pass_through_activate("x-canonical-pin-popup")
+            .pass_through_activate("x-ayatana-pin-error")
+            .pass_through_activate("x-ayatana-pin-popup")
         ).match());
 
     // check that the error and popup are no longer displayed
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
-            .pass_through_string_attribute("x-canonical-pin-popup", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-popup", "")
         ).match());
 
     // enter incorrect pin again
@@ -3064,19 +3064,19 @@ TEST_F(TestIndicator, UnlockSIM2_IncorrectPin)
     // close the error and popup
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "Sorry, incorrect PIN")
-            .pass_through_string_attribute("x-canonical-pin-popup",
+            .pass_through_string_attribute("x-ayatana-pin-error", "Sorry, incorrect PIN")
+            .pass_through_string_attribute("x-ayatana-pin-popup",
                 "Sorry, your SIM 2 is now blocked. Please enter your PUK code to unblock SIM card. "
                 "You may need to contact your network provider for PUK code.")
-            .pass_through_activate("x-canonical-pin-error")
-            .pass_through_activate("x-canonical-pin-popup")
+            .pass_through_activate("x-ayatana-pin-error")
+            .pass_through_activate("x-ayatana-pin-popup")
         ).match());
 
     // check that the error and popup are no longer displayed
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
-            .pass_through_string_attribute("x-canonical-pin-popup", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-popup", "")
         ).match());
 
     // enter incorrect puk
@@ -3126,14 +3126,14 @@ TEST_F(TestIndicator, UnlockSIM2_IncorrectPin)
     // close the error message
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "Sorry, incorrect PUK")
-            .pass_through_activate("x-canonical-pin-error")
+            .pass_through_string_attribute("x-ayatana-pin-error", "Sorry, incorrect PUK")
+            .pass_through_activate("x-ayatana-pin-error")
         ).match());
 
     // check that the error message is no longer displayed
     EXPECT_MATCHRESULT(mh::MenuMatcher(unlockSimParameters(busName, 0))
         .item(mh::MenuItemMatcher()
-            .pass_through_string_attribute("x-canonical-pin-error", "")
+            .pass_through_string_attribute("x-ayatana-pin-error", "")
         ).match());
 
     // enter correct puk
