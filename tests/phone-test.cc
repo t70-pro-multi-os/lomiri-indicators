@@ -310,7 +310,7 @@ TEST_F(PhoneTest, Header)
     // test to confirm that a header menuitem exists
     gchar* str = nullptr;
     g_menu_model_get_item_attribute(menu_model, 0, "x-ayatana-type", "s", &str);
-    EXPECT_STREQ("com.canonical.indicator.root", str);
+    EXPECT_STREQ("org.ayatana.indicator.root", str);
     g_clear_pointer(&str, g_free);
     g_menu_model_get_item_attribute(menu_model, 0, G_MENU_ATTRIBUTE_ACTION, "s", &str);
     const auto action_name = INDICATOR_PROFILE "-header";
