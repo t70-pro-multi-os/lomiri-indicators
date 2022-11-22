@@ -32,6 +32,12 @@ namespace nmofono
 namespace vpn
 {
 
+static const QMap<VpnConnection::Type, QString> typeMap
+{
+    {VpnConnection::Type::openvpn, "org.freedesktop.NetworkManager.openvpn"},
+    {VpnConnection::Type::pptp, "org.freedesktop.NetworkManager.pptp"}
+};
+
 class VpnManager::Priv: public QObject
 {
     Q_OBJECT
@@ -231,12 +237,6 @@ VpnConnection::SPtr VpnManager::connection(const QDBusObjectPath& path) const
 
 QString VpnManager::addConnection(VpnConnection::Type type)
 {
-    static const QMap<VpnConnection::Type, QString> typeMap
-    {
-        {VpnConnection::Type::openvpn, "org.freedesktop.NetworkManager.openvpn"},
-        {VpnConnection::Type::pptp, "org.freedesktop.NetworkManager.pptp"}
-    };
-
     QString uuid = QUuid::createUuid().toString().mid(1,36);
 
     QStringMap vpnData;
@@ -282,6 +282,119 @@ QString VpnManager::addConnection(VpnConnection::Type type)
     }
 
     return uuid;
+}
+
+QString VpnManager::importConnection(VpnConnection::Type type, const QString& filepath)
+{
+    if(filepath.isEmpty()) {
+        throw domain_error("FilePath is empty");
+    }
+
+    QFile importFile(filepath);
+
+    if(!importFile.open(QIODevice::ReadOnly)) {
+        throw domain_error(importFile.errorString().toUtf8());
+    }
+
+    if(importFile.size() == 0) {
+        throw domain_error("File is empty");
+    }
+
+    QVariantDictMap connection;
+    QVariantMap vpnData;
+
+    QTextStream is(&importFile);
+    while (!is.atEnd()) {
+        QString line(is.readLine());
+        if(line.isEmpty() || line.startsWith("#")) {
+            //skip empty and comment lines
+        } else if(line.startsWith("proto ")) {
+            if(line.remove("proto ").trimmed() == "tcp"){
+                vpnData["proto_tcp"] = true;
+            } else {
+                vpnData["proto_tcp"] = false;
+            }
+        } else if(line.startsWith("dev ")) {
+            vpnData["dev"] = line.remove("dev ").trimmed();
+        } else if(line.startsWith("remote ")) {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
+            QStringList remote = line.split("", QString::SkipEmptyParts);
+#else
+            QStringList remote = line.split("", Qt::SkipEmptyParts);
+#endif
+            if(remote.count() < 2) {
+                qWarning() << "wrong remote config";
+                continue;
+            }
+
+            if(remote.count() == 3) {
+                vpnData["port"] = remote.at(2).toUInt();
+            }
+            vpnData["remote"] = remote.at(1);
+        } else if(line.startsWith("remote-cert-tls ")) {
+            vpnData["remote-cert-tls"] = line.remove("remote-cert-tls ").trimmed();
+        } else if(line.trimmed() == "nobind") {
+            vpnData["nobind"] = true;
+        } else if(line.trimmed() == "persist-key") {
+            vpnData["persist-key"] = true;
+        } else if(line.trimmed() == "persist-tun") {
+            vpnData["persist-tun"] = true;
+        } else if(line.startsWith("log /")) {
+            vpnData["log"] = line.remove("log ").trimmed();
+        } else if(line.startsWith("key-direction ")) {
+            if(line == "key-direction 1") {
+                vpnData["key-direction"] = true;
+            } else {
+                vpnData["key-direction"] = false;
+            }
+        }else if(line.startsWith("compress ")) {
+            vpnData["compress"] = line.remove("compress ").trimmed();
+        }
+
+    }
+
+    switch (type)
+    {
+        case VpnConnection::Type::openvpn:
+            vpnData["connection-type"] = "tls";
+            break;
+        case VpnConnection::Type::pptp:
+            vpnData["password-flags"] = "1";
+            break;
+    };
+
+    connection["vpn"] = QVariantMap
+    {
+        {"service-type", typeMap[type]},
+        {"data", QVariant::fromValue(vpnData)}
+    };
+
+    connection["connection"] = QVariantMap
+    {
+        {"type", "vpn"},
+        {"id", importFile.fileName()},
+        {"uuid", QUuid::createUuid().toString().mid(1,36)},
+        {"autoconnect", false}
+
+    };
+    connection["ipv4"] = QVariantMap
+    {
+        {"method", "auto"}
+    };
+    connection["ipv6"] = QVariantMap
+    {
+        {"method", "auto"}
+    };
+
+
+    auto reply = d->m_settingsInterface->AddConnection(connection);
+    reply.waitForFinished();
+    if (reply.isError())
+    {
+        throw domain_error(reply.error().message().toStdString());
+    }
+
+    return connection["connection"]["id"].toString();
 }
 
 }

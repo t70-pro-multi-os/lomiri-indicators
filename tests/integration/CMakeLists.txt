@@ -3,7 +3,11 @@ add_definitions(-DNETWORK_SERVICE_BIN="${CMAKE_BINARY_DIR}/src/indicator/lomiri-
 
 include_directories(
     "${CMAKE_SOURCE_DIR}/src/connectivity-api/connectivity-qt"
+    "${CMAKE_SOURCE_DIR}/src/indicator/nmofono/connection"
+    "${CMAKE_SOURCE_DIR}/src/indicator/nmofono/vpn"
+    "${CMAKE_SOURCE_DIR}/src/indicator"
     "${CMAKE_SOURCE_DIR}/src/qdbus-stubs"
+    "${CMAKE_SOURCE_DIR}/src"
     "${CMAKE_BINARY_DIR}/src/qdbus-stubs"
 
     # For GObjectDeleter
@@ -36,12 +40,15 @@ target_link_libraries(
 target_link_libraries(
     integration-tests
     test-utils
+    lomiri-indicator-network-service-static
     ${CONNECTIVITY_QT_LIB_TARGET}
     ${TEST_DEPENDENCIES_LDFLAGS}
     ${GTEST_LIBRARIES}
     ${GMOCK_LIBRARIES}
     ${GLIB_LDFLAGS}
 )
+
+file(COPY sample.ovpn DESTINATION ${CMAKE_BINARY_DIR}/tests/integration)
 
 add_test(
     integration-tests

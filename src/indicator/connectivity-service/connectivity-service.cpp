@@ -623,6 +623,36 @@ QDBusObjectPath PrivateService::AddVpnConnection(int type)
     return QDBusObjectPath();
 }
 
+QDBusObjectPath PrivateService::ImportVpnConnection(int type, const QString &filepath)
+{
+    setDelayedReply(true);
+
+    if (type < 0 || type > 1)
+    {
+        p.d->m_connection.send(
+                message().createErrorReply(QDBusError::InvalidArgs,
+                                           "Invalid VPN type"));
+    }
+    else
+    {
+        try
+        {
+            QString uuid = p.d->m_vpnManager->importConnection(
+                    static_cast<VpnConnection::Type>(type),
+                    filepath);
+            p.d->m_addQueue[uuid] = message();
+        }
+        catch (runtime_error& e)
+        {
+            p.d->m_connection.send(
+                    message().createErrorReply(QDBusError::InvalidArgs,
+                                               e.what()));
+        }
+    }
+
+    return QDBusObjectPath();
+}
+
 void PrivateService::RemoveVpnConnection(const QDBusObjectPath &path)
 {
     DBusVpnConnection::SPtr vpnConnection;
