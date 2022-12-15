@@ -196,7 +196,7 @@ RootState::Private::updateNetworkingIcon()
         //a11ydesc = _("Network (none)");
         break;
     case Manager::NetworkingStatus::connecting:
-        m_networkingIcons << "nm-no-connection";
+        m_networkingIcons << "wifi-connecting";
         // some sort of connection animation
         break;
     case Manager::NetworkingStatus::online:
