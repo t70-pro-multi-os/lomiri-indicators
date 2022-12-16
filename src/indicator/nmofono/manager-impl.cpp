@@ -27,6 +27,7 @@
 #include <NetworkManagerInterface.h>
 #include <NetworkManagerSettingsInterface.h>
 #include <NetworkManagerSettingsConnectionInterface.h>
+#include <PropertiesInterface.h>
 
 #define slots
 #include <qofono-qt5/qofonomanager.h>
@@ -59,6 +60,7 @@ public:
     Manager& p;
 
     shared_ptr<OrgFreedesktopNetworkManagerInterface> nm;
+    shared_ptr<OrgFreedesktopDBusPropertiesInterface> nm_prop;
     shared_ptr<QOfonoManager> m_ofono;
 
     bool m_flightMode = true;
@@ -526,6 +528,7 @@ ManagerImpl::ManagerImpl(notify::NotificationManager::SPtr notificationManager,
         d(new ManagerImpl::Private(*this))
 {
     d->nm = make_shared<OrgFreedesktopNetworkManagerInterface>(NM_DBUS_SERVICE, NM_DBUS_PATH, systemConnection);
+    d->nm_prop = make_shared<OrgFreedesktopDBusPropertiesInterface>(NM_DBUS_SERVICE, NM_DBUS_PATH, systemConnection);
 
     d->m_unlockDialog = make_shared<SimUnlockDialog>(notificationManager);
     connect(d->m_unlockDialog.get(), &SimUnlockDialog::ready, d.get(), &Private::sim_unlock_ready);
@@ -566,7 +569,7 @@ ManagerImpl::ManagerImpl(notify::NotificationManager::SPtr notificationManager,
 
     connect(d->nm.get(), &OrgFreedesktopNetworkManagerInterface::DeviceRemoved, this, &ManagerImpl::device_removed);
     updateNetworkingStatus(d->nm->state());
-    connect(d->nm.get(), &OrgFreedesktopNetworkManagerInterface::PropertiesChanged, this, &ManagerImpl::nm_properties_changed);
+    connect(d->nm_prop.get(), &OrgFreedesktopDBusPropertiesInterface::PropertiesChanged, this, &ManagerImpl::nm_properties_changed);
 
     connect(d->m_killSwitch.get(), &KillSwitch::flightModeChanged, d.get(), &Private::setFlightMode);
     d->setFlightMode(d->m_killSwitch->isFlightMode());
@@ -692,8 +695,9 @@ ManagerImpl::flightMode() const
     return d->m_flightMode;
 }
 
-void
-ManagerImpl::nm_properties_changed(const QVariantMap &properties)
+void ManagerImpl::nm_properties_changed(const QString&,
+                                        const QVariantMap &properties,
+                                        const QStringList&)
 {
     auto stateIt = properties.find("State");
     if (stateIt != properties.cend())
