@@ -125,6 +125,12 @@ qt5_add_dbus_adaptor(
     PptpAdaptor
 )
 
+qt5_add_dbus_interface(
+    NETWORK_SERVICE_SOURCES
+    "${DATA_DIR}/org.freedesktop.DBus.Properties.xml"
+    PropertiesInterface
+)
+
 add_library(
   lomiri-indicator-network-service-static
   STATIC

@@ -26,6 +26,7 @@
 #include <NetworkManagerActiveConnectionInterface.h>
 #include <NetworkManagerDeviceWirelessInterface.h>
 #include <NetworkManagerSettingsConnectionInterface.h>
+#include <PropertiesInterface.h>
 
 #include <NetworkManager.h>
 #include <iostream>
@@ -258,7 +259,10 @@ public Q_SLOTS:
                 auto ap = make_shared<
                         OrgFreedesktopNetworkManagerAccessPointInterface>(
                         NM_DBUS_SERVICE, path.path(), m_dev->connection());
-                shap = make_shared<AccessPointImpl>(ap);
+                auto ap_prop = make_shared<
+                        OrgFreedesktopDBusPropertiesInterface>(
+                        NM_DBUS_SERVICE, path.path(), m_dev->connection());
+                shap = make_shared<AccessPointImpl>(ap, ap_prop);
             } catch(const exception &e) {
                 qWarning() << "Failed to create AccessPoint proxy for "<< path.path() << ": ";
                 qWarning() << "\t" << QString::fromStdString(e.what());

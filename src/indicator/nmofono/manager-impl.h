@@ -116,7 +116,9 @@ public:
 private Q_SLOTS:
     void device_added(const QDBusObjectPath &path);
     void device_removed(const QDBusObjectPath &path);
-    void nm_properties_changed(const QVariantMap &properties);
+    void nm_properties_changed(const QString&,
+                               const QVariantMap &properties,
+                               const QStringList&);
 
 private:
     void setMtkWifiEnabled(bool);

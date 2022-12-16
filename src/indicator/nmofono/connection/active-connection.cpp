@@ -18,6 +18,7 @@
 
 #include <nmofono/connection/active-connection.h>
 #include <NetworkManagerActiveConnectionInterface.h>
+#include <PropertiesInterface.h>
 
 using namespace std;
 
@@ -37,7 +38,9 @@ public:
     }
 
 public Q_SLOTS:
-    void propertiesChanged(const QVariantMap &properties)
+    void propertiesChanged(const QString&,
+                           const QVariantMap &properties,
+                           const QStringList&)
     {
         QMapIterator<QString, QVariant> it(properties);
         while (it.hasNext())
@@ -125,6 +128,7 @@ public:
     ActiveConnection& p;
 
     shared_ptr<OrgFreedesktopNetworkManagerConnectionActiveInterface> m_activeConnection;
+    shared_ptr<OrgFreedesktopDBusPropertiesInterface> m_activeConnection_prop;
 
     ActiveVpnConnection::SPtr m_activeVpnConnection;
 
@@ -141,13 +145,14 @@ ActiveConnection::ActiveConnection(const QDBusObjectPath& path, const QDBusConne
         d(new Priv(*this))
 {
     d->m_activeConnection = make_shared<OrgFreedesktopNetworkManagerConnectionActiveInterface>(NM_DBUS_SERVICE, path.path(), systemConnection);
+    d->m_activeConnection_prop = make_shared<OrgFreedesktopDBusPropertiesInterface>(NM_DBUS_SERVICE, path.path(), systemConnection);
 
     d->setId(d->m_activeConnection->id());
     d->setType(d->m_activeConnection->type());
     d->setState(static_cast<State>(d->m_activeConnection->state()));
     d->setConnectionPath(d->m_activeConnection->connection());
 
-    connect(d->m_activeConnection.get(), &OrgFreedesktopNetworkManagerConnectionActiveInterface::PropertiesChanged, d.get(), &Priv::propertiesChanged);
+    connect(d->m_activeConnection_prop.get(), &OrgFreedesktopDBusPropertiesInterface::PropertiesChanged, d.get(), &Priv::propertiesChanged);
 }
 
 QString ActiveConnection::id() const

@@ -18,6 +18,7 @@
 
 #include <nmofono/connection/active-connection-manager.h>
 #include <NetworkManagerInterface.h>
+#include <PropertiesInterface.h>
 #include <util/qhash-sharedptr.h>
 
 #include <NetworkManager.h>
@@ -84,7 +85,9 @@ public:
     }
 
 public Q_SLOTS:
-    void propertiesChanged(const QVariantMap &properties)
+    void propertiesChanged(const QString&,
+                      const QVariantMap &properties,
+                      const QStringList&)
     {
         QMapIterator<QString, QVariant> it(properties);
         while (it.hasNext())
@@ -106,6 +109,7 @@ public:
     ActiveConnectionManager& p;
 
     shared_ptr<OrgFreedesktopNetworkManagerInterface> m_manager;
+    shared_ptr<OrgFreedesktopDBusPropertiesInterface> m_manager_prop;
 
     QMap<QDBusObjectPath, ActiveConnection::SPtr> m_connections;
 };
@@ -114,10 +118,11 @@ ActiveConnectionManager::ActiveConnectionManager(const QDBusConnection& systemCo
         d(new Priv(*this))
 {
     d->m_manager = make_shared<OrgFreedesktopNetworkManagerInterface>(NM_DBUS_SERVICE, NM_DBUS_PATH, systemConnection);
+    d->m_manager_prop = make_shared<OrgFreedesktopDBusPropertiesInterface>(NM_DBUS_SERVICE, NM_DBUS_PATH, systemConnection);
 
     d->updateConnections(d->m_manager->activeConnections());
 
-    connect(d->m_manager.get(), &OrgFreedesktopNetworkManagerInterface::PropertiesChanged, d.get(), &Priv::propertiesChanged);
+    connect(d->m_manager_prop.get(), &OrgFreedesktopDBusPropertiesInterface::PropertiesChanged, d.get(), &Priv::propertiesChanged);
 }
 
 QSet<ActiveConnection::SPtr> ActiveConnectionManager::connections() const

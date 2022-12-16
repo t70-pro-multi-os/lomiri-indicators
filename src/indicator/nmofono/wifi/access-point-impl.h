@@ -23,6 +23,7 @@
 
 #include <NetworkManagerAccessPointInterface.h>
 #include <NetworkManagerActiveConnectionInterface.h>
+#include <PropertiesInterface.h>
 
 #include <chrono>
 
@@ -72,7 +73,8 @@ public:
     friend struct Key;
 
 
-    AccessPointImpl(std::shared_ptr<OrgFreedesktopNetworkManagerAccessPointInterface> ap);
+    AccessPointImpl(std::shared_ptr<OrgFreedesktopNetworkManagerAccessPointInterface> ap,
+                    std::shared_ptr<OrgFreedesktopDBusPropertiesInterface> ap_prop);
     double strength() const override;
     virtual ~AccessPointImpl() = default;
 
@@ -102,12 +104,15 @@ Q_SIGNALS:
     void lastConnectedUpdated(std::chrono::system_clock::time_point lastConnected);
 
 private Q_SLOTS:
-    void ap_properties_changed(const QVariantMap &properties);
+    void ap_properties_changed(const QString&,
+                               const QVariantMap &properties,
+                               const QStringList&);
 
 private:
     double m_strength;
     std::chrono::system_clock::time_point m_lastConnected;
     std::shared_ptr<OrgFreedesktopNetworkManagerAccessPointInterface> m_ap;
+    std::shared_ptr<OrgFreedesktopDBusPropertiesInterface> m_ap_prop;
     QString m_ssid;
     QString m_bssid;
     QByteArray m_raw_ssid;

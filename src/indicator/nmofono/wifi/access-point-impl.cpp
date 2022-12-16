@@ -25,8 +25,10 @@
 namespace nmofono {
 namespace wifi {
 
-AccessPointImpl::AccessPointImpl(std::shared_ptr<OrgFreedesktopNetworkManagerAccessPointInterface> ap)
-        : m_ap(ap)
+AccessPointImpl::AccessPointImpl(std::shared_ptr<OrgFreedesktopNetworkManagerAccessPointInterface> ap,
+                                 std::shared_ptr<OrgFreedesktopDBusPropertiesInterface> ap_prop)
+        : m_ap(ap),
+          m_ap_prop(ap_prop)
 {
     uint mode = m_ap->mode();
 
@@ -64,7 +66,7 @@ AccessPointImpl::AccessPointImpl(std::shared_ptr<OrgFreedesktopNetworkManagerAcc
 
     m_strength = m_ap->strength();
 
-    connect(m_ap.get(), &OrgFreedesktopNetworkManagerAccessPointInterface::PropertiesChanged, this, &AccessPointImpl::ap_properties_changed);
+    connect(m_ap_prop.get(), &OrgFreedesktopDBusPropertiesInterface::PropertiesChanged, this, &AccessPointImpl::ap_properties_changed);
 
     /* NetworkManager seems to set the wpa and rns flags
      * for AccessPoints on the same network in a total random manner.
@@ -77,7 +79,9 @@ AccessPointImpl::AccessPointImpl(std::shared_ptr<OrgFreedesktopNetworkManagerAcc
     m_secured = (m_secflags != NM_802_11_AP_SEC_NONE);
 }
 
-void AccessPointImpl::ap_properties_changed(const QVariantMap &properties)
+void AccessPointImpl::ap_properties_changed(const QString&,
+                                            const QVariantMap &properties,
+                                            const QStringList&)
 {
     auto strengthIt = properties.find("Strength");
     if (strengthIt != properties.cend())
