@@ -112,9 +112,7 @@ msgstr "இதுவே உங்களின் இறுதி முயற்
 #: ../src/indicator/sim-unlock-dialog.cpp:151
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
-msgstr ""
-"தவறான %{1} குறியீட்டு எண் உள்ளிடப்பட்டால், நீங்கள் PUK குறியீடை உள்ளிட "
-"நேரிடும்."
+msgstr "தவறான %{1} குறியீட்டு எண் உள்ளிடப்பட்டால், நீங்கள் PUK குறியீடை உள்ளிட நேரிடும்."
 
 #: ../src/indicator/sim-unlock-dialog.cpp:161
 msgid "Sorry, your %{1} is now blocked."
@@ -126,8 +124,7 @@ msgstr "செறிவட்டையின் தடையை நீக்க 
 
 #: ../src/indicator/sim-unlock-dialog.cpp:168
 msgid "You may need to contact your network provider for PUK code."
-msgstr ""
-"PUK குறியீடைப்பெற, தங்களின் நகர்பேசி இணைப்பு வழங்குனரை தொடர்பு கொள்ளவும்."
+msgstr "PUK குறியீடைப்பெற, தங்களின் நகர்பேசி இணைப்பு வழங்குனரை தொடர்பு கொள்ளவும்."
 
 #: ../src/indicator/sim-unlock-dialog.cpp:176
 #: ../src/indicator/sim-unlock-dialog.cpp:190
@@ -138,9 +135,7 @@ msgstr "மன்னிக்கவும், தவறான PUK குறி�
 msgid ""
 "If PUK code is entered incorrectly, your SIM card will be blocked and needs "
 "replacement."
-msgstr ""
-"தவறான PUK குறியீட்டு எண் உள்ளிடப்பட்டால், தங்களின் செறிவட்டையை மாற்றப்பட "
-"நேரிடும்."
+msgstr "தவறான PUK குறியீட்டு எண் உள்ளிடப்பட்டால், தங்களின் செறிவட்டையை மாற்றப்பட நேரிடும்."
 
 #: ../src/indicator/sim-unlock-dialog.cpp:182
 msgid "Please contact your network provider."
@@ -148,9 +143,7 @@ msgstr "தங்களின் நகர்பேசி இணைப்பு 
 
 #: ../src/indicator/sim-unlock-dialog.cpp:192
 msgid "Your SIM card is now permanently blocked and needs replacement."
-msgstr ""
-"தங்களின் செறிவட்டை நிறந்தரமாக தடுக்கப்பட்டுவிட்டது. செறிவட்டை மாற்றப்பட "
-"வேண்டும்."
+msgstr "தங்களின் செறிவட்டை நிறந்தரமாக தடுக்கப்பட்டுவிட்டது. செறிவட்டை மாற்றப்பட வேண்டும்."
 
 #: ../src/indicator/sim-unlock-dialog.cpp:194
 msgid "Please contact your service provider."
@@ -204,30 +197,27 @@ msgid ""
 "The VPN connection '%1' failed because the network connection was "
 "interrupted."
 msgstr ""
-"இணைப்பில் ஏற்பட்ட தடங்கள்களால், '%1' மெய்நிகர் தனியார் பிணைய இணைப்பானது "
-"தோல்வியுற்றது."
+"இணைப்பில் ஏற்பட்ட தடங்கள்களால், '%1' மெய்நிகர் தனியார் பிணைய இணைப்பானது தோல்வியுற்றது."
 
 #: ../src/indicator/vpn-status-notifier.cpp:51
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
 msgstr ""
-"மெய்நிகர் தனியார் பிணையச் சேவை எதிர்பாரமல் நிறுத்தப்பட்தால், '%1' இணைப்பு "
-"தோல்வியுற்றது."
+"மெய்நிகர் தனியார் பிணையச் சேவை எதிர்பாரமல் நிறுத்தப்பட்தால், '%1' இணைப்பு தோல்வியுற்றது."
 
 #: ../src/indicator/vpn-status-notifier.cpp:52
 msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
 msgstr ""
-"மெய்நிகர் தனியார் பிணையச் சேவை தவறான அமைப்புகளைத் தந்ததால், '%1' இணைப்பு "
-"தோல்வியுற்றது."
+"மெய்நிகர் தனியார் பிணையச் சேவை தவறான அமைப்புகளைத் தந்ததால், '%1' இணைப்பு தோல்வியுற்றது."
 
 #: ../src/indicator/vpn-status-notifier.cpp:53
 msgid ""
 "The VPN connection '%1' failed because the connection attempt timed out."
 msgstr ""
-"எதிர்பார்த்த நேரத்தில் இணைப்பு ஏற்படாததால் '%1' மெய்நிகர் தனியார் பிணைய "
-"இணைப்பு தோல்வியுற்றது."
+"எதிர்பார்த்த நேரத்தில் இணைப்பு ஏற்படாததால் '%1' மெய்நிகர் தனியார் பிணைய இணைப்பு "
+"தோல்வியுற்றது."
 
 #: ../src/indicator/vpn-status-notifier.cpp:54
 msgid ""
@@ -239,19 +229,17 @@ msgstr ""
 #: ../src/indicator/vpn-status-notifier.cpp:55
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
 msgstr ""
-"மெய்நிகர் தனியார் பிணையச் சேவையின் துவக்கம் தோல்வியுற்றதால், '%1' இணைப்பு "
-"தோல்வியுற்றது."
+"மெய்நிகர் தனியார் பிணையச் சேவையின் துவக்கம் தோல்வியுற்றதால், '%1' இணைப்பு தோல்வியுற்றது."
 
 #: ../src/indicator/vpn-status-notifier.cpp:56
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
 msgstr ""
-"ஏற்றக்கக்கூடிய மறைக்குறியீடுகள் எதுவும் இல்லாததால் '%1' மெய்நிகர் தனியார் "
-"பிணைய இணைப்பு தோல்வியுற்றது."
+"ஏற்றக்கக்கூடிய மறைக்குறியீடுகள் எதுவும் இல்லாததால் '%1' மெய்நிகர் தனியார் பிணைய இணைப்பு "
+"தோல்வியுற்றது."
 
 #: ../src/indicator/vpn-status-notifier.cpp:57
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
-msgstr ""
-"தவறான மறைக்குறியீடுகளால் '%1' மெய்நிகர் தனியார் பிணைய இணைப்பு தோல்வியுற்றது."
+msgstr "தவறான மறைக்குறியீடுகளால் '%1' மெய்நிகர் தனியார் பிணைய இணைப்பு தோல்வியுற்றது."
 
 #: ../src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"

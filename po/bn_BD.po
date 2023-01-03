@@ -135,8 +135,8 @@ msgid ""
 "If PUK code is entered incorrectly, your SIM card will be blocked and needs "
 "replacement."
 msgstr ""
-"যদি ভুল PUK কোড দেওয়া হয় আপনার সিমটি স্থায়ীভাবে প্রতিরোধিত হবে এবং পরিবর্তনে"
-"র প্রয়োজন হবে।"
+"যদি ভুল PUK কোড দেওয়া হয় আপনার সিমটি স্থায়ীভাবে প্রতিরোধিত হবে এবং পরিবর্তনের "
+"প্রয়োজন হবে।"
 
 #: ../src/indicator/sim-unlock-dialog.cpp:182
 msgid "Please contact your network provider."
@@ -144,8 +144,7 @@ msgstr "অনুগ্রহপূর্বক নেটওয়ার্ক প�
 
 #: ../src/indicator/sim-unlock-dialog.cpp:192
 msgid "Your SIM card is now permanently blocked and needs replacement."
-msgstr ""
-"আপনার সিমটি স্থায়ীভাবে প্রতিরোধ করা হয়েছে এবং কার্ডটি পরিবর্তন করতে হবে।"
+msgstr "আপনার সিমটি স্থায়ীভাবে প্রতিরোধ করা হয়েছে এবং কার্ডটি পরিবর্তন করতে হবে।"
 
 #: ../src/indicator/sim-unlock-dialog.cpp:194
 msgid "Please contact your service provider."
@@ -203,8 +202,7 @@ msgstr "নেটওয়ার্ক সংযুক্তি বাধাপ্�
 #: ../src/indicator/vpn-status-notifier.cpp:51
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
-msgstr ""
-"VPN পরিষেবা অপ্রত্যাশিতভাবে বন্ধ হয়ে যাওয়ায় '%1' VPN এ সংযুক্ত করা যায়নি।"
+msgstr "VPN পরিষেবা অপ্রত্যাশিতভাবে বন্ধ হয়ে যাওয়ায় '%1' VPN এ সংযুক্ত করা যায়নি।"
 
 #: ../src/indicator/vpn-status-notifier.cpp:52
 msgid ""

@@ -230,11 +230,13 @@ msgstr ""
 
 #: ../src/indicator/vpn-status-notifier.cpp:55
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
-msgstr "The VPN connection '%1' failed because the VPN service failed to start."
+msgstr ""
+"The VPN connection '%1' failed because the VPN service failed to start."
 
 #: ../src/indicator/vpn-status-notifier.cpp:56
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
-msgstr "The VPN connection '%1' failed because there were no valid VPN secrets."
+msgstr ""
+"The VPN connection '%1' failed because there were no valid VPN secrets."
 
 #: ../src/indicator/vpn-status-notifier.cpp:57
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."

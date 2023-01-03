@@ -112,7 +112,8 @@ msgstr "ეს იქნება თქვენი ბოლო მცდე�
 #: ../src/indicator/sim-unlock-dialog.cpp:151
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
-msgstr "თუ შეყვანინი %{1} PIN არასწორია თქვენ დაგჭირდებათ PUK კოდი განსაბლოკად."
+msgstr ""
+"თუ შეყვანინი %{1} PIN არასწორია თქვენ დაგჭირდებათ PUK კოდი განსაბლოკად."
 
 #: ../src/indicator/sim-unlock-dialog.cpp:161
 msgid "Sorry, your %{1} is now blocked."
