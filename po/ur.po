@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-29 12:38+0300\n"
-"PO-Revision-Date: 2023-01-04 00:33+0000\n"
+"PO-Revision-Date: 2023-01-05 10:37+0000\n"
 "Last-Translator: Muhammad <muhammad23012009@hotmail.com>\n"
 "Language-Team: Urdu <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/ur/>\n"
@@ -21,19 +21,19 @@ msgstr ""
 
 #: ../src/agent/SecretRequest.cpp:61
 msgid "Connect to “%1”"
-msgstr ""
+msgstr "'%1' پر کنیکٹ کریں"
 
 #: ../src/agent/SecretRequest.cpp:66
 msgid "WPA"
-msgstr ""
+msgstr "WPA"
 
 #: ../src/agent/SecretRequest.cpp:68
 msgid "WEP"
-msgstr ""
+msgstr "WEP"
 
 #: ../src/agent/SecretRequest.cpp:74
 msgid "Connect"
-msgstr ""
+msgstr "کنیکٹ کریں"
 
 #: ../src/agent/SecretRequest.cpp:75
 msgid "Cancel"
