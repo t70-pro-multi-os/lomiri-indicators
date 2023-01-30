@@ -24,7 +24,7 @@ Package: indicator-location
 Architecture: any
 Depends: ${shlibs:Depends},
          ${misc:Depends},
-         indicator-common,
+         ayatana-indicator-common,
 Description: Indicator controlling access to physical location data
  Indicator to show when the system is using your physical location data and
  allow the user to toggle permissions on its use.
