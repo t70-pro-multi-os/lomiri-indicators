@@ -13,7 +13,10 @@ ifneq (,$(filter $(DEB_HOST_ARCH),s390x powerpc ppc64el))
 endif
 
 %:
-	dh $@ --with systemd --parallel --fail-missing
+	dh $@
+
+override_dh_missing:
+	dh_missing --fail-missing
 
 override_dh_auto_configure:
 	dh_auto_configure -- -DENABLE_TESTS=${ENABLE_TESTS} -DENABLE_UBUNTU_COMPAT=ON
