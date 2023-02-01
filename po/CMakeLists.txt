@@ -1,13 +1,40 @@
-find_package(Intltool REQUIRED)
+include(FindGettext)
 
-intltool_update_potfile(
-    KEYWORDS "_" "_:1,2" "N_" "N_:1,2"
-    GETTEXT_PACKAGE ${GETTEXT_PACKAGE}
-    COPYRIGHT_HOLDER "Canonical Ltd."
-)
+find_program(GETTEXT_XGETTEXT_EXECUTABLE xgettext)
+if("${GETTEXT_XGETTEXT_EXECUTABLE}" STREQUAL "GETTEXT_XGETTEXT_EXECUTABLE-NOTFOUND")
+    message(FATAL_ERROR "Could not find xgettext")
+endif()
 
-intltool_install_translations(
-    ALL
-    GETTEXT_PACKAGE ${GETTEXT_PACKAGE}
-)
+set(DOMAIN ${PROJECT_NAME})
+set(POT_FILE ${DOMAIN}.pot)
 
+file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/LINGUAS LINGUAS
+     REGEX "^[^#].*")
+string(REGEX MATCHALL "[^ \t]+" LANGS "${LINGUAS}")
+
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/POTFILES.in
+               ${CMAKE_CURRENT_BINARY_DIR}/POTFILES COPYONLY)
+
+add_custom_target(${POT_FILE} ALL
+                  COMMENT "Generating translation template"
+                  COMMAND ${GETTEXT_XGETTEXT_EXECUTABLE} -o ${POT_FILE}
+                          -D ${CMAKE_SOURCE_DIR}
+                          -D ${CMAKE_CURRENT_SOURCE_DIR}
+                          -D ${CMAKE_CURRENT_BINARY_DIR}
+                          --from-code=UTF-8
+                          --c++
+                          --qt
+                          --add-comments=TRANSLATORS
+                          --keyword=_ --keyword=tr --keyword=tr:1,2
+                          --package-name='${PROJECT_NAME}'
+                          --copyright-holder='Canonical Ltd.'
+                          --files-from=${CMAKE_CURRENT_BINARY_DIR}/POTFILES)
+
+foreach(LANG ${LANGS})
+    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/${LANG}.po
+                   ${CMAKE_CURRENT_BINARY_DIR}/${LANG}.po
+                   COPYONLY)
+endforeach(LANG)
+gettext_process_pot_file(${POT_FILE} ALL
+                         INSTALL_DESTINATION ${CMAKE_INSTALL_LOCALEDIR}
+                         LANGUAGES ${LANGS})
