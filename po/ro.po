@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-04 19:20+0000\n"
+"POT-Creation-Date: 2023-02-04 19:24+0000\n"
 "PO-Revision-Date: 2020-11-04 10:38+0000\n"
 "Last-Translator: Mihai <michael.mozart@protonmail.com>\n"
 "Language-Team: Romanian <https://translate.ubports.com/projects/ubports/"
@@ -360,7 +360,7 @@ msgid "HTTP"
 msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
-msgid "Socks"
+msgid "SOCKS"
 msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
