@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-04 19:58+0100\n"
+"POT-Creation-Date: 2023-02-04 19:20+0000\n"
 "PO-Revision-Date: 2020-04-12 09:23+0000\n"
 "Last-Translator: Iuri Jikidze <ijiki16@freeuni.edu.ge>\n"
 "Language-Team: Georgian <https://translate.ubports.com/projects/ubports/"
@@ -337,7 +337,7 @@ msgid "Use custom tunnel MTU:"
 msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
-msgid "Use UDP fragment size:"
+msgid "Use custom UDP fragment size:"
 msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
