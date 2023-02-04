@@ -44,7 +44,7 @@ Page {
                 values: [
                     i18n.tr("Not required"),
                     i18n.tr("HTTP"),
-                    i18n.tr("Socks"),
+                    i18n.tr("SOCKS"),
                 ]
                 selectedIndex: connection.proxyType
                 onSelectedIndexChanged: connection.proxyType = selectedIndex
