@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-04 19:24+0000\n"
+"POT-Creation-Date: 2023-02-04 19:46+0000\n"
 "PO-Revision-Date: 2020-12-17 15:11+0000\n"
 "Last-Translator: Enkli Ylli <eylli@yahoo.com>\n"
 "Language-Team: Albanian <https://translate.ubports.com/projects/ubports/"
@@ -659,7 +659,7 @@ msgid "Use Point-to-Point encryption"
 msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
-msgid "All Availale (Default)"
+msgid "All available (default)"
 msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
