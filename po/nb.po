@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2023-01-04 08:06+0000\n"
+"PO-Revision-Date: 2023-02-04 20:02+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/nb_NO/>\n"
@@ -17,12 +17,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15.1-dev\n"
+"X-Generator: Weblate 4.16-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
+#, fuzzy
 msgid "Networking Status"
-msgstr ""
+msgstr "Nettverksstatus"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
@@ -281,13 +282,13 @@ msgstr "VPN-tilkobling mislyktes"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Godta"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Avansert"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
@@ -296,7 +297,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "Bruk egendefinert portner-port:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
@@ -318,15 +319,15 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "TUN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "TAP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "(automatisk)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
@@ -351,31 +352,31 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr ""
+msgstr "Mellomtjenere"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr ""
+msgstr "Mellomtjenertype:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
-msgstr ""
+msgstr "Ikke påkrevd"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
 msgid "HTTP"
-msgstr ""
+msgstr "HTTP"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
 msgid "SOCKS"
-msgstr ""
+msgstr "SOCKS"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
 msgid "Server address:"
-msgstr ""
+msgstr "Tjeneradresse:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
@@ -383,16 +384,16 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
 msgid "Proxy username:"
-msgstr ""
+msgstr "Mellomtjener-brukernavn:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
 msgid "Proxy password:"
-msgstr ""
+msgstr "Mellomtjener-passord:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
 msgid "Security"
-msgstr ""
+msgstr "Sikkerhet"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
@@ -401,7 +402,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr ""
+msgstr "Forvalg"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
