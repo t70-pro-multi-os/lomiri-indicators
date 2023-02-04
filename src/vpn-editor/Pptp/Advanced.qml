@@ -107,7 +107,7 @@ Page {
 
             ListItems.ItemSelector {
                 model: [
-                    i18n.tr("All Availale (Default)"),
+                    i18n.tr("All available (default)"),
                     i18n.tr("128-bit (most secure)"),
                     i18n.tr("40-bit (less secure)")
                 ]
