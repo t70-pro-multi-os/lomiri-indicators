@@ -34,7 +34,7 @@ Page {
         Column {
             anchors.left: parent.left
             anchors.right: parent.right
-            
+
             ListItems.Standard {
                 control: CheckBox {
                     id: neverDefaultCheckbox
@@ -139,7 +139,7 @@ Page {
             }
 
             OptionalValue {
-                text: i18n.tr("Use UDP fragment size:")
+                text: i18n.tr("Use custom UDP fragment size:")
 
                 id: fragmentSizeSetCheckbox
                 Binding {target: fragmentSizeSetCheckbox; property: "checked"; value: connection.fragmentSizeSet}
