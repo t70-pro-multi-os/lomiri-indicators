@@ -8,22 +8,22 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2023-02-01 12:33+0000\n"
+"PO-Revision-Date: 2023-02-06 17:51+0000\n"
 "Last-Translator: Sergii Horichenko <m@sgg.im>\n"
-"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"indicator-network/uk/>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-indicator-network/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 4.16-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "Стан мережі"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
@@ -256,22 +256,15 @@ msgstr ""
 "VPN-з'єднання '%1' не вдалося, оскільки час очікування під’єднання вийшов."
 
 #: src/indicator/vpn-status-notifier.cpp:54
-#, fuzzy, qt-format
-#| msgid ""
-#| "The VPN connection '%1' failed because the VPN service did not start in "
-#| "time."
+#, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
-msgstr ""
-"VPN-з’єднання '% 1' не вдалося, оскільки служба VPN не стартувала вчасно."
+msgstr "Помилка VPN-з’єднання \"%1\", оскільки служба VPN не стартувала вчасно."
 
 #: src/indicator/vpn-status-notifier.cpp:55
-#, fuzzy, qt-format
-#| msgid ""
-#| "The VPN connection '%1' failed because the VPN service failed to start."
+#, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
-msgstr ""
-"VPN-з’єднання '% 1' не вдалося, оскільки службу VPN не вдалося запустити."
+msgstr "Помилка VPN-з’єднання \"%1\", оскільки службу VPN не вдалося запустити."
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
@@ -293,48 +286,46 @@ msgstr "Помилка підключення VPN"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Прийняти"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Додатково"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "Використовувати з'єднання лише для ресурсів VPN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "Використовувати власний порт шлюзу:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "Використовувати інтервал для повторних спроб:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "Використовувати стискання даних LZO"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "Use a TCP connection"
-msgstr "VPN з’єднання %1"
+msgstr "Використовувати TCP-з'єднання"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "Використовувати власний тип віртуального пристрою:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "TUN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "TAP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
