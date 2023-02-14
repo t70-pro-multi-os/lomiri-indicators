@@ -3,7 +3,7 @@ includedir=@includedir@
 
 Cflags: -I${includedir}/
 Requires: Qt5DBus
-Libs: @ABSOLUTE_SO_FILE@
+Libs: -llomiri-connectivity-qt1
 
 Name: lomiri-connectivity-qt1
 Description: Lomiri Connectivity API
