@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2023-02-10 18:38+0000\n"
+"PO-Revision-Date: 2023-02-23 00:29+0000\n"
 "Last-Translator: Sergii Horichenko <m@sgg.im>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/uk/>\n"
@@ -28,7 +28,7 @@ msgstr "Стан мережі"
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
 msgid "Connect to “%1”"
-msgstr "З’єднатися з «%1»"
+msgstr "З’єднатися з \"%1\""
 
 #: src/agent/SecretRequest.cpp:66
 msgid "WPA"
@@ -270,14 +270,14 @@ msgstr "Помилка VPN-з’єднання \"%1\", оскільки служ
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
 msgstr ""
-"Спроба встановити з’єднання VPN «%1» зазнала невдачі через відсутність "
-"чинних ключів VPN."
+"Спроба встановити з’єднання VPN \"%1\" зазнала невдачі через відсутність "
+"дійсних ключів VPN."
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
 msgstr ""
-"Спроба встановити з’єднання VPN «%1» зазнала невдачі через некоректність "
+"Спроба встановити з’єднання VPN \"%1\" зазнала невдачі через некоректність "
 "ключів VPN."
 
 #: src/indicator/vpn-status-notifier.cpp:68
@@ -345,11 +345,11 @@ msgstr "Використовувати власний розмір фрагме�
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
-msgstr "Обмеження тунелю TCP MSS"
+msgstr "Обмеження тунельного TCP MSS"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
-msgstr "Випадкове розташування віддалених комп'ютерів"
+msgstr "Випадкові віддалені комп'ютери"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
@@ -676,11 +676,11 @@ msgstr "Усі доступні (типово)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr "128-біт (найбільш безпечний)"
+msgstr "128-бітний (найбільш безпечний)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr "40-біт (менш безпечний)"
+msgstr "40-бітний (менш безпечний)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
