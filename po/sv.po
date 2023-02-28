@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2023-02-27 18:37+0000\n"
+"PO-Revision-Date: 2023-02-28 08:38+0000\n"
 "Last-Translator: Luna Jernberg <droidbittin@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/sv/>\n"
@@ -576,7 +576,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/Editor.qml:77
 msgid "Authentication"
-msgstr ""
+msgstr "Autentisering"
 
 #: src/vpn-editor/Openvpn/Editor.qml:86
 msgid "Remote:"
