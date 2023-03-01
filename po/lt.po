@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2020-04-23 19:23+0000\n"
-"Last-Translator: Moo <moose@mail.ru>\n"
-"Language-Team: Lithuanian <https://translate.ubports.com/projects/ubports/"
+"PO-Revision-Date: 2023-03-02 15:36+0000\n"
+"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
+"Language-Team: Lithuanian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/lt/>\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > "
 "19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? "
 "1 : 2);\n"
-"X-Generator: Weblate 3.8\n"
+"X-Generator: Weblate 4.16.2-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -643,10 +643,8 @@ msgid "Authentication methods"
 msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
-#, fuzzy
-#| msgid "WPA"
 msgid "PAP"
-msgstr "WPA"
+msgstr "PAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:65
 msgid "CHAP"
@@ -661,10 +659,8 @@ msgid "MSCHAPv2"
 msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:93
-#, fuzzy
-#| msgid "WEP"
 msgid "EAP"
-msgstr "WEP"
+msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
