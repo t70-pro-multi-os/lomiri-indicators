@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2023-03-01 11:38+0000\n"
+"PO-Revision-Date: 2023-03-02 15:36+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.16-rc\n"
+"X-Generator: Weblate 4.16.2-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -400,7 +400,7 @@ msgstr "Sikkerhet"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "Krypteringsalgoritme:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
@@ -453,7 +453,7 @@ msgstr "CAMELLIA-128-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:53
 msgid "CAMELLIA-192-CBC"
-msgstr ""
+msgstr "CAMELLIA-192-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:54
 msgid "CAMELLIA-256-CBC"
@@ -472,117 +472,120 @@ msgid "AES-256-CBC-HMAC-SHA1"
 msgstr "AES-256-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
+#, fuzzy
 msgid "Use cipher key size:"
-msgstr ""
+msgstr "Brukt krypteringsalgoritme-nøkkelstørrelse:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr ""
+msgstr "HMAC-identitetsbekreftelse:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
-msgstr ""
+msgstr "RSA MD-4"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:86
 msgid "MD-5"
-msgstr ""
+msgstr "MD-5"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:87
 msgid "SHA-1"
-msgstr ""
+msgstr "SHA-1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:88
+#, fuzzy
 msgid "SHA-224"
-msgstr ""
+msgstr "SHA-244"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:89
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:90
 msgid "SHA-384"
-msgstr ""
+msgstr "SHA-384"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:91
 msgid "SHA-512"
-msgstr ""
+msgstr "SHA-512"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:92
 msgid "RIPEMD-160"
-msgstr ""
+msgstr "RIPEMD-160"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:25
 msgid "TLS authentication:"
-msgstr ""
+msgstr "TLS-identitetsbekreftelse:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:46
+#, fuzzy
 msgid "Subject match:"
-msgstr ""
+msgstr "Emneoverensstemmelse:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr ""
+msgstr "Bekreft likemannssertifikat:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr ""
+msgstr "TLS-type for likemannssertifikat:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "Tjener"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "Klient"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr ""
+msgstr "Bruk ytterligere TLS-identitetsbekreftelse:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
-msgstr ""
+msgstr "Nøkkelfil:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr ""
+msgstr "Nøkkelretning:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:88
 #: src/vpn-editor/Openvpn/StaticKey.qml:39
 msgid "1"
-msgstr ""
+msgstr "1"
 
 #: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
 msgid "General"
-msgstr ""
+msgstr "Generelt"
 
 #: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
 msgid "ID:"
-msgstr ""
+msgstr "ID:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:77
 msgid "Authentication"
-msgstr ""
+msgstr "Identitetsbekreftelse"
 
 #: src/vpn-editor/Openvpn/Editor.qml:86
 msgid "Remote:"
-msgstr ""
+msgstr "Annensteds hen:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "Sertifikat (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
@@ -646,13 +649,11 @@ msgstr "Lokal IP:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
-msgstr ""
+msgstr "Identitetbekreftelsesmetoder:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
-#, fuzzy
-#| msgid "WPA"
 msgid "PAP"
-msgstr "WPA"
+msgstr "PAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:65
 msgid "CHAP"
@@ -667,14 +668,12 @@ msgid "MSCHAPv2"
 msgstr "MSCHAPv2"
 
 #: src/vpn-editor/Pptp/Advanced.qml:93
-#, fuzzy
-#| msgid "WEP"
 msgid "EAP"
-msgstr "WEP"
+msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr ""
+msgstr "Bruk punkt-til-punkt -kryptering"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
@@ -682,81 +681,82 @@ msgstr "Alle tilgjengelige (forvalg)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr ""
+msgstr "128-bit (mest sikker)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr ""
+msgstr "40-bit (mindre sikkert)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
+#, fuzzy
 msgid "Allow stateful encryption"
-msgstr ""
+msgstr "Tillat tilstandsbasert kryptering"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
-msgstr ""
+msgstr "Sammenpakking"
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "Tillat BSD-datasammenpakking"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr ""
+msgstr "Tillat Deflate-sammenpakking"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
-msgstr ""
+msgstr "Bruk TCP-hode-sammenpakking"
 
 #: src/vpn-editor/Pptp/Advanced.qml:157
+#, fuzzy
 msgid "Echo"
-msgstr ""
+msgstr "Ekko"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
+#, fuzzy
 msgid "Send PPP echo packets"
-msgstr ""
+msgstr "Send PPP-ekko-pakker"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
-msgstr ""
+msgstr "Portner:"
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
-msgstr ""
+msgstr "Valgfritt"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
+#, fuzzy
 msgid "User name:"
-msgstr ""
+msgstr "Brukernavn:"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
+#, fuzzy
 msgid "NT Domain:"
-msgstr ""
+msgstr "NT-domene:"
 
 #: src/vpn-editor/VpnEditor.qml:25
-#, qt-format
+#, fuzzy, qt-format
 msgid "Editing: %1"
-msgstr ""
+msgstr "Redigering: %1"
 
 #: src/vpn-editor/VpnList.qml:26
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "VPN configurations"
-msgstr "VPN-tilkobling %1"
+msgstr "VPN-oppsett"
 
 #: src/vpn-editor/VpnList.qml:40
 msgid "OpenVPN"
-msgstr ""
+msgstr "OpenVPN"
 
 #: src/vpn-editor/VpnList.qml:45
 msgid "PPTP"
-msgstr ""
+msgstr "PPTP"
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr ""
+msgstr "Slett oppsett"
 
 #: src/vpn-editor/VpnList.qml:100
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "No VPN connections"
-msgstr "VPN-tilkobling %1"
+msgstr "Ingen VPN-tilkoblinger"
