@@ -42,7 +42,6 @@ main(int argc, char **argv)
     QCoreApplication app(argc, argv);
     DBusTypes::registerMetaTypes();
     Variant::registerMetaTypes();
-    std::srand(std::time(0));
 
     bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
     setlocale(LC_ALL, "");

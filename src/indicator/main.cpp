@@ -42,7 +42,6 @@ main(int argc, char **argv)
     QCoreApplication app(argc, argv);
     DBusTypes::registerMetaTypes();
     Variant::registerMetaTypes();
-    std::srand(std::time(0));
 
     util::UnixSignalHandler handler([]{
         QCoreApplication::exit(0);

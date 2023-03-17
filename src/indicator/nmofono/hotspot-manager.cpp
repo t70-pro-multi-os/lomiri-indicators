@@ -32,8 +32,13 @@
 #include <QtDebug>
 #include <QDBusInterface>
 #include <QDBusMetaType>
+#include <QRandomGenerator>
 #include <QRegularExpression>
 #include <NetworkManager.h>
+
+#ifndef DEFAULT_PASSWORD_LEN
+#define DEFAULT_PASSWORD_LEN 12
+#endif // !DEFAULT_PASSWORD_LEN
 
 using namespace std;
 
@@ -519,16 +524,17 @@ public:
 
     void generatePassword()
     {
-        static const std::string items("abcdefghijklmnopqrstuvwxyz01234567890");
-        const int password_length = 8;
-        std::string result;
+        static const QString symbols = QLatin1String("01234567890"
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
+        QString result;
+        QRandomGenerator *grng = QRandomGenerator::global();
 
-        for (int i = 0; i < password_length; i++)
+        for (int i = 0; i < DEFAULT_PASSWORD_LEN; i++)
         {
-            result.push_back(items[std::rand() % items.length()]);
+            result.push_back(symbols[grng->bounded(symbols.length())]);
         }
 
-        m_password = QString::fromStdString(result);
+        m_password = result;
     }
 
     void setDisconnectWifi(bool disconnect)
