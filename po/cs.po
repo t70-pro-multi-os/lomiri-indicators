@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2023-03-02 15:36+0000\n"
-"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
+"PO-Revision-Date: 2023-03-28 16:37+0000\n"
+"Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/cs/>\n"
 "Language: cs\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 4.16.2-dev\n"
+"X-Generator: Weblate 4.17-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "Stav nastavení sítě"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
@@ -285,40 +285,38 @@ msgstr "VPN připojení se nezdařilo"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Příjmout"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Pokročilé"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "Používat připojení pouze pro prostředky VPN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "Použít vlastní port brány:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "Použít interval pro opětovné vyjednávání:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "Použít kompresi LZO"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "Use a TCP connection"
-msgstr "VPN připojení %1"
+msgstr "Použít TCP připojení"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "Použít vlastni typ virtuálního zařízení:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
@@ -330,23 +328,23 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "(automaticky)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
-msgstr ""
+msgstr "a jméno:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr ""
+msgstr "Použít vlastní MTU tunelu:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr ""
+msgstr "Použít vlastní velikost UDP fragmentů:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
-msgstr ""
+msgstr "Omezit tunel TCP MSS"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
@@ -355,15 +353,15 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr ""
+msgstr "Proxy"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr ""
+msgstr "Typ proxy:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
-msgstr ""
+msgstr "Není vyžadováno"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
 msgid "HTTP"
@@ -375,32 +373,32 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
 msgid "Server address:"
-msgstr ""
+msgstr "Adresa serveru:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
-msgstr ""
+msgstr "Zkoušet do nekonečna:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
 msgid "Proxy username:"
-msgstr ""
+msgstr "Uživatelské jméno proxy:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
 msgid "Proxy password:"
-msgstr ""
+msgstr "Heslo proxy:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
 msgid "Security"
-msgstr ""
+msgstr "Zabezpečení"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "Šifra:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
@@ -607,12 +605,12 @@ msgstr ""
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
 msgid "Username:"
-msgstr ""
+msgstr "Uživatelské jméno:"
 
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr ""
+msgstr "Heslo:"
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
