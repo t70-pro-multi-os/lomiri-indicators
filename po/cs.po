@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2023-03-29 18:38+0000\n"
+"PO-Revision-Date: 2023-03-30 13:46+0000\n"
 "Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/cs/>\n"
@@ -83,11 +83,11 @@ msgstr "Neregistrované"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 msgid "Unknown"
-msgstr "Neznámé"
+msgstr "Neznámo"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
-msgstr "Odmítnuté"
+msgstr "Zakázáno"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
@@ -667,7 +667,7 @@ msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr ""
+msgstr "Použít šifrování Point-to-Point"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
@@ -691,23 +691,23 @@ msgstr "Komprese"
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "Povolit kompresi dat BSD"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr ""
+msgstr "Povolit kompresi dat Deflate"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
-msgstr ""
+msgstr "Použít kompresi TCP hlaviček"
 
 #: src/vpn-editor/Pptp/Advanced.qml:157
 msgid "Echo"
-msgstr ""
+msgstr "Echo"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr ""
+msgstr "Odeslat PPP echo packety"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
@@ -728,7 +728,7 @@ msgstr "NT doména:"
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
 msgid "Editing: %1"
-msgstr ""
+msgstr "Upravuji: %1"
 
 #: src/vpn-editor/VpnList.qml:26
 msgid "VPN configurations"
