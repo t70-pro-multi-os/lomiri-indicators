@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 19:46+0000\n"
-"PO-Revision-Date: 2023-03-30 13:46+0000\n"
+"PO-Revision-Date: 2023-04-02 03:46+0000\n"
 "Last-Translator: Sylke Vicious <silkevicious@tuta.io>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/it/>\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "Stato della Rete"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
@@ -75,7 +75,7 @@ msgstr "Errore SIM"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:105
 msgid "SIM Locked"
-msgstr "SIM bloccata"
+msgstr "SIM Bloccata"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:118
 msgid "Unregistered"
@@ -241,16 +241,13 @@ msgstr ""
 "arrestato in modo inatteso."
 
 #: src/indicator/vpn-status-notifier.cpp:52
-#, fuzzy, qt-format
-#| msgid ""
-#| "The VPN connection '%1' failed because the VPN service returned invalid "
-#| "configuration."
+#, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
 msgstr ""
-"La connessione VPN non è riuscita in quanto il servizio VPN ha restituito "
-"una configurazione non valida."
+"La connessione VPN '%1' non è riuscita in quanto il servizio VPN ha "
+"restituito una configurazione non valida."
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
@@ -295,36 +292,34 @@ msgstr "Connessione VPN non riuscita"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Accetta"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Avanzate"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "Usa la connessione solo per le risorse VPN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "Usa porta gateway personalizzata:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "Usa intervallo di rinegoziazione:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "Usa compressione dati LZO"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "Use a TCP connection"
-msgstr "Connessione VPN %1"
+msgstr "Usa una connessione TCP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
@@ -332,15 +327,15 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "TUN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "TAP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "(automatico)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
@@ -365,11 +360,11 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr ""
+msgstr "Proxy"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr ""
+msgstr "Tipo di proxy:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
