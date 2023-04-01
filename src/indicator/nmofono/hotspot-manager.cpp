@@ -134,7 +134,8 @@ public:
         // Wait for connection to activate. Waits 100 ms x 100 = 10 secs.
         while (count < 100 && activeConnection.state() != NM_ACTIVE_CONNECTION_STATE_ACTIVATED)
         {
-            qDebug() << "Waiting for hotspot to connect";
+            if (count % 10 == 0) // Only log once every second
+                qDebug() << "Waiting for hotspot to connect";
             QThread::msleep(100);
             ++count;
         }
