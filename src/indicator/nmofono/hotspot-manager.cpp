@@ -688,14 +688,22 @@ void HotspotManager::setEnabled(bool value)
         }
         d->enable(d->m_device->m_path);
     }
-    else
+
+    // We disable the hotspot if requested to be disabled, or if requested to be
+    // enabled but we fail to enable it. We can do this as d->enable() is fully
+    // synchronous (sigh).
+    if (!value || (value && !enabled()))
     {
-        // Disabling the hotspot.
         d->disable();
 
         setMtkTetheringEnabled(false);
 
         d->setDisconnectWifi(false);
+
+        if (value) {
+            // FIXME: is this a good code?
+            Q_EMIT reportError(NM_DEVICE_STATE_REASON_CONFIG_FAILED);
+        }
     }
 
 }

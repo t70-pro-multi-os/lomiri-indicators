@@ -231,6 +231,9 @@ Q_SIGNALS:
 protected:
     class Priv;
     std::shared_ptr<Priv> d;
+
+private:
+    void onReportError(int reason);
 };
 
 }
