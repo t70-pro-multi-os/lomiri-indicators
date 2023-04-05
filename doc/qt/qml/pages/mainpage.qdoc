@@ -4,22 +4,17 @@
 
 \contentspage {Lomiri Connectivity API} {Contents}
 
-\part Introduction
+\section1 Introduction
 
 Lomiri Connectivity API offers a way to access the connectivity related information of the system.
 Qt C++ API version of this API also exists (see the C++ documentation).
 
-\part Components
+\section1 Components
 Available through:
 \code
     import Lomiri.Connectivity 1.0
 \endcode
 
-\part Items
+\section1 Items
 \annotatedlist connectivity
-
-\part Reporting Bugs
-If you find any problems with the or this documentation,
-please file a bug in Connectivity API \l {https://bugs.launchpad.net/connectivity-api} {Launchpad page}.
-
 */
