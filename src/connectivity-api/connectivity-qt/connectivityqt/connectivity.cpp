@@ -257,7 +257,7 @@ Connectivity::Connectivity(const std::function<void(QObject*)>& objectOwner,
 
     connect(d->m_writeInterface.get(),
             &ComLomiriConnectivity1PrivateInterface::ReportError, this,
-            &Connectivity::reportError);
+            &Connectivity::onReportError);
 }
 
 Connectivity::~Connectivity()
@@ -500,6 +500,14 @@ QAbstractItemModel *Connectivity::sims() const
     return d->m_simsModel.get();
 }
 
+void Connectivity::onReportError(int reason)
+{
+    Q_EMIT reportError(reason);
+
+    // Refresh all properties, because it might not be what we requested.
+    d->m_propertyCache->refreshAllProperties();
+    d->m_writePropertyCache->refreshAllProperties();
+}
 
 }
 

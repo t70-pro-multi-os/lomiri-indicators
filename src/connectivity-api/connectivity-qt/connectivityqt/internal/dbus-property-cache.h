@@ -51,6 +51,8 @@ public:
 
     QDBusConnection connection() const;
 
+    void refreshAllProperties();
+
 Q_SIGNALS:
     void propertyChanged(const QString& name, const QVariant& value);
 

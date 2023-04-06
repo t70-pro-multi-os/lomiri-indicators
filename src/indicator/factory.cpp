@@ -222,6 +222,10 @@ SwitchItem::UPtr Factory::newHotspotSwitch()
     hotspotSwitch->setState(manager->hotspotEnabled());
     QObject::connect(manager.get(), &nmofono::Manager::hotspotEnabledChanged, hotspotSwitch.get(), &SwitchItem::setState);
     QObject::connect(hotspotSwitch.get(), &SwitchItem::stateUpdated, manager.get(), &nmofono::Manager::setHotspotEnabled);
+    QObject::connect(manager.get(), &nmofono::Manager::reportError, hotspotSwitch.get(),
+        [mgr = manager.get(), sw = hotspotSwitch.get()] () {
+            sw->setState(mgr->hotspotEnabled());
+        });
     return hotspotSwitch;
 }
 

@@ -66,6 +66,17 @@ public:
     }
 
 public Q_SLOTS:
+    void refreshAllProperties()
+    {
+        m_propertyCache = m_propertiesInterface->GetAll(m_interface);
+        QMapIterator<QString, QVariant> it(m_propertyCache);
+        while (it.hasNext())
+        {
+            it.next();
+            Q_EMIT p.propertyChanged(it.key(), it.value());
+        }
+    }
+
     void serviceOwnerChanged(const QString &, const QString &,
                         const QString & newOwner)
     {
@@ -85,13 +96,7 @@ public Q_SLOTS:
                 &OrgFreedesktopDBusPropertiesInterface::PropertiesChanged, this,
                 &Priv::propertiesChanged);
 
-        m_propertyCache = m_propertiesInterface->GetAll(m_interface);
-        QMapIterator<QString, QVariant> it(m_propertyCache);
-        while (it.hasNext())
-        {
-            it.next();
-            Q_EMIT p.propertyChanged(it.key(), it.value());
-        }
+        refreshAllProperties();
 
         Q_EMIT p.initialized();
     }
@@ -176,6 +181,11 @@ bool DBusPropertyCache::isInitialized() const
 QDBusConnection DBusPropertyCache::connection() const
 {
     return d->m_connection;
+}
+
+void DBusPropertyCache::refreshAllProperties()
+{
+    d->refreshAllProperties();
 }
 
 }
