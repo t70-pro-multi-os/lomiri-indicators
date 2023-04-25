@@ -65,6 +65,7 @@ struct Factory::Private
         {
             m_hotspotManager = make_shared<nmofono::HotspotManager>(
                     singletonActiveConnectionManager(),
+                    singletonNotificationManager(),
                     QDBusConnection::systemBus());
         }
         return m_hotspotManager;
