@@ -102,6 +102,127 @@ msgstr "ምልክት የለም"
 msgid "Offline"
 msgstr "ከ መስመር ውጪ"
 
+#: src/indicator/nmofono/hotspot-manager.cpp:51
+msgid "Unknown error"
+msgstr "ያልታወቀ ስህተት"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:53
+msgid "No reason given"
+msgstr "ምንም ምክንያት አልተሰጠም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:55
+msgid "Device is now managed"
+msgstr "አካሉ አሁን በ አስተዳዳሪው ቁጥጥር ውስጥ ነው"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:57
+msgid "Device is now unmanaged"
+msgstr "አካሉ አሁን በ አስተዳዳሪው ቁጥጥር ውስጥ አይደለም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:59
+msgid "The device could not be readied for configuration"
+msgstr "ለማዋቀር አካሉን ማዘጋጀት አልተቻለም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:61
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr "የ IP ማዘጋጃውን ማስቀመጥ አልተቻለም (ምንም ዝግጁ አድራሻ የለም ጊዜው አልፏል ወዘተ)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:63
+msgid "The IP configuration is no longer valid"
+msgstr "የ IP ማዘጋጃው ዋጋ የለውም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:65
+msgid "Your authentication details were incorrect"
+msgstr "የ እርስዎ ማረጋገጫ ዝርዝር ትክክል አይደለም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:67
+msgid "802.1X supplicant disconnected"
+msgstr "802.1X መጠየቅ ተቋርጧል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:69
+msgid "802.1X supplicant configuration failed"
+msgstr "802.1X መጠየቅ ማዋቀሪያ ወድቋል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:71
+msgid "802.1X supplicant failed"
+msgstr "802.1X መጠየቅ ወድቋል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:73
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "802.1X መጠየቅ ለማረጋገጥ በጣም ረጅም ጊዜ ወስዷል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:75
+msgid "DHCP client failed to start"
+msgstr "የ DHCP ደንበኛ ማስጀመር አልተቻለም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:77
+msgid "DHCP client error"
+msgstr "የ DHCP ደንበኛ ስህተት"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:79
+msgid "DHCP client failed"
+msgstr "የ DHCP ደንበኛ ወድቋል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:81
+msgid "Shared connection service failed to start"
+msgstr "የሚጋሩትን የ ግንኙነት ግልጋሎት ማስጀመር አልተቻለም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:83
+msgid "Shared connection service failed"
+msgstr "የሚጋሩት የ ግንኙነት ግልጋሎት ወድቋል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:85
+msgid "Necessary firmware for the device may be missing"
+msgstr "ለዚህ አካል አስፈላጊ የሆነ ሶፍትዌር አልተገኘም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:87
+msgid "The device was removed"
+msgstr "አካሉ ተወግዷል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:89
+msgid "NetworkManager went to sleep"
+msgstr "የ ኔትዎርክ አስተዳዳሪ ተኝቷል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:91
+msgid "The device's active connection disappeared"
+msgstr "የ አካሉ ንቁ ግንኙነት ጠፍቷል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:93
+msgid "Device disconnected by user or client"
+msgstr "አካሉ በ ተጠቃሚው ወይንም በ ደንበኛው ተለያይቷል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:95
+msgid "The device's existing connection was assumed"
+msgstr "ለአካሉ የነበረው ግንኙነት ግምት ነው"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:97
+msgid "The supplicant is now available"
+msgstr "መጠየቅ አሁን ዝግጁ ነው"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:99
+msgid "The modem could not be found"
+msgstr "ሞደም ማግኘት አልተቻለም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:101
+msgid "The Bluetooth connection failed or timed out"
+msgstr "የ ብሉቱዝ ግንኙነት ወድቋል ወይንም ጊዜው አልፏል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:103
+msgid "A dependency of the connection failed"
+msgstr "የ ግንኙነቱ ጥገኛነት ወድቋል"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:105
+msgid "ModemManager is unavailable"
+msgstr "የ ሞደም አስተዳዳሪ አልተገኘም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:107
+msgid "The Wi-Fi network could not be found"
+msgstr "የ ዋይ-ፋይ ኔትዎርክ አልተገኘም"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:109
+msgid "A secondary connection of the base connection failed"
+msgstr "ሁለተኛው ግንኙነት ከ መሰረታዊ ግንኙነት ወድቋል"
+
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"

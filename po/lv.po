@@ -102,6 +102,128 @@ msgstr "Nav signālu"
 msgid "Offline"
 msgstr "Nesaistē"
 
+#: src/indicator/nmofono/hotspot-manager.cpp:51
+msgid "Unknown error"
+msgstr "Nezināma kļūda"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:53
+msgid "No reason given"
+msgstr "Nav norādīts iemesls"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:55
+msgid "Device is now managed"
+msgstr "Ierīce tagad ir pārvaldīta"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:57
+msgid "Device is now unmanaged"
+msgstr "Ierīce tagad nav pārvaldīta"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:59
+msgid "The device could not be readied for configuration"
+msgstr "Nevarēja ierīci pilnīgi sagatavot konfigurēšanai"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:61
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"Nevarēja rezervēt IP konfigurāciju (nav pieejamas adreses, noildze, utt.)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:63
+msgid "The IP configuration is no longer valid"
+msgstr "IP konfigurācija vairs nav derīga"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:65
+msgid "Your authentication details were incorrect"
+msgstr "Jūsu autentifikācijas informācija bija nederīga"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:67
+msgid "802.1X supplicant disconnected"
+msgstr "802.1x pieprasītājports atvienots"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:69
+msgid "802.1X supplicant configuration failed"
+msgstr "802.1x pieprasītājporta konfigurēšana neizdevās"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:71
+msgid "802.1X supplicant failed"
+msgstr "802.1x pieprasītājports nestrādā"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:73
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "802.1x pieprasītājports neautentificējās atvēlētajā laikā"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:75
+msgid "DHCP client failed to start"
+msgstr "DHCP klienta palaišana neizdevās"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:77
+msgid "DHCP client error"
+msgstr "DHCP klienta kļūda"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:79
+msgid "DHCP client failed"
+msgstr "DHCP klients nestrādā"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:81
+msgid "Shared connection service failed to start"
+msgstr "Koplietojamā savienojuma serviss nepalaidās"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:83
+msgid "Shared connection service failed"
+msgstr "Koplietojamā savienojuma serviss nestrādā"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:85
+msgid "Necessary firmware for the device may be missing"
+msgstr "Iespējams, ierīcei pietrūkst nepieciešamās aparātprogrammatūras"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:87
+msgid "The device was removed"
+msgstr "Ierīce tika izņemta"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:89
+msgid "NetworkManager went to sleep"
+msgstr "NetworkManager iemiga"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:91
+msgid "The device's active connection disappeared"
+msgstr "Pazuda ierīces aktīvais savienojums"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:93
+msgid "Device disconnected by user or client"
+msgstr "Lietotājs vai klients atvienoja ierīci"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:95
+msgid "The device's existing connection was assumed"
+msgstr "Tika pieņemts ierīces esošais savienojums"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:97
+msgid "The supplicant is now available"
+msgstr "Pieprasītājports tagad ir pieejams"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:99
+msgid "The modem could not be found"
+msgstr "Nevarēja atrast modemu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:101
+msgid "The Bluetooth connection failed or timed out"
+msgstr "Bluetooth savienojums neizdevās vai iestājās noildze"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:103
+msgid "A dependency of the connection failed"
+msgstr "Atkarība no neizdevušā savienojuma"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:105
+msgid "ModemManager is unavailable"
+msgstr "ModemManager nav pieejams"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:107
+msgid "The Wi-Fi network could not be found"
+msgstr "Nevarēja atrast bezvadu (Wi-Fi) tīklu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:109
+msgid "A secondary connection of the base connection failed"
+msgstr "Neizdevās bāzes savienojuma sekundārais savienojums"
+
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"

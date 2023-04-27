@@ -102,6 +102,129 @@ msgstr "Sinal ebet"
 msgid "Offline"
 msgstr "Ezlinenn"
 
+#: src/indicator/nmofono/hotspot-manager.cpp:51
+msgid "Unknown error"
+msgstr "Fazi dianav"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:53
+msgid "No reason given"
+msgstr "N'eus bet roet abeg ebet"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:55
+msgid "Device is now managed"
+msgstr "Meret eo ar benveg bremañ"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:57
+msgid "Device is now unmanaged"
+msgstr "N'eo ket meret ken ar benveg bremañ"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:59
+msgid "The device could not be readied for configuration"
+msgstr "N'eus ket bet gallet prientiñ ar benveg evit ar c'hefluniañ"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:61
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"N'eus ket bet gallet miret ar c'hefluniadur IP (chomlec'h ebet da gaout, "
+"amzer gortoz tremenet, ha kement zo.)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:63
+msgid "The IP configuration is no longer valid"
+msgstr "N'eo ket gwiriek ken ar c'hefluniadur IP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:65
+msgid "Your authentication details were incorrect"
+msgstr "Direizh e oa ho titouroù dilesadur"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:67
+msgid "802.1X supplicant disconnected"
+msgstr "Digevreet eo ar merour 802.1X"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:69
+msgid "802.1X supplicant configuration failed"
+msgstr "C'hwitet eo kefluniadur ar merour 802.1X"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:71
+msgid "802.1X supplicant failed"
+msgstr "C'hwitadenn gant ar merour 902.1X"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:73
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "Re a amzer a zo bet kemeret gant ar merour 802.1X evit an dilesadur"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:75
+msgid "DHCP client failed to start"
+msgstr "An arval DHCP n'eo ket bet evit loc'hañ"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:77
+msgid "DHCP client error"
+msgstr "Fazi gant an arval DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:79
+msgid "DHCP client failed"
+msgstr "C'hwitadenn gant an arval DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:81
+msgid "Shared connection service failed to start"
+msgstr "Ar servij kevreadur rannet n'eo ket bet evit loc'hañ"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:83
+msgid "Shared connection service failed"
+msgstr "C'hwitadenn gant ar servij kevreadur rannet"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:85
+msgid "Necessary firmware for the device may be missing"
+msgstr "Marteze e vank ur mikromeziant rekis evit ar benveg"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:87
+msgid "The device was removed"
+msgstr "Lamet eo bet ar benveg"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:89
+msgid "NetworkManager went to sleep"
+msgstr "Kousket eo NetworkManager"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:91
+msgid "The device's active connection disappeared"
+msgstr "Steuziet eo kevreadur oberiant ar benveg"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:93
+msgid "Device disconnected by user or client"
+msgstr "Benveg digevreet gant an implijer pe an arval."
+
+#: src/indicator/nmofono/hotspot-manager.cpp:95
+msgid "The device's existing connection was assumed"
+msgstr "Lakaat a reer ez eus ur c'hevreadur gant ar benveg"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:97
+msgid "The supplicant is now available"
+msgstr "Ar merour a c'haller kaout bremañ"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:99
+msgid "The modem could not be found"
+msgstr "N'eus ket bet gallet kavout ar modem"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:101
+msgid "The Bluetooth connection failed or timed out"
+msgstr "C'hwitet eo ar c'hevreadur Bluetooth, pe tremenet eo an amzer gortoz"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:103
+msgid "A dependency of the connection failed"
+msgstr "C'hwitadenn gant un dra e dalc'h eus ar c'hevreadur"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:105
+msgid "ModemManager is unavailable"
+msgstr "Ne c'haller ket kaout ModemManager"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:107
+msgid "The Wi-Fi network could not be found"
+msgstr "N'eus ket bet gallet kavout ar rouedad Wi-Fi"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:109
+msgid "A secondary connection of the base connection failed"
+msgstr "C'hwitet ez eus un eil kevreadur eus an diaz roadennoù"
+
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"

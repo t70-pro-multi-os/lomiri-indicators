@@ -103,6 +103,130 @@ msgstr "Gun siognal"
 msgid "Offline"
 msgstr "Far loidhne"
 
+#: src/indicator/nmofono/hotspot-manager.cpp:51
+msgid "Unknown error"
+msgstr "Mearachd nach aithne dhuinn"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:53
+msgid "No reason given"
+msgstr "Cha deach adhbhar a thoirt seachad"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:55
+msgid "Device is now managed"
+msgstr "Tha an t-uidheam fo stiùireadh a-nis"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:57
+msgid "Device is now unmanaged"
+msgstr "Tha an t-uidheam gun stiùireadh a-nis"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:59
+msgid "The device could not be readied for configuration"
+msgstr "Cha deach leinn an t-uidheam ullachadh airson rèiteachadh"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:61
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"Tha b' urrainn dhuinn rèiteachadh an IP a ghlèidheadh (chan eil seòladh ri "
+"làimh, dh'fhalbh an ùine air is msaa.)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:63
+msgid "The IP configuration is no longer valid"
+msgstr "Chan eil rèiteachadh an IP dligheach tuilleadh"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:65
+msgid "Your authentication details were incorrect"
+msgstr "Cha robh am fiosrachadh dearbhaidh agad mar bu chòir"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:67
+msgid "802.1X supplicant disconnected"
+msgstr "Chaidh an ceangal aig 802.1X supplicant a bhriseadh"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:69
+msgid "802.1X supplicant configuration failed"
+msgstr "Dh'fhàillig le rèiteachadh a' 802.1X supplicant"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:71
+msgid "802.1X supplicant failed"
+msgstr "Dh'fhàillig leis a' 802.1X supplicant"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:73
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "Thug e ro fhada an 802.1X supplicant a dhearbhadh"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:75
+msgid "DHCP client failed to start"
+msgstr "Dh'fhàillig tòiseachadh a' chliaint DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:77
+msgid "DHCP client error"
+msgstr "Mearachd a' chliaint DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:79
+msgid "DHCP client failed"
+msgstr "Dh'fhàillig an cliant DCHP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:81
+msgid "Shared connection service failed to start"
+msgstr "Dh'fhàillig tòiseachadh seirbheis a' cheangail cho-roinnte"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:83
+msgid "Shared connection service failed"
+msgstr "Dh'fhàillig seirbheis a' cheangail cho-roinnte"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:85
+msgid "Necessary firmware for the device may be missing"
+msgstr "Dh'fhaoidte gu bheil firmware riatanach a dhìth air an uidheam"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:87
+msgid "The device was removed"
+msgstr "Chaidh an t-uidheam a thoirt air falbh"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:89
+msgid "NetworkManager went to sleep"
+msgstr "Chaidh an NetworkManager a chadal"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:91
+msgid "The device's active connection disappeared"
+msgstr "Rach ceangal gnìomhach an uidheim a-mach à sealladh"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:93
+msgid "Device disconnected by user or client"
+msgstr ""
+"Chaidh ceangal an uidheim a bhriseadh le cleachdaiche no leis a' chliant"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:95
+msgid "The device's existing connection was assumed"
+msgstr "Bhathar an dùil air ceangal làithreach an uidheim"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:97
+msgid "The supplicant is now available"
+msgstr "Tha an supplicant ri làimh a-nis"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:99
+msgid "The modem could not be found"
+msgstr "Cha deach am modem a lorg"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:101
+msgid "The Bluetooth connection failed or timed out"
+msgstr "Dh'fhàillig leis a' cheangal bluetooth no dh'fhalbh an ùine air"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:103
+msgid "A dependency of the connection failed"
+msgstr "Dh'fhàillig eisimeileachd a' cheangail"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:105
+msgid "ModemManager is unavailable"
+msgstr "Chan eil ModemManager ri làimh"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:107
+msgid "The Wi-Fi network could not be found"
+msgstr "Cha deach an lìonra Wi-Fi a lorg"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:109
+msgid "A secondary connection of the base connection failed"
+msgstr "Dh'fhàillig le ceangal dàrnach a' cheangail thùsail"
+
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"
