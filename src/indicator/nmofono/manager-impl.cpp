@@ -96,6 +96,7 @@ public:
     ConnectivityServiceSettings::Ptr m_settings;
 
     QTimer m_checkSimForMobileDataTimer;
+    QDeadlineTimer m_deferredUnlockAllModemTimer;
 
     Private(Manager& parent) :
         p(parent)
@@ -417,6 +418,9 @@ public Q_SLOTS:
             m_ofonoLinks[path] = modem;
             connect(modem.get(), &wwan::Modem::readyToUnlock, this, &Private::modemReadyToUnlock);
             connect(modem.get(), &wwan::Modem::ready, this, &Private::modemReady);
+
+            if (!m_deferredUnlockAllModemTimer.hasExpired())
+                p.unlockModem(modem);
         }
 
         Q_EMIT p.linksUpdated();
@@ -872,6 +876,12 @@ ManagerImpl::unlockAllModems()
     {
         unlockModem(m);
     }
+
+    /* Since modems can come up later (due to RIL being slow to start or
+     * whatever), also considers modem which gets added in the next ~30
+     * seconeds or so to also be within this request.
+     */
+    d->m_deferredUnlockAllModemTimer.setRemainingTime(std::chrono::seconds(30));
 }
 
 void

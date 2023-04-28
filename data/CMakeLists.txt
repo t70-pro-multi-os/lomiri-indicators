@@ -14,6 +14,13 @@ install(
   DESTINATION "${INDICATOR_DIR}"
 )
 
+pkg_get_variable(DBUS_SESSION_BUS_SERVICES_DIR dbus-1 session_bus_services_dir)
+install(
+  FILES "dbus-service_com.lomiri.connectivity1.service"
+  RENAME "com.lomiri.connectivity1.service"
+  DESTINATION "${DBUS_SESSION_BUS_SERVICES_DIR}"
+)
+
 ###########################
 # Lomiri-indicator-network systemd jobs
 ###########################
