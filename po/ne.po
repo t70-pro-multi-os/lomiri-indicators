@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-04 19:46+0000\n"
+"POT-Creation-Date: 2023-04-25 18:01+0000\n"
 "PO-Revision-Date: 2023-03-02 15:36+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
-"Language-Team: Nepali <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/ne/>\n"
+"Language-Team: Nepali <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/ne/>\n"
 "Language: ne\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -46,19 +46,19 @@ msgstr "जडान गर्नुहोस्"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/indicator/factory.cpp:186
+#: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
 msgstr ""
 
-#: src/indicator/factory.cpp:197
+#: src/indicator/factory.cpp:198
 msgid "Flight Mode"
 msgstr ""
 
-#: src/indicator/factory.cpp:207
+#: src/indicator/factory.cpp:208
 msgid "Cellular data"
 msgstr ""
 
-#: src/indicator/factory.cpp:220
+#: src/indicator/factory.cpp:221
 msgid "Hotspot"
 msgstr "Hotspot"
 
@@ -83,6 +83,7 @@ msgid "Unregistered"
 msgstr "दर्ता भएको छैन"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
+#: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
 msgstr "अज्ञात"
 
@@ -102,6 +103,135 @@ msgstr "कुनै संकेत छैन"
 #: src/indicator/menuitems/wwan-link-item.cpp:164
 msgid "Offline"
 msgstr "अफलाइन"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:51
+#, fuzzy
+#| msgid "Unknown"
+msgid "Unknown error"
+msgstr "अज्ञात"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:53
+msgid "No reason given"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:55
+msgid "Device is now managed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:57
+msgid "Device is now unmanaged"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:59
+msgid "The device could not be readied for configuration"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:61
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:63
+msgid "The IP configuration is no longer valid"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:65
+msgid "Your authentication details were incorrect"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:67
+msgid "802.1X supplicant disconnected"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:69
+msgid "802.1X supplicant configuration failed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:71
+msgid "802.1X supplicant failed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:73
+msgid "802.1X supplicant took too long to authenticate"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:75
+msgid "DHCP client failed to start"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:77
+msgid "DHCP client error"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:79
+msgid "DHCP client failed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:81
+msgid "Shared connection service failed to start"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:83
+#, fuzzy
+#| msgid "VPN Connection Failed"
+msgid "Shared connection service failed"
+msgstr "VPN जडान असफल भयो"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:85
+msgid "Necessary firmware for the device may be missing"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:87
+msgid "The device was removed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:89
+msgid "NetworkManager went to sleep"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:91
+msgid "The device's active connection disappeared"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:93
+msgid "Device disconnected by user or client"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:95
+msgid "The device's existing connection was assumed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:97
+msgid "The supplicant is now available"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:99
+msgid "The modem could not be found"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:101
+msgid "The Bluetooth connection failed or timed out"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:103
+msgid "A dependency of the connection failed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:105
+msgid "ModemManager is unavailable"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:107
+msgid "The Wi-Fi network could not be found"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:109
+msgid "A secondary connection of the base connection failed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:654
+msgid "Failed to enable hotspot"
+msgstr ""
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format

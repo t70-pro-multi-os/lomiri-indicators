@@ -7,17 +7,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-04 19:46+0000\n"
+"POT-Creation-Date: 2023-04-25 18:01+0000\n"
 "PO-Revision-Date: 2023-03-02 15:36+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
-"Language-Team: Slovenian <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/sl/>\n"
+"Language-Team: Slovenian <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/sl/>\n"
 "Language: sl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
-"n%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
+"%100==4 ? 3 : 0);\n"
 "X-Generator: Weblate 4.16.2-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
@@ -46,19 +46,19 @@ msgstr "Poveži"
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: src/indicator/factory.cpp:186
+#: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/indicator/factory.cpp:197
+#: src/indicator/factory.cpp:198
 msgid "Flight Mode"
 msgstr "Način letenja"
 
-#: src/indicator/factory.cpp:207
+#: src/indicator/factory.cpp:208
 msgid "Cellular data"
 msgstr "Podatki mobilnega omrežja"
 
-#: src/indicator/factory.cpp:220
+#: src/indicator/factory.cpp:221
 msgid "Hotspot"
 msgstr "Vstopna točka"
 
@@ -83,6 +83,7 @@ msgid "Unregistered"
 msgstr "Nevpisano"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
+#: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
 msgstr "Neznano"
 
@@ -225,6 +226,10 @@ msgstr "Omrežja Wi-Fi ni mogoče najti"
 #: src/indicator/nmofono/hotspot-manager.cpp:109
 msgid "A secondary connection of the base connection failed"
 msgstr "Drugo povezovanje z osnovno povezavo je spodletelo"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:654
+msgid "Failed to enable hotspot"
+msgstr ""
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format

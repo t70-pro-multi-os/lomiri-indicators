@@ -7,17 +7,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-04 19:46+0000\n"
+"POT-Creation-Date: 2023-04-25 18:01+0000\n"
 "PO-Revision-Date: 2023-02-23 00:29+0000\n"
 "Last-Translator: Sergii Horichenko <m@sgg.im>\n"
-"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/uk/>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 4.16-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
@@ -46,19 +46,19 @@ msgstr "З’єднатися"
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: src/indicator/factory.cpp:186
+#: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/indicator/factory.cpp:197
+#: src/indicator/factory.cpp:198
 msgid "Flight Mode"
 msgstr "Авіарежим"
 
-#: src/indicator/factory.cpp:207
+#: src/indicator/factory.cpp:208
 msgid "Cellular data"
 msgstr "Мобільний інтернет"
 
-#: src/indicator/factory.cpp:220
+#: src/indicator/factory.cpp:221
 msgid "Hotspot"
 msgstr "Точка"
 
@@ -83,6 +83,7 @@ msgid "Unregistered"
 msgstr "Незареєстрований"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
+#: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
 msgstr "Невідомо"
 
@@ -229,6 +230,10 @@ msgstr "Не вдалося виявити мережу Wi-Fi"
 #: src/indicator/nmofono/hotspot-manager.cpp:109
 msgid "A secondary connection of the base connection failed"
 msgstr "Не вдалося встановити вторинне щодо основного з’єднання"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:654
+msgid "Failed to enable hotspot"
+msgstr ""
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
@@ -386,12 +391,14 @@ msgstr ""
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
-msgstr "Помилка VPN-з’єднання \"%1\", оскільки служба VPN не стартувала вчасно."
+msgstr ""
+"Помилка VPN-з’єднання \"%1\", оскільки служба VPN не стартувала вчасно."
 
 #: src/indicator/vpn-status-notifier.cpp:55
 #, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
-msgstr "Помилка VPN-з’єднання \"%1\", оскільки службу VPN не вдалося запустити."
+msgstr ""
+"Помилка VPN-з’єднання \"%1\", оскільки службу VPN не вдалося запустити."
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format

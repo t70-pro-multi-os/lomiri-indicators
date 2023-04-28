@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-04 19:46+0000\n"
+"POT-Creation-Date: 2023-04-25 18:01+0000\n"
 "PO-Revision-Date: 2023-03-02 15:36+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Chinese (Traditional, Hong Kong) <https://hosted.weblate.org/"
@@ -44,19 +44,19 @@ msgstr "連接"
 msgid "Cancel"
 msgstr "取消"
 
-#: src/indicator/factory.cpp:186
+#: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/indicator/factory.cpp:197
+#: src/indicator/factory.cpp:198
 msgid "Flight Mode"
 msgstr "飛航模式"
 
-#: src/indicator/factory.cpp:207
+#: src/indicator/factory.cpp:208
 msgid "Cellular data"
 msgstr ""
 
-#: src/indicator/factory.cpp:220
+#: src/indicator/factory.cpp:221
 msgid "Hotspot"
 msgstr ""
 
@@ -81,6 +81,7 @@ msgid "Unregistered"
 msgstr "未注冊"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
+#: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
 msgstr "未知"
 
@@ -220,6 +221,10 @@ msgstr ""
 
 #: src/indicator/nmofono/hotspot-manager.cpp:109
 msgid "A secondary connection of the base connection failed"
+msgstr ""
+
+#: src/indicator/nmofono/hotspot-manager.cpp:654
+msgid "Failed to enable hotspot"
 msgstr ""
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
