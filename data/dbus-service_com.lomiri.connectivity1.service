@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=com.lomiri.connectivity1
+Exec=/bin/false
+SystemdService=dbus-com.lomiri.connectivity1.service
