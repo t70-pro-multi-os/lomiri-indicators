@@ -102,6 +102,129 @@ msgstr "Nincs jel"
 msgid "Offline"
 msgstr "Nem elérhető"
 
+#: src/indicator/nmofono/hotspot-manager.cpp:51
+msgid "Unknown error"
+msgstr "Ismeretlen hiba"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:53
+msgid "No reason given"
+msgstr "Nincs megadva ok"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:55
+msgid "Device is now managed"
+msgstr "Az eszköz mostantól kezelt"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:57
+msgid "Device is now unmanaged"
+msgstr "Az eszköz mostantól nem kezelt"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:59
+msgid "The device could not be readied for configuration"
+msgstr "Az eszköz nem készíthető fel a beállításra"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:61
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"Az IP-beállításokat nem lehet fenntartani (nem elérhető a cím, időtúllépés, "
+"stb.)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:63
+msgid "The IP configuration is no longer valid"
+msgstr "Az IP-beállítások már nem érvényesek"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:65
+msgid "Your authentication details were incorrect"
+msgstr "A hitelesítési adatok helytelenek"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:67
+msgid "802.1X supplicant disconnected"
+msgstr "A 802.1X-kliens bontotta a kapcsolatot"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:69
+msgid "802.1X supplicant configuration failed"
+msgstr "A 802.1X-kliens beállítása meghiúsult"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:71
+msgid "802.1X supplicant failed"
+msgstr "A 802.1X-kliens sikertelen"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:73
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "A 802.1X-kliens hitelesítése túl sokáig tartott"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:75
+msgid "DHCP client failed to start"
+msgstr "A DHCP kliens nem indult el"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:77
+msgid "DHCP client error"
+msgstr "DHCP-klienshiba"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:79
+msgid "DHCP client failed"
+msgstr "A DHCP-kliens sikertelen"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:81
+msgid "Shared connection service failed to start"
+msgstr "A megosztott kapcsolat szolgáltatás nem indult el"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:83
+msgid "Shared connection service failed"
+msgstr "A megosztott kapcsolat szolgáltatás sikertelen"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:85
+msgid "Necessary firmware for the device may be missing"
+msgstr "Az eszközhöz szükséges firmware hiányozhat"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:87
+msgid "The device was removed"
+msgstr "Az eszköz eltávolításra került"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:89
+msgid "NetworkManager went to sleep"
+msgstr "A Hálózatkezelő altatva"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:91
+msgid "The device's active connection disappeared"
+msgstr "Az eszköz aktív kapcsolata eltűnt"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:93
+msgid "Device disconnected by user or client"
+msgstr "Az eszközt a felhasználó vagy a kliens leválasztotta"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:95
+msgid "The device's existing connection was assumed"
+msgstr "Az eszköz meglévő kapcsolata felvéve"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:97
+msgid "The supplicant is now available"
+msgstr "A kliens nem érhető el"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:99
+msgid "The modem could not be found"
+msgstr "A modem nem található"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:101
+msgid "The Bluetooth connection failed or timed out"
+msgstr "A Bluetooth kapcsolódás sikertelen, vagy túllépte az időkorlátot"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:103
+msgid "A dependency of the connection failed"
+msgstr "Egy sikertelen kapcsolódási függőség"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:105
+msgid "ModemManager is unavailable"
+msgstr "ModemManager nem elérhető"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:107
+msgid "The Wi-Fi network could not be found"
+msgstr "A Wi-FI hálózat nem található"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:109
+msgid "A secondary connection of the base connection failed"
+msgstr "Az alap kapcsolat másodlagos kapcsolata sikertelen"
+
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"

@@ -103,6 +103,129 @@ msgstr "Nema signala"
 msgid "Offline"
 msgstr "Nije povezano"
 
+#: src/indicator/nmofono/hotspot-manager.cpp:51
+msgid "Unknown error"
+msgstr "Nepoznata greška"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:53
+msgid "No reason given"
+msgstr "Nije dan razlog"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:55
+msgid "Device is now managed"
+msgstr "Uređajem se sada upravlja"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:57
+msgid "Device is now unmanaged"
+msgstr "Uređajem se više ne upravlja"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:59
+msgid "The device could not be readied for configuration"
+msgstr "Uređaj nije pripremljen za podešavanje"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:61
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"IP podešavanje ne može biti podržano (nema dostupne adrese, vremena čekanja, "
+"itd.)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:63
+msgid "The IP configuration is no longer valid"
+msgstr "IP podešavanje nije više valjano"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:65
+msgid "Your authentication details were incorrect"
+msgstr "Vaše pojedinosti ovjere su pogrešne"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:67
+msgid "802.1X supplicant disconnected"
+msgstr "802.1X opskrbitelj odspojen"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:69
+msgid "802.1X supplicant configuration failed"
+msgstr "Neuspjelo podešavanje 802.1X opskrbitelja"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:71
+msgid "802.1X supplicant failed"
+msgstr "802.1X opskrbitelj nije uspio"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:73
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "802.1X opskrbitelju je trebalo previše vremena za ovjeru"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:75
+msgid "DHCP client failed to start"
+msgstr "DHCP klijent se nije uspio pokrenuti"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:77
+msgid "DHCP client error"
+msgstr "Greška DHCP klijenta"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:79
+msgid "DHCP client failed"
+msgstr "DHCP kijent nije uspio"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:81
+msgid "Shared connection service failed to start"
+msgstr "Usluga dijeljenih veza se nije uspjela pokrenuti"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:83
+msgid "Shared connection service failed"
+msgstr "Usluga dijeljenih veza nije uspjela"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:85
+msgid "Necessary firmware for the device may be missing"
+msgstr "Potreban firmware uređaja možda nedostaje"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:87
+msgid "The device was removed"
+msgstr "Uređaj je uklonjen"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:89
+msgid "NetworkManager went to sleep"
+msgstr "NetworkManager je otišao spavati"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:91
+msgid "The device's active connection disappeared"
+msgstr "Aktivna veza uređaja je nestala"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:93
+msgid "Device disconnected by user or client"
+msgstr "Uređaj je odspojen od strane korisnika ili klijenta"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:95
+msgid "The device's existing connection was assumed"
+msgstr "Uređaj postojeće mreže je predpostavljen"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:97
+msgid "The supplicant is now available"
+msgstr "Opskrbitelj je sada dostupan"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:99
+msgid "The modem could not be found"
+msgstr "Modem nije pronađen"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:101
+msgid "The Bluetooth connection failed or timed out"
+msgstr "Bluetoot povezivanje nije uspjeo ili je isteklo vrijeme"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:103
+msgid "A dependency of the connection failed"
+msgstr "Ovisnost povezivanja nije uspjela"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:105
+msgid "ModemManager is unavailable"
+msgstr "ModemManager je nedostupan"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:107
+msgid "The Wi-Fi network could not be found"
+msgstr "Wi-Fi mreža se ne može pronaći"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:109
+msgid "A secondary connection of the base connection failed"
+msgstr "Pomoćno povezivanje glavnog povezivanja je neuspjelo"
+
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"

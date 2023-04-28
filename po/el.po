@@ -102,6 +102,129 @@ msgstr "Χωρίς σήμα"
 msgid "Offline"
 msgstr "Εκτός σύνδεσης"
 
+#: src/indicator/nmofono/hotspot-manager.cpp:51
+msgid "Unknown error"
+msgstr "Άγνωστο σφάλμα"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:53
+msgid "No reason given"
+msgstr "Δεν δόθηκε αιτία"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:55
+msgid "Device is now managed"
+msgstr "Η συσκευή είναι πλέον διαχειρίσιμη"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:57
+msgid "Device is now unmanaged"
+msgstr "Η συσκευή είναι πλέον μη διαχειρίσιμη"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:59
+msgid "The device could not be readied for configuration"
+msgstr "Η συσκευή δεν μπορούσε να καταστεί έτοιμη για ρύθμιση"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:61
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"Δεν ήταν δυνατόν να διατηρηθεί η ρύθμιση IP (μη διαθέσιμη διεύθυνση, λήξη "
+"χρόνου, κτλ)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:63
+msgid "The IP configuration is no longer valid"
+msgstr "Δεν είναι πλέον έγκυρες οι ρυθμίσεις IP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:65
+msgid "Your authentication details were incorrect"
+msgstr "Οι λεπτομέρειες πιστοποίησης ήταν λανθασμένες"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:67
+msgid "802.1X supplicant disconnected"
+msgstr "Αποσυνδέθηκε το 802.1x supplicant"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:69
+msgid "802.1X supplicant configuration failed"
+msgstr "Απέtυχε η ρύθμιση του 802.1x supplicant"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:71
+msgid "802.1X supplicant failed"
+msgstr "Αποτυχία του 802.1x supplicant"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:73
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "Το 802.1x supplicant πήρε πολλή ώρα για να πιστοποιηθεί"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:75
+msgid "DHCP client failed to start"
+msgstr "Αποτυχία εκκίνησης του πελάτη DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:77
+msgid "DHCP client error"
+msgstr "Σφάλμα πελάτη DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:79
+msgid "DHCP client failed"
+msgstr "Αποτυχία του πελάτη DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:81
+msgid "Shared connection service failed to start"
+msgstr "Αποτυχία εκκίνησης της υπηρεσίας κοινόχρηστης σύνδεσης"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:83
+msgid "Shared connection service failed"
+msgstr "Αποτυχία της υπηρεσίας κοινόχρηστης σύνδεσης"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:85
+msgid "Necessary firmware for the device may be missing"
+msgstr "Μπορεί να λείπει το απαραίτητο υλισμικό (firmware) για τη συσκευή"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:87
+msgid "The device was removed"
+msgstr "Η συσκευή αφαιρέθηκε"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:89
+msgid "NetworkManager went to sleep"
+msgstr "Ο NetworkManager μπήκε σε λειτουργία ύπνου"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:91
+msgid "The device's active connection disappeared"
+msgstr "Η ενεργή σύνδεση της συσκευής εξαφανίστηκε"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:93
+msgid "Device disconnected by user or client"
+msgstr "Η συσκευή αποσυνδέθηκε από τον χρήστη ή τον πελάτη"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:95
+msgid "The device's existing connection was assumed"
+msgstr "Θεωρήθηκε η υπάρχουσα σύνδεση της συσκευής"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:97
+msgid "The supplicant is now available"
+msgstr "Ο supplicant είναι τώρα διαθέσιμος"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:99
+msgid "The modem could not be found"
+msgstr "Αδυναμία εύρεσης του μόντεμ"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:101
+msgid "The Bluetooth connection failed or timed out"
+msgstr "Απέτυχε ή έληξε η σύνδεση Bluetooth"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:103
+msgid "A dependency of the connection failed"
+msgstr "Μια εξάρτηση της σύνδεσης απέτυχε"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:105
+msgid "ModemManager is unavailable"
+msgstr "Ο ModemManager δεν είναι διαθέσιμος"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:107
+msgid "The Wi-Fi network could not be found"
+msgstr "Δεν ήταν δυνατόν να βρεθεί το δίκτυο Wi-Fi"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:109
+msgid "A secondary connection of the base connection failed"
+msgstr "Απέτυχε μια δευτερεύουσα σύνδεση της βασικής σύνδεσης"
+
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"

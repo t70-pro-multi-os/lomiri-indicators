@@ -25,6 +25,7 @@
 #include <memory>
 
 #include <nmofono/connection/active-connection-manager.h>
+#include <notify-cpp/notification-manager.h>
 
  /**
  * HotspotManager API
@@ -133,6 +134,7 @@ public:
     typedef std::shared_ptr<HotspotManager> SPtr;
 
     explicit HotspotManager(connection::ActiveConnectionManager::SPtr activeConnectionManager,
+                            notify::NotificationManager::SPtr notificationManager,
                             const QDBusConnection& connection,
                             QObject *parent = nullptr);
 
