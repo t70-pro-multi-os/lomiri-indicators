@@ -21,7 +21,7 @@ import QtQuick 2.0
 
 /*!
  \qmltype NetworkingStatus
- \ingroup connectivity
+ \inqmlmodule Lomiri.Connectivity
  \brief Overall system networking status.
 
  This is the top-level class for accessing networking information.
