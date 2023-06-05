@@ -1,6 +1,6 @@
 project = Connectivity
 description = Lomiri Connectivity QML API
-version = CONNECTIVITY_QT_VERSION_MAJOR@.@CONNECTIVITY_QT_VERSION_MINOR@
+version = @CONNECTIVITY_QT_VERSION_MAJOR@.@CONNECTIVITY_QT_VERSION_MINOR@
 
 outputencoding = UTF-8
 sourceencoding = UTF-8
