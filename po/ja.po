@@ -8,17 +8,16 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2023-03-04 10:37+0000\n"
-"Last-Translator: Taisei Washington <therealasahi95@users.noreply.hosted."
-"weblate.org>\n"
-"Language-Team: Japanese <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"indicator-network/ja/>\n"
+"PO-Revision-Date: 2023-07-14 02:25+0000\n"
+"Last-Translator: NPL <alterlinuxer@gmail.com>\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-indicator-network/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 4.16.2-dev\n"
+"X-Generator: Weblate 5.0-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -497,7 +496,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr ""
+msgstr "ポート:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
@@ -523,7 +522,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
@@ -601,7 +600,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "なし"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
@@ -653,15 +652,15 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "サーバー"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "クライアント"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr ""
+msgstr "追加のTLS認証を使用する:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
@@ -699,16 +698,17 @@ msgid "Remote:"
 msgstr ""
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
+#, fuzzy
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "証明書 (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
-msgstr ""
+msgstr "パスワード"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr ""
+msgstr "証明書付きパスワード (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
@@ -725,17 +725,17 @@ msgstr ""
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
 msgid "Username:"
-msgstr ""
+msgstr "ユーザー名:"
 
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr ""
+msgstr "パスワード:"
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr ""
+msgstr "CA証明書:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
@@ -743,11 +743,11 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr ""
+msgstr "秘密鍵:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr ""
+msgstr "鍵のパスワード:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
@@ -755,11 +755,11 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
-msgstr ""
+msgstr "リモートIP:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr ""
+msgstr "ローカルIP:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
@@ -795,11 +795,12 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr ""
+msgstr "128-bit (最も安全)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
+#, fuzzy
 msgid "40-bit (less secure)"
-msgstr ""
+msgstr "40-bit (安全性が低い)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
@@ -811,7 +812,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "BSDデータ圧縮を許可する"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
@@ -843,7 +844,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr ""
+msgstr "NTドメイン:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
