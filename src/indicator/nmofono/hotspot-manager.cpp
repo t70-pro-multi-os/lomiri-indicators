@@ -399,7 +399,7 @@ public:
 
     void findApDevice()
     {
-        m_device.release();
+        m_device.reset();
         QString tetherIface = getTetheringInterface();
 
         auto devices = QList<QDBusObjectPath>(m_manager->GetDevices());
@@ -439,7 +439,7 @@ public:
     {
         setInterfaceFirmware(m_mode);
 
-        m_device.release();
+        m_device.reset();
 
         int count = 0;
         // Wait for AP device to appear
