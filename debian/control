@@ -44,6 +44,7 @@ Architecture: any
 Multi-Arch: foreign
 Depends: ${misc:Depends},
          ${shlibs:Depends},
+         mechanicd,
          network-manager,
          network-manager-openvpn,
          network-manager-pptp,

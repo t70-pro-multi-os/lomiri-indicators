@@ -41,6 +41,11 @@
 #define DEFAULT_PASSWORD_LEN 12
 #endif // !DEFAULT_PASSWORD_LEN
 
+// Interfacing with Mechanicd/Android WiFi HAL
+#define WIFI_GET_FW_PATH_STA  0
+#define WIFI_GET_FW_PATH_AP 1
+#define WIFI_GET_FW_PATH_P2P  2
+
 using namespace std;
 
 namespace {
@@ -253,7 +258,7 @@ public:
             m_activeConnectionManager->deactivate(activeConnection);
         }
 
-        setInterfaceFirmware("/", "sta");
+        setInterfaceFirmware("sta");
 
         setEnable(false);
     }
@@ -351,29 +356,43 @@ public:
      * True if changed successfully, or there was no need. Otherwise false.
      * Supported modes are 'p2p', 'sta' and 'ap'.
      */
-    bool setInterfaceFirmware(const QString& interface, const QString& mode)
+    bool setInterfaceFirmware(const QString& mode)
     {
-        // Not supported.
-        if (mode == "adhoc")
-        {
-            return true;
-        }
+        qint32 mode_i;
 
-        QDBusInterface wpasIface(DBusTypes::WPASUPPLICANT_DBUS_NAME,
-                                 DBusTypes::WPASUPPLICANT_DBUS_PATH,
-                                 DBusTypes::WPASUPPLICANT_DBUS_INTERFACE,
+        if (mode == "sta")
+            mode_i = WIFI_GET_FW_PATH_STA;
+        else if (mode == "ap")
+            mode_i = WIFI_GET_FW_PATH_AP;
+        else if (mode == "p2p")
+            mode_i = WIFI_GET_FW_PATH_P2P;
+        else
+            return false;
+
+        QDBusInterface mechanicdIface(DBusTypes::MECHANICD_DBUS_NAME,
+                                 DBusTypes::MECHANICD_DBUS_WIFI_PATH,
+                                 DBusTypes::MECHANICD_DBUS_WIFI_INTERFACE,
                                  m_manager->connection());
 
-        auto set_interface = wpasIface.call(
-                "SetInterfaceFirmware", QVariant::fromValue(QDBusObjectPath(interface)),
-                QVariant(mode));
+        QDBusReply<qint32> ret = mechanicdIface.call(
+                "requestWifiModeSwitch", mode_i);
 
-        if (set_interface.type() == QDBusMessage::ErrorMessage)
+        if (!ret.isValid())
         {
             qCritical() << "Failed to change interface firmware:"
-                    << set_interface.errorMessage();
+                    << ret.error().message();
             return false;
         }
+
+        // Mechanicd returns error code directly from wifi_change_fw_path(),
+        // need to also check that.
+        auto ret_i = ret.value();
+        if (ret_i != 0) {
+            qCritical() << "Failed to change interface firmware "
+                           "(mechanicd returns" << ret_i << ")";
+            return false;
+        }
+
 
         return true;
     }
@@ -418,7 +437,7 @@ public:
 
     void createApDevice()
     {
-        setInterfaceFirmware("/", m_mode);
+        setInterfaceFirmware(m_mode);
 
         m_device.release();
 
@@ -752,8 +771,6 @@ void HotspotManager::setEnabled(bool value)
 
         d->setDisconnectWifi(true);
 
-        setMtkTetheringEnabled(true);
-
         // We use Hybris to load the new device firmware
         d->createApDevice();
 
@@ -782,8 +799,6 @@ void HotspotManager::setEnabled(bool value)
     if (!value || (value && !enabled()))
     {
         d->disable();
-
-        setMtkTetheringEnabled(false);
 
         d->setDisconnectWifi(false);
 
@@ -862,26 +877,6 @@ void HotspotManager::setAuth(const QString& value) {
 bool HotspotManager::disconnectWifi() const
 {
     return d->m_disconnectWifi;
-}
-
-void HotspotManager::setMtkTetheringEnabled(bool value)
-{
-    // Switch MediaTek /dev/wmtWifi adapter mode between AP/STA when hotspot
-    // enabled state is changed.
-    QFile wmtWifi_file("/dev/wmtWifi");
-    if (wmtWifi_file.exists())
-    {
-        if (wmtWifi_file.open(QIODevice::WriteOnly)) {
-            // Configure new adapter mode
-            const char newAdapterMode = (value ? 'A' : 'S');
-            qDebug() << "setMtkTetheringEnabled() -> Opened the wmtWifi device for writing, configuring new mode =" << newAdapterMode;
-            if (!wmtWifi_file.putChar(newAdapterMode))
-                qWarning() << "setMtkTetheringEnabled() -> An error occurred while changing the wmtWifi adapter operating mode!";
-            wmtWifi_file.close();
-            QThread::msleep(1000); // wait 1s for the interface(s) to become available again
-        } else
-            qWarning() << "setMtkTetheringEnabled() -> Couldn't open /dev/wmtWifi for writing! (insufficient permissions?)";
-    }
 }
 
 }
