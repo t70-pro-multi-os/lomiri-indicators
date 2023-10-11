@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-09-02 19:21+0100\n"
-"PO-Revision-Date: 2023-02-16 22:38+0000\n"
+"PO-Revision-Date: 2023-10-17 05:52+0000\n"
 "Last-Translator: phlostically <phlostically@mailinator.com>\n"
 "Language-Team: Esperanto <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-location/eo/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.16-dev\n"
+"X-Generator: Weblate 5.1\n"
 
 #: src/phone.cc:83 src/phone.cc:86
 msgid "Location"
@@ -25,12 +25,12 @@ msgstr "Loko"
 
 #: src/phone.cc:327
 msgid "Location detection"
-msgstr ""
+msgstr "Aŭtomata loktrovo"
 
 #: src/phone.cc:336
 msgid "View HERE terms and conditions"
-msgstr ""
+msgstr "Vidi uzkondiĉojn de HERE"
 
 #: src/phone.cc:340
 msgid "GPS"
-msgstr ""
+msgstr "GPS"
