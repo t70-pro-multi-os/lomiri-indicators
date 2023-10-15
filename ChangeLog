@@ -1,6 +1,325 @@
+2023-10-15 Mike Gabriel
+
+        * Release 1.0.1 (HEAD -> main, tag: 1.0.1)
+
+2023-09-06 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (55d9a1b3)
+
+2023-08-20 AlTeveD2v
+
+        * Translated using Weblate (Russian) (d1ba8458)
+
+2023-08-05 Allan Nordhøy
+
+        * Translated using Weblate (Norwegian Bokmål) (79adbb70)
+
+2023-07-21 Serhii Horichenko
+
+        * Translated using Weblate (Ukrainian) (66985c84)
+
+2023-06-30 Rudra Harsh V.Singh
+
+        * Translated using Weblate (Sanskrit) (783c14e6)
+
+2023-07-07 NPL
+
+        * Translated using Weblate (Japanese) (8eb8f637)
+
+2023-06-30 Weblate
+
+        * Added translation using Weblate (Sanskrit) (2375c529)
+
+2023-06-27 Rudra Harsh V.Singh
+
+        * Translated using Weblate (Hindi) (9fc3b2a1)
+
+2023-06-22 Lionel Duboeuf
+
+        * Translated using Weblate (French) (6db919dc)
+
+2023-06-05 Mike Gabriel
+
+        * Merge branch 'personal/gberh/doc-fixes' into 'main' (ac0ae8ec)
+
+2023-06-05 Guido Berhoerster
+
+        * Add Lomiri.Connectivity module documentation (fdd73c85)
+        * Fix typo preventing the substitution of the version number
+          (7062b4d1)
+
+2023-05-13 Mike Gabriel
+
+        * Translated using Weblate (German) (e6207373)
+
+2023-05-04 Ivo Xavier
+
+        * Translated using Weblate (Portuguese) (947a2ef6)
+
+2023-05-02 Eryk Michalak
+
+        * Translated using Weblate (Polish) (20d85ab7)
+
+2023-04-28 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (33b949f7)
+
+2023-04-30 Jozef Mlich
+
+        * Translated using Weblate (Czech) (357e081b)
+
+2023-04-28 Hosted Weblate
+
+        * Update translation files (967dadbb)
+
+2023-04-28 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/hotspot-error-notification' into
+          'main' (7f5710c5)
+
+2023-04-28 Ratchanan Srirattanamet
+
+        * po: import the already-translated strings from
+          lomiri-system-settings (a63bc06c)
+
+2023-04-26 Ratchanan Srirattanamet
+
+        * po: update .pot file (b87fca61)
+
+2023-04-25 Ratchanan Srirattanamet
+
+        * hotspot-manager: show a notification when an error occurs
+          (454d660f)
+
+2023-04-28 Jami Kettunen
+
+        * Merge branch 'personal/peat-psuwit/sim-unlock-on-boot' into 'main'
+          (cf70f567)
+
+2023-04-28 Ratchanan Srirattanamet
+
+        * nmofono: when unlockAllModems, also unlock modems that appear later
+          (9a29d459)
+        * data: makes com.lomiri.connectivity1 DBus-activatable (49b300a0)
+
+2023-04-16 Lu Xu
+
+        * Translated using Weblate (Chinese (Simplified)) (e9a715e2)
+
+2023-04-15 Lundrin
+
+        * Translated using Weblate (Hungarian) (89eb7dfb)
+
+2023-04-12 Temuri Doghonadze
+
+        * Translated using Weblate (Georgian) (4b6014a5)
+
+2023-04-11 Temuri Doghonadze
+
+        * Translated using Weblate (Georgian) (aab976b8)
+
+2023-04-06 Marius Gripsgard
+
+        * Merge branch 'personal/peat-psuwit/robust-hotspot' into 'main'
+          (6af2e8c1)
+
+2023-04-04 Ratchanan Srirattanamet
+
+        * Improve handling of failure to enable hotspot from NM (7fbda840)
+
+2023-04-06 Marius Gripsgard
+
+        * Merge branch
+          'personal/peat-psuwit/increase-hotspot-activate-timeout'
+          into 'main' (fa9af72c)
+
+2023-04-01 Jami Kettunen
+
+        * nmofono: reduce the frequency of "waiting for hotspot" log
+          (160638c3)
+
+2023-03-31 Ratchanan Srirattanamet
+
+        * nmofono: increase the wait time for the hotspot connection to
+          activate (986570f0)
+
+2023-04-05 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/gber/doc-cleanup' into 'main' (125b95f3)
+
+2023-03-16 Guido Berhoerster
+
+        * Remove launchpad bug reporting links (f3dd94be)
+        * Fix qdoc markup (65723fa4)
+
+2023-03-31 Sylke Vicious
+
+        * Translated using Weblate (Italian) (88456379)
+
+2023-03-30 Sylke Vicious
+
+        * Translated using Weblate (Italian) (8323f31d)
+
+2023-03-30 Jozef Mlich
+
+        * Translated using Weblate (Czech) (b3a04bc9)
+
+2023-03-28 Jozef Mlich
+
+        * Translated using Weblate (Czech) (8d08bec6)
+
+2023-03-27 Jozef Mlich
+
+        * Translated using Weblate (Czech) (8994593d)
+
+2023-03-17 Mike Gabriel
+
+        * Merge branch 'personal/gberh/hotspot-default-password' into 'main'
+          (f4610298)
+
+2023-03-17 Guido Berhoerster
+
+        * Do not generate passwords with std::rand() (02e77dc6)
+
+2023-03-03 Taisei Washington
+
+        * Translated using Weblate (Japanese) (cf942323)
+
+2023-03-01 Allan Nordhøy
+
+        * Translated using Weblate (Chinese (Traditional, Hong Kong))
+          (54f85d74)
+        * Translated using Weblate (Urdu) (923007ff)
+        * Translated using Weblate (Chinese (Traditional)) (587be196)
+        * Translated using Weblate (Chinese (Simplified)) (28332965)
+        * Translated using Weblate (Uyghur) (928a2646)
+        * Translated using Weblate (Turkish) (cea3fbd6)
+        * Translated using Weblate (Thai) (0fb39a28)
+        * Translated using Weblate (Tamil) (efc77ae5)
+        * Translated using Weblate (Serbian) (745fc0f5)
+        * Translated using Weblate (Albanian) (61e7e2c8)
+        * Translated using Weblate (Slovenian) (0ba1c42d)
+        * Translated using Weblate (Slovak) (063fb3a5)
+        * Translated using Weblate (Sardinian) (7cdeaa5c)
+        * Translated using Weblate (Romanian) (6b5002d6)
+        * Translated using Weblate (Portuguese (Brazil)) (d9200782)
+        * Translated using Weblate (Punjabi) (b32771ca)
+        * Translated using Weblate (Occitan) (40d4b310)
+        * Translated using Weblate (Nepali) (9ec1a444)
+        * Translated using Weblate (Norwegian Bokmål) (392e6218)
+        * Translated using Weblate (Malay) (fd4b09ce)
+        * Translated using Weblate (Latvian) (d5416432)
+        * Translated using Weblate (Lithuanian) (aedb0bb9)
+        * Translated using Weblate (Luxembourgish) (1f9b37ac)
+        * Translated using Weblate (Kurdish) (e95ec901)
+        * Translated using Weblate (Korean) (e3334199)
+        * Translated using Weblate (Khmer (Central)) (392b1227)
+        * Translated using Weblate (Georgian) (839a7d32)
+        * Translated using Weblate (Japanese) (85056c0f)
+        * Translated using Weblate (Italian) (37ff5056)
+        * Translated using Weblate (Icelandic) (5dbdb962)
+        * Translated using Weblate (Indonesian) (cad80b48)
+        * Translated using Weblate (Interlingua) (ff744a0e)
+        * Translated using Weblate (Armenian) (509e02f5)
+        * Translated using Weblate (Hungarian) (0cc422ca)
+        * Translated using Weblate (Croatian) (deb4961d)
+        * Translated using Weblate (Hebrew) (c034b309)
+        * Translated using Weblate (Galician) (b477fbc7)
+        * Translated using Weblate (Gaelic) (b93334ac)
+        * Translated using Weblate (French (Canada)) (0fde64c9)
+        * Translated using Weblate (French) (fde780b1)
+        * Translated using Weblate (Finnish) (228152ea)
+        * Translated using Weblate (Persian) (9f456bec)
+        * Translated using Weblate (Basque) (51787160)
+        * Translated using Weblate (Spanish) (14a4e6bf)
+        * Translated using Weblate (Esperanto) (339ac2c6)
+        * Translated using Weblate (English (United Kingdom)) (2aabf322)
+        * Translated using Weblate (English (Canada)) (3926c86d)
+        * Translated using Weblate (English (Australia)) (31c84444)
+        * Translated using Weblate (Greek) (1a07d7ab)
+        * Translated using Weblate (Danish) (b9c65564)
+        * Translated using Weblate (Czech) (f084505e)
+        * Translated using Weblate (Valencian) (26c26372)
+        * Translated using Weblate (Catalan) (6d58da2f)
+        * Translated using Weblate (Bosnian) (aaa0ceb6)
+        * Translated using Weblate (Breton) (4011c499)
+        * Translated using Weblate (Bengali (Bangladesh)) (55dfd8c2)
+        * Translated using Weblate (Bulgarian) (50670639)
+        * Translated using Weblate (Belarusian) (3ddeb260)
+        * Translated using Weblate (Azerbaijani) (4f691de1)
+        * Translated using Weblate (Arabic) (037945e9)
+        * Translated using Weblate (Amharic) (306b8ac3)
+        * Translated using Weblate (Norwegian Bokmål) (a475cbf3)
+
+2023-02-28 Luna Jernberg
+
+        * Translated using Weblate (Swedish) (374580e6)
+        * Translated using Weblate (Swedish) (55487149)
+
+2023-02-26 Luna Jernberg
+
+        * Translated using Weblate (Swedish) (803c1f86)
+
+2023-02-20 Sergii Horichenko
+
+        * Translated using Weblate (Ukrainian) (4d2fbf84)
+        * Translated using Weblate (Russian) (3e4b4555)
+
+2023-02-22 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (a9797948)
+
+2023-02-18 Sergii Horichenko
+
+        * Translated using Weblate (Russian) (6144f442)
+
+2023-02-16 phlostically
+
+        * Translated using Weblate (Esperanto) (eebd7f58)
+
+2023-02-14 Mike Gabriel
+
+        * Merge branch 'personal/gberh/fix-pkgconfig' into 'main' (4992d63e)
+
+2023-02-14 Guido Berhoerster
+
+        * Fix pkg-config file for liblomiri-connectivity-qt1 (a67ac8e1)
+
+2023-02-13 Adolfo Jayme Barrientos
+
+        * Translated using Weblate (Spanish) (116e75cf)
+
+2023-02-09 Sergii Horichenko
+
+        * Translated using Weblate (Ukrainian) (1a45c911)
+
+2023-02-07 Ivo Xavier
+
+        * Translated using Weblate (Portuguese) (1ce7123c)
+
+2023-02-06 Sergii Horichenko
+
+        * Translated using Weblate (Ukrainian) (d6281e48)
+
+2023-02-07 Ivo Xavier
+
+        * Translated using Weblate (Portuguese) (d71d4bad)
+
+2023-02-06 Sergii Horichenko
+
+        * Translated using Weblate (Ukrainian) (713993d5)
+
+2023-02-05 gnu-ewm
+
+        * Translated using Weblate (Polish) (1ba86328)
+
+2023-02-04 Allan Nordhøy
+
+        * Translated using Weblate (Norwegian Bokmål) (96a33c1f)
+
 2023-02-05 Mike Gabriel
 
-        * Release 1.0.0 (HEAD -> main, tag: 1.0.0)
+        * Release 1.0.0 (02a05945) (tag: 1.0.0)
 
 2023-02-04 Allan Nordhøy
 

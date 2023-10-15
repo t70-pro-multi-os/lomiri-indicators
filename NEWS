@@ -1,3 +1,19 @@
+Overview of changes in lomiri-indicator-network 1.0.1
+
+  - Fix pkg-config file for liblomiri-connectivity-qt1.
+  - Do not generate passwords with std::rand().
+  - Fix qdoc markup.
+  - Remove launchpad bug reporting links.
+  - nmofono: increase the wait time for the hotspot connection to
+    activate.
+  - nmofono: reduce the frequency of "waiting for hotspot" log.
+  - Improve handling of failure to enable hotspot from NM.
+  - data: makes com.lomiri.connectivity1 DBus-activatable.
+  - nmofono: when unlockAllModems, also unlock modems that appear later.
+  - hotspot-manager: show a notification when an error occurs.
+  - Fix typo preventing the substitution of the version number.
+  - Add Lomiri.Connectivity module documentation.
+
 Overview of changes in lomiri-indicator-network 1.0.0
 
   - Initial official release.

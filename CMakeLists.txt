@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.13)
 
-project(lomiri-indicator-network VERSION 1.0.0 LANGUAGES C CXX)
+project(lomiri-indicator-network VERSION 1.0.1 LANGUAGES C CXX)
 
 string(TOLOWER "${CMAKE_BUILD_TYPE}" build_type_lower)
 
