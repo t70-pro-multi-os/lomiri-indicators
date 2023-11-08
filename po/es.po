@@ -8,21 +8,21 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2023-03-02 15:36+0000\n"
-"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
-"Language-Team: Spanish <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"indicator-network/es/>\n"
+"PO-Revision-Date: 2023-11-18 05:11+0000\n"
+"Last-Translator: gallegonovato <fran-carro@hotmail.es>\n"
+"Language-Team: Spanish <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-indicator-network/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.16.2-dev\n"
+"X-Generator: Weblate 5.2\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "Estado de la red"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
@@ -228,7 +228,7 @@ msgstr "Falló una conexión secundaria de la conexión base"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "No se ha podido activar la zona activa"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
@@ -415,199 +415,197 @@ msgstr "Falló la conexión VPN"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Aceptar"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Avanzado"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "Utilizar la conexión sólo para redes VPN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "Utilizar un puerto de la puerta de enlace personalizado:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "Utiliza el intervalo de renegociación:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "Utilizar la compresión de datos LZO"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "Use a TCP connection"
-msgstr "Conexión VPN %1"
+msgstr "Utilizar una conexión TCP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "Utilizar un dispositivo virtual personalizado:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "TUN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "TAP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "(automático)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
-msgstr ""
+msgstr "y el nombre:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr ""
+msgstr "Utilizar un MTU personalizado de túnel :"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr ""
+msgstr "Usar un tamaño personalizado para el fragmento UDP:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
-msgstr ""
+msgstr "Túnel restringido TCP MSS"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
-msgstr ""
+msgstr "Aleatorizar los hosts remotos"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr ""
+msgstr "Proxies"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr ""
+msgstr "Tipo de proxy:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
-msgstr ""
+msgstr "No es necesario"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
 msgid "HTTP"
-msgstr ""
+msgstr "HTTP"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
 msgid "SOCKS"
-msgstr ""
+msgstr "SOCKS"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
 msgid "Server address:"
-msgstr ""
+msgstr "Dirección del servidor:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr ""
+msgstr "Puerto:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
-msgstr ""
+msgstr "Reintentar indefinidamente:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
 msgid "Proxy username:"
-msgstr ""
+msgstr "Nombre del usuario del proxy:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
 msgid "Proxy password:"
-msgstr ""
+msgstr "Contraseña del proxy:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
 msgid "Security"
-msgstr ""
+msgstr "Seguridad"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "Cifrado:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr ""
+msgstr "Por defecto"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
-msgstr ""
+msgstr "DES-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
 msgid "RC2-CBC"
-msgstr ""
+msgstr "RC2-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
 msgid "DES-EDE-CBC"
-msgstr ""
+msgstr "DES-EDE-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
 msgid "DES-EDE3-CBC"
-msgstr ""
+msgstr "DES-EDE3-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:46
 msgid "DESX-CBC"
-msgstr ""
+msgstr "DESX-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:47
 msgid "RC2-40-CBC"
-msgstr ""
+msgstr "RC2-40-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:48
 msgid "CAST5-CBC"
-msgstr ""
+msgstr "CAST5-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:49
 msgid "AES-128-CBC"
-msgstr ""
+msgstr "AES-128-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:50
 msgid "AES-192-CBC"
-msgstr ""
+msgstr "AES-192-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:51
 msgid "AES-256-CBC"
-msgstr ""
+msgstr "AES-256-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:52
 msgid "CAMELLIA-128-CBC"
-msgstr ""
+msgstr "CAMELLIA-128-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:53
 msgid "CAMELLIA-192-CBC"
-msgstr ""
+msgstr "CAMELLIA-192-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:54
 msgid "CAMELLIA-256-CBC"
-msgstr ""
+msgstr "CAMELLIA-256-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:55
 msgid "SEED-CBC"
-msgstr ""
+msgstr "SEED-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:56
 msgid "AES-128-CBC-HMAC-SHA1"
-msgstr ""
+msgstr "AES-128-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:57
 msgid "AES-256-CBC-HMAC-SHA1"
-msgstr ""
+msgstr "AES-256-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
 msgid "Use cipher key size:"
-msgstr ""
+msgstr "Utiliza el tamaño de la clave de cifrado:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr ""
+msgstr "Autentificación HMAC:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
@@ -617,122 +615,122 @@ msgstr "Ninguno"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
-msgstr ""
+msgstr "RSA MD-4"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:86
 msgid "MD-5"
-msgstr ""
+msgstr "MD-5"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:87
 msgid "SHA-1"
-msgstr ""
+msgstr "SHA-1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:88
 msgid "SHA-224"
-msgstr ""
+msgstr "SHA-224"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:89
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:90
 msgid "SHA-384"
-msgstr ""
+msgstr "SHA-384"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:91
 msgid "SHA-512"
-msgstr ""
+msgstr "SHA-512"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:92
 msgid "RIPEMD-160"
-msgstr ""
+msgstr "RIPEMD-160"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:25
 msgid "TLS authentication:"
-msgstr ""
+msgstr "Autentificación TLS:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:46
 msgid "Subject match:"
-msgstr ""
+msgstr "Tema similar:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr ""
+msgstr "Verificar certificado de pares:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr ""
+msgstr "Tipo de certificado TLS:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "Servidor"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "Cliente"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr ""
+msgstr "Utilizar autenticación TLS adicional:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
-msgstr ""
+msgstr "Archivo clave:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr ""
+msgstr "Dirección principal:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:88
 #: src/vpn-editor/Openvpn/StaticKey.qml:39
 msgid "1"
-msgstr ""
+msgstr "1"
 
 #: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
 msgid "ID:"
-msgstr ""
+msgstr "ID:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:77
 msgid "Authentication"
-msgstr ""
+msgstr "Autentificación"
 
 #: src/vpn-editor/Openvpn/Editor.qml:86
 msgid "Remote:"
-msgstr ""
+msgstr "A distancia:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "Certificados (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
-msgstr ""
+msgstr "Contraseña"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr ""
+msgstr "Contraseña con certificados (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr ""
+msgstr "Clave estática"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
-msgstr ""
+msgstr "Tipo:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:125
 msgid "TLS"
-msgstr ""
+msgstr "TLS"
 
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
@@ -747,35 +745,35 @@ msgstr "Contraseña:"
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr ""
+msgstr "Certificado CA:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
-msgstr ""
+msgstr "Certificado del usuario:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr ""
+msgstr "Clave privada:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr ""
+msgstr "Clave de acceso:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr ""
+msgstr "Llave estática:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
-msgstr ""
+msgstr "IP remota:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr ""
+msgstr "Dirección IP local:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
-msgstr ""
+msgstr "Métodos de autenticación"
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
 msgid "PAP"
@@ -783,15 +781,15 @@ msgstr "PAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:65
 msgid "CHAP"
-msgstr ""
+msgstr "CHAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:75
 msgid "MSCHAP"
-msgstr ""
+msgstr "MSCHAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:84
 msgid "MSCHAPv2"
-msgstr ""
+msgstr "MSCHAPv2"
 
 #: src/vpn-editor/Pptp/Advanced.qml:93
 msgid "EAP"
@@ -799,89 +797,85 @@ msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr ""
+msgstr "Utilizar el cifrado punto a punto"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
-msgstr ""
+msgstr "Todo disponible (por defecto)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr ""
+msgstr "128 bits (el más seguro)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr ""
+msgstr "40 bits (menos seguro)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
-msgstr ""
+msgstr "Permitir el cifrado del estado"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
-msgstr ""
+msgstr "Compresión"
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "Permitir la compresión de datos BSD"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr ""
+msgstr "Permitir la compresión de datos Deflate"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
-msgstr ""
+msgstr "Utilizar la compresión de cabecera TCP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:157
 msgid "Echo"
-msgstr ""
+msgstr "Echo"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr ""
+msgstr "Enviar paquetes PPP de echo"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
-msgstr ""
+msgstr "Puerta de enlace:"
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
-msgstr ""
+msgstr "Opcional"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
-msgstr ""
+msgstr "Nombre del usuario:"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr ""
+msgstr "Dominio NT:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
 msgid "Editing: %1"
-msgstr ""
+msgstr "Editando: %1"
 
 #: src/vpn-editor/VpnList.qml:26
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "VPN configurations"
-msgstr "Conexión VPN %1"
+msgstr "Configuraciones de la VPN"
 
 #: src/vpn-editor/VpnList.qml:40
 msgid "OpenVPN"
-msgstr ""
+msgstr "OpenVPN"
 
 #: src/vpn-editor/VpnList.qml:45
 msgid "PPTP"
-msgstr ""
+msgstr "PPTP"
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr ""
+msgstr "Borrar la configuración"
 
 #: src/vpn-editor/VpnList.qml:100
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "No VPN connections"
-msgstr "Conexión VPN %1"
+msgstr "Ninguna conexión VPN"
