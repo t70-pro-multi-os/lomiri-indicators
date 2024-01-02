@@ -25,42 +25,42 @@ install(
 # Lomiri-indicator-network systemd jobs
 ###########################
 
-# Uncomment when we drop Vivid
-# pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)
-set (SYSTEMD_USER_DIR "/usr/lib/systemd/user")
-message (STATUS "${SYSTEMD_USER_DIR} is the systemd user unit file install dir")
+if (USE_SYSTEMD)
+  pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)
+  message (STATUS "${SYSTEMD_USER_DIR} is the systemd user unit file install dir")
 
-set(
-  AGENT_SERVICE
-  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-secret-agent"
-)
+  set(
+    AGENT_SERVICE
+    "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-secret-agent"
+  )
 
-configure_file (
-  lomiri-indicator-network-secret-agent.service.in
-  lomiri-indicator-network-secret-agent.service
-  @ONLY
-)
+  configure_file (
+    lomiri-indicator-network-secret-agent.service.in
+    lomiri-indicator-network-secret-agent.service
+    @ONLY
+  )
 
-set(
-  NETWORK_SERVICE
-  "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-service"
-)
+  set(
+    NETWORK_SERVICE
+    "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/lomiri-indicator-network-service"
+  )
 
-configure_file (
-  lomiri-indicator-network.service.in
-  lomiri-indicator-network.service
-  @ONLY
-)
+  configure_file (
+    lomiri-indicator-network.service.in
+    lomiri-indicator-network.service
+    @ONLY
+  )
 
-install (
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network-secret-agent.service"
-  DESTINATION ${SYSTEMD_USER_DIR}
-)
+  install (
+    FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network-secret-agent.service"
+    DESTINATION ${SYSTEMD_USER_DIR}
+  )
 
-install (
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network.service"
-  DESTINATION ${SYSTEMD_USER_DIR}
-)
+  install (
+    FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-indicator-network.service"
+    DESTINATION ${SYSTEMD_USER_DIR}
+  )
+endif()
 
 ###########################
 # GSettings
@@ -73,7 +73,7 @@ add_schema ("com.lomiri.indicator.network.gschema.xml")
 ###########################
 
 # where to install
-set (XDG_AUTOSTART_DIR "/etc/xdg/autostart")
+set (XDG_AUTOSTART_DIR "${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart")
 message (STATUS "${XDG_AUTOSTART_DIR} is the DBus Service File install dir")
 
 set (XDG_AUTOSTART_NAME "${CMAKE_PROJECT_NAME}.desktop")
