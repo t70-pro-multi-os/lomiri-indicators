@@ -15,6 +15,7 @@ option(REMOTE_BUILD "Remote build (skip docs, translations, tests)." FALSE)
 option(ENABLE_TESTS "Enable tests" TRUE)
 option(ENABLE_COVERAGE "Generate Coverage Reports" TRUE)
 option(ENABLE_UBUNTU_COMPAT "Enable Ubuntu.Connectivity QML compatibility layer" OFF)
+option(USE_SYSTEMD "Install systemd services" ON)
 
 if(${trace_messages})
   add_definitions(-DINDICATOR_NETWORK_TRACE_MESSAGES)
@@ -77,6 +78,10 @@ include_directories(${NM_INCLUDE_DIRS})
 
 pkg_check_modules(URL_DISPATCHER REQUIRED lomiri-url-dispatcher)
 include_directories(${URL_DISPATCHER_INCLUDE_DIRS})
+
+if(USE_SYSTEMD)
+  pkg_check_modules(SYSTEMD systemd REQUIRED)
+endif()
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
