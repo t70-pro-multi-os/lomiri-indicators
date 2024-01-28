@@ -1,6 +1,103 @@
+2024-01-28 Mike Gabriel
+
+        * Release 1.0.2 (HEAD -> main, tag: 1.0.2)
+
+2024-01-25 Vlad Nirky
+
+        * Translated using Weblate (French) (808f0c75)
+
+2023-12-31 phlostically
+
+        * Translated using Weblate (Esperanto) (d52565b8)
+
+2024-01-04 Mike Gabriel
+
+        * Merge branch 'fix/gnuinstalldirsUsage' into 'main' (d8a40992)
+
+2024-01-02 OPNA2608
+
+        * Make less assumptions about where files will end up (065212b2)
+
+2024-01-04 Mike Gabriel
+
+        * Merge branch 'add/docInstallToDOCDIR' into 'main' (9fe42aeb)
+
+2024-01-02 OPNA2608
+
+        * Honour CMAKE_INSTALL_DOCDIR for documentation installation
+          (79b9e123)
+
+2023-12-27 Weblate
+
+        * Added translation using Weblate (Chinese (Simplified)
+          (zh_LATN@pinyin)) (05b23347)
+        * Added translation using Weblate (Tamil (Sri Lanka)) (f2f70861)
+        * Added translation using Weblate (German (Walser)) (0cc39ebb)
+        * Added translation using Weblate (Meadow Mari) (f7639eb2)
+        * Added translation using Weblate (Crimean Tatar) (f3d25793)
+        * Added translation using Weblate (Chuvash) (72ded727)
+        * Added translation using Weblate (Silesian) (37548a52)
+        * Added translation using Weblate (Latin) (29578abe)
+        * Added translation using Weblate (Venetian) (3caf4ff4)
+        * Added translation using Weblate (Ossetian) (80a608a0)
+        * Added translation using Weblate (Sami (Northern)) (9e5674bb)
+        * Added translation using Weblate (Greenlandic) (429f8da3)
+        * Added translation using Weblate (Assamese) (547b00fc)
+        * Added translation using Weblate (Haitian) (a4049973)
+        * Added translation using Weblate (Cornish) (2077873c)
+        * Added translation using Weblate (Frisian) (2a3a7b89)
+        * Added translation using Weblate (Kashubian) (71c4ea07)
+        * Added translation using Weblate (Aragonese) (098242b9)
+        * Added translation using Weblate (Tibetan) (b8bce1e9)
+        * Added translation using Weblate (Filipino) (926df369)
+        * Added translation using Weblate (Tigrinya) (87ec2662)
+        * Added translation using Weblate (Tatar) (9ab76016)
+
+2023-12-26 Weblate
+
+        * Added translation using Weblate (Italian (it_CARES)) (a71aa120)
+
+2023-11-29 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (b5a9d155)
+
+2023-11-08 gallegonovato
+
+        * Translated using Weblate (Spanish) (b27492a1)
+
+2023-10-29 NPL
+
+        * Translated using Weblate (Japanese) (36a27b04)
+
+2023-10-18 Weblate
+
+        * Added translation using Weblate (Xhosa) (6139bc74)
+        * Added translation using Weblate (Manx) (25f1d943)
+        * Added translation using Weblate (Corsican) (4b762a35)
+        * Added translation using Weblate (Chechen) (b9b23950)
+        * Added translation using Weblate (Uzbek) (286a0436)
+        * Added translation using Weblate (Kyrgyz) (bd9c6f84)
+        * Added translation using Weblate (Sotho (Southern)) (f9fff0f0)
+        * Added translation using Weblate (Kannada) (c6238bc4)
+        * Added translation using Weblate (Kazakh) (e66b6c18)
+        * Added translation using Weblate (Faroese) (db6d38db)
+        * Added translation using Weblate (Norwegian Nynorsk) (582e14ec)
+        * Added translation using Weblate (Swahili) (d10f5b89)
+        * Added translation using Weblate (Afrikaans) (80341136)
+        * Added translation using Weblate (Marathi) (1563dd6b)
+        * Added translation using Weblate (Vietnamese) (6fdf7060)
+        * Added translation using Weblate (Odia) (5fd2500e)
+        * Added translation using Weblate (Bengali) (f5e34cea)
+        * Added translation using Weblate (Estonian) (77d15518)
+        * Added translation using Weblate (Irish) (00370f45)
+
+2023-10-17 Lundrin
+
+        * Translated using Weblate (Hungarian) (64270b5a)
+
 2023-10-15 Mike Gabriel
 
-        * Release 1.0.1 (HEAD -> main, tag: 1.0.1)
+        * Release 1.0.1 (7d0fd441) (tag: 1.0.1)
 
 2023-09-06 bittin1ddc447d824349b2
 

@@ -1,3 +1,10 @@
+lomiri-indicator-network (1.0.2) unstable; urgency=medium
+
+  * Upstream-provided Debian package for lomiri-indicator-network. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Sun, 28 Jan 2024 11:29:42 +0100
+
 lomiri-indicator-network (1.0.1) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-indicator-network. See

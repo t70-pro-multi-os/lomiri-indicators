@@ -1,3 +1,9 @@
+Overview of changes in lomiri-indicator-network 1.0.2
+
+  - CMake: Make less assumptions about where files will end up (@OPNA2608).
+  - Honour CMAKE_INSTALL_DOCDIR for documentation installation (@OPNA2608).
+  - Translation updates.
+
 Overview of changes in lomiri-indicator-network 1.0.1
 
   - Fix pkg-config file for liblomiri-connectivity-qt1.
