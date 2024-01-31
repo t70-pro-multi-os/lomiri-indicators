@@ -57,5 +57,5 @@ target_link_libraries(
 install(
   TARGETS
     lomiri-indicator-network-secret-agent
-  RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/lomiri-indicator-network/"
+  RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-indicator-network/"
 )
