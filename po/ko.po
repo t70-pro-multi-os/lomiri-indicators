@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2024-02-13 19:29+0000\n"
+"PO-Revision-Date: 2024-02-15 10:24+0000\n"
 "Last-Translator: ancalina <yuntk2008@gmail.com>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/ko/>\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "네트워크 상태"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
@@ -226,12 +226,12 @@ msgstr "기초 연결의 보조 연결을 사용할 수 없습니다"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "핫스팟을 활성화할 수 없습니다."
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"
-msgstr "가상 사설망 연결 %1"
+msgstr "VPN 연결 %1"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
 #: src/indicator/root-state.cpp:314
@@ -240,15 +240,15 @@ msgstr "네트워크"
 
 #: src/indicator/sections/vpn-section.cpp:147
 msgid "VPN settings…"
-msgstr "가상 사설망 설정..."
+msgstr "VPN 설정"
 
 #: src/indicator/sections/wifi-section.cpp:58
 msgid "Wi-Fi settings…"
-msgstr "Wi-Fi 설정..."
+msgstr "Wi-Fi 설정"
 
 #: src/indicator/sections/wwan-section.cpp:102
 msgid "Cellular settings…"
-msgstr "셀룰러 네트워크 설정..."
+msgstr "셀룰러 네트워크 설정"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
 msgid "Sorry, incorrect %{1} PIN."
@@ -328,7 +328,7 @@ msgstr "%{1} 개인 식별 번호 해제 코드 입력"
 #, c-format
 msgid "1 attempt remaining"
 msgid_plural "%d attempts remaining"
-msgstr[0] "%d번 시도할 수 있습니다."
+msgstr[0] "%d번 남았습니다."
 
 #: src/indicator/sim-unlock-dialog.cpp:326
 msgid "Enter new %{1} PIN"
@@ -345,68 +345,58 @@ msgstr "PIN 코드가 일치하지 않습니다."
 #: src/indicator/vpn-status-notifier.cpp:48
 #, qt-format
 msgid "The VPN connection '%1' failed."
-msgstr "가상 사설망 '%1' 연결 실패"
+msgstr "VPN '%1' 연결 실패"
 
 #: src/indicator/vpn-status-notifier.cpp:50
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the network connection was "
 "interrupted."
-msgstr "네트워크 연결이 중단되어 가상 사설망 '%1'에 연결하지 못했습니다."
+msgstr "네트워크 연결이 중단되어 VPN '%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:51
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
-msgstr ""
-"가상 사설망 서비스가 예상하지 못하게 정지해 가상 사설망 '%1'에 연결하지 못했"
-"습니다."
+msgstr "VPN 서비스가 예상하지 못하게 정지해 VPN '%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:52
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
-msgstr ""
-"가상 사설망 서비스가 올바르지 않은 설정을 반환해 가상 사설망 '%1'에 연결하지 "
-"못했습니다."
+msgstr "VPN 서비스가 올바르지 않은 설정을 반환해 VPN '%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the connection attempt timed out."
-msgstr "연결 시도 횟수가 제한을 초과해 가상 사설망 '%1'에 연결하지 못했습니다."
+msgstr "연결 시도 횟수가 제한을 초과해 VPN '%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:54
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
-msgstr ""
-"가상 사설망 서비스가 제때 시작하지 않아 가상 사설망 '%1'에 연결하지 못했습니"
-"다."
+msgstr "VPN 서비스가 제때 시작하지 않아 VPN '%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:55
 #, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
-msgstr ""
-"가상 사설망 서비스가 시작되지 않아 가상 사설망 '%1'에 연결하지 못했습니다."
+msgstr "VPN 서비스가 시작되지 않아 VPN '%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
-msgstr ""
-"유효한 가상 사설망 비밀 정보가 없어 가상 사설망 '%1'에 연결하지 못했습니다."
+msgstr "유효한 VPN 비밀 정보가 없어 VPN '%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
-msgstr ""
-"유효하지 않은 가상 사설망 비밀 정보 때문에 가상 사설망 '%1'에 연결하지 못했습"
-"니다."
+msgstr "유효하지 않은 VPN 비밀 정보 때문에 VPN'%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"
-msgstr "가상 사설망 연결 실패"
+msgstr "VPN 연결 실패"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
