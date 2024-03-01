@@ -200,9 +200,9 @@ void IndicatorNetworkTestBase::TearDown()
 void IndicatorNetworkTestBase::setDataUsageIndicationSetting(bool value)
 {
     GSettingsBackend *backend = g_keyfile_settings_backend_new(INDICATOR_NETWORK_TESTING_GSETTINGS_INI,
-                                                               "/com/canonical/indicator/network/",
+                                                               "/com/lomiri/indicator/network/",
                                                                "root");
-    GSettings *settings = g_settings_new_with_backend("com.canonical.indicator.network",
+    GSettings *settings = g_settings_new_with_backend("com.lomiri.indicator.network",
                                                       backend);
     g_settings_set_value (settings,
                           "data-usage-indication",
@@ -224,9 +224,9 @@ mh::MenuMatcher::Parameters IndicatorNetworkTestBase::phoneParameters()
 mh::MenuMatcher::Parameters IndicatorNetworkTestBase::phoneWifiSettingsParameters()
 {
     return mh::MenuMatcher::Parameters(
-            "com.canonical.indicator.network",
-            { { "indicator", "/com/canonical/indicator/network" } },
-            "/com/canonical/indicator/network/phone_wifi_settings");
+            "com.lomiri.indicator.network",
+            { { "indicator", "/com/lomiri/indicator/network" } },
+            "/com/lomiri/indicator/network/phone_wifi_settings");
 }
 
 mh::MenuMatcher::Parameters IndicatorNetworkTestBase::unlockSimParameters(std::string const& busName, int exportId)
