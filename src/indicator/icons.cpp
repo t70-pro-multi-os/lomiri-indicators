@@ -54,6 +54,8 @@ QString Icons::bearerIcon(wwan::Modem::Bearer bearer)
         return "network-cellular-hspa-plus";
     case wwan::Modem::Bearer::lte:
         return "network-cellular-lte";
+    case wwan::Modem::Bearer::nr:
+        return "network-cellular-5g";
     }
     // shouldn't be reached
     return QString();

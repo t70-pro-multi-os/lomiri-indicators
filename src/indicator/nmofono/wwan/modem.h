@@ -78,7 +78,8 @@ public:
         umts,
         hspa,
         hspa_plus,
-        lte
+        lte,
+        nr
     };
 
     typedef std::shared_ptr<Modem> Ptr;
