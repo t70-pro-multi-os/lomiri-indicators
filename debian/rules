@@ -6,6 +6,7 @@
 include /usr/share/dpkg/default.mk
 
 export DPKG_GENSYMBOLS_CHECK_LEVEL = 4
+export QT_SELECT := 5
 
 ENABLE_TESTS = ON
 ifneq (,$(filter $(DEB_HOST_ARCH),s390x powerpc ppc64el))
