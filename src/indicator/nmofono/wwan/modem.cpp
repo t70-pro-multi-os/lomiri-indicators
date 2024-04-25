@@ -73,6 +73,8 @@ static Modem::Bearer str2technology(const QString& str)
         return Modem::Bearer::hspa_plus;
     if (str == "lte")
         return Modem::Bearer::lte;
+    if (str == "nr")
+        return Modem::Bearer::nr;
 
     qWarning() << "Unknown technology" << str;
     return Modem::Bearer::notAvailable;

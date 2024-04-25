@@ -101,8 +101,6 @@ src/indicator/nmofono/manager.cpp
 src/indicator/nmofono/manager.h
 src/indicator/nmofono/manager-impl.cpp
 src/indicator/nmofono/manager-impl.h
-src/indicator/nmofono/manager_ref.h
-src/indicator/nmofono/ofono_nm_connectivity_manager.cpp
 src/indicator/nmofono/service.cpp
 src/indicator/nmofono/service.h
 src/indicator/nmofono/set_name_for_thread.cpp
