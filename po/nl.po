@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2023-05-03 07:31+0000\n"
+"PO-Revision-Date: 2024-05-01 19:07+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.18-dev\n"
+"X-Generator: Weblate 5.5.3-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -160,11 +160,11 @@ msgstr "De dhcp-client kan niet worden gestart"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:77
 msgid "DHCP client error"
-msgstr "DHCP-clientfout"
+msgstr "Dhcp-clientfout"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:79
 msgid "DHCP client failed"
-msgstr "DHCP-client mislukt"
+msgstr "Dhcp-client mislukt"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:81
 msgid "Shared connection service failed to start"
