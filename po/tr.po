@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2024-06-01 11:42+0000\n"
+"PO-Revision-Date: 2024-06-01 13:22+0000\n"
 "Last-Translator: Ali Beyaz <alipolatbeyaz@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/tr/>\n"
@@ -59,7 +59,7 @@ msgstr "Hücresel veri"
 
 #: src/indicator/factory.cpp:221
 msgid "Hotspot"
-msgstr "Taşınabilir Nokta"
+msgstr "Taşınabilir Wi-Fi Hotspot"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -113,11 +113,11 @@ msgstr "Neden belirtilmedi"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:55
 msgid "Device is now managed"
-msgstr "Aygıt yönetiliyor"
+msgstr "Aygıt artık yönetiliyor"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:57
 msgid "Device is now unmanaged"
-msgstr "Aygıt yönetilmiyor"
+msgstr "Aygıt artık yönetilmiyor"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:59
 msgid "The device could not be readied for configuration"
@@ -135,7 +135,7 @@ msgstr "IP yapılandırması artık geçerli değil"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:65
 msgid "Your authentication details were incorrect"
-msgstr "Yetkilendirme bilgileriniz doğru değildi"
+msgstr "Yetkilendirme bilgileriniz doğru değil"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
 msgid "802.1X supplicant disconnected"
@@ -175,11 +175,11 @@ msgstr "Paylaşımlı bağlantı hizmeti başarısız"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:85
 msgid "Necessary firmware for the device may be missing"
-msgstr "Aygıt için gerekli ürün yazılımı eksik olabilir"
+msgstr "Cihaz için gerekli ürün yazılımı eksik olabilir"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:87
 msgid "The device was removed"
-msgstr "Aygıt kaldırıldı"
+msgstr "Cihaz kaldırıldı"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:89
 msgid "NetworkManager went to sleep"
@@ -187,19 +187,19 @@ msgstr "Ağ Yöneticisi uykuya geçti"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:91
 msgid "The device's active connection disappeared"
-msgstr "Aygıtın etkin bağlantısı kayboldu"
+msgstr "Cihazın etkin bağlantısı kayboldu"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:93
 msgid "Device disconnected by user or client"
-msgstr "Aygıt bağlantısı kullanıcı ya da istemci tarafından kesildi"
+msgstr "Cihaz bağlantısı kullanıcı ya da istemci tarafından kesildi"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:95
 msgid "The device's existing connection was assumed"
-msgstr "Aygıtın mevcut bağlantısı kabul edildi"
+msgstr "Cihazın mevcut bağlantısı kabul edildi"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:97
 msgid "The supplicant is now available"
-msgstr "İletişim şimdi uygun"
+msgstr "İletişim şimdi mevcut"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:99
 msgid "The modem could not be found"
@@ -215,7 +215,7 @@ msgstr "Bağlantının bir bağımlılığı başarısız"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:105
 msgid "ModemManager is unavailable"
-msgstr "ModemYönetici kullanılamıyor"
+msgstr "Modem Yöneticisi kullanılamıyor"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:107
 msgid "The Wi-Fi network could not be found"
@@ -718,7 +718,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
-msgstr ""
+msgstr "Şifre"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
