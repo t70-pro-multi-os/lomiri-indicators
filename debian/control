@@ -44,7 +44,6 @@ Architecture: any
 Multi-Arch: foreign
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         ayatana-indicator-common,
          network-manager,
          network-manager-openvpn,
          network-manager-pptp,
