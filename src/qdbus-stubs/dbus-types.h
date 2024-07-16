@@ -61,9 +61,11 @@ namespace DBusTypes
         return path.arg(counter++);
     }
 
+#ifdef ENABLE_MECHANICD
     static constexpr char const* MECHANICD_DBUS_NAME = "org.halium.mechanicd";
     static constexpr char const* MECHANICD_DBUS_WIFI_INTERFACE = "org.halium.mechanicd.WifiMode";
     static constexpr char const* MECHANICD_DBUS_WIFI_PATH = "/org/halium/mechanicd/WifiMode";
+#endif
 
     static constexpr char const* POWERD_DBUS_NAME = "com.lomiri.Repowerd";
 

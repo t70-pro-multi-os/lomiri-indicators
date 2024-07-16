@@ -84,11 +84,13 @@ void IndicatorNetworkTestBase::SetUp()
                         DBusTypes::POWERD_DBUS_INTERFACE,
                         QDBusConnection::SystemBus);
 
+#ifdef ENABLE_MECHANICD
     dbusMock.registerCustomMock(
                         DBusTypes::MECHANICD_DBUS_NAME,
                         DBusTypes::MECHANICD_DBUS_WIFI_PATH,
                         DBusTypes::MECHANICD_DBUS_WIFI_INTERFACE,
                         QDBusConnection::SystemBus);
+#endif
 
     dbusMock.registerCustomMock(
                         "com.lomiri.URLDispatcher",
@@ -115,6 +117,7 @@ void IndicatorNetworkTestBase::SetUp()
                         "ret = args[0]"
                      ).waitForFinished();
 
+#ifdef ENABLE_MECHANICD
     // Set up a basic WPA supplicant mock
     auto& mechanicd_wifi = dbusMock.mockInterface(
                         DBusTypes::MECHANICD_DBUS_NAME,
@@ -128,6 +131,7 @@ void IndicatorNetworkTestBase::SetUp()
                         "i",
                         "ret = 0"
                      ).waitForFinished();
+#endif
 
     // Set up a basic Repowerd mock - only supports power states
     auto& powerd = dbusMock.mockInterface(

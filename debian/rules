@@ -20,7 +20,10 @@ override_dh_missing:
 	dh_missing --fail-missing
 
 override_dh_auto_configure:
-	dh_auto_configure -- -DENABLE_TESTS=${ENABLE_TESTS} -DENABLE_UBUNTU_COMPAT=ON
+	dh_auto_configure -- \
+		-DENABLE_MECHANICD=ON \
+		-DENABLE_TESTS=${ENABLE_TESTS} \
+		-DENABLE_UBUNTU_COMPAT=ON
 
 override_dh_auto_test:
 	dh_auto_test --no-parallel

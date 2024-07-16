@@ -358,6 +358,7 @@ public:
      */
     bool setInterfaceFirmware(const QString& mode)
     {
+    #ifdef ENABLE_MECHANICD
         qint32 mode_i;
 
         if (mode == "sta")
@@ -393,6 +394,9 @@ public:
             return false;
         }
 
+    #else
+        Q_UNUSED(mode);
+    #endif
 
         return true;
     }
