@@ -49,6 +49,7 @@ public Q_SLOTS:
     void setSimIdentifierText(const QString &value);
     void setLocked(bool value);
     void setRoaming(bool value);
+    void setImsIcon(const QString &name);
 
 Q_SIGNALS:
     void unlock();

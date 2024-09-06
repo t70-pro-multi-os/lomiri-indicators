@@ -28,6 +28,7 @@ public:
     Action::Ptr m_actionSimIdentifier;
     Action::Ptr m_actionRoaming;
     Action::Ptr m_actionLocked;
+    Action::Ptr m_actionImsIcon;
 
     MenuItem::Ptr m_item;
 };
@@ -47,6 +48,7 @@ ModemInfoItem::ModemInfoItem()
     QString simIdentifierActionId = actionIdBase + "::sim-identifier-label";
     QString roamingActionId = actionIdBase + "::roaming";
     QString lockedActionId = actionIdBase + "::locked";
+    QString imsIconActionId = actionIdBase + "::ims-icon";
 
     d->m_item = std::make_shared<MenuItem>();
 
@@ -57,7 +59,7 @@ ModemInfoItem::ModemInfoItem()
     d->m_item->setAttribute("x-lomiri-modem-sim-identifier-label-action", TypedVariant<std::string>("indicator." +  simIdentifierActionId.toStdString()));
     d->m_item->setAttribute("x-lomiri-modem-roaming-action", TypedVariant<std::string>("indicator." +  roamingActionId.toStdString()));
     d->m_item->setAttribute("x-lomiri-modem-locked-action", TypedVariant<std::string>("indicator." +  lockedActionId.toStdString()));
-
+    d->m_item->setAttribute("x-lomiri-modem-ims-icon-action", TypedVariant<std::string>("indicator." + imsIconActionId.toStdString()));
 
 
     d->m_actionStatusLabel = std::make_shared<Action>(statusLabelActionId,
@@ -78,12 +80,16 @@ ModemInfoItem::ModemInfoItem()
     d->m_actionLocked = std::make_shared<Action>(lockedActionId,
                                                  nullptr,
                                                  TypedVariant<bool>(false));
+    d->m_actionImsIcon = std::make_shared<Action>(imsIconActionId,
+                                                     nullptr,
+                                                     TypedVariant<std::string>());
     m_actionGroup->add(d->m_actionStatusLabel);
     m_actionGroup->add(d->m_actionStatusIcon);
     m_actionGroup->add(d->m_actionConnectivityIcon);
     m_actionGroup->add(d->m_actionSimIdentifier);
     m_actionGroup->add(d->m_actionRoaming);
     m_actionGroup->add(d->m_actionLocked);
+    m_actionGroup->add(d->m_actionImsIcon);
 
     connect(d->m_actionLocked.get(), &Action::activated, this, &ModemInfoItem::unlock);
 }
@@ -128,6 +134,12 @@ void
 ModemInfoItem::setRoaming(bool value)
 {
     d->m_actionRoaming->setState(TypedVariant<bool>(value));
+}
+
+void
+ModemInfoItem::setImsIcon(const QString &name)
+{
+    d->m_actionImsIcon->setState(TypedVariant<std::string>(name.toStdString()));
 }
 
 MenuItem::Ptr
