@@ -20,7 +20,20 @@ override_dh_missing:
 	dh_missing --fail-missing
 
 override_dh_auto_configure:
-	dh_auto_configure -- -DENABLE_TESTS=${ENABLE_TESTS} -DENABLE_UBUNTU_COMPAT=ON
+	dh_auto_configure -- \
+		-DENABLE_MECHANICD=ON \
+		-DENABLE_TESTS=${ENABLE_TESTS} \
+		-DENABLE_UBUNTU_COMPAT=ON
 
 override_dh_auto_test:
 	dh_auto_test --no-parallel
+
+# FIXME: This should say `--derives-from UBports`, but we haven't got time to
+# make a dpkg vendor entry yet.
+SUBST_VAR = $(shell \
+	dpkg-vendor --derives-from Ubuntu \
+		&& echo '-Vmechanicd:Depends=mechanicd -Vmechanicd:Suggests=' \
+		|| echo '-Vmechanicd:Depends= -Vmechanicd:Suggests=mechanicd')
+
+override_dh_gencontrol:
+	dh_gencontrol -- $(SUBST_VAR)

@@ -61,12 +61,11 @@ namespace DBusTypes
         return path.arg(counter++);
     }
 
-
-    static constexpr char const* WPASUPPLICANT_DBUS_NAME = "fi.w1.wpa_supplicant1";
-
-    static constexpr char const* WPASUPPLICANT_DBUS_INTERFACE = "fi.w1.wpa_supplicant1";
-
-    static constexpr char const* WPASUPPLICANT_DBUS_PATH = "/fi/w1/wpa_supplicant1";
+#ifdef ENABLE_MECHANICD
+    static constexpr char const* MECHANICD_DBUS_NAME = "org.halium.mechanicd";
+    static constexpr char const* MECHANICD_DBUS_WIFI_INTERFACE = "org.halium.mechanicd.WifiMode";
+    static constexpr char const* MECHANICD_DBUS_WIFI_PATH = "/org/halium/mechanicd/WifiMode";
+#endif
 
     static constexpr char const* POWERD_DBUS_NAME = "com.lomiri.Repowerd";
 
