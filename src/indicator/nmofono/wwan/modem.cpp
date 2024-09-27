@@ -27,6 +27,7 @@
 #include <qofono-qt5/qofonosimmanager.h>
 #include <qofono-qt5/qofononetworkregistration.h>
 #include <qofono-qt5/qofonoconnectionmanager.h>
+#include <qofono-qt5/qofonoipmultimediasystem.h>
 #undef slots
 
 using namespace std;
@@ -116,6 +117,9 @@ public:
     QString m_simIdentifier;
     int m_index = -1;
 
+    bool m_imsRegistered = false;
+    bool m_imsVoiceCapable = false;
+
     QSet<QString> m_interfaces;
 
     Sim::Ptr m_sim;
@@ -123,6 +127,7 @@ public:
     shared_ptr<QOfonoConnectionManager> m_connectionManager;
     shared_ptr<QOfonoNetworkRegistration> m_networkRegistration;
     shared_ptr<QOfonoSimManager> m_simManager;
+    shared_ptr<QOfonoIpMultimediaSystem> m_ims;
 
     QTimer m_updatedTimer;
 
@@ -298,6 +303,28 @@ public Q_SLOTS:
         update();
     }
 
+    void ipMultimediaSystemChanged(shared_ptr<QOfonoIpMultimediaSystem> ims)
+    {
+        if (m_ims == ims)
+        {
+            return;
+        }
+
+        m_ims = ims;
+        if (m_ims)
+        {
+            connect(m_ims.get(),
+                    &QOfonoIpMultimediaSystem::registeredChanged, this,
+                    &Private::update);
+
+            connect(m_ims.get(),
+                    &QOfonoIpMultimediaSystem::voiceCapableChanged, this,
+                    &Private::update);
+        }
+
+        update();
+    }
+
     void presentChanged()
     {
         m_presentSet = true;
@@ -424,6 +451,17 @@ public Q_SLOTS:
             setOperatorName("");
             setStatus(Modem::ModemStatus::unknown);
             setStrength(-1);
+        }
+
+        if (m_ims)
+        {
+            setImsRegistered(m_ims->registered());
+            setImsVoiceCapable(m_ims->voiceCapable());
+        }
+        else
+        {
+            setImsRegistered(false);
+            setImsVoiceCapable(false);
         }
 
         m_updatedTimer.start();
@@ -574,6 +612,28 @@ public Q_SLOTS:
         Q_EMIT p.dataEnabledUpdated(m_dataEnabled);
     }
 
+    void setImsRegistered(bool registered)
+    {
+        if (m_imsRegistered == registered)
+        {
+            return;
+        }
+
+        m_imsRegistered = registered;
+        Q_EMIT p.imsRegisteredUpdated(m_imsRegistered);
+    }
+
+    void setImsVoiceCapable(bool voiceCapable)
+    {
+        if (m_imsVoiceCapable == voiceCapable)
+        {
+            return;
+        }
+
+        m_imsVoiceCapable = voiceCapable;
+        Q_EMIT p.imsVoiceCapableUpdated(m_imsVoiceCapable);
+    }
+
     void interfacesChanged(const QStringList& values)
     {
 #if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
@@ -627,6 +687,12 @@ public Q_SLOTS:
                 auto simmgr = make_shared<QOfonoSimManager>();
                 simmgr->setModemPath(m_ofonoModem->modemPath());
                 simManagerChanged(simmgr);
+            }
+            else if (interface == OFONO_IMS_INTERFACE)
+            {
+                auto ims = make_shared<QOfonoIpMultimediaSystem>();
+                ims->setModemPath(m_ofonoModem->modemPath());
+                ipMultimediaSystemChanged(ims);
             }
         }
     }
@@ -741,6 +807,18 @@ bool
 Modem::dataEnabled() const
 {
     return d->m_dataEnabled;
+}
+
+bool
+Modem::imsRegistered() const
+{
+    return d->m_imsRegistered;
+}
+
+bool
+Modem::imsVoiceCapable() const
+{
+    return d->m_imsVoiceCapable;
 }
 
 int

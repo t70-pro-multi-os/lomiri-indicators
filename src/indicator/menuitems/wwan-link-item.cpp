@@ -91,6 +91,7 @@ WwanLinkItem::Private::update()
         m_infoItem->setLocked(false);
         m_infoItem->setRoaming(false);
         m_infoItem->setConnectivityIcon("");
+        m_infoItem->setImsIcon("");
         break;
     case wwan::Modem::SimStatus::error:
         m_infoItem->setStatusIcon("simcard-error");
@@ -98,6 +99,7 @@ WwanLinkItem::Private::update()
         m_infoItem->setLocked(false);
         m_infoItem->setRoaming(false);
         m_infoItem->setConnectivityIcon("");
+        m_infoItem->setImsIcon("");
         break;
     case wwan::Modem::SimStatus::locked:
     case wwan::Modem::SimStatus::permanentlyLocked:
@@ -106,6 +108,7 @@ WwanLinkItem::Private::update()
         m_infoItem->setLocked(true);
         m_infoItem->setRoaming(false);
         m_infoItem->setConnectivityIcon("");
+        m_infoItem->setImsIcon("");
         break;
     case wwan::Modem::SimStatus::ready:
         m_infoItem->setLocked(false);
@@ -122,16 +125,19 @@ WwanLinkItem::Private::update()
                 m_infoItem->setStatusIcon("gsm-3g-disabled");
                 m_infoItem->setStatusText(_("Unknown"));
                 m_infoItem->setConnectivityIcon("");
+                m_infoItem->setImsIcon("");
                 break;
             case wwan::Modem::ModemStatus::denied:
                 m_infoItem->setStatusIcon("gsm-3g-disabled");
                 m_infoItem->setStatusText(_("Denied"));
                 m_infoItem->setConnectivityIcon("");
+                m_infoItem->setImsIcon("");
                 break;
             case wwan::Modem::ModemStatus::searching:
                 m_infoItem->setStatusIcon("gsm-3g-disabled");
                 m_infoItem->setStatusText(_("Searching"));
                 m_infoItem->setConnectivityIcon("");
+                m_infoItem->setImsIcon("");
                 break;
             case wwan::Modem::ModemStatus::roaming:
                 m_infoItem->setRoaming(true);
@@ -150,12 +156,20 @@ WwanLinkItem::Private::update()
                 } else {
                     m_infoItem->setConnectivityIcon("");
                 }
+
+                if (m_modem->imsVoiceCapable()) {
+                    m_infoItem->setImsIcon("network-ims-volte");
+                } else {
+                    m_infoItem->setImsIcon("");
+                }
+
                 break;
             }
         } else {
             m_infoItem->setStatusIcon("gsm-3g-disabled");
             m_infoItem->setStatusText(_("Offline"));
             m_infoItem->setConnectivityIcon("");
+            m_infoItem->setImsIcon("");
         }
 
         break;
@@ -165,6 +179,7 @@ WwanLinkItem::Private::update()
         m_infoItem->setLocked(false);
         m_infoItem->setRoaming(false);
         m_infoItem->setConnectivityIcon("");
+        m_infoItem->setImsIcon("");
         break;
     }
 }

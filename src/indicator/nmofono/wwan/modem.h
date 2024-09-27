@@ -129,6 +129,12 @@ public:
     Q_PROPERTY(QString simIdentifier READ simIdentifier NOTIFY simIdentifierUpdated)
     const QString &simIdentifier() const;
 
+    Q_PROPERTY(bool imsRegistered READ imsRegistered NOTIFY imsRegisteredUpdated)
+    bool imsRegistered() const;
+
+    Q_PROPERTY(bool imsVoiceCapable READ imsVoiceCapable NOTIFY imsVoiceCapableUpdated)
+    bool imsVoiceCapable() const;
+
     int index() const;
     Sim::Ptr sim() const;
     void setSim(Sim::Ptr sim);
@@ -175,6 +181,10 @@ Q_SIGNALS:
     void dataEnabledUpdated(bool);
 
     void simIdentifierUpdated(const QString &);
+
+    void imsRegisteredUpdated(bool);
+
+    void imsVoiceCapableUpdated(bool);
 
     void updated(const Modem& modem);
 
