@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2024-03-11 08:26+0000\n"
-"Last-Translator: Giannis Vassilopoulos <jv23040320@gmail.com>\n"
+"PO-Revision-Date: 2024-10-12 15:31+0000\n"
+"Last-Translator: ikozyris <ioannis.kozyris@outlook.com>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/el/>\n"
 "Language: el\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.5-dev\n"
+"X-Generator: Weblate 5.8-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -43,7 +43,7 @@ msgstr "Σύνδεση"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "Ακύρωση"
+msgstr "Ακύρωση"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
@@ -84,11 +84,11 @@ msgstr "Μη καταχωρημένος"
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
-msgstr "Άγνωστο"
+msgstr "'Αγνωστο"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
-msgstr "Απαγορεύτηκε"
+msgstr "Απορρίφθηκε"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
