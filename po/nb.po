@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2023-08-08 18:04+0000\n"
+"PO-Revision-Date: 2024-10-20 11:10+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.0-dev\n"
+"X-Generator: Weblate 5.8-rc\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -209,7 +209,7 @@ msgstr "Fant ikke modemet"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:101
 msgid "The Bluetooth connection failed or timed out"
-msgstr "Blåtann-tilkobling mislyktes eller gikk ut på tid"
+msgstr "Blåtannstilkobling mislyktes eller fikk tidsutløp"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:103
 msgid "A dependency of the connection failed"
