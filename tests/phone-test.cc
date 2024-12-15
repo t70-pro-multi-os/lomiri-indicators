@@ -20,6 +20,7 @@
 // must be defined before including gtest-dbus-indicator-fixture
 #define INDICATOR_PROFILE "phone"
 #include "gtest-dbus-indicator-fixture.h"
+#include <array>
 
 #include "controller-mock.h"
 #include "src/dbus-shared.h"

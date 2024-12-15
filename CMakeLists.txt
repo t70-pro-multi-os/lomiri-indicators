@@ -22,6 +22,8 @@ set (SERVICE_EXEC "${PACKAGE}-service")
 option (enable_tests "Build the package's automatic tests." ON)
 option (enable_lcov "Generate lcov code coverage reports." ON)
 
+set (CMAKE_CXX_STANDARD 14)
+
 
 if (EXISTS "/etc/debian_version") # Workaround for libexecdir on debian
   set (CMAKE_INSTALL_LIBEXECDIR "${CMAKE_INSTALL_LIBDIR}")
