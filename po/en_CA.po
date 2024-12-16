@@ -8,26 +8,29 @@ msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-09-02 19:21+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2024-12-16 11:11+0000\n"
+"Last-Translator: Distant Prince <distantprinceca@gmail.com>\n"
+"Language-Team: English (Canada) <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-indicator-location/en_CA/>\n"
 "Language: en_CA\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.9-rc\n"
 
 #: src/phone.cc:83 src/phone.cc:86
 msgid "Location"
-msgstr ""
+msgstr "Location"
 
 #: src/phone.cc:327
 msgid "Location detection"
-msgstr ""
+msgstr "Location detection"
 
 #: src/phone.cc:336
 msgid "View HERE terms and conditions"
-msgstr ""
+msgstr "View HERE terms and conditions"
 
 #: src/phone.cc:340
 msgid "GPS"
-msgstr ""
+msgstr "GPS"
