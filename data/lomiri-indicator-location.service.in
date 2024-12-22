@@ -1,10 +1,10 @@
 [Unit]
-Description=Indicator Location Backend
+Description=Lomiri Indicator Location Backend
 PartOf=graphical-session.target
 PartOf=lomiri-indicators.target
 
 [Service]
-ExecStart=@pkglibexecdir@/indicator-location-service
+ExecStart=@pkglibexecdir@/lomiri-indicator-location-service
 Restart=on-failure
 
 [Install]

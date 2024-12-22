@@ -1,4 +1,4 @@
-Source: indicator-location
+Source: lomiri-indicator-location
 Section: misc
 Priority: optional
 Maintainer: UBports Developers <devs@ubports.com>
@@ -19,8 +19,10 @@ Vcs-Git: https://gitlab.com/ubports/development/core/indicator-location.git
 Vcs-Browser: https://gitlab.com/ubports/development/core/indicator-location
 X-Ubuntu-Use-Langpack: yes
 
-Package: indicator-location
+Package: lomiri-indicator-location
 Architecture: any
+Breaks: indicator-location
+Replaces: indicator-location
 Depends: ${shlibs:Depends},
          ${misc:Depends},
 Description: Indicator controlling access to physical location data

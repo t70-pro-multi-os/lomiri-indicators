@@ -1,3 +1,9 @@
+lomiri-indicator-location (20.04.1) UNRELEASED; urgency=medium
+
+  * Rename to lomiri-indicator-location
+
+ -- Marius Gripsgard <marius@ubports.com>  Sun, 22 Dec 2024 19:27:43 +0000
+
 indicator-location (20.04.0) UNRELEASED; urgency=medium
 
   * Port to lomiri-url-dispatcher

@@ -1,4 +1,4 @@
-project (indicator-location)
+project (lomiri-indicator-location)
 cmake_minimum_required (VERSION 2.8.9)
 
 list (APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
@@ -10,7 +10,7 @@ include (GNUInstallDirs)
 
 set (PROJECT_VERSION "16.10.0")
 set (PACKAGE ${CMAKE_PROJECT_NAME})
-set (GETTEXT_PACKAGE indicator-location)
+set (GETTEXT_PACKAGE lomiri-indicator-location)
 add_definitions (
     -DGETTEXT_PACKAGE="${GETTEXT_PACKAGE}"
     -DGNOMELOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}"

@@ -3,7 +3,7 @@ set -e
 cd $(dirname $0)
 PO_DIR=$PWD
 
-PKGNAME="indicator-location"
+PKGNAME="lomiri-indicator-location"
 PROGNAME=$(basename $0)
 
 # Create a list of files to scan
@@ -23,6 +23,7 @@ xgettext \
     --add-comments=TRANSLATORS \
     --keyword=_ \
     --package-name="$PKGNAME" \
-    --copyright-holder="Canonical Ltd."
+    --copyright-holder="Canonical Ltd." \
+    --from-code=UTF-8
 
 echo "$PROGNAME: $PO_DIR/$PKGNAME.pot updated"

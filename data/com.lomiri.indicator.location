@@ -1,5 +1,5 @@
 [Indicator Service]
-Name=indicator-location
+Name=lomiri-indicator-location
 ObjectPath=/com/lomiri/indicator/location
 Position=80
 
