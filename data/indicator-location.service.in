@@ -1,12 +1,11 @@
 [Unit]
 Description=Indicator Location Backend
 PartOf=graphical-session.target
-PartOf=ayatana-indicators.target
-After=ayatana-indicators.target
+PartOf=lomiri-indicators.target
 
 [Service]
 ExecStart=@pkglibexecdir@/indicator-location-service
 Restart=on-failure
 
 [Install]
-WantedBy=ayatana-indicators.target
+WantedBy=lomiri-indicators.target
