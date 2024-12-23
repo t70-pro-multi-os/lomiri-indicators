@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Indicator Location
-Exec=@pkglibexecdir@/indicator-location-service
+Name=Lomiri Indicator Location
+Exec=@pkglibexecdir@/lomiri-indicator-location-service
 OnlyShowIn=Unity;GNOME;
 NoDisplay=true
 StartupNotify=false
