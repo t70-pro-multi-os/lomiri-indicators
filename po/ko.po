@@ -10,8 +10,8 @@ msgstr ""
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
 "PO-Revision-Date: 2024-05-15 05:38+0000\n"
 "Last-Translator: \"Wayne (out there)\" <wayne@waynetaylor.ca>\n"
-"Language-Team: Korean <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/ko/>\n"
+"Language-Team: Korean <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/ko/>\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -365,7 +365,8 @@ msgstr "VPN 서비스가 예상하지 못하게 정지해 VPN '%1'에 연결하�
 msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
-msgstr "VPN 서비스가 올바르지 않은 설정을 반환해 VPN '%1'에 연결하지 못했습니다."
+msgstr ""
+"VPN 서비스가 올바르지 않은 설정을 반환해 VPN '%1'에 연결하지 못했습니다."
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
