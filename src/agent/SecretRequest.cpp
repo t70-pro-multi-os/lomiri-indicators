@@ -66,6 +66,8 @@ SecretRequest::SecretRequest(SecretAgent &secretAgent,
         subject = _("WPA");
     } else if (keyMgmt == SecretAgent::NM_KEY_MGMT_NONE) {
         subject = _("WEP");
+    } else if (keyMgmt == SecretAgent::NM_KEY_MGMT_SAE) {
+        subject = _("WPA3");
     }
 
     m_notification = m_secretAgent.notifications()->notify(
@@ -104,7 +106,8 @@ void SecretRequest::actionInvoked(const QString &actionKey) {
             wirelessSecurity->value(SecretAgent::NM_WIRELESS_SECURITY_KEY_MGMT).toString());
 
     if (keyMgmt == SecretAgent::NM_KEY_MGMT_WPA_NONE
-            || keyMgmt == SecretAgent::NM_KEY_MGMT_WPA_PSK) {
+            || keyMgmt == SecretAgent::NM_KEY_MGMT_WPA_PSK
+            || keyMgmt == SecretAgent::NM_KEY_MGMT_SAE) {
         wirelessSecurity->insert(SecretAgent::NM_WIRELESS_SECURITY_PSK, key);
     } else if (keyMgmt == SecretAgent::NM_KEY_MGMT_NONE) {
         wirelessSecurity->insert(SecretAgent::NM_WIRELESS_SECURITY_WEP_KEY0, key);
