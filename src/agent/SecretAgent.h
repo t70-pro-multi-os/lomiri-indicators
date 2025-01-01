@@ -89,6 +89,7 @@ public:
 
 	static constexpr char const* NM_KEY_MGMT_WPA_NONE = "wpa-none";
 	static constexpr char const* NM_KEY_MGMT_WPA_PSK = "wpa-psk";
+	static constexpr char const* NM_KEY_MGMT_SAE = "sae";
 	static constexpr char const* NM_KEY_MGMT_NONE = "none";
 
 	explicit SecretAgent(std::shared_ptr<notify::NotificationManager> notificationManager,

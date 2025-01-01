@@ -178,6 +178,7 @@ constexpr char const* SecretAgent::NM_WIRELESS_SECURITY_PSK;
 constexpr char const* SecretAgent::NM_WIRELESS_SECURITY_LEAP_PASSWORD;
 constexpr char const* SecretAgent::NM_KEY_MGMT_WPA_NONE;
 constexpr char const* SecretAgent::NM_KEY_MGMT_WPA_PSK;
+constexpr char const* SecretAgent::NM_KEY_MGMT_SAE;
 constexpr char const* SecretAgent::NM_KEY_MGMT_NONE;
 
 SecretAgent::SecretAgent(notify::NotificationManager::SPtr notificationManager,
