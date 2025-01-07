@@ -1,3 +1,19 @@
+Overview of changes in lomiri-indicator-network 1.1.0
+
+  - Add ability to connect to WPA3 Personal AP's.
+  - Indicator: Query IMS status from ofono and implement VoLTE icon.
+  - src/, tests/: Make it possible to completely disable Mechanicd
+    code.
+  - hotspot-manager: use the correct method for resetting unique_ptr.
+  - hotspot-manager: use mechanicd exclusively to switch WiFi mode.
+  - data/lomiri-indicator-network.service.in: Become part of
+    lomiri-indicators.target.
+  - indicator: Add 5G/nr support.
+  - nmofono: Drop unused files.
+  - Use CMAKE_INSTALL_FULL_* for installing.
+  - Translation updates (thanks to all contributors on
+    hosted.weblate.org).
+
 Overview of changes in lomiri-indicator-network 1.0.2
 
   - CMake: Make less assumptions about where files will end up (@OPNA2608).

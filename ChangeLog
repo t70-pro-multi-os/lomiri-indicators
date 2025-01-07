@@ -1,6 +1,190 @@
+2025-01-07 Mike Gabriel
+
+        * Release 1.1.0 (HEAD -> main, tag: 1.1.0)
+
+2024-12-28 Jiri Grönroos
+
+        * Translated using Weblate (Finnish) (83573e34)
+
+2025-01-01 Mike Gabriel
+
+        * Merge branch 'main_wpa3' into 'main' (56e447bb)
+
+2025-01-01 Adam Havelka
+
+        * add ability to connect to WPA3 Personal AP's (2e16507b)
+
+2024-12-28 Hosted Weblate
+
+        * Update translation files (21b5b570)
+
+2024-12-27 Hosted Weblate
+
+        * Update translation files (a7b3849a)
+
+2024-10-18 Allan Nordhøy
+
+        * Translated using Weblate (Norwegian Bokmål) (b857793d)
+
+2024-10-12 ikozyris
+
+        * Translated using Weblate (Greek) (e66f3d1a)
+
+2024-09-27 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/notkit/ims-volte' into 'main' (2b14d7ec)
+
+2024-09-06 TheKit
+
+        * indicator: query IMS status from ofono and implement VoLTE icon
+          (b5f3f515)
+
+2024-09-25 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/104-mechanicd' into 'main'
+          (af1378a8)
+
+2024-07-16 Ratchanan Srirattanamet
+
+        * src/, tests/: make it possible to completely disable Mechanicd code
+          (9ff139bb)
+        * debian/: only Suggests: mechanicd on Debian since it's not there
+          (67a35d11)
+
+2023-09-15 Ratchanan Srirattanamet
+
+        * hotspot-manager: use the correct method for resetting unique_ptr
+          (3fea22ea)
+        * hotspot-manager: use mechanicd exclusively to switch WiFi mode
+          (24ff61c6)
+          Fixes:
+          https://gitlab.com/ubports/development/core/lomiri-indicator-network/-/issues/104
+
+2024-08-11 umesaburo sagawa
+
+        * Translated using Weblate (Japanese) (1fa8c9be)
+
+2024-07-22 Jiri Grönroos
+
+        * Translated using Weblate (Finnish) (19305456)
+
+2024-06-20 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/lomiri-indicators-target' into
+          'main' (fcaab3bd)
+
+2024-05-21 Mike Gabriel
+
+        * debian/control: Don't require ayatana-indicator-common anymore (for
+          ayatana-indicators.target). (af54681e)
+        * data/lomiri-indicator-network.service.in: Become part of
+          lomiri-indicators.target. (b1e1f7da)
+
+2024-06-12 Xuan Yun
+
+        * Translated using Weblate (Chinese (Simplified) (zh_LATN@pinyin))
+          (236c0e72)
+        * Translated using Weblate (Chinese (Min Nan) (nan)) (e3baf7b3)
+
+2024-06-01 Ali Beyaz
+
+        * Translated using Weblate (Turkish) (8f31d744)
+        * Translated using Weblate (Turkish) (450dda34)
+
+2024-05-28 Ali Beyaz
+
+        * Translated using Weblate (Turkish) (3f40c107)
+
+2024-05-12 Wayne (out there)
+
+        * Translated using Weblate (Korean) (fd47090f)
+
+2024-05-04 phlostically
+
+        * Translated using Weblate (Esperanto) (9e3cd75c)
+
+2024-05-01 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (b093b123)
+
+2024-04-25 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/mariogrip/focal_-_5g' into 'main' (9dfd95cf)
+
+2024-04-13 Marius Gripsgard
+
+        * indicator: Add 5G/nr support (1f02bade)
+        * nmofono: Drop unused files (5b8af7ff)
+
+2024-04-25 Mike Gabriel
+
+        * Merge branch 'cmake_install_full' into 'main' (be15a022)
+
+2024-01-31 Luca Weiss
+
+        * Use CMAKE_INSTALL_FULL_* for installing (6177b8b5)
+
+2024-04-25 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/build-against-noble' into 'main'
+          (f15b7b98)
+
+2024-04-24 Ratchanan Srirattanamet
+
+        * debian/{control, rules}: define QT_SELECT instead of B-Ds on
+          qt5-default (08fdc998)
+
+2024-04-12 复予
+
+        * Translated using Weblate (Chinese (Simplified)) (10465474)
+
+2024-04-14 Matteo
+
+        * Translated using Weblate (Italian) (d41e5bde)
+
+2024-04-01 复予
+
+        * Translated using Weblate (Chinese (Simplified)) (189fa11d)
+
+2024-03-24 Steve
+
+        * Translated using Weblate (French) (739e7208)
+
+2024-03-22 Steve
+
+        * Translated using Weblate (French) (ef19bd15)
+
+2024-03-09 saveurlinux
+
+        * Translated using Weblate (French) (9e2e15a4)
+
+2024-03-06 Giannis Vassilopoulos
+
+        * Translated using Weblate (Greek) (4799a457)
+
+2024-03-02 Ermete D'Oro
+
+        * Translated using Weblate (Italian) (eda9d22c)
+
+2024-02-15 ancalina
+
+        * Translated using Weblate (Korean) (2c6e0ee5)
+
+2024-02-14 RTheren
+
+        * Translated using Weblate (Slovak) (a9929b2a)
+
+2024-02-13 ancalina
+
+        * Translated using Weblate (Korean) (11c46a3c)
+
+2024-01-28 ButterflyOfFire
+
+        * Translated using Weblate (Kabyle) (198b195b)
+
 2024-01-28 Mike Gabriel
 
-        * Release 1.0.2 (HEAD -> main, tag: 1.0.2)
+        * Release 1.0.2 (a4522caf) (tag: 1.0.2)
 
 2024-01-25 Vlad Nirky
 
