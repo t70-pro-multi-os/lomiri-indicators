@@ -8,22 +8,22 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2023-03-02 15:36+0000\n"
-"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
-"Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"indicator-network/hr/>\n"
+"PO-Revision-Date: 2025-02-04 07:51+0000\n"
+"Last-Translator: Milo Ivir <mail@milotype.de>\n"
+"Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-indicator-network/hr/>\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.16.2-dev\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.10-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "Stanje umrežavanja"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
@@ -40,7 +40,7 @@ msgstr "WEP"
 
 #: src/agent/SecretRequest.cpp:74
 msgid "Connect"
-msgstr "Poveži se"
+msgstr "Poveži"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
@@ -48,11 +48,11 @@ msgstr "Odustani"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
-msgstr "Bežična mreža"
+msgstr "Wi-Fi"
 
 #: src/indicator/factory.cpp:198
 msgid "Flight Mode"
-msgstr "Način rada u zrakoplovu"
+msgstr "Zrakoplovni modus"
 
 #: src/indicator/factory.cpp:208
 msgid "Cellular data"
@@ -64,7 +64,7 @@ msgstr "Pristupna točka"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
-msgstr "Ostale mreže..."
+msgstr "Druga mreža…"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:90
 msgid "No SIM"
@@ -85,7 +85,7 @@ msgstr "Neregistrirana"
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
-msgstr "Nepoznata"
+msgstr "Nepoznato"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
@@ -251,7 +251,7 @@ msgstr "Postavke bežične mreže…"
 
 #: src/indicator/sections/wwan-section.cpp:102
 msgid "Cellular settings…"
-msgstr "Mobilne postavke..."
+msgstr "Postavke mobilne mreže …"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
 msgid "Sorry, incorrect %{1} PIN."
@@ -409,13 +409,13 @@ msgstr "VPN povezivanje neuspjelo"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Prihvati"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Napredno"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
@@ -491,15 +491,15 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
 msgid "HTTP"
-msgstr ""
+msgstr "HTTP"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
 msgid "SOCKS"
-msgstr ""
+msgstr "SOCKS"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
 msgid "Server address:"
-msgstr ""
+msgstr "Adresa servera:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
@@ -520,80 +520,80 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
 msgid "Security"
-msgstr ""
+msgstr "Sigurnost"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "Šifra:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr ""
+msgstr "Zadano"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
-msgstr ""
+msgstr "DES-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
 msgid "RC2-CBC"
-msgstr ""
+msgstr "RC2-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
 msgid "DES-EDE-CBC"
-msgstr ""
+msgstr "DES-EDE-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
 msgid "DES-EDE3-CBC"
-msgstr ""
+msgstr "DES-EDE3-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:46
 msgid "DESX-CBC"
-msgstr ""
+msgstr "DESX-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:47
 msgid "RC2-40-CBC"
-msgstr ""
+msgstr "RC2-40-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:48
 msgid "CAST5-CBC"
-msgstr ""
+msgstr "CAST5-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:49
 msgid "AES-128-CBC"
-msgstr ""
+msgstr "AES-128-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:50
 msgid "AES-192-CBC"
-msgstr ""
+msgstr "AES-192-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:51
 msgid "AES-256-CBC"
-msgstr ""
+msgstr "AES-256-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:52
 msgid "CAMELLIA-128-CBC"
-msgstr ""
+msgstr "CAMELLIA-128-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:53
 msgid "CAMELLIA-192-CBC"
-msgstr ""
+msgstr "CAMELLIA-192-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:54
 msgid "CAMELLIA-256-CBC"
-msgstr ""
+msgstr "CAMELLIA-256-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:55
 msgid "SEED-CBC"
-msgstr ""
+msgstr "SEED-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:56
 msgid "AES-128-CBC-HMAC-SHA1"
-msgstr ""
+msgstr "AES-128-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:57
 msgid "AES-256-CBC-HMAC-SHA1"
-msgstr ""
+msgstr "AES-256-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
 msgid "Use cipher key size:"
@@ -601,13 +601,13 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr ""
+msgstr "HMAC autentifikacija:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "Ništa"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
@@ -659,11 +659,11 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "Server"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "Klijent"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
@@ -681,24 +681,24 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:88
 #: src/vpn-editor/Openvpn/StaticKey.qml:39
 msgid "1"
-msgstr ""
+msgstr "1"
 
 #: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
 msgid "General"
-msgstr ""
+msgstr "Općenito"
 
 #: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
 msgid "ID:"
-msgstr ""
+msgstr "ID:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:77
 msgid "Authentication"
-msgstr ""
+msgstr "Autentifikacija"
 
 #: src/vpn-editor/Openvpn/Editor.qml:86
 msgid "Remote:"
@@ -706,50 +706,50 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "Certifikati (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
-msgstr ""
+msgstr "Lozinka"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr ""
+msgstr "Lozinka sa certifikatima (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr ""
+msgstr "Statični ključ"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
-msgstr ""
+msgstr "Vrsta:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:125
 msgid "TLS"
-msgstr ""
+msgstr "TLS"
 
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
 msgid "Username:"
-msgstr ""
+msgstr "Korisničko ime:"
 
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr ""
+msgstr "Lozinka:"
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr ""
+msgstr "CA certifikat:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
-msgstr ""
+msgstr "Korisnički certifikat:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr ""
+msgstr "Privatni ključ:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
@@ -757,7 +757,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr ""
+msgstr "Statični ključ:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
@@ -769,7 +769,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
-msgstr ""
+msgstr "Metode autentifikacije"
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
 msgid "PAP"
@@ -777,15 +777,15 @@ msgstr "PAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:65
 msgid "CHAP"
-msgstr ""
+msgstr "CHAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:75
 msgid "MSCHAP"
-msgstr ""
+msgstr "MSCHAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:84
 msgid "MSCHAPv2"
-msgstr ""
+msgstr "MSCHAPv2"
 
 #: src/vpn-editor/Pptp/Advanced.qml:93
 msgid "EAP"
@@ -793,19 +793,19 @@ msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr ""
+msgstr "Koristi Point-to-Point šifriranje"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
-msgstr ""
+msgstr "Sve dostupne (zadano)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr ""
+msgstr "128-bit (najsigurnije)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr ""
+msgstr "40-bit (manje sigurno)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
@@ -813,19 +813,19 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
-msgstr ""
+msgstr "Kompresija"
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "Dozvoli kompresiju BSD podataka"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr ""
+msgstr "Dozvoli kompresiju Deflate podataka"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
-msgstr ""
+msgstr "Koristi kompresiju TCP zaglavlja"
 
 #: src/vpn-editor/Pptp/Advanced.qml:157
 msgid "Echo"
@@ -841,38 +841,36 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
-msgstr ""
+msgstr "Opcionalno"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
-msgstr ""
+msgstr "Korisničko ime:"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr ""
+msgstr "NT domena:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
 msgid "Editing: %1"
-msgstr ""
+msgstr "Uređivanje %1"
 
 #: src/vpn-editor/VpnList.qml:26
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "VPN configurations"
-msgstr "VPN povezivanje %1"
+msgstr "VPN konfiguracije"
 
 #: src/vpn-editor/VpnList.qml:40
 msgid "OpenVPN"
-msgstr ""
+msgstr "OpenVPN"
 
 #: src/vpn-editor/VpnList.qml:45
 msgid "PPTP"
-msgstr ""
+msgstr "PPTP"
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr ""
+msgstr "Izbriši konfiguraciju"
 
 #: src/vpn-editor/VpnList.qml:100
 #, fuzzy
