@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-02-04 07:51+0000\n"
+"PO-Revision-Date: 2025-02-04 18:53+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/hr/>\n"
@@ -28,7 +28,7 @@ msgstr "Stanje umrežavanja"
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
 msgid "Connect to “%1”"
-msgstr "Poveži se s “%1”"
+msgstr "Poveži se na „%1”"
 
 #: src/agent/SecretRequest.cpp:66
 msgid "WPA"
@@ -60,7 +60,7 @@ msgstr "Mobilni podaci"
 
 #: src/indicator/factory.cpp:221
 msgid "Hotspot"
-msgstr "Pristupna točka"
+msgstr "Hotspot"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -80,7 +80,7 @@ msgstr "SIM zaključan"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:118
 msgid "Unregistered"
-msgstr "Neregistrirana"
+msgstr "Neregistrirano"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
@@ -89,7 +89,7 @@ msgstr "Nepoznato"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
-msgstr "Odbijena"
+msgstr "Odbijeno"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
@@ -229,7 +229,7 @@ msgstr "Pomoćno povezivanje glavnog povezivanja je neuspjelo"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "Neuspjelo uključivanje hotspota"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
@@ -266,7 +266,7 @@ msgstr "Ovo je vaš posljednji pokušaj."
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
-"Ako je %{1} PIN upisan neispravno, trebati će vam PUK kôd za otključavanje."
+"Ako je %{1} PIN neispravno upisan, trebat će vam PUK kod za otključavanje."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
 msgid "Sorry, your %{1} is now blocked."
@@ -274,12 +274,12 @@ msgstr "Isprika, vaš %{1} je sada blokiran."
 
 #: src/indicator/sim-unlock-dialog.cpp:166
 msgid "Please enter your PUK code to unblock SIM card."
-msgstr "Upišite vaš PUK kôd kako bi odblokirali SIM karticu."
+msgstr "Upišite vaš PUK kod kako bi odblokirali SIM karticu."
 
 #: src/indicator/sim-unlock-dialog.cpp:168
 msgid "You may need to contact your network provider for PUK code."
 msgstr ""
-"Možda ćete trebati kontaktirati vašeg pružatelja mrežne usluge za PUK kôd."
+"Možda ćete morati kontaktirati vašeg pružatelja mrežne usluge za PUK kod."
 
 #: src/indicator/sim-unlock-dialog.cpp:176
 #: src/indicator/sim-unlock-dialog.cpp:190
@@ -291,8 +291,8 @@ msgid ""
 "If PUK code is entered incorrectly, your SIM card will be blocked and needs "
 "replacement."
 msgstr ""
-"Ako je PUK kôd upisan neispravno, vaša SIM kartica će biti blokirana i "
-"potrebna će biti njena zamjena."
+"Ako je PUK kod neispravno upisan, vaša će SIM kartica biti blokirana i mora "
+"se zamijeniti."
 
 #: src/indicator/sim-unlock-dialog.cpp:182
 msgid "Please contact your network provider."
@@ -320,11 +320,11 @@ msgstr "Upišite %{1} PIN"
 
 #: src/indicator/sim-unlock-dialog.cpp:300
 msgid "Enter PUK code"
-msgstr "Upišite PUK kôd"
+msgstr "Upišite PUK kod"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
 msgid "Enter PUK code for %{1}"
-msgstr "Upišite PUK kôd za %{1}"
+msgstr "Upišite PUK kod za %{1}"
 
 #: src/indicator/sim-unlock-dialog.cpp:315
 #, c-format
@@ -344,26 +344,25 @@ msgstr "Potvrdite novi %{1} PIN"
 
 #: src/indicator/sim-unlock-dialog.cpp:373
 msgid "PIN codes did not match."
-msgstr "PIN kôdovi se ne podudaraju."
+msgstr "PIN kodovi se ne podudaraju."
 
 #: src/indicator/vpn-status-notifier.cpp:48
 #, qt-format
 msgid "The VPN connection '%1' failed."
-msgstr "VPN povezivanje '%1' neuspjelo."
+msgstr "VPN veza „%1” neuspjela."
 
 #: src/indicator/vpn-status-notifier.cpp:50
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the network connection was "
 "interrupted."
-msgstr "VPN povezivanje '%1' neuspjelo jer je mrežno povezivanje prekinuto."
+msgstr "VPN veza „%1” neuspjela jer je mrežna veza prekinuta."
 
 #: src/indicator/vpn-status-notifier.cpp:51
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
-msgstr ""
-"VPN povezivanje '%1' neuspjelo jer je VPN usluga neočekivano zaustavljena."
+msgstr "VPN veza „%1” neuspjela jer je VPN usluga neočekivano zaustavljena."
 
 #: src/indicator/vpn-status-notifier.cpp:52
 #, qt-format
@@ -371,41 +370,38 @@ msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
 msgstr ""
-"VPN povezivanje '%1' neuspjelo jer je VPN usluga vratila pogrešno "
-"podešavanje."
+"VPN veza „%1” neuspjela jer je VPN usluga vratila neispravnu konfiguraciju."
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the connection attempt timed out."
-msgstr "VPN povezivanje '%1' neuspjelo jer je isteklo vrijeme povezivanja."
+msgstr "VPN veza „%1” neuspjela jer je vrijeme pokušaja povezivanja isteklo."
 
 #: src/indicator/vpn-status-notifier.cpp:54
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
-msgstr ""
-"VPN povezivanje '%1' neuspjelo jer VPN usluga nije pokrenuta na vrijeme."
+msgstr "VPN veza „%1” neuspjela jer VPN usluga nije na vrijeme pokrenuta."
 
 #: src/indicator/vpn-status-notifier.cpp:55
 #, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
-msgstr ""
-"VPN povezivanje '%1' neuspjelo jer se VPN usluga nije uspjela pokrenuti."
+msgstr "VPN veza „%1” neuspjela jer se VPN usluga nije uspjela pokrenuti."
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
-msgstr "VPN povezivanje '%1' neuspjelo zato jer nema valjanih VPN tajni."
+msgstr "VPN veza „%1” neuspjela jer nema ispravnih VPN tajni."
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
-msgstr "VPN povezivanje '%1' neuspjelo zbog nevaljanih VPN tajni."
+msgstr "VPN veza „%1” neuspjela zbog neispravnih VPN tajni."
 
 #: src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"
-msgstr "VPN povezivanje neuspjelo"
+msgstr "VPN veza neuspjela"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
@@ -420,7 +416,7 @@ msgstr "Napredno"
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "Koristi vezu samo za VPN resurse"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
@@ -432,62 +428,60 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "Koristi LZO kompresiju podataka"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "Use a TCP connection"
-msgstr "VPN povezivanje %1"
+msgstr "Koristi TCP vezu"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "Koristi prilagođenu vrstu virtualnog uređaja:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "TUN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "TAP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "(automatski)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
-msgstr ""
+msgstr "i ime:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr ""
+msgstr "Koristi prilagođeni MTU za tunel:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr ""
+msgstr "Koristi prilagođenu veličinu UDP fragmenta:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
-msgstr ""
+msgstr "Ograniči tunel TCP MSS"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
-msgstr ""
+msgstr "Nasumično rasporedi eksterna računala"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr ""
+msgstr "Proxy serveri"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr ""
+msgstr "Vrsta proxy servera:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
-msgstr ""
+msgstr "Nije potrebno"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
 msgid "HTTP"
@@ -507,15 +501,15 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
-msgstr ""
+msgstr "Pokušaj ponovo neograničeno:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
 msgid "Proxy username:"
-msgstr ""
+msgstr "Korisničko ime proxy servera:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
 msgid "Proxy password:"
-msgstr ""
+msgstr "Lozinka proxy servera:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
@@ -873,7 +867,5 @@ msgid "Delete configuration"
 msgstr "Izbriši konfiguraciju"
 
 #: src/vpn-editor/VpnList.qml:100
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "No VPN connections"
-msgstr "VPN povezivanje %1"
+msgstr "Nema VPN veza"
