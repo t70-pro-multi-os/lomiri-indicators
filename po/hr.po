@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-02-04 18:53+0000\n"
+"PO-Revision-Date: 2025-02-07 15:53+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/hr/>\n"
@@ -213,7 +213,7 @@ msgstr "Bluetoot povezivanje nije uspjeo ili je isteklo vrijeme"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:103
 msgid "A dependency of the connection failed"
-msgstr "Ovisnost povezivanja nije uspjela"
+msgstr "Jedna ovisnost veze nije uspjela"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:105
 msgid "ModemManager is unavailable"
@@ -229,12 +229,12 @@ msgstr "Pomoćno povezivanje glavnog povezivanja je neuspjelo"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr "Neuspjelo uključivanje hotspota"
+msgstr "Neuspjelo aktiviranje hotspota"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"
-msgstr "VPN povezivanje %1"
+msgstr "VPN veza %1"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
 #: src/indicator/root-state.cpp:314
