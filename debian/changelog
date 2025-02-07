@@ -1,8 +1,13 @@
-lomiri-indicator-location (20.04.1) UNRELEASED; urgency=medium
+lomiri-indicator-location (25.2.7) unstable; urgency=medium
 
+  [ Marius Gripsgard ]
   * Rename to lomiri-indicator-location
 
- -- Marius Gripsgard <marius@ubports.com>  Sun, 22 Dec 2024 19:27:43 +0000
+  [ UBports developers ]
+  * Upstream-provided Debian package for lomiri-indicator-location. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Fri, 07 Feb 2025 17:09:55 +0100
 
 indicator-location (20.04.0) UNRELEASED; urgency=medium
 
