@@ -29,6 +29,8 @@
 #include <lomiri/gmenuharness/MatchUtils.h>
 #include <lomiri/gmenuharness/MenuMatcher.h>
 
+#include "utils/signalspy-utils.h"
+
 using namespace std;
 using namespace testing;
 using namespace QtDBusTest;
@@ -38,7 +40,7 @@ namespace mh = lomiri::gmenuharness;
 
 namespace {
 
-class TestSecretAgentCommon {
+class TestSecretAgentCommon : public Test {
 protected:
 	TestSecretAgentCommon() :
 			dbusMock(dbusTestRunner) {
@@ -49,21 +51,6 @@ protected:
 		dbusMock.registerTemplate(NM_DBUS_SERVICE, NETWORK_MANAGER_TEMPLATE_PATH, {}, QDBusConnection::SystemBus);
 		dbusTestRunner.startServices();
 
-		QProcessEnvironment env(QProcessEnvironment::systemEnvironment());
-		env.insert("SECRET_AGENT_DEBUG_PASSWORD", "1");
-		secretAgent.setProcessEnvironment(env);
-		secretAgent.setReadChannel(QProcess::StandardOutput);
-		secretAgent.setProcessChannelMode(QProcess::ForwardedErrorChannel);
-		secretAgent.start(SECRET_AGENT_BIN, QStringList() << "--print-address");
-		secretAgent.waitForStarted();
-		secretAgent.waitForReadyRead();
-		agentBus = secretAgent.readAll().trimmed();
-
-		agentInterface.reset(
-				new OrgFreedesktopNetworkManagerSecretAgentInterface(agentBus,
-				NM_DBUS_PATH_SECRET_AGENT, dbusTestRunner.systemConnection()));
-
-
 		notificationsInterface.reset(
 				new OrgFreedesktopDBusMockInterface(
 						"org.freedesktop.Notifications",
@@ -71,9 +58,39 @@ protected:
 						dbusTestRunner.sessionConnection()));
 	}
 
-	virtual ~TestSecretAgentCommon() {
-		secretAgent.terminate();
-		secretAgent.waitForFinished();
+	virtual ~TestSecretAgentCommon(void) {
+		if (secretAgent.state() != QProcess::NotRunning)
+		{
+			secretAgent.terminate();
+			secretAgent.waitForFinished();
+		}
+	}
+
+	void SetUp(void) override {
+		if (secretAgent.state() == QProcess::NotRunning)
+		{
+			QSignalSpy notificationSpy(notificationsInterface.data(),
+					SIGNAL(MethodCalled(const QString &, const QVariantList &)));
+
+			QProcessEnvironment env(QProcessEnvironment::systemEnvironment());
+			env.insert("SECRET_AGENT_DEBUG_PASSWORD", "1");
+			secretAgent.setProcessEnvironment(env);
+			secretAgent.setReadChannel(QProcess::StandardOutput);
+			secretAgent.setProcessChannelMode(QProcess::ForwardedErrorChannel);
+			secretAgent.start(SECRET_AGENT_BIN, QStringList() << "--print-address");
+			secretAgent.waitForStarted();
+			secretAgent.waitForReadyRead();
+
+			agentBus = secretAgent.readAll().trimmed();
+
+			agentInterface.reset(
+					new OrgFreedesktopNetworkManagerSecretAgentInterface(agentBus,
+					NM_DBUS_PATH_SECRET_AGENT, dbusTestRunner.systemConnection()));
+
+			WAIT_FOR_SIGNALS(notificationSpy, 1);
+			const QVariantList &call(notificationSpy.at(0));
+			EXPECT_EQ(call.at(0), "GetServerInformation");
+		}
 	}
 
 	QVariantDictMap connection(const QString &keyManagement) {
@@ -133,7 +150,7 @@ struct TestSecretAgentParams {
 };
 
 class TestSecretAgentGetSecrets: public TestSecretAgentCommon,
-		public TestWithParam<TestSecretAgentParams> {
+		public WithParamInterface<TestSecretAgentParams> {
 };
 
 static void transform(QVariantMap &map);
@@ -163,20 +180,17 @@ static void transform(QVariantList &list) {
 }
 
 TEST_P(TestSecretAgentGetSecrets, ProvidesPasswordForWpaPsk) {
+	QSignalSpy notificationSpy(notificationsInterface.data(),
+			SIGNAL(MethodCalled(const QString &, const QVariantList &)));
+
 	QDBusPendingReply<QVariantDictMap> reply(
 			agentInterface->GetSecrets(connection(GetParam().keyManagement),
 					QDBusObjectPath("/connection/foo"),
 					SecretAgent::NM_WIRELESS_SECURITY_SETTING_NAME, QStringList(),
 					5));
 
-	QSignalSpy notificationSpy(notificationsInterface.data(),
-	SIGNAL(MethodCalled(const QString &, const QVariantList &)));
-	if (notificationSpy.empty())
-	{
-		ASSERT_TRUE(notificationSpy.wait());
-	}
+	WAIT_FOR_SIGNALS(notificationSpy, 1);
 
-	ASSERT_EQ(1, notificationSpy.size());
 	const QVariantList &call(notificationSpy.at(0));
 	EXPECT_EQ("Notify", call.at(0).toString().toStdString());
 
@@ -250,11 +264,10 @@ INSTANTIATE_TEST_SUITE_P(None, TestSecretAgentGetSecrets,
 						SecretAgent::NM_WIRELESS_SECURITY_WEP_KEY0,
 						"hard-coded-password" })));
 
-class TestSecretAgent: public TestSecretAgentCommon, public Test {
+class TestSecretAgent: public TestSecretAgentCommon {
 };
 
 TEST_F(TestSecretAgent, GetSecretsWithNone) {
-
 	QDBusPendingReply<QVariantDictMap> reply(
 			agentInterface->GetSecrets(
 					connection(SecretAgent::NM_KEY_MGMT_WPA_PSK),
@@ -280,23 +293,16 @@ TEST_F(TestSecretAgent, CancelGetSecrets) {
 			SecretAgent::NM_WIRELESS_SECURITY_SETTING_NAME, QStringList(),
 			5);
 
-	notificationSpy.wait();
-
-	ASSERT_EQ(1, notificationSpy.size());
-	const QVariantList &call(notificationSpy.at(0));
-	EXPECT_EQ("Notify", call.at(0).toString().toStdString());
+	WAIT_FOR_SIGNALS(notificationSpy, 1);
+	const QVariantList &notifycall(notificationSpy.at(0));
+	EXPECT_EQ("Notify", notifycall.at(0));
 
 	notificationSpy.clear();
 
 	agentInterface->CancelGetSecrets(QDBusObjectPath("/connection/foo"),
 			SecretAgent::NM_WIRELESS_SECURITY_SETTING_NAME);
 
-	if (notificationSpy.empty())
-	{
-		ASSERT_TRUE(notificationSpy.wait());
-	}
-
-	ASSERT_EQ(1, notificationSpy.size());
+	WAIT_FOR_SIGNALS(notificationSpy, 1);
 	const QVariantList &closecall(notificationSpy.at(0));
 	EXPECT_EQ("CloseNotification", closecall.at(0).toString().toStdString());
 }
@@ -312,14 +318,9 @@ TEST_F(TestSecretAgent, MultiSecrets) {
 			SecretAgent::NM_WIRELESS_SECURITY_SETTING_NAME, QStringList(),
 			5);
 
-	if (notificationSpy.empty())
-	{
-		ASSERT_TRUE(notificationSpy.wait());
-	}
-
-	ASSERT_EQ(1, notificationSpy.size());
-	const QVariantList &call(notificationSpy.at(0));
-	EXPECT_EQ("Notify", call.at(0).toString().toStdString());
+	WAIT_FOR_SIGNALS(notificationSpy, 1);
+	const QVariantList &notifycall(notificationSpy.at(0));
+	EXPECT_EQ("Notify", notifycall.at(0));
 
 	notificationSpy.clear();
 
@@ -329,16 +330,8 @@ TEST_F(TestSecretAgent, MultiSecrets) {
 			SecretAgent::NM_WIRELESS_SECURITY_SETTING_NAME, QStringList(),
 			5);
 
-	if (notificationSpy.empty())
-	{
-		ASSERT_TRUE(notificationSpy.wait());
-	}
-	if (notificationSpy.size() == 1)
-	{
-		ASSERT_TRUE(notificationSpy.wait());
-	}
+	WAIT_FOR_SIGNALS(notificationSpy, 2);
 
-	ASSERT_EQ(2, notificationSpy.size());
 	const QVariantList &closecall(notificationSpy.at(1));
 	EXPECT_EQ("CloseNotification", closecall.at(0).toString().toStdString());
 
