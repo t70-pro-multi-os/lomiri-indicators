@@ -38,6 +38,8 @@
 #include <QSignalSpy>
 #include <QTest>
 
+#include "utils/signalspy-utils.h"
+
 inline QString qVariantToString(const QVariant& variant) {
     QString output;
     QDebug dbg(&output);
@@ -73,40 +75,6 @@ inline void PrintTo(const QList<QDBusObjectPath>& list, std::ostream* os) {
     }
 
     *os << "QList<QDBusObjectPath>(" << output.toStdString() << ")";
-}
-
-#define WAIT_FOR_SIGNALS(signalSpy, signalsExpected)\
-{\
-    while (signalSpy.size() < signalsExpected)\
-    {\
-        ASSERT_TRUE(signalSpy.wait()) << "Waiting for " << signalsExpected << " signals, got " << signalSpy.size();\
-    }\
-    ASSERT_EQ(signalsExpected, signalSpy.size()) << "Waiting for " << signalsExpected << " signals, got " << signalSpy.size();\
-}
-
-#define WAIT_FOR_ROW_COUNT(signalSpy, model, expectedRowCount)\
-{\
-    while (model->rowCount() < expectedRowCount)\
-    {\
-        ASSERT_TRUE(signalSpy.wait()) << "Waiting for model to have " << expectedRowCount << " rows, got " << model->rowCount();\
-    }\
-    ASSERT_EQ(expectedRowCount, model->rowCount()) << "Waiting for model to have " << expectedRowCount << " rows, got " << model->rowCount();\
-}
-
-#define CHECK_METHOD_CALL(signalSpy, signalIndex, methodName, ...)\
-{\
-    QVariantList const& call(signalSpy.at(signalIndex));\
-    EXPECT_EQ(methodName, call.at(0));\
-    auto arguments = vector<pair<int, QVariant>>{__VA_ARGS__};\
-    if (!arguments.empty())\
-    {\
-        QVariantList const& args(call.at(1).toList());\
-        ASSERT_LE(arguments.back().first + 1, args.size());\
-        for (auto const& argument : arguments)\
-        {\
-            EXPECT_EQ(argument.second, args.at(argument.first));\
-        }\
-    }\
 }
 
 class IndicatorNetworkTestBase: public testing::Test
