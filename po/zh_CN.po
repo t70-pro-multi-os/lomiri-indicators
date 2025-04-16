@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-09-02 19:21+0100\n"
+"POT-Creation-Date: 2024-12-22 19:43+0000\n"
 "PO-Revision-Date: 2018-12-17 15:35+0000\n"
 "Last-Translator: xqqy <xqqy189@hotmail.com>\n"
 "Language-Team: Chinese (Simplified) <https://translate.ubports.com/projects/"
@@ -20,18 +20,22 @@ msgstr ""
 "X-Generator: Weblate 3.1.1\n"
 "X-Launchpad-Export-Date: 2014-10-15 20:21+0000\n"
 
-#: src/phone.cc:83 src/phone.cc:86
+#: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
 msgstr "位置"
 
-#: src/phone.cc:327
+#: src/phone.cc:304
 msgid "Location detection"
 msgstr "定位"
 
-#: src/phone.cc:336
-msgid "View HERE terms and conditions"
-msgstr "查看许可协议"
+#: src/phone.cc:309
+#, fuzzy
+#| msgid "Location detection"
+msgid "Location settings…"
+msgstr "定位"
 
-#: src/phone.cc:340
-msgid "GPS"
-msgstr "GPS"
+#~ msgid "View HERE terms and conditions"
+#~ msgstr "查看许可协议"
+
+#~ msgid "GPS"
+#~ msgstr "GPS"

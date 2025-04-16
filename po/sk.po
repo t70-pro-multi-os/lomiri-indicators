@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-09-02 19:21+0100\n"
+"POT-Creation-Date: 2024-12-22 19:43+0000\n"
 "PO-Revision-Date: 2020-02-17 12:21+0000\n"
 "Last-Translator: dano6 <dano.kutka@gmail.com>\n"
 "Language-Team: Slovak <https://translate.ubports.com/projects/ubports/"
@@ -19,18 +19,22 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Weblate 3.8\n"
 
-#: src/phone.cc:83 src/phone.cc:86
+#: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
 msgstr "Poloha"
 
-#: src/phone.cc:327
+#: src/phone.cc:304
 msgid "Location detection"
 msgstr "Určenie polohy"
 
-#: src/phone.cc:336
-msgid "View HERE terms and conditions"
-msgstr "Zobraziť všeobecné zmluvné podmienky TU"
+#: src/phone.cc:309
+#, fuzzy
+#| msgid "Location detection"
+msgid "Location settings…"
+msgstr "Určenie polohy"
 
-#: src/phone.cc:340
-msgid "GPS"
-msgstr "GPS"
+#~ msgid "View HERE terms and conditions"
+#~ msgstr "Zobraziť všeobecné zmluvné podmienky TU"
+
+#~ msgid "GPS"
+#~ msgstr "GPS"

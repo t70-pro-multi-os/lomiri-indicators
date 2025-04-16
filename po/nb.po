@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-09-02 19:21+0100\n"
+"POT-Creation-Date: 2024-12-22 19:43+0000\n"
 "PO-Revision-Date: 2021-03-12 02:36+0000\n"
 "Last-Translator: Jan Christian Sherdahl <jan@sherdahl.no>\n"
 "Language-Team: Norwegian Bokmål <https://translate.ubports.com/projects/"
@@ -20,18 +20,22 @@ msgstr ""
 "X-Generator: Weblate 3.11.3\n"
 "X-Launchpad-Export-Date: 2014-10-15 20:20+0000\n"
 
-#: src/phone.cc:83 src/phone.cc:86
+#: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
 msgstr "Posisjon"
 
-#: src/phone.cc:327
+#: src/phone.cc:304
 msgid "Location detection"
 msgstr "Finn plassering"
 
-#: src/phone.cc:336
-msgid "View HERE terms and conditions"
-msgstr "Vis brukervilkår for HERE"
+#: src/phone.cc:309
+#, fuzzy
+#| msgid "Location detection"
+msgid "Location settings…"
+msgstr "Finn plassering"
 
-#: src/phone.cc:340
-msgid "GPS"
-msgstr "GPS"
+#~ msgid "View HERE terms and conditions"
+#~ msgstr "Vis brukervilkår for HERE"
+
+#~ msgid "GPS"
+#~ msgstr "GPS"

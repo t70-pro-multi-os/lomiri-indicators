@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-09-02 19:21+0100\n"
+"POT-Creation-Date: 2024-12-22 19:43+0000\n"
 "PO-Revision-Date: 2020-09-05 14:38+0000\n"
 "Last-Translator: tamer dab <dabsantamer@yahoo.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -21,18 +21,22 @@ msgstr ""
 "X-Generator: Weblate 3.11.3\n"
 "X-Launchpad-Export-Date: 2014-10-15 20:19+0000\n"
 
-#: src/phone.cc:83 src/phone.cc:86
+#: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
 msgstr "מיקום"
 
-#: src/phone.cc:327
+#: src/phone.cc:304
 msgid "Location detection"
 msgstr "איתור מיקום"
 
-#: src/phone.cc:336
-msgid "View HERE terms and conditions"
-msgstr "צפה בתנאים וההגבלות של HERE"
+#: src/phone.cc:309
+#, fuzzy
+#| msgid "Location detection"
+msgid "Location settings…"
+msgstr "איתור מיקום"
 
-#: src/phone.cc:340
-msgid "GPS"
-msgstr "איכון"
+#~ msgid "View HERE terms and conditions"
+#~ msgstr "צפה בתנאים וההגבלות של HERE"
+
+#~ msgid "GPS"
+#~ msgstr "איכון"

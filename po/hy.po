@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-09-02 19:21+0100\n"
+"POT-Creation-Date: 2024-12-22 19:43+0000\n"
 "PO-Revision-Date: 2021-03-06 20:29+0000\n"
 "Last-Translator: TigranKhachatryan0 <tigrank2008@gmail.com>\n"
 "Language-Team: Armenian <https://translate.ubports.com/projects/ubports/"
@@ -19,18 +19,22 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 3.11.3\n"
 
-#: src/phone.cc:83 src/phone.cc:86
+#: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
 msgstr "Տեղադրություն"
 
-#: src/phone.cc:327
+#: src/phone.cc:304
 msgid "Location detection"
 msgstr "Տեղորոշում"
 
-#: src/phone.cc:336
-msgid "View HERE terms and conditions"
-msgstr "Կարդացեք կանոնները և պայմաններն ԱՅՍՏԵՂ"
+#: src/phone.cc:309
+#, fuzzy
+#| msgid "Location detection"
+msgid "Location settings…"
+msgstr "Տեղորոշում"
 
-#: src/phone.cc:340
-msgid "GPS"
-msgstr "GPS"
+#~ msgid "View HERE terms and conditions"
+#~ msgstr "Կարդացեք կանոնները և պայմաններն ԱՅՍՏԵՂ"
+
+#~ msgid "GPS"
+#~ msgstr "GPS"

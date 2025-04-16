@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-09-02 19:21+0100\n"
+"POT-Creation-Date: 2024-12-22 19:43+0000\n"
 "PO-Revision-Date: 2023-05-03 07:31+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -20,18 +20,22 @@ msgstr ""
 "X-Generator: Weblate 4.18-dev\n"
 "X-Launchpad-Export-Date: 2014-10-15 20:19+0000\n"
 
-#: src/phone.cc:83 src/phone.cc:86
+#: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
 msgstr "Locatie"
 
-#: src/phone.cc:327
+#: src/phone.cc:304
 msgid "Location detection"
 msgstr "Locatiebepaling"
 
-#: src/phone.cc:336
-msgid "View HERE terms and conditions"
-msgstr "Bekijk HIER de algemene voorwaarden"
+#: src/phone.cc:309
+#, fuzzy
+#| msgid "Location detection"
+msgid "Location settings…"
+msgstr "Locatiebepaling"
 
-#: src/phone.cc:340
-msgid "GPS"
-msgstr "Gps"
+#~ msgid "View HERE terms and conditions"
+#~ msgstr "Bekijk HIER de algemene voorwaarden"
+
+#~ msgid "GPS"
+#~ msgstr "Gps"
