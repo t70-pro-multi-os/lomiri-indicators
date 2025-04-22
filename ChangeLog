@@ -1,6 +1,55 @@
+2025-04-22 Mike Gabriel
+
+        * Release 25.4.22 (HEAD -> main, tag: 25.4.22)
+
+2025-04-19 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (8e1b6b3)
+
+2025-04-16 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (8d7d72c)
+
+2025-04-16 Cédric CHEDALEUX
+
+        * Translated using Weblate (French) (0765121)
+
+2025-04-16 Mike Gabriel
+
+        * Translated using Weblate (German) (b75296b)
+
+2025-04-16 Hosted Weblate
+
+        * Update translation files (9a578c8)
+
+2025-02-28 Mike Gabriel
+
+        * Merge branch 'fix/systemGtest' into 'main' (01f5fcb)
+
+2025-02-19 OPNA2608
+
+        * CMakeLists.txt: Use system-provided gtest (5f65a98)
+
+2025-02-08 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/ayatana-system-indicator' into
+          'main' (04b2093)
+
 2025-02-07 Mike Gabriel
 
-        * Release 25.2.7 (HEAD -> main, tag: 25.2.7)
+        * data/CMakeLists.txt: Install indicator file to Ayatana System
+          Indicators' namespace. (1addd53)
+
+2025-02-08 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/debian-libexecdir' into 'main'
+          (696f0f3)
+
+2025-02-07 Mike Gabriel
+
+        * CMakeLists.txt: No special treatment for Debian (and derivatives)
+          regarding CMAKE_INSTALL_LIBEXECDIR. (3ec9d6e)
+        * Release 25.2.7 (f7e5c64) (tag: 25.2.7)
 
 2025-02-03 Milo Ivir
 

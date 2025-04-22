@@ -1,3 +1,10 @@
+lomiri-indicator-location (25.4.22) unstable; urgency=medium
+
+  * Upstream-provided Debian package for lomiri-indicator-location. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Tue, 22 Apr 2025 10:22:31 +0200
+
 lomiri-indicator-location (25.2.7) unstable; urgency=medium
 
   [ Marius Gripsgard ]
