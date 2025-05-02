@@ -1,6 +1,53 @@
+2025-05-02 Mike Gabriel
+
+        * Release 1.1.1 (HEAD -> main, tag: 1.1.1)
+
+2025-03-18 Wachid Adi Nugroho
+
+        * Translated using Weblate (Indonesian) (ad467940)
+
+2025-03-12 Niko
+
+        * Translated using Weblate (Serbian) (71c87eed)
+
+2025-02-10 Ratchanan Srirattanamet
+
+        * Merge branch 'fix/flakySignalTests' into 'main' (fbcaa6bb)
+
+2025-02-10 OPNA2608
+
+        * tests/unit/secret-agent/test-secret-agent: Make sure signal emitted
+          on agent startup doesn't leak into tests (aaddd05a)
+
+2025-02-06 Milo Ivir
+
+        * Translated using Weblate (Croatian) (074e0a8c)
+
+2025-02-04 Milo Ivir
+
+        * Translated using Weblate (Croatian) (12bc43b3)
+
+2025-02-02 Milo Ivir
+
+        * Translated using Weblate (Croatian) (183cd03a)
+
+2025-01-16 Marius Gripsgard
+
+        * Merge branch 'fix/modem-assignment-instead-of-comparison' into
+          'main' (27be7958)
+
+2025-01-15 OPNA2608
+
+        * src/indicator/nmofono/wwan/modem.cpp: Fix accidental assignment
+          instead of comparison (44737cbd)
+
+2025-01-12 தமிழ்நேரம்
+
+        * Translated using Weblate (Tamil) (e18a0d7d)
+
 2025-01-07 Mike Gabriel
 
-        * Release 1.1.0 (HEAD -> main, tag: 1.1.0)
+        * Release 1.1.0 (8393f808) (tag: 1.1.0)
 
 2024-12-28 Jiri Grönroos
 

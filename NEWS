@@ -1,3 +1,12 @@
+Overview of changes in lomiri-indicator-network 1.1.1
+
+  - tests/unit/secret-agent/test-secret-agent: Make sure signal emitted
+    on agent startup doesn't leak into tests.
+  - src/indicator/nmofono/wwan/modem.cpp: Fix accidental assignment
+    instead of comparison.
+  - Translation updates (thanks to all contributors on
+    hosted.weblate.org).
+
 Overview of changes in lomiri-indicator-network 1.1.0
 
   - Add ability to connect to WPA3 Personal AP's.
