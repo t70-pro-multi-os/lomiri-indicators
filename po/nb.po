@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2024-10-20 11:10+0000\n"
-"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
+"PO-Revision-Date: 2025-05-19 10:38+0000\n"
+"Last-Translator: Ida Brenna <ida@larald.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/nb_NO/>\n"
 "Language: nb\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8-rc\n"
+"X-Generator: Weblate 5.12-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -760,7 +760,6 @@ msgid "Private key:"
 msgstr "Privat nøkkel:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
-#, fuzzy
 msgid "Key password:"
 msgstr "Nøkkel-passord:"
 
@@ -817,7 +816,6 @@ msgid "40-bit (less secure)"
 msgstr "40-bit (mindre sikkert)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
-#, fuzzy
 msgid "Allow stateful encryption"
 msgstr "Tillat tilstandsbasert kryptering"
 
@@ -843,7 +841,6 @@ msgid "Echo"
 msgstr "Ekko"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
-#, fuzzy
 msgid "Send PPP echo packets"
 msgstr "Send PPP-ekko-pakker"
 
@@ -861,7 +858,6 @@ msgid "User name:"
 msgstr "Brukernavn:"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
-#, fuzzy
 msgid "NT Domain:"
 msgstr "NT-domene:"
 
