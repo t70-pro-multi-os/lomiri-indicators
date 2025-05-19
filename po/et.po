@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-05-10 18:00+0000\n"
+"PO-Revision-Date: 2025-05-19 11:58+0000\n"
 "Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/et/>\n"
@@ -83,7 +83,7 @@ msgstr ""
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
-msgstr "Teadmata"
+msgstr "Tundmatu"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
@@ -100,7 +100,7 @@ msgstr ""
 #: src/indicator/menuitems/wwan-link-item.cpp:157
 #: src/indicator/menuitems/wwan-link-item.cpp:164
 msgid "Offline"
-msgstr ""
+msgstr "Pole võrgus"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:51
 msgid "Unknown error"
@@ -395,7 +395,7 @@ msgstr ""
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Võta vastu"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
