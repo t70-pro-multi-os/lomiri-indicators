@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-05-19 11:58+0000\n"
+"PO-Revision-Date: 2025-05-20 20:13+0000\n"
 "Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/et/>\n"
@@ -38,7 +38,7 @@ msgstr ""
 
 #: src/agent/SecretRequest.cpp:74
 msgid "Connect"
-msgstr ""
+msgstr "Ühenda"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
@@ -235,7 +235,7 @@ msgstr ""
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
 #: src/indicator/root-state.cpp:314
 msgid "Network"
-msgstr ""
+msgstr "Võrk"
 
 #: src/indicator/sections/vpn-section.cpp:147
 msgid "VPN settings…"
