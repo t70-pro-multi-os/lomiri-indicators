@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-05-19 10:38+0000\n"
+"PO-Revision-Date: 2025-05-31 03:15+0000\n"
 "Last-Translator: Ida Brenna <ida@larald.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/nb_NO/>\n"
@@ -21,7 +21,6 @@ msgstr ""
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
-#, fuzzy
 msgid "Networking Status"
 msgstr "Nettverksstatus"
 
@@ -228,9 +227,8 @@ msgid "A secondary connection of the base connection failed"
 msgstr "Tilkoblingens sekundærtilkobling mislyktes"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
-#, fuzzy
 msgid "Failed to enable hotspot"
-msgstr "Klarte ikke å skru på nettdelingssone"
+msgstr "Klarte ikke å skru på delt trådløst"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
@@ -421,7 +419,6 @@ msgstr "Avansert"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
-#, fuzzy
 msgid "Only use connection for VPN resources"
 msgstr "Kun bruk tilkoblingen for VPN-ressurser"
 
@@ -439,10 +436,8 @@ msgid "Use LZO data compression"
 msgstr "Bruk LZO-datasammenpakking"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "Use a TCP connection"
-msgstr "VPN-tilkobling %1"
+msgstr "Bruk en TCP-tilkobling"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
@@ -473,7 +468,6 @@ msgid "Use custom UDP fragment size:"
 msgstr "Bruk egendefinert UDP-fragmentstørrelse:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
-#, fuzzy
 msgid "Restrict tunnel TCP MSS"
 msgstr "Begrens tunnel-TCP MSS"
 
@@ -601,9 +595,8 @@ msgid "AES-256-CBC-HMAC-SHA1"
 msgstr "AES-256-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
-#, fuzzy
 msgid "Use cipher key size:"
-msgstr "Brukt krypteringsalgoritme-nøkkelstørrelse:"
+msgstr "Bruk krypteringsalgoritme-nøkkelstørrelse:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
@@ -628,7 +621,6 @@ msgid "SHA-1"
 msgstr "SHA-1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:88
-#, fuzzy
 msgid "SHA-224"
 msgstr "SHA-244"
 
@@ -777,7 +769,7 @@ msgstr "Lokal IP:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
-msgstr "Identitetbekreftelsesmetoder:"
+msgstr "Identitetbekreftelsesmetoder"
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
 msgid "PAP"
@@ -836,7 +828,6 @@ msgid "Use TCP header compression"
 msgstr "Bruk TCP-hode-sammenpakking"
 
 #: src/vpn-editor/Pptp/Advanced.qml:157
-#, fuzzy
 msgid "Echo"
 msgstr "Ekko"
 
@@ -853,7 +844,6 @@ msgid "Optional"
 msgstr "Valgfritt"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
-#, fuzzy
 msgid "User name:"
 msgstr "Brukernavn:"
 
@@ -862,9 +852,9 @@ msgid "NT Domain:"
 msgstr "NT-domene:"
 
 #: src/vpn-editor/VpnEditor.qml:25
-#, fuzzy, qt-format
+#, qt-format
 msgid "Editing: %1"
-msgstr "Redigering: %1"
+msgstr "Redigerer: %1"
 
 #: src/vpn-editor/VpnList.qml:26
 msgid "VPN configurations"
