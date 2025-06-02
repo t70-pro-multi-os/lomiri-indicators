@@ -306,5 +306,11 @@ void Phone::rebuild_submenu()
     g_menu_append_item(submenu.get(), location);
     g_object_unref(location);
 
-    g_menu_append(submenu.get(), _("Location settings…"), "indicator." SETTINGS_ACTION_KEY "::location");
+    const gchar *sUserName = g_get_user_name ();
+    gboolean bGreeter = g_str_equal (sUserName, "lightdm");
+
+    if (!bGreeter)
+    {
+        g_menu_append(submenu.get(), _("Location settings…"), "indicator." SETTINGS_ACTION_KEY "::location");
+    }
 }
