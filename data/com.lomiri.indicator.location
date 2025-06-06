@@ -11,3 +11,11 @@ Position=60
 ObjectPath=/com/lomiri/indicator/location/phone
 Position=60
 
+[desktop]
+ObjectPath=/com/lomiri/indicator/location/phone
+Position=60
+
+[desktop_greeter]
+ObjectPath=/com/lomiri/indicator/location/phone
+Position=60
+
