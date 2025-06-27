@@ -8,14 +8,16 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2025-06-28 18:47+0000\n"
+"Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
+"Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-indicator-network/vi/>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.13-dev\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
@@ -40,7 +42,7 @@ msgstr ""
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr ""
+msgstr "Hủy bỏ"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
@@ -52,7 +54,7 @@ msgstr ""
 
 #: src/indicator/factory.cpp:208
 msgid "Cellular data"
-msgstr ""
+msgstr "Dữ liệu di động"
 
 #: src/indicator/factory.cpp:221
 msgid "Hotspot"
@@ -81,7 +83,7 @@ msgstr ""
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
-msgstr ""
+msgstr "Không xác định"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
@@ -393,7 +395,7 @@ msgstr ""
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Chấp nhận"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
@@ -485,7 +487,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr ""
+msgstr "Cổng:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
@@ -506,12 +508,12 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "Mật mã:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr ""
+msgstr "Mặc định"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
@@ -589,7 +591,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "Không"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
@@ -633,23 +635,23 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr ""
+msgstr "Xác minh chứng chỉ đối tượng:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr ""
+msgstr "Kiểu TLS chứng chỉ đối tượng:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "Máy chủ"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "Máy khách"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr ""
+msgstr "Sử dụng xác thực TLS bổ sung:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
@@ -658,7 +660,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr ""
+msgstr "Hướng khóa:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
@@ -688,23 +690,23 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "Chứng chỉ (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
-msgstr ""
+msgstr "Mật khẩu"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr ""
+msgstr "Mật khẩu kèm Chứng chỉ (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr ""
+msgstr "Khóa tĩnh"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
-msgstr ""
+msgstr "Loại:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:125
 msgid "TLS"
@@ -713,17 +715,17 @@ msgstr ""
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
 msgid "Username:"
-msgstr ""
+msgstr "Tên người dùng:"
 
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr ""
+msgstr "Mật khẩu:"
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr ""
+msgstr "Chứng chỉ CA:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
@@ -731,23 +733,23 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr ""
+msgstr "Khóa riêng tư:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr ""
+msgstr "Mật khẩu khóa:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr ""
+msgstr "Khóa tĩnh:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
-msgstr ""
+msgstr "IP Từ xa:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr ""
+msgstr "IP Cục bộ:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
@@ -775,7 +777,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr ""
+msgstr "Sử dụng mã hóa Điểm-tới-Điểm"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
@@ -783,15 +785,15 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr ""
+msgstr "128-bit (An toàn nhất)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr ""
+msgstr "40-bit (Kém an toàn)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
-msgstr ""
+msgstr "Cho phép mã hóa trạng thái"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
@@ -799,11 +801,11 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "Cho phép nén dữ liệu BSD"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr ""
+msgstr "Cho phép nén dữ liệu deflate"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
@@ -815,7 +817,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr ""
+msgstr "Gửi gói tin ~PPP echo~"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
@@ -831,7 +833,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr ""
+msgstr "Tên miền NT:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
@@ -852,7 +854,7 @@ msgstr ""
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr ""
+msgstr "Xóa cấu hình"
 
 #: src/vpn-editor/VpnList.qml:100
 msgid "No VPN connections"
