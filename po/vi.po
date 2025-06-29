@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-06-28 18:47+0000\n"
+"PO-Revision-Date: 2025-07-06 03:56+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/vi/>\n"
@@ -38,7 +38,7 @@ msgstr ""
 
 #: src/agent/SecretRequest.cpp:74
 msgid "Connect"
-msgstr ""
+msgstr "Kết nối"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
@@ -46,7 +46,7 @@ msgstr "Hủy bỏ"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: src/indicator/factory.cpp:198
 msgid "Flight Mode"
@@ -58,7 +58,7 @@ msgstr "Dữ liệu di động"
 
 #: src/indicator/factory.cpp:221
 msgid "Hotspot"
-msgstr ""
+msgstr "Điểm truy cập cá nhân"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -235,7 +235,7 @@ msgstr ""
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
 #: src/indicator/root-state.cpp:314
 msgid "Network"
-msgstr ""
+msgstr "Mạng"
 
 #: src/indicator/sections/vpn-section.cpp:147
 msgid "VPN settings…"
@@ -591,7 +591,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr "Không"
+msgstr "Không gì cả"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
