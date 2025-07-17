@@ -46,7 +46,7 @@ public:
 
     struct Compare
     {
-        bool operator()(int lhs, int rhs)
+        bool operator()(int lhs, int rhs) const
         {
             if (lhs == -1 && rhs == -1)
                 return false;
