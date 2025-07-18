@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-22 19:43+0000\n"
-"PO-Revision-Date: 2025-06-23 14:58+0000\n"
+"PO-Revision-Date: 2025-07-18 06:47+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-location/vi/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
-msgstr "Định vị"
+msgstr "Vị trí"
 
 #: src/phone.cc:304
 msgid "Location detection"
