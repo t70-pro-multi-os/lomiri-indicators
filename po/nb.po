@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-05-31 03:15+0000\n"
+"PO-Revision-Date: 2025-08-12 16:01+0000\n"
 "Last-Translator: Ida Brenna <ida@larald.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 5.13-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -427,9 +427,8 @@ msgid "Use custom gateway port:"
 msgstr "Bruk egendefinert portner-port:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
-#, fuzzy
 msgid "Use renegotiation interval:"
-msgstr "Bruk regenereringsintervall:"
+msgstr "Bruk omforhandlingsintervall:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
@@ -645,7 +644,6 @@ msgid "TLS authentication:"
 msgstr "TLS-identitetsbekreftelse:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:46
-#, fuzzy
 msgid "Subject match:"
 msgstr "Emneoverensstemmelse:"
 
