@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
 "PO-Revision-Date: 2025-08-12 16:02+0000\n"
-"Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
+"Last-Translator: \"Bảo Nam (Namm)\" <namb20994@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/vi/>\n"
 "Language: vi\n"
@@ -21,20 +21,20 @@ msgstr ""
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "Trạng thái mạng"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
 msgid "Connect to “%1”"
-msgstr ""
+msgstr "Kết nối tới \"%1\""
 
 #: src/agent/SecretRequest.cpp:66
 msgid "WPA"
-msgstr ""
+msgstr "WPA"
 
 #: src/agent/SecretRequest.cpp:68
 msgid "WEP"
-msgstr ""
+msgstr "WEP"
 
 #: src/agent/SecretRequest.cpp:74
 msgid "Connect"
@@ -42,7 +42,7 @@ msgstr "Kết nối"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "Hủy bỏ"
+msgstr "Huỷ bỏ"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
@@ -50,7 +50,7 @@ msgstr "Wi-Fi"
 
 #: src/indicator/factory.cpp:198
 msgid "Flight Mode"
-msgstr ""
+msgstr "Chế độ máy bay"
 
 #: src/indicator/factory.cpp:208
 msgid "Cellular data"
@@ -62,23 +62,23 @@ msgstr "Điểm truy cập cá nhân"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
-msgstr ""
+msgstr "Mạng khác…"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:90
 msgid "No SIM"
-msgstr ""
+msgstr "Không có SIM"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:97
 msgid "SIM Error"
-msgstr ""
+msgstr "Lỗi SIM"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:105
 msgid "SIM Locked"
-msgstr ""
+msgstr "SIM bị khóa"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:118
 msgid "Unregistered"
-msgstr ""
+msgstr "Chưa đăng kí"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
@@ -87,150 +87,153 @@ msgstr "Không xác định"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
-msgstr ""
+msgstr "Bị từ chối"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
-msgstr ""
+msgstr "Đang tìm"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:145
 msgid "No Signal"
-msgstr ""
+msgstr "Không có sóng"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:157
 #: src/indicator/menuitems/wwan-link-item.cpp:164
 msgid "Offline"
-msgstr ""
+msgstr "Ngoại tuyến"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:51
 msgid "Unknown error"
-msgstr ""
+msgstr "Lỗi không xác định"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:53
 msgid "No reason given"
-msgstr ""
+msgstr "Không có lý do"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:55
 msgid "Device is now managed"
-msgstr ""
+msgstr "Thiết bị đã được quản lý"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:57
 msgid "Device is now unmanaged"
-msgstr ""
+msgstr "Thiết bị đã ngừng quản lý"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:59
 msgid "The device could not be readied for configuration"
-msgstr ""
+msgstr "Không thể chuẩn bị thiết bị để cấu hình"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:61
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr ""
+"Không thể cấu hình IP (không có địa chỉ khả dụng, hết thời gian chờ, v.v.)"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:63
 msgid "The IP configuration is no longer valid"
-msgstr ""
+msgstr "Cấu hình IP đã hết hạn"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:65
 msgid "Your authentication details were incorrect"
-msgstr ""
+msgstr "Thông tin xác thực của bạn bị sai"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
+#, fuzzy
 msgid "802.1X supplicant disconnected"
-msgstr ""
+msgstr "802.1X đã bị ngắt kết nối"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:69
 msgid "802.1X supplicant configuration failed"
-msgstr ""
+msgstr "Không thể cấu hình 802.1X"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:71
 msgid "802.1X supplicant failed"
-msgstr ""
+msgstr "802.1X yêu cầu thất bại"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:73
 msgid "802.1X supplicant took too long to authenticate"
-msgstr ""
+msgstr "Tốn quá nhiều thời gian để xác thực bộ 802.1X"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:75
 msgid "DHCP client failed to start"
-msgstr ""
+msgstr "Dịch vụ DHCP không thể khởi động"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:77
 msgid "DHCP client error"
-msgstr ""
+msgstr "DHCP bị lỗi"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:79
 msgid "DHCP client failed"
-msgstr ""
+msgstr "DHCP thất bại"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:81
 msgid "Shared connection service failed to start"
-msgstr ""
+msgstr "Dịch vụ chia sẻ kết nối không thể khởi động"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:83
 msgid "Shared connection service failed"
-msgstr ""
+msgstr "Dịch vụ chia sẻ kết nối thất bại"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:85
 msgid "Necessary firmware for the device may be missing"
-msgstr ""
+msgstr "Firmware cần thiết cho thiết bị có lẽ đang bị thiếu"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:87
 msgid "The device was removed"
-msgstr ""
+msgstr "Thiết bị vừa được gỡ bỏ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:89
 msgid "NetworkManager went to sleep"
-msgstr ""
+msgstr "NetworkManager đã ở chế độ ngủ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:91
 msgid "The device's active connection disappeared"
-msgstr ""
+msgstr "Kết nối của thiết bị đã biến mất"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:93
 msgid "Device disconnected by user or client"
-msgstr ""
+msgstr "Thiết bị đã bị ngắt kết nối bởi người dùng hoặc máy khách"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:95
 msgid "The device's existing connection was assumed"
-msgstr ""
+msgstr "Giả định rằng kết nối hiện có của thiết bị đã được thiết lập"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:97
+#, fuzzy
 msgid "The supplicant is now available"
-msgstr ""
+msgstr "Thiết bị yêu cầu đã sẵn sàng"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:99
 msgid "The modem could not be found"
-msgstr ""
+msgstr "Modem không thể tìm thấy"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:101
 msgid "The Bluetooth connection failed or timed out"
-msgstr ""
+msgstr "Kết nối Bluetooth thất bại hoặc hết giờ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:103
 msgid "A dependency of the connection failed"
-msgstr ""
+msgstr "Một phần phụ thuộc cho kết nối đã thất bại"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:105
 msgid "ModemManager is unavailable"
-msgstr ""
+msgstr "ModemManager không khả dụng"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:107
 msgid "The Wi-Fi network could not be found"
-msgstr ""
+msgstr "Wi-Fi không thể được tìm thấy"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:109
 msgid "A secondary connection of the base connection failed"
-msgstr ""
+msgstr "Một kết nối phụ của kết nối cơ bản đã thất bại"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "Thất bại khi bật hotspot"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"
-msgstr ""
+msgstr "Kết nối VPN %1"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
 #: src/indicator/root-state.cpp:314
@@ -239,11 +242,11 @@ msgstr "Mạng"
 
 #: src/indicator/sections/vpn-section.cpp:147
 msgid "VPN settings…"
-msgstr ""
+msgstr "Cài đặt VPN…"
 
 #: src/indicator/sections/wifi-section.cpp:58
 msgid "Wi-Fi settings…"
-msgstr ""
+msgstr "Cài đặt Wi-Fi…"
 
 #: src/indicator/sections/wwan-section.cpp:102
 msgid "Cellular settings…"
@@ -665,12 +668,12 @@ msgstr "Hướng khóa:"
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:88
 #: src/vpn-editor/Openvpn/StaticKey.qml:39
 msgid "1"
-msgstr ""
+msgstr "1"
 
 #: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
 msgid "General"
@@ -825,7 +828,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
-msgstr ""
+msgstr "Tùy chọn"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
