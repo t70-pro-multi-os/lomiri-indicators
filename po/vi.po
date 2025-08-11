@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-07-17 00:37+0000\n"
-"Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
+"PO-Revision-Date: 2025-08-12 16:02+0000\n"
+"Last-Translator: \"Bảo Nam (Namm)\" <namb20994@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/vi/>\n"
 "Language: vi\n"
@@ -42,7 +42,7 @@ msgstr "Kết nối"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "Hủy bỏ"
+msgstr "Huỷ bỏ"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
