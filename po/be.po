@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-06-16 14:01+0000\n"
+"PO-Revision-Date: 2025-08-22 09:02+0000\n"
 "Last-Translator: Valery Levanchuk <levanchuk@gmail.com>\n"
 "Language-Team: Belarusian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/be/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 5.13\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -89,7 +89,7 @@ msgstr "Невядома"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
-msgstr "Адхілена"
+msgstr "Забаронена"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
@@ -602,7 +602,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr ""
+msgstr "Аўтэнтыфікацыя HMAC:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
