@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2024-03-24 21:15+0000\n"
-"Last-Translator: Steve <steve.kueffer.ch@gmail.com>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"indicator-network/fr/>\n"
+"PO-Revision-Date: 2025-08-27 20:31+0000\n"
+"Last-Translator: Nausi Llon <Nausill_on@proton.me>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-indicator-network/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.5-dev\n"
+"X-Generator: Weblate 5.13\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -612,7 +612,7 @@ msgstr "Utiliser la taille de la clé de chiffrement :"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr "Authentification HMAC :"
+msgstr "Authentification HMAC :"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
