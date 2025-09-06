@@ -1,6 +1,136 @@
+2025-09-06 Mike Gabriel
+
+        * Release 1.1.2 (HEAD -> main, tag: 1.1.2)
+
+2025-08-31 Niko
+
+        * Translated using Weblate (Serbian) (745521d1)
+
+2025-08-24 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (c07bab51)
+
+2025-08-24 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (8012d058)
+
+2025-08-22 Nausi Llon
+
+        * Translated using Weblate (French) (b9c20588)
+
+2025-08-16 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (cdf8eca5)
+
+2025-08-15 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (b4724f33)
+
+2025-08-15 Ettore Atalan
+
+        * Translated using Weblate (German) (bd0b4d9e)
+
+2025-08-18 Valery Levanchuk
+
+        * Translated using Weblate (Belarusian) (a9cd58f4)
+
+2025-08-11 Bảo Nam (Namm)
+
+        * Translated using Weblate (Vietnamese) (a1712117)
+
+2025-08-11 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (d81bf842)
+
+2025-08-11 Bảo Nam (Namm)
+
+        * Translated using Weblate (Vietnamese) (28ba0a3e)
+
+2025-08-07 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (d229bdc6)
+
+2025-08-09 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (ee074061)
+
+2025-08-05 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (37d99063)
+
+2025-07-25 ButterflyOfFire
+
+        * Translated using Weblate (Kabyle) (918e051d)
+
+2025-07-24 Mike Gabriel
+
+        * Merge branch 'fix/gtest-1.17.0-compat' into 'main' (929d6d1c)
+
+2025-07-18 OPNA2608
+
+        * src/indicator/nmofono/wwan/wwan-link.h: Make std::multimap under
+          C++17 happy with Compare (651e2b65)
+        * CMakeLists.txt: Raise C++ standard to C++17 (ff74304c)
+
+2025-07-14 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (ff6b32eb)
+
+2025-06-29 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (b2895a98)
+
+2025-06-27 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (319849c8)
+
+2025-06-27 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (45e79a5f)
+
+2025-06-19 Øjvind Fritjof Arnfred
+
+        * Translated using Weblate (Danish) (fb3562e1)
+
+2025-06-09 Valery Levanchuk
+
+        * Translated using Weblate (Belarusian) (2f1c1ac4)
+
+2025-06-03 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (f38f2504)
+
+2025-05-27 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (1ac6778b)
+
+2025-05-26 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (5909cc6b)
+
+2025-05-20 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (6ffeb0c1)
+
+2025-05-19 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (eb1f94b2)
+
+2025-05-19 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (8d8ca451)
+
+2025-05-06 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (ccf580ce)
+
+2025-05-04 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (49f8e587)
+
 2025-05-02 Mike Gabriel
 
-        * Release 1.1.1 (HEAD -> main, tag: 1.1.1)
+        * Release 1.1.1 (4aa16a36) (tag: 1.1.1)
 
 2025-03-18 Wachid Adi Nugroho
 
