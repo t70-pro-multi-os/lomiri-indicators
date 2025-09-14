@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-09-09 16:02+0000\n"
+"PO-Revision-Date: 2025-09-21 14:01+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/hr/>\n"
@@ -137,7 +137,7 @@ msgstr "IP podešavanje nije više valjano"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:65
 msgid "Your authentication details were incorrect"
-msgstr "Vaše pojedinosti ovjere su pogrešne"
+msgstr "Vaši podaci za autentifikaciju se bili netočni"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
 msgid "802.1X supplicant disconnected"
@@ -153,7 +153,7 @@ msgstr "802.1X opskrbitelj nije uspio"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:73
 msgid "802.1X supplicant took too long to authenticate"
-msgstr "802.1X opskrbitelju je trebalo previše vremena za ovjeru"
+msgstr "802.1X opskrbitelju je trebalo previše vremena za autentifikaciju"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:75
 msgid "DHCP client failed to start"
@@ -193,7 +193,7 @@ msgstr "Aktivna veza uređaja je nestala"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:93
 msgid "Device disconnected by user or client"
-msgstr "Uređaj je odspojen od strane korisnika ili klijenta"
+msgstr "Korisnik ili klijent je odspojio uređaj"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:95
 msgid "The device's existing connection was assumed"
