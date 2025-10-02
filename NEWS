@@ -1,3 +1,10 @@
+Overview of changes in lomiri-indicator-location 25.10.2
+
+  - CMakeLists.txt: Support building with CMake 4.
+  - Fix desktop profiles.
+  - Translation updates (thanks to all contributors on
+    hosted.weblate.org).
+
 Overview of changes in lomiri-indicator-location 25.4.22
 
   - CMakeLists.txt: Use system-provided gtest.

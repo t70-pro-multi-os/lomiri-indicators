@@ -1,6 +1,70 @@
+2025-10-02 Mike Gabriel
+
+        * Release 25.10.2 (HEAD -> main, tag: 25.10.2)
+
+2025-10-01 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/cmake-4' into 'main' (3873777)
+
+2025-09-30 Mike Gabriel
+
+        * CMakeLists.txt: Support building with CMake 4. (4e50515)
+
+2025-09-02 Milo Ivir
+
+        * Translated using Weblate (Croatian) (3a97fbd)
+
+2025-08-31 Niko
+
+        * Translated using Weblate (Serbian) (6736959)
+
+2025-08-11 Bảo Nam (Namm)
+
+        * Translated using Weblate (Vietnamese) (091734e)
+
+2025-07-18 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (ccf16f2)
+
+2025-06-30 Eryk Michalak
+
+        * Translated using Weblate (Polish) (da26111)
+
+2025-06-27 தமிழ்நேரம்
+
+        * Translated using Weblate (Tamil) (d01a55f)
+
+2025-06-23 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (9bd0299)
+
+2025-06-17 Serhii Horichenko
+
+        * Translated using Weblate (Ukrainian) (0f63f8a)
+
+2025-06-07 Ratchanan Srirattanamet
+
+        * Merge branch 'pr/destop-profiles' into 'main' (71f8128)
+
+2025-06-02 Robert Tari
+
+        * Fix desktop profiles (3ce84be)
+
+2025-05-18 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (0d8d538)
+
+2025-05-12 Jozef Mlich
+
+        * Translated using Weblate (Czech) (37cef06)
+
+2025-05-05 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (c96f365)
+
 2025-04-22 Mike Gabriel
 
-        * Release 25.4.22 (HEAD -> main, tag: 25.4.22)
+        * Release 25.4.22 (0ad1910) (tag: 25.4.22)
 
 2025-04-19 bittin1ddc447d824349b2
 
