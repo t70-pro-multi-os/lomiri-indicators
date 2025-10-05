@@ -8,15 +8,17 @@ msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-22 19:43+0000\n"
-"PO-Revision-Date: 2014-09-04 18:32+0000\n"
-"Last-Translator: Ibai Oihanguren Sala <Unknown>\n"
-"Language-Team: Basque <eu@li.org>\n"
+"PO-Revision-Date: 2025-10-12 22:07+0000\n"
+"Last-Translator: Joana R <git@joana.click>\n"
+"Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-indicator-location/eu/>\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.14-dev\n"
 "X-Launchpad-Export-Date: 2014-10-15 20:18+0000\n"
-"X-Generator: Launchpad (build 17196)\n"
 
 #: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
@@ -27,10 +29,8 @@ msgid "Location detection"
 msgstr "Kokapenaren detekzioa"
 
 #: src/phone.cc:309
-#, fuzzy
-#| msgid "Location detection"
 msgid "Location settings…"
-msgstr "Kokapenaren detekzioa"
+msgstr "Kokapenaren ezarpenak…"
 
 #~ msgid "View HERE terms and conditions"
 #~ msgstr "Ikusi HEMEN baldintzak"
