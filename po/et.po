@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-08-27 20:31+0000\n"
+"PO-Revision-Date: 2025-10-22 17:03+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13\n"
+"X-Generator: Weblate 5.14-dev\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
@@ -129,11 +129,11 @@ msgstr ""
 
 #: src/indicator/nmofono/hotspot-manager.cpp:63
 msgid "The IP configuration is no longer valid"
-msgstr ""
+msgstr "Antud IP-seadistus pole enam kehtiv"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:65
 msgid "Your authentication details were incorrect"
-msgstr ""
+msgstr "Sinu autentimisandmed polnud korrektsed"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
 msgid "802.1X supplicant disconnected"
@@ -153,15 +153,15 @@ msgstr ""
 
 #: src/indicator/nmofono/hotspot-manager.cpp:75
 msgid "DHCP client failed to start"
-msgstr ""
+msgstr "DHCP kliendi käivitamine ei õnnestunud"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:77
 msgid "DHCP client error"
-msgstr ""
+msgstr "DHCP kliendi viga"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:79
 msgid "DHCP client failed"
-msgstr ""
+msgstr "DHCP kliendi tegevus ebaõnnestus"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:81
 msgid "Shared connection service failed to start"
@@ -177,19 +177,19 @@ msgstr ""
 
 #: src/indicator/nmofono/hotspot-manager.cpp:87
 msgid "The device was removed"
-msgstr ""
+msgstr "Seade on eemaldatud"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:89
 msgid "NetworkManager went to sleep"
-msgstr ""
+msgstr "NetworkManager jäi ooterežiimi"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:91
 msgid "The device's active connection disappeared"
-msgstr ""
+msgstr "Selle seadme aktiivne võrguühendus kadus"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:93
 msgid "Device disconnected by user or client"
-msgstr ""
+msgstr "Kasutaja või klient ühendas seadme lahti"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:95
 msgid "The device's existing connection was assumed"
@@ -225,7 +225,7 @@ msgstr ""
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "Kuumkoha sisselülitamine ei õnnestunud"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
@@ -262,53 +262,57 @@ msgstr "See on sinu viimane katse."
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
+"Kui %{1} PIN-koodi sisestamisel tekkis viga ja SIM-kaart lukustub, siis sul "
+"on lukustuse eemaldamiseks vaja PUK-koodi."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
 msgid "Sorry, your %{1} is now blocked."
-msgstr ""
+msgstr "Vabandust, sinu %{1} on nüüd blokeeritud."
 
 #: src/indicator/sim-unlock-dialog.cpp:166
 msgid "Please enter your PUK code to unblock SIM card."
-msgstr ""
+msgstr "SIM-kaardi lukustuse eemaldamiseks palun sisesta PUK-kood."
 
 #: src/indicator/sim-unlock-dialog.cpp:168
 msgid "You may need to contact your network provider for PUK code."
-msgstr ""
+msgstr "Kui sa PUK-koodi ei tea, siis saad selle oma võrguteenuse pakkujalt."
 
 #: src/indicator/sim-unlock-dialog.cpp:176
 #: src/indicator/sim-unlock-dialog.cpp:190
 msgid "Sorry, incorrect PUK."
-msgstr ""
+msgstr "Vabandust, vale PUK-kood."
 
 #: src/indicator/sim-unlock-dialog.cpp:180
 msgid ""
 "If PUK code is entered incorrectly, your SIM card will be blocked and needs "
 "replacement."
 msgstr ""
+"PUK-koodi valel sisestamisel SIM-kaart blokeerub ja siis pead ta "
+"teenusepakkuja juures välja vahetama."
 
 #: src/indicator/sim-unlock-dialog.cpp:182
 msgid "Please contact your network provider."
-msgstr ""
+msgstr "Palun võta ühendust oma võrguteenuse pakkujaga."
 
 #: src/indicator/sim-unlock-dialog.cpp:192
 msgid "Your SIM card is now permanently blocked and needs replacement."
-msgstr ""
+msgstr "Sinu SIM-kaart on nüüd jäädavalt blokeeritud ja vajab asendamist."
 
 #: src/indicator/sim-unlock-dialog.cpp:194
 msgid "Please contact your service provider."
-msgstr ""
+msgstr "Palun võta ühendust oma teenusepakkujaga."
 
 #: src/indicator/sim-unlock-dialog.cpp:218
 msgid "Sorry, incorrect PIN"
-msgstr ""
+msgstr "Vabandust, vale PIN-kood"
 
 #: src/indicator/sim-unlock-dialog.cpp:230
 msgid "Sorry, incorrect PUK"
-msgstr ""
+msgstr "Vabandust, vale PUK-kood"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
 msgid "Enter %{1} PIN"
-msgstr ""
+msgstr "Sisesta PIN-kood SIM-kaardile %{1}"
 
 #: src/indicator/sim-unlock-dialog.cpp:300
 msgid "Enter PUK code"
@@ -418,7 +422,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "Kasuta andmete pakkimiseks LZO-meetodit"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
 msgid "Use a TCP connection"
