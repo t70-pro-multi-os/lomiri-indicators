@@ -32,6 +32,8 @@
 
 #include <QDebug>
 
+#include <glib.h>
+
 using namespace std;
 using namespace nmofono;
 
@@ -190,9 +192,12 @@ WwanSection::Private::modemsChanged()
             }
         }
 
-        if (m_bottomMenu->find(m_openCellularSettings->menuItem()) == m_bottomMenu->end())
-        {
-            m_bottomMenu->append(m_openCellularSettings->menuItem());
+        const char* user = g_get_user_name();
+        if (!user || std::string(user) != "lightdm") {
+            if (m_bottomMenu->find(m_openCellularSettings->menuItem()) == m_bottomMenu->end())
+            {
+                m_bottomMenu->append(m_openCellularSettings->menuItem());
+            }
         }
     }
 
