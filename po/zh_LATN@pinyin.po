@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-11-11 13:51+0000\n"
+"PO-Revision-Date: 2025-11-20 10:51+0000\n"
 "Last-Translator: Wenwen Luo <wenwenluo130@gmail.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
 "lomiri/lomiri-indicator-network/zh_LATN@pinyin/>\n"
@@ -38,7 +38,7 @@ msgstr "WEP"
 
 #: src/agent/SecretRequest.cpp:74
 msgid "Connect"
-msgstr ""
+msgstr "连接"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
@@ -46,11 +46,11 @@ msgstr "取消"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
-msgstr ""
+msgstr "无线网（Wi-Fi）"
 
 #: src/indicator/factory.cpp:198
 msgid "Flight Mode"
-msgstr ""
+msgstr "飞行模式"
 
 #: src/indicator/factory.cpp:208
 msgid "Cellular data"
@@ -720,7 +720,7 @@ msgstr "用户名："
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr ""
+msgstr "密码："
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
