@@ -33,6 +33,7 @@ set(NETWORK_SERVICE_SOURCES
     nmofono/wifi/grouped-access-point.cpp
     nmofono/wifi/wifi-link-impl.cpp
     nmofono/wwan/modem.cpp
+    nmofono/wwan/ofono-nemo-slotmanager.cpp
     nmofono/wwan/sim.cpp
     nmofono/wwan/sim-manager.cpp
     nmofono/wwan/qofono-sim-wrapper.cpp
@@ -129,6 +130,12 @@ qt5_add_dbus_interface(
     NETWORK_SERVICE_SOURCES
     "${DATA_DIR}/org.freedesktop.DBus.Properties.xml"
     PropertiesInterface
+)
+
+qt5_add_dbus_interface(
+    NETWORK_SERVICE_SOURCES
+    "${DATA_DIR}/org.nemomobile.ofono.ModemManager.xml"
+    NemoModemmanagerInterface
 )
 
 add_library(

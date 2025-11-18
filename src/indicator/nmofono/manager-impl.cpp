@@ -21,6 +21,7 @@
 #include <nmofono/manager-impl.h>
 #include <nmofono/connectivity-service-settings.h>
 #include <nmofono/wifi/wifi-link-impl.h>
+#include <nmofono/wwan/ofono-nemo-slotmanager.h>
 #include <nmofono/wwan/sim-manager.h>
 #include <NetworkManagerActiveConnectionInterface.h>
 #include <NetworkManagerDeviceInterface.h>
@@ -92,6 +93,7 @@ public:
     QList<wwan::Sim::Ptr> m_sims;
 
     wwan::SimManager::Ptr m_simManager;
+    wwan::OfonoNemoSlotManager::Ptr m_ofonoNemoSlotManager;
 
     ConnectivityServiceSettings::Ptr m_settings;
 
@@ -492,6 +494,8 @@ public Q_SLOTS:
             m_simForMobileData->setMobileDataEnabled(m_mobileDataEnabled);
         }
 
+        m_ofonoNemoSlotManager->setDataSim(m_simForMobileData);
+
         Q_EMIT p.simForMobileDataChanged();
     }
 };
@@ -548,6 +552,7 @@ ManagerImpl::ManagerImpl(notify::NotificationManager::SPtr notificationManager,
     {
         connect(sim.get(), &wwan::Sim::presentChanged, d.get(), &Private::matchModemsAndSims);
     }
+    d->m_ofonoNemoSlotManager = make_shared<wwan::OfonoNemoSlotManager>(systemConnection);
 
     connect(d->m_ofono.get(), &QOfonoManager::modemsChanged, d.get(), &Private::modems_changed);
     d->modems_changed(d->m_ofono->modems());
