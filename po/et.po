@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-10-22 17:03+0000\n"
+"PO-Revision-Date: 2025-11-28 11:00+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 5.15-dev\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
@@ -126,6 +126,8 @@ msgstr "Seadet polnud võimalik seadistamiseks ette valmistada"
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr ""
+"IP-seadistust ei õnnestunud reserveerida "
+"(aadress pole saadaval, aegumine, jne.)"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:63
 msgid "The IP configuration is no longer valid"
@@ -137,19 +139,19 @@ msgstr "Sinu autentimisandmed polnud korrektsed"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
 msgid "802.1X supplicant disconnected"
-msgstr ""
+msgstr "802.1X päringuhaldur katkestas ühenduse"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:69
 msgid "802.1X supplicant configuration failed"
-msgstr ""
+msgstr "802.1X päringuhalduri seadistamine ei õnnestunud"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:71
 msgid "802.1X supplicant failed"
-msgstr ""
+msgstr "802.1X päringuhaldur ebaõnnestus"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:73
 msgid "802.1X supplicant took too long to authenticate"
-msgstr ""
+msgstr "802.1X päringuhalduril kulus autentimiseks liiga kaua aega"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:75
 msgid "DHCP client failed to start"
@@ -165,15 +167,15 @@ msgstr "DHCP kliendi tegevus ebaõnnestus"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:81
 msgid "Shared connection service failed to start"
-msgstr ""
+msgstr "Jagatud ühenduse teenuse käivitamine ei õnnestunud"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:83
 msgid "Shared connection service failed"
-msgstr ""
+msgstr "Jagatud ühenduse teenus ebaõnnestus"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:85
 msgid "Necessary firmware for the device may be missing"
-msgstr ""
+msgstr "Selle seadme jaoks vajalik püsivara võib olla puudu"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:87
 msgid "The device was removed"
@@ -193,11 +195,11 @@ msgstr "Kasutaja või klient ühendas seadme lahti"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:95
 msgid "The device's existing connection was assumed"
-msgstr ""
+msgstr "Seadme olemasolev ühendus on eeldatud"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:97
 msgid "The supplicant is now available"
-msgstr ""
+msgstr "802.1X päringuhaldur on nüüd saadaval"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:99
 msgid "The modem could not be found"
@@ -209,7 +211,7 @@ msgstr "Bluetoothi ühendude loomine ei õnnestunud või ühendus aegus"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:103
 msgid "A dependency of the connection failed"
-msgstr ""
+msgstr "Ühenduse sõltuvus ei toiminud"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:105
 msgid "ModemManager is unavailable"
@@ -221,7 +223,7 @@ msgstr "WiFi-võrku ei leidu"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:109
 msgid "A secondary connection of the base connection failed"
-msgstr ""
+msgstr "Põhiühenduse teisena ühendus ei toiminud"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
@@ -344,20 +346,20 @@ msgstr "PIN-koodid ei klapi."
 #: src/indicator/vpn-status-notifier.cpp:48
 #, qt-format
 msgid "The VPN connection '%1' failed."
-msgstr ""
+msgstr "VPN-ühendus „%1“ ei õnnestunud."
 
 #: src/indicator/vpn-status-notifier.cpp:50
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the network connection was "
 "interrupted."
-msgstr ""
+msgstr "Kuna võrguühendus katkes, siis VPN-ühendus „%1“ ei toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:51
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
-msgstr ""
+msgstr "Kuna VPN-i teenus peatus ootamatult, siis VPN-ühendus „%1“ ei toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:52
 #, qt-format
@@ -365,37 +367,44 @@ msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
 msgstr ""
+"Kuna VPN-i teenus vormistas vigase seadistuse, siis VPN-ühendus „%1“ ei "
+"toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the connection attempt timed out."
-msgstr ""
+msgstr "Kuna võrguühenduse päring aegus, siis VPN-ühendus „%1“ ei toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:54
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
 msgstr ""
+"Kuna VPN-i teenus ei käivitunud õigeaegselt, siis VPN-ühendus „%1“ ei "
+"toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:55
 #, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
 msgstr ""
+"Kuna VPN-i teenuse käivitamine ei õnnestunud, siis VPN-ühendus „%1“ ei "
+"toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
 msgstr ""
+"Kuna kehtivaid VPN-i saladusi ei leidunud, siis VPN-ühendus „%1“ ei toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
-msgstr ""
+msgstr "Kuna VPN-i saladused olid vigased, siis VPN-ühendus „%1“ ei toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"
-msgstr ""
+msgstr "VPN-ühenduse loomine ei õnnestunud"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
@@ -405,20 +414,20 @@ msgstr "Võta vastu"
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Täiendavad seadistused"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "Kasuta ühendust vaid VPN-i jaoks"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "Kasuta muud lüüsi porti:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "Kasuta ümberkõlastuse välpa:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
@@ -430,7 +439,7 @@ msgstr "Kasuta TCP-ühendust"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "Kasuta sinu valitud virtuaalse seadme tüüpi:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
@@ -450,11 +459,11 @@ msgstr "ja nimi:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr ""
+msgstr "Kasuta tunneli jaoks sinu valitud maksimaalset edastusüksust (MTU):"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr ""
+msgstr "Kasuta tunneli jaoks sinu valitud UDP fragmendi suurust:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
@@ -462,7 +471,7 @@ msgstr "Piina tunneli TCP-segmentide suurust (TCP MSS)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
-msgstr ""
+msgstr "Vali kaugserverid juhuslikkuse alusel"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
