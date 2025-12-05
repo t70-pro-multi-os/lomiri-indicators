@@ -8,10 +8,10 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-11-28 11:00+0000\n"
+"PO-Revision-Date: 2025-12-07 13:00+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
-"Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/vi/>\n"
+"Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/vi/>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -137,9 +137,8 @@ msgid "Your authentication details were incorrect"
 msgstr "Thông tin xác thực của bạn bị sai"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
-#, fuzzy
 msgid "802.1X supplicant disconnected"
-msgstr "802.1X đã bị ngắt kết nối"
+msgstr "Thiết bị hỗ trợ 802.1X bị ngắt kết nối"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:69
 msgid "802.1X supplicant configuration failed"
@@ -198,9 +197,8 @@ msgid "The device's existing connection was assumed"
 msgstr "Giả định rằng kết nối hiện có của thiết bị đã được thiết lập"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:97
-#, fuzzy
 msgid "The supplicant is now available"
-msgstr "Thiết bị yêu cầu đã sẵn sàng"
+msgstr "Thiết bị hỗ trợ đã sẵn sàng bây giờ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:99
 msgid "The modem could not be found"
@@ -250,76 +248,78 @@ msgstr "Cài đặt Wi-Fi…"
 
 #: src/indicator/sections/wwan-section.cpp:102
 msgid "Cellular settings…"
-msgstr ""
+msgstr "Cài đặt mạng di động…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
 msgid "Sorry, incorrect %{1} PIN."
-msgstr ""
+msgstr "Xin lỗi, đã sai %{1} PIN."
 
 #: src/indicator/sim-unlock-dialog.cpp:149
 #: src/indicator/sim-unlock-dialog.cpp:178
 msgid "This will be your last attempt."
-msgstr ""
+msgstr "Đây sẽ là lần thử cuối cùng của bạn."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
-msgstr ""
+msgstr "Nếu nhập sai %{1} lần mã PIN, bạn cần mã PUK của bạn để mở khóa."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
 msgid "Sorry, your %{1} is now blocked."
-msgstr ""
+msgstr "Xin lỗi, %{1} của bạn giờ đã bị chặn."
 
 #: src/indicator/sim-unlock-dialog.cpp:166
 msgid "Please enter your PUK code to unblock SIM card."
-msgstr ""
+msgstr "Vui lòng nhập mã PUK của bạn để gỡ bỏ chặn SIM."
 
 #: src/indicator/sim-unlock-dialog.cpp:168
 msgid "You may need to contact your network provider for PUK code."
-msgstr ""
+msgstr "Bạn có thể phải liên hệ nhà mạng của bạn để cung cấp mã PUK."
 
 #: src/indicator/sim-unlock-dialog.cpp:176
 #: src/indicator/sim-unlock-dialog.cpp:190
 msgid "Sorry, incorrect PUK."
-msgstr ""
+msgstr "Xin lỗi, sai mã PUK."
 
 #: src/indicator/sim-unlock-dialog.cpp:180
 msgid ""
 "If PUK code is entered incorrectly, your SIM card will be blocked and needs "
 "replacement."
 msgstr ""
+"Nếu mã PUK được nhập bị sai, SIM của bạn sẽ chặn hoàn toàn và cần phải thay "
+"mới."
 
 #: src/indicator/sim-unlock-dialog.cpp:182
 msgid "Please contact your network provider."
-msgstr ""
+msgstr "Vui lòng liên hệ nhà mạng của bạn."
 
 #: src/indicator/sim-unlock-dialog.cpp:192
 msgid "Your SIM card is now permanently blocked and needs replacement."
-msgstr ""
+msgstr "SIM của bạn giờ đã bị chặn hoàn toàn và cần thay mới."
 
 #: src/indicator/sim-unlock-dialog.cpp:194
 msgid "Please contact your service provider."
-msgstr ""
+msgstr "Vui lòng liên hệ dịch vụ cung cấp của bạn."
 
 #: src/indicator/sim-unlock-dialog.cpp:218
 msgid "Sorry, incorrect PIN"
-msgstr ""
+msgstr "Xin lỗi, sai mã PIN"
 
 #: src/indicator/sim-unlock-dialog.cpp:230
 msgid "Sorry, incorrect PUK"
-msgstr ""
+msgstr "Xin lỗi, sai mã PUK"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
 msgid "Enter %{1} PIN"
-msgstr ""
+msgstr "Nhập %{1} PIN"
 
 #: src/indicator/sim-unlock-dialog.cpp:300
 msgid "Enter PUK code"
-msgstr ""
+msgstr "Nhập mã PUK"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
 msgid "Enter PUK code for %{1}"
-msgstr ""
+msgstr "Nhập mã PUK cho %{1}"
 
 #: src/indicator/sim-unlock-dialog.cpp:315
 #, c-format
@@ -588,7 +588,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr ""
+msgstr "Xác thực HMAC:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
