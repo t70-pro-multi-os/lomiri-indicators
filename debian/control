@@ -32,7 +32,7 @@ Build-Depends: cmake,
                qtdeclarative5-dev-tools,
                qttools5-dev-tools,
                valgrind [amd64 armhf i386 powerpc],
-               systemd,
+               systemd-dev,
 Standards-Version: 3.9.5
 Vcs-Git: https://gitlab.com/ubports/core/lomiri-indicator-network.git
 Vcs-Browser: https://gitlab.com/ubports/core/lomiri-indicator-network
