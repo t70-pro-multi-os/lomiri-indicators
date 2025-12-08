@@ -31,6 +31,8 @@
 
 #include <util/localisation.h>
 
+#include <glib.h>
+
 using namespace nmofono;
 
 class WifiSection::Private : public QObject
@@ -57,9 +59,12 @@ public:
 
         m_openWifiSettings = std::make_shared<TextItem>(_("Wi-Fi settings…"), "wifi", "settings");
         connect(m_openWifiSettings.get(), &TextItem::activated, this, &Private::openWiFiSettings);
-
         m_actionGroupMerger->add(m_openWifiSettings->actionGroup());
-        m_menu->append(m_openWifiSettings->menuItem());
+
+        const char* user = g_get_user_name();
+        if (!user || std::string(user) != "lightdm") {
+            m_menu->append(m_openWifiSettings->menuItem());
+        }
 
         showOrHideWifiSwitch();
 
