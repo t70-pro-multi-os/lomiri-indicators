@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-12-07 13:00+0000\n"
+"PO-Revision-Date: 2025-12-09 17:53+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/vi/>\n"
@@ -87,7 +87,7 @@ msgstr "Không xác định"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
-msgstr "Bị từ chối"
+msgstr "Đã từ chối"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
@@ -325,76 +325,75 @@ msgstr "Nhập mã PUK cho %{1}"
 #, c-format
 msgid "1 attempt remaining"
 msgid_plural "%d attempts remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d lần thử còn lại"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
 msgid "Enter new %{1} PIN"
-msgstr ""
+msgstr "Nhập mã PIN %{1} mới"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
 msgid "Confirm new %{1} PIN"
-msgstr ""
+msgstr "Xác nhận mã PIN %{1} mới"
 
 #: src/indicator/sim-unlock-dialog.cpp:373
 msgid "PIN codes did not match."
-msgstr ""
+msgstr "Mã PIN không trùng khớp."
 
 #: src/indicator/vpn-status-notifier.cpp:48
 #, qt-format
 msgid "The VPN connection '%1' failed."
-msgstr ""
+msgstr "Kết nối VPN '%1' thất bại."
 
 #: src/indicator/vpn-status-notifier.cpp:50
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the network connection was "
 "interrupted."
-msgstr ""
+msgstr "Kết nối VPN '%1' thất bại vì kết nối mạng bị ngắt."
 
 #: src/indicator/vpn-status-notifier.cpp:51
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
-msgstr ""
+msgstr "Kết nối VPN '%1' thất bại vì dịch vụ VPN dừng lại một cách bất ngờ."
 
 #: src/indicator/vpn-status-notifier.cpp:52
-#, qt-format
+#, fuzzy, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
-msgstr ""
+msgstr "Kết nối VPN '%1' thất bại vì dịch vụ VPN trả về cấu hình không hợp lệ."
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the connection attempt timed out."
-msgstr ""
+msgstr "\"Kết nối VPN '%1' thất bại vì thời gian kết nối đã hết."
 
 #: src/indicator/vpn-status-notifier.cpp:54
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
-msgstr ""
+msgstr "Kết nối VPN '%1' thất bại vì dịch vụ VPN không khởi động cùng lúc."
 
 #: src/indicator/vpn-status-notifier.cpp:55
 #, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
-msgstr ""
+msgstr "Kết nối VPN '%1' thất bại vì dịch vụ VPN khởi chạy thất bại."
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
-msgstr ""
+msgstr "Kết nối VPN '%1' thất bại vì không có bí mật VPN hợp lệ."
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
-msgstr ""
+msgstr "Kết nối VPN '%1' thất bại vì bí mật VPN không hợp lệ."
 
 #: src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"
-msgstr ""
+msgstr "Kết nối VPN thất bại"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
@@ -404,52 +403,53 @@ msgstr "Chấp nhận"
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Nâng cao"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "Chỉ sử dụng kết nối cho tài nguyên VPN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "Sử dụng cổng gateway tùy chỉnh:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
+#, fuzzy
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "Sử dụng khoảng thời gian tái thương lượng:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "Sử dụng nén dữ liệu LZO"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
 msgid "Use a TCP connection"
-msgstr ""
+msgstr "Sử dụng kết nối TCP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "Sử dụng loại thiết bị ảo tùy chỉnh:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "TUN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "TAP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "(tự động)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
-msgstr ""
+msgstr "và tên:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr ""
+msgstr "Sử dụng cống MTU tùy chỉnh:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
