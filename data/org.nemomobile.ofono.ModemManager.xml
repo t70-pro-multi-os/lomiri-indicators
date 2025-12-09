@@ -1,0 +1,21 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<!--
+    Obtained from running:
+
+    busctl call org.ofono / org.freedesktop.DBus.Introspectable Introspect
+
+    Then manually edit to keep only the desired interface and methods.
+-->
+<node>
+    <interface name="org.nemomobile.ofono.ModemManager">
+        <method name="GetReady">
+            <arg name="ready" type="b" direction="out" />
+        </method>
+        <method name="SetDefaultDataSim">
+            <arg name="imsi" type="s" direction="in" />
+        </method>
+        <signal name="ReadyChanged">
+            <arg name="ready" type="b" />
+        </signal>
+    </interface>
+</node>
