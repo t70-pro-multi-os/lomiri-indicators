@@ -1,6 +1,10 @@
-
-set(CONNECTIVITY_QT_INCLUDE_DIR
-"${CMAKE_INSTALL_FULL_INCLUDEDIR}/connectivity-api/qt${CONNECTIVITY_QT_VERSION_MAJOR}")
+if (ENABLE_QT6)
+    set(CONNECTIVITY_QT_INCLUDE_DIR
+    "${CMAKE_INSTALL_FULL_INCLUDEDIR}/connectivity-api/qt6")
+else()
+    set(CONNECTIVITY_QT_INCLUDE_DIR
+    "${CMAKE_INSTALL_FULL_INCLUDEDIR}/connectivity-api/qt${CONNECTIVITY_QT_VERSION_MAJOR}")
+endif()
 
 install(
   DIRECTORY
@@ -46,49 +50,49 @@ set_source_files_properties(
     NO_NAMESPACE YES
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_QT_SRC
     "${DATA_DIR}/com.lomiri.connectivity1.NetworkingStatus.xml"
     NetworkingStatusInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_QT_SRC
     "${DATA_DIR}/com.lomiri.connectivity1.Private.xml"
     NetworkingStatusPrivateInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_QT_SRC
     "${DATA_DIR}/com.lomiri.connectivity1.Modem.xml"
     ModemInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_QT_SRC
     "${DATA_DIR}/com.lomiri.connectivity1.Sim.xml"
     SimInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_QT_SRC
     "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.xml"
     VpnConnectionInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_QT_SRC
     "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.OpenVpn.xml"
     OpenVpnConnectionInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_QT_SRC
     "${DATA_DIR}/com.lomiri.connectivity1.vpn.VpnConnection.Pptp.xml"
     PptpConnectionInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_QT_SRC
     "${DATA_DIR}/org.freedesktop.DBus.Properties.xml"
     PropertiesInterface
@@ -103,8 +107,8 @@ add_library(
 
 target_link_libraries(
     ${CONNECTIVITY_QT_LIB_TARGET}
-    Qt5::Core
-    Qt5::DBus
+    Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::DBus
 )
 
 target_link_libraries(
@@ -129,6 +133,7 @@ install(
 set(PC_FILE_TARGET "${CMAKE_BINARY_DIR}/${CONNECTIVITY_QT_LIB_TARGET}.pc")
 set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
 set(includedir "${CONNECTIVITY_QT_INCLUDE_DIR}")
+set(requires "Qt${QT_VERSION_MAJOR}DBus")
 set(ABSOLUTE_SO_FILE "${CMAKE_INSTALL_FULL_LIBDIR}/lib${CONNECTIVITY_QT_LIB_TARGET}.so.${SO_VERSION}")
 configure_file("lomiri-connectivity-qt.pc.in" ${PC_FILE_TARGET} @ONLY)
 install(

@@ -1,6 +1,3 @@
- 
-find_package(QmlPlugins)
-
 find_package(Qt5Quick REQUIRED)
 
 include_directories(
@@ -21,7 +18,7 @@ target_link_libraries(
 
 
 target_link_libraries(connectivity-qml
-  Qt5::Qml
+  Qt${QT_VERSION_MAJOR}::Qml
 )
 
 
