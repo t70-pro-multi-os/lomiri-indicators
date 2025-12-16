@@ -512,3 +512,4 @@ void Connectivity::onReportError(int reason)
 }
 
 #include "connectivity.moc"
+#include "moc_connectivity.cpp"
