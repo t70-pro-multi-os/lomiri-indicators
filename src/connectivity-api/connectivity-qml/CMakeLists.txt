@@ -1,5 +1,3 @@
-find_package(Qt5Quick REQUIRED)
-
 include_directories(
   "${CMAKE_SOURCE_DIR}/src/connectivity-api/connectivity-qt"
 )
