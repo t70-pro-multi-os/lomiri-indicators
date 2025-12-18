@@ -1,3 +1,9 @@
+lomiri-indicator-network (1.1.3) UNRELEASED; urgency=medium
+
+  * 
+
+ -- Guido Berhoerster <guido+ubports@berhoerster.name>  Thu, 25 Dec 2025 10:14:49 +0100
+
 lomiri-indicator-network (1.1.2) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-indicator-network. See

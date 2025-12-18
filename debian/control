@@ -67,15 +67,28 @@ Description: Systems settings menu service - Network indicator
  The Lomiri-indicator-network service is responsible for exporting the system settings
  menu through dbus.
 
-Package: liblomiri-connectivity-qt1
+Package: liblomiri-connectivity-qt1-1
 Architecture: any
 Pre-Depends: ${misc:Pre-Depends}
+Replaces: liblomiri-connectivity-qt1 (<< 1.1.2~)
+Breaks: liblomiri-connectivity-qt1 (<< 1.1.2~)
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
 Recommends: lomiri-indicator-network (>= ${source:Version}),
 Description: Lomiri Connectivity Qt 5 API
  Lomiri Connectivity API - Qt 5 bindings
+
+Package: liblomiri-connectivity-qt1
+Architecture: all
+Section: oldlibs
+Priority: optional
+Depends: ${misc:Depends},
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
+Description: Lomiri Connectivity Qt 5 API (transitional package)
+ Lomiri Connectivity API - Qt 5 bindings
+ .
+ This package is a transitional package and can safely be removed.
 
 Package: liblomiri-connectivity-qt1-dev
 Section: libdevel
@@ -84,7 +97,7 @@ Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         liblomiri-connectivity-qt1 (= ${binary:Version}),
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
          liblomiri-api-dev,
          qtbase5-dev
 Suggests: lomiri-connectivity-doc,
@@ -99,7 +112,7 @@ Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         liblomiri-connectivity-qt1 (= ${binary:Version}),
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
 Description: Lomiri Connectivity API Qt 5 QML Components
  Lomiri Connectivity API - Qt 5 QML bindings
  .
@@ -159,7 +172,7 @@ Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         liblomiri-connectivity-qt1 (= ${binary:Version}),
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
 Description: Ubuntu Connectivity API QML Components
  Ubuntu Connectivity API - QML bindings
  .
