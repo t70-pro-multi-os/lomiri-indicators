@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-22 19:43+0000\n"
-"PO-Revision-Date: 2023-04-13 05:14+0000\n"
+"PO-Revision-Date: 2025-12-25 03:39+0000\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-location/ka/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17-dev\n"
+"X-Generator: Weblate 5.15.1\n"
 
 #: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
@@ -28,10 +28,8 @@ msgid "Location detection"
 msgstr "მდებარეობის დადგენა"
 
 #: src/phone.cc:309
-#, fuzzy
-#| msgid "Location detection"
 msgid "Location settings…"
-msgstr "მდებარეობის დადგენა"
+msgstr "მდებარეობის პარამეტრები…"
 
 #~ msgid "View HERE terms and conditions"
 #~ msgstr "წესები და პირობები იხილეთ აქ"
