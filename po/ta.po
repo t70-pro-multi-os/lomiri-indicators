@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-08-12 16:01+0000\n"
-"Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
-"Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/ta/>\n"
+"PO-Revision-Date: 2026-01-05 21:01+0000\n"
+"Last-Translator: Purushotham N <purshoth2005@gmail.com>\n"
+"Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/ta/>\n"
 "Language: ta\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 5.15.1\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -43,7 +43,7 @@ msgstr "இணைக்கவும்"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "ரத்துசெய்"
+msgstr "ரத்துசெய்க"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
@@ -407,7 +407,7 @@ msgstr "மெய்நிகர் தனியார் பிணைய இண
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr "ஏற்றுக்கொள்"
+msgstr "ஏற்றுக்கொள்க"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
@@ -499,7 +499,7 @@ msgstr "சேவையக முகவரி:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr "போர்ட்:"
+msgstr "இணைப்புவாய்:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
@@ -603,7 +603,7 @@ msgstr "HMAC அங்கீகாரம்:"
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "ஒன்றுமில்லை"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
@@ -647,11 +647,11 @@ msgstr "பொருள் போட்டி:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr "தம சான்றிதழை சரிபார்க்கவும்:"
+msgstr "சக சான்றிதழை சரிபார்க்கவும்:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr "பியர் சான்றிதழ் டி.எல்.எச் வகை:"
+msgstr "சக சான்றிதழின் TLS பாதுகாப்பம்சத்தின் வகை:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
@@ -659,11 +659,11 @@ msgstr "சேவையகம்"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr "கிளீன்"
+msgstr "பயனாளர்"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr "கூடுதல் TLS அங்கீகாரத்தைப் பயன்படுத்தவும்:"
+msgstr "கூடுதல் TLS பாதுகாப்பம்சத்தை உபயோகிக்கவும்:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
@@ -672,7 +672,7 @@ msgstr "முக்கிய கோப்பு:"
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr "முக்கிய திசை:"
+msgstr "விசையின் திசை:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
@@ -702,7 +702,7 @@ msgstr "தொலைநிலை:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr "சான்றிதழ்கள் (டி.எல்.எச்)"
+msgstr "சான்றிதழ்கள் ('TLS' பாதுகாப்பம்சம்)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
@@ -710,15 +710,15 @@ msgstr "கடவுச்சொல்"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr "சான்றிதழ்களுடன் கடவுச்சொல் (டி.எல்.எச்)"
+msgstr "சான்றிதழ்கள் இணைந்த கடவுச்சொற்கள் (TLS பாதுகாப்பம்சம்)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr "நிலையான விசை"
+msgstr "நிலை விசை"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
-msgstr "தட்டச்சு:"
+msgstr "வகை:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:125
 msgid "TLS"
@@ -727,17 +727,17 @@ msgstr "டி.எல்.எச்"
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
 msgid "Username:"
-msgstr "பயனர்பெயர்:"
+msgstr "பயனாளர் பெயர்:"
 
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr "கடவுச்சொல்:"
+msgstr "கடவுச்சொல்:"
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr "சான்றிதழ்களாக:"
+msgstr "சான்றளிப்பு ஆணையின் சான்று:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
@@ -749,19 +749,19 @@ msgstr "தனிப்பட்ட விசை:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr "முக்கிய கடவுச்சொல்:"
+msgstr "விசை கடவுச்சொல்:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr "நிலையான விசை:"
+msgstr "நிலை விசை:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
-msgstr "தொலை ஐபி:"
+msgstr "தொலைநிலை இணையநெறிமுறை முகவரி:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr "உள்ளக ஐபி:"
+msgstr "அக இணையநெறிமுறை முகவரி:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
@@ -789,7 +789,7 @@ msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr "புள்ளி-க்கு-புள்ளி குறியாக்கத்தைப் பயன்படுத்தவும்"
+msgstr "இடத்திற்கு-இடம் குறியாக்கத்தை உபயோகிக்கவும்"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
@@ -801,11 +801,11 @@ msgstr "128-பிட் (மிகவும் பாதுகாப்பா�
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr "40-பிட் (குறைவான பாதுகாப்பானது)"
+msgstr "40-பிட் (பாதுகாப்பு குறைவானது)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
-msgstr "மாநில குறியாக்கத்தை அனுமதிக்கவும்"
+msgstr "நிலைசார் குறியாக்கத்தை அனுமதிக்கவும்"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
@@ -813,11 +813,11 @@ msgstr "சுருக்க"
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr "பி.எச்.டி தரவு சுருக்கத்தை அனுமதிக்கவும்"
+msgstr "BSD தரவுச் சுருக்கத்தை அனுமதிக்கவும்"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr "தரவு சுருக்கத்தை நீக்க அனுமதிக்கவும்"
+msgstr "Deflate தரவு சுருக்கத்தை அனுமதிக்கவும்"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
@@ -829,7 +829,7 @@ msgstr "எதிரொலி"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr "பிபிபி எக்கோ பாக்கெட்டுகளை அனுப்பவும்"
+msgstr "PPP எதிரொலி தரவுக்கட்டுகளை அனுப்பவும்"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
@@ -845,7 +845,7 @@ msgstr "பயனர் பெயர்:"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr "என்.டி டொமைன்:"
+msgstr "NT களம்:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
@@ -866,7 +866,7 @@ msgstr "பிபிடிபி"
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr "உள்ளமைவை நீக்கு"
+msgstr "உள்ளமைப்பை அகற்றவும்"
 
 #: src/vpn-editor/VpnList.qml:100
 msgid "No VPN connections"
