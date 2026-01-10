@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2023-01-05 10:37+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"PO-Revision-Date: 2026-01-10 11:04+0000\n"
+"Last-Translator: BoneNI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/lo/>\n"
 "Language: lo\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 4.15.1-dev\n"
+"X-Generator: Weblate 5.15.1\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
@@ -34,16 +34,15 @@ msgstr ""
 
 #: src/agent/SecretRequest.cpp:68
 msgid "WEP"
-msgstr ""
+msgstr "WEP"
 
 #: src/agent/SecretRequest.cpp:74
 msgid "Connect"
-msgstr ""
+msgstr "ເຊື່ອມຕໍ່"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
-#, fuzzy
 msgid "Cancel"
-msgstr "Cancel"
+msgstr "ຍົກເລີກ"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
@@ -51,7 +50,7 @@ msgstr ""
 
 #: src/indicator/factory.cpp:198
 msgid "Flight Mode"
-msgstr ""
+msgstr "ໂຫມດການບິນ"
 
 #: src/indicator/factory.cpp:208
 msgid "Cellular data"
@@ -59,7 +58,7 @@ msgstr ""
 
 #: src/indicator/factory.cpp:221
 msgid "Hotspot"
-msgstr ""
+msgstr "ຮອດສະປອດ"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -84,11 +83,11 @@ msgstr ""
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
-msgstr ""
+msgstr "ບໍ່ຮູ້ຈັກ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
-msgstr ""
+msgstr "ຖືກປະຕິເສດ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
@@ -105,124 +104,124 @@ msgstr ""
 
 #: src/indicator/nmofono/hotspot-manager.cpp:51
 msgid "Unknown error"
-msgstr ""
+msgstr "ຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:53
 msgid "No reason given"
-msgstr ""
+msgstr "ບໍ່ໄດ້ລະບຸເຫດຜົນ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:55
 msgid "Device is now managed"
-msgstr ""
+msgstr "ດຽວນີ້ອຸປະກອນຖືກຈັດການແລ້ວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:57
 msgid "Device is now unmanaged"
-msgstr ""
+msgstr "ດຽວນີ້ອຸປະກອນບໍ່ຖືກຈັດການແລ້ວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:59
 msgid "The device could not be readied for configuration"
-msgstr ""
+msgstr "ບໍ່ສາມາດກຽມອຸປະກອນສຳລັບການຕັ້ງຄ່າໄດ້"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:61
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
-msgstr ""
+msgstr "ບໍ່ສາມາດຈອງການຕັ້ງຄ່າ IP ໄດ້ (ບໍ່ມີທີ່ຢູ່ຫວ່າງ, ໝົດເວລາ, ແລະອື່ນໆ)"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:63
 msgid "The IP configuration is no longer valid"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າ IP ບໍ່ຖືກຕ້ອງອີກຕໍ່ໄປ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:65
 msgid "Your authentication details were incorrect"
-msgstr ""
+msgstr "ລາຍລະອຽດການຢືນຢັນຕົວຕົນຂອງທ່ານບໍ່ຖືກຕ້ອງ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
 msgid "802.1X supplicant disconnected"
-msgstr ""
+msgstr "ຜູ້ຮ້ອງຂໍ 802.1X ຖືກຕັດການເຊື່ອມຕໍ່"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:69
 msgid "802.1X supplicant configuration failed"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າຜູ້ຮ້ອງຂໍ 802.1X ລົ້ມເຫຼວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:71
 msgid "802.1X supplicant failed"
-msgstr ""
+msgstr "ຜູ້ຮ້ອງຂໍ 802.1X ລົ້ມເຫຼວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:73
 msgid "802.1X supplicant took too long to authenticate"
-msgstr ""
+msgstr "ຜູ້ຮ້ອງຂໍ 802.1X ໃຊ້ເວລາໃນການຢືນຢັນຕົວຕົນດົນເກີນໄປ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:75
 msgid "DHCP client failed to start"
-msgstr ""
+msgstr "ລູກຂ່າຍ DHCP ເລີ່ມຕົ້ນບໍ່ສຳເລັດ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:77
 msgid "DHCP client error"
-msgstr ""
+msgstr "ເກີດຂໍ້ຜິດພາດກັບລູກຂ່າຍ DHCP"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:79
 msgid "DHCP client failed"
-msgstr ""
+msgstr "ລູກຂ່າຍ DHCP ລົ້ມເຫຼວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:81
 msgid "Shared connection service failed to start"
-msgstr ""
+msgstr "ບໍລິການການເຊື່ອມຕໍ່ທີ່ແບ່ງປັນ ເລີ່ມຕົ້ນບໍ່ສຳເລັດ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:83
 msgid "Shared connection service failed"
-msgstr ""
+msgstr "ບໍລິການການເຊື່ອມຕໍ່ທີ່ແບ່ງປັນ ລົ້ມເຫຼວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:85
 msgid "Necessary firmware for the device may be missing"
-msgstr ""
+msgstr "ເຟີມແວທີ່ຈຳເປັນສຳລັບອຸປະກອນອາດຈະບໍ່ມີ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:87
 msgid "The device was removed"
-msgstr ""
+msgstr "ອຸປະກອນຖືກຖອດອອກ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:89
 msgid "NetworkManager went to sleep"
-msgstr ""
+msgstr "NetworkManager ເຂົ້າສູ່ໂຫມດພັກ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:91
 msgid "The device's active connection disappeared"
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ທີ່ເຄື່ອນໄຫວຂອງອຸປະກອນຫາຍໄປ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:93
 msgid "Device disconnected by user or client"
-msgstr ""
+msgstr "ອຸປະກອນຖືກຕັດການເຊື່ອມຕໍ່ໂດຍຜູ້ໃຊ້ ຫຼື ລູກຂ່າຍ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:95
 msgid "The device's existing connection was assumed"
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ທີ່ມີຢູ່ຂອງອຸປະກອນຖືກສັນນິຖານໄວ້"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:97
 msgid "The supplicant is now available"
-msgstr ""
+msgstr "ຜູ້ຮ້ອງຂໍພ້ອມໃຊ້ງານແລ້ວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:99
 msgid "The modem could not be found"
-msgstr ""
+msgstr "ບໍ່ພົບໂມເດັມ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:101
 msgid "The Bluetooth connection failed or timed out"
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ Bluetooth ລົ້ມເຫຼວ ຫຼື ໝົດເວລາ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:103
 msgid "A dependency of the connection failed"
-msgstr ""
+msgstr "ການເພິ່ງພາອາໄສຂອງການເຊື່ອມຕໍ່ລົ້ມເຫຼວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:105
 msgid "ModemManager is unavailable"
-msgstr ""
+msgstr "ModemManager ບໍ່ພ້ອມໃຊ້ງານ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:107
 msgid "The Wi-Fi network could not be found"
-msgstr ""
+msgstr "ບໍ່ພົບເຄືອຂ່າຍ Wi-Fi"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:109
 msgid "A secondary connection of the base connection failed"
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ສຳຮອງຂອງການເຊື່ອມຕໍ່ຫຼັກລົ້ມເຫຼວ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
@@ -505,7 +504,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
 msgid "Security"
-msgstr ""
+msgstr "ຄວາມປອດໄພ"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
@@ -514,7 +513,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr ""
+msgstr "ຄ່າເລີ່ມຕົ້ນ"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
@@ -592,7 +591,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "ບໍ່ມີ"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
@@ -666,7 +665,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:88
 #: src/vpn-editor/Openvpn/StaticKey.qml:39
@@ -695,7 +694,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
-msgstr ""
+msgstr "ລະຫັດຜ່ານ"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
@@ -826,7 +825,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
-msgstr ""
+msgstr "ທາງເລືອກ"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
