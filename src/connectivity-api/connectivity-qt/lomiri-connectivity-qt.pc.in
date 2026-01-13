@@ -2,7 +2,7 @@ libdir=@libdir@
 includedir=@includedir@
 
 Cflags: -I${includedir}/
-Requires: Qt5DBus
+Requires: @requires@
 Libs: -llomiri-connectivity-qt1
 
 Name: lomiri-connectivity-qt1

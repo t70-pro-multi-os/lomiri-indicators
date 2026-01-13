@@ -17,6 +17,8 @@ option(ENABLE_COVERAGE "Generate Coverage Reports" TRUE)
 option(ENABLE_MECHANICD "Enable integration with Mechanicd" OFF)
 option(ENABLE_UBUNTU_COMPAT "Enable Ubuntu.Connectivity QML compatibility layer" OFF)
 option(USE_SYSTEMD "Install systemd services" ON)
+option(ENABLE_QT6 "Enable Qt6 build" OFF)
+option(BUILD_LIBCONNECTIVITY_ONLY "Build only liblomiri-connectivity-qt and QML plugin" OFF)
 
 if(${trace_messages})
   add_definitions(-DINDICATOR_NETWORK_TRACE_MESSAGES)
@@ -44,49 +46,67 @@ add_definitions (
 
 set(DATA_DIR "${CMAKE_SOURCE_DIR}/data")
 
-set(GLIB_REQUIRED_VERSION 2.26)
-
-pkg_check_modules(
-  GLIB REQUIRED
-  glib-2.0>=${GLIB_REQUIRED_VERSION}
-  gio-2.0>=${GLIB_REQUIRED_VERSION}
-)
-include_directories(${GLIB_INCLUDE_DIRS})
-
 pkg_check_modules(
   LOMIRI_API REQUIRED
   liblomiri-api
 )
 include_directories(${LOMIRI_API_INCLUDE_DIRS})
 
-set(OFONO_REQUIRED_VERSION 1.12)
-pkg_check_modules(
-  OFONO REQUIRED
-  ofono>=${OFONO_REQUIRED_VERSION}
-)
-include_directories(${OFONO_INCLUDE_DIRS})
+if(NOT BUILD_LIBCONNECTIVITY_ONLY)
+    set(GLIB_REQUIRED_VERSION 2.26)
+    pkg_check_modules(
+      GLIB REQUIRED
+      glib-2.0>=${GLIB_REQUIRED_VERSION}
+      gio-2.0>=${GLIB_REQUIRED_VERSION}
+    )
+    include_directories(${GLIB_INCLUDE_DIRS})
 
-pkg_check_modules(
-  LIBSECRET REQUIRED
-  libsecret-1
-)
-include_directories(${LIBSECRET_INCLUDE_DIRS})
+    set(OFONO_REQUIRED_VERSION 1.12)
+    pkg_check_modules(
+      OFONO REQUIRED
+      ofono>=${OFONO_REQUIRED_VERSION}
+    )
+    include_directories(${OFONO_INCLUDE_DIRS})
 
-find_package(Qt5Core REQUIRED)
-include_directories(${Qt5Core_INCLUDE_DIRS})
+    pkg_check_modules(
+      LIBSECRET REQUIRED
+      libsecret-1
+    )
+    include_directories(${LIBSECRET_INCLUDE_DIRS})
 
-find_package(Qt5DBus COMPONENTS Qt5DBusMacros REQUIRED)
-include_directories(${Qt5DBus_INCLUDE_DIRS})
+    if(USE_SYSTEMD)
+      pkg_check_modules(SYSTEMD systemd REQUIRED)
+    endif()
 
-pkg_check_modules(NM REQUIRED libnm REQUIRED)
-include_directories(${NM_INCLUDE_DIRS})
+    pkg_check_modules(NM REQUIRED libnm REQUIRED)
+    include_directories(${NM_INCLUDE_DIRS})
 
-pkg_check_modules(URL_DISPATCHER REQUIRED lomiri-url-dispatcher)
-include_directories(${URL_DISPATCHER_INCLUDE_DIRS})
-
-if(USE_SYSTEMD)
-  pkg_check_modules(SYSTEMD systemd REQUIRED)
+    pkg_check_modules(URL_DISPATCHER REQUIRED lomiri-url-dispatcher)
+    include_directories(${URL_DISPATCHER_INCLUDE_DIRS})
 endif()
+
+if (ENABLE_QT6)
+    set(QT_VERSION_MAJOR 6)
+    set(CONNECTIVITY_QT_VERSION_MAJOR 1)
+    set(CONNECTIVITY_QT_VERSION_MINOR 0)
+    set(CONNECTIVITY_QT_LIB_TARGET lomiri-connectivity-qt${QT_VERSION_MAJOR})
+else()
+    set(QT_VERSION_MAJOR 5)
+    set(CONNECTIVITY_QT_VERSION_MAJOR 1)
+    set(CONNECTIVITY_QT_VERSION_MINOR 0)
+    set(CONNECTIVITY_QT_LIB_TARGET lomiri-connectivity-qt${CONNECTIVITY_QT_VERSION_MAJOR})
+endif()
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core DBus Qml Quick)
+if (ENABLE_QT6)
+    qt_standard_project_setup(REQUIRES 6.8)
+    include_directories(${Qt6Core_INCLUDE_DIRS})
+    include_directories(${Qt6DBus_INCLUDE_DIRS})
+else()
+    include_directories(${Qt5Core_INCLUDE_DIRS})
+    include_directories(${Qt5DBus_INCLUDE_DIRS})
+endif()
+
+find_package(QmlPlugins)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
@@ -102,49 +122,48 @@ if(CMAKE_COMPILER_IS_GNUCC)
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${COMMON_FLAGS}")
 endif()
 
-set(CONNECTIVITY_QT_VERSION_MAJOR 1)
-set(CONNECTIVITY_QT_VERSION_MINOR 0)
-set(CONNECTIVITY_QT_LIB_TARGET lomiri-connectivity-qt${CONNECTIVITY_QT_VERSION_MAJOR})
-
-add_subdirectory(data)
 add_subdirectory(src)
 
-if(NOT REMOTE_BUILD)
+if(NOT BUILD_LIBCONNECTIVITY_ONLY)
+    add_subdirectory(data)
 
-add_subdirectory(po)
-add_subdirectory(doc)
+    if(NOT REMOTE_BUILD)
 
-if(ENABLE_TESTS)
-enable_testing()
-add_subdirectory(tests)
+    add_subdirectory(po)
+    add_subdirectory(doc)
 
-ADD_CUSTOM_TARGET(
-        check
-        ${CMAKE_CTEST_COMMAND} --force-new-ctest-process --output-on-failure
-)
+    if(ENABLE_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
 
-if(ENABLE_COVERAGE)
-  find_package(CoverageReport)
-  enable_coverage_report(
-    TARGETS
-      lomiri-indicator-network-service
-      menumodel_cpp
-      notify_cpp
-      qdbus-stubs
-      i-n-sniffer
-      url_dispatcher_cpp
-    TESTS
-      unit-tests
-      integration-tests
-      secret-agent-test-bin
-    FILTER
-      ${CMAKE_SOURCE_DIR}/tests/*
-      ${CMAKE_BINARY_DIR}/*
-  )
+    ADD_CUSTOM_TARGET(
+            check
+            ${CMAKE_CTEST_COMMAND} --force-new-ctest-process --output-on-failure
+    )
+
+    if(ENABLE_COVERAGE)
+      find_package(CoverageReport)
+      enable_coverage_report(
+        TARGETS
+          lomiri-indicator-network-service
+          menumodel_cpp
+          notify_cpp
+          qdbus-stubs
+          i-n-sniffer
+          url_dispatcher_cpp
+        TESTS
+          unit-tests
+          integration-tests
+          secret-agent-test-bin
+        FILTER
+          ${CMAKE_SOURCE_DIR}/tests/*
+          ${CMAKE_BINARY_DIR}/*
+      )
+    endif()
+
+    endif()
+
+    endif()
+
+    add_subdirectory(scripts)
 endif()
-
-endif()
-
-endif()
-
-add_subdirectory(scripts)

@@ -1,0 +1,3 @@
+usr/lib/*/liblomiri-connectivity-qt6.so
+usr/include/connectivity-api/qt6
+usr/lib/*/pkgconfig/lomiri-connectivity-qt6.pc

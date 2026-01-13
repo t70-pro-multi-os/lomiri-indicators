@@ -5,7 +5,7 @@ Maintainer: UBports Developers <developers@ubports.com>
 Build-Depends: cmake,
                cmake-extras (>= 0.4),
                dbus,
-               debhelper-compat (=12),
+               debhelper-compat (=13),
                doxygen,
                googletest (>= 1.10),
                libgtest-dev,
@@ -31,6 +31,9 @@ Build-Depends: cmake,
                qtdeclarative5-dev,
                qtdeclarative5-dev-tools,
                qttools5-dev-tools,
+               qt6-base-dev,
+               qt6-declarative-dev,
+               qml6-module-qtquick,
                valgrind [amd64 armhf i386 powerpc],
                systemd-dev,
 Standards-Version: 3.9.5
@@ -64,15 +67,28 @@ Description: Systems settings menu service - Network indicator
  The Lomiri-indicator-network service is responsible for exporting the system settings
  menu through dbus.
 
-Package: liblomiri-connectivity-qt1
+Package: liblomiri-connectivity-qt1-1
 Architecture: any
 Pre-Depends: ${misc:Pre-Depends}
+Replaces: liblomiri-connectivity-qt1 (<< 1.1.2~)
+Breaks: liblomiri-connectivity-qt1 (<< 1.1.2~)
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
 Recommends: lomiri-indicator-network (>= ${source:Version}),
-Description: Lomiri Connectivity Qt API
- Lomiri Connectivity API - Qt bindings
+Description: Lomiri Connectivity Qt 5 API
+ Lomiri Connectivity API - Qt 5 bindings
+
+Package: liblomiri-connectivity-qt1
+Architecture: all
+Section: oldlibs
+Priority: optional
+Depends: ${misc:Depends},
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
+Description: Lomiri Connectivity Qt 5 API (transitional package)
+ Lomiri Connectivity API - Qt 5 bindings
+ .
+ This package is a transitional package and can safely be removed.
 
 Package: liblomiri-connectivity-qt1-dev
 Section: libdevel
@@ -81,14 +97,14 @@ Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         liblomiri-connectivity-qt1 (= ${binary:Version}),
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
          liblomiri-api-dev,
          qtbase5-dev
 Suggests: lomiri-connectivity-doc,
-Description: Lomiri Connectivity Qt API - development files
- Lomiri Connectivity API - Qt bindings
+Description: Lomiri Connectivity Qt 5 API - development files
+ Lomiri Connectivity API - Qt 5 bindings
  .
- This package contains development files to develop against the Qt library.
+ This package contains development files to develop against the Qt 5 library.
 
 Package: qml-module-lomiri-connectivity
 Architecture: any
@@ -96,11 +112,49 @@ Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         liblomiri-connectivity-qt1 (= ${binary:Version}),
-Description: Lomiri Connectivity API QML Components
- Lomiri Connectivity API - QML bindings
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
+Description: Lomiri Connectivity API Qt 5 QML Components
+ Lomiri Connectivity API - Qt 5 QML bindings
  .
- This package contains the qtdeclarative bindings for Lomiri connectivity API.
+ This package contains the Qt 5 QML bindings for the Lomiri connectivity API.
+
+Package: liblomiri-connectivity-qt6-1
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Multi-Arch: same
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+Recommends: lomiri-indicator-network (>= ${source:Version}),
+Description: Lomiri Connectivity Qt 6 API
+ Lomiri Connectivity API - Qt 6 bindings
+
+Package: liblomiri-connectivity-qt6-dev
+Section: libdevel
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Multi-Arch: same
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         liblomiri-connectivity-qt6-1 (= ${binary:Version}),
+#         liblomiri-api-dev,
+         qt6-base-dev,
+#Suggests: lomiri-connectivity-doc,
+Description: Lomiri Connectivity Qt 6 API - development files
+ Lomiri Connectivity API - Qt 6 bindings
+ .
+ This package contains development files to develop against the Qt 6 library.
+
+Package: qml6-module-lomiri-connectivity
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Multi-Arch: same
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         liblomiri-connectivity-qt6-1 (= ${binary:Version}),
+Description: Lomiri Connectivity API Qt 6 QML Components
+ Lomiri Connectivity API - Qt 6 QML bindings
+ .
+ This package contains the Qt 6 QML bindings for the Lomiri connectivity API.
 
 Package: lomiri-connectivity-doc
 Section: doc
@@ -118,7 +172,7 @@ Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
-         liblomiri-connectivity-qt1 (= ${binary:Version}),
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
 Description: Ubuntu Connectivity API QML Components
  Ubuntu Connectivity API - QML bindings
  .

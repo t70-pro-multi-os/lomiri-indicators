@@ -40,91 +40,91 @@ set_source_files_properties(
     INCLUDE "dbus-types.h"
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/org.freedesktop.URfkill.xml"
     URfkillInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/org.freedesktop.URfkill.Device.xml"
     URfkillDeviceInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/org.freedesktop.URfkill.Killswitch.xml"
     URfkillKillswitchInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-manager.xml"
     NetworkManagerInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-device.xml"
     NetworkManagerDeviceInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-device-wifi.xml"
     NetworkManagerDeviceWirelessInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-access-point.xml"
     NetworkManagerAccessPointInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-active-connection.xml"
     NetworkManagerActiveConnectionInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-vpn-connection.xml"
     NetworkManagerVpnConnectionInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-settings-connection.xml"
     NetworkManagerSettingsConnectionInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-agent-manager.xml"
     AgentManagerInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-settings-connection.xml"
     NetworkManagerSettingsConnectionInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/nm-settings.xml"
     NetworkManagerSettingsInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/org.freedesktop.Notifications.xml"
     NotificationsInterface
 )
 
-qt5_add_dbus_interface(
+qt_add_dbus_interface(
     CONNECTIVITY_BACKEND_SRC
     "${DATA_DIR}/com.lomiri.Repowerd.xml"
     PowerdInterface
@@ -138,5 +138,5 @@ add_library(
 
 target_link_libraries(
     qdbus-stubs
-    Qt5::DBus
+    Qt${QT_VERSION_MAJOR}::DBus
 )

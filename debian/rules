@@ -6,7 +6,6 @@
 include /usr/share/dpkg/default.mk
 
 export DPKG_GENSYMBOLS_CHECK_LEVEL = 4
-export QT_SELECT := 5
 
 ENABLE_TESTS = ON
 ifneq (,$(filter $(DEB_HOST_ARCH),s390x powerpc ppc64el))
@@ -16,17 +15,30 @@ endif
 %:
 	dh $@
 
-override_dh_missing:
-	dh_missing --fail-missing
-
 override_dh_auto_configure:
-	dh_auto_configure -- \
+	dh_auto_configure --builddirectory=build-qt6 --buildsystem=cmake .. -- \
+		-DENABLE_TESTS=OFF \
+		-DENABLE_UBUNTU_COMPAT=OFF \
+		-DENABLE_QT6=ON \
+		-DBUILD_LIBCONNECTIVITY_ONLY=ON
+	dh_auto_configure --builddirectory=build-qt5 --buildsystem=cmake .. -- \
 		-DENABLE_MECHANICD=ON \
 		-DENABLE_TESTS=${ENABLE_TESTS} \
-		-DENABLE_UBUNTU_COMPAT=ON
+		-DENABLE_UBUNTU_COMPAT=ON \
+		-DENABLE_QT6=OFF \
+		-DBUILD_LIBCONNECTIVITY_ONLY=OFF
+
+override_dh_auto_build:
+	dh_auto_build --builddirectory=build-qt6 --buildsystem=cmake ..
+	dh_auto_build --builddirectory=build-qt5 --buildsystem=cmake ..
 
 override_dh_auto_test:
-	dh_auto_test --no-parallel
+	dh_auto_build --no-parallel --builddirectory=build-qt6 --buildsystem=cmake ..
+	dh_auto_build --no-parallel --builddirectory=build-qt5 --buildsystem=cmake ..
+
+override_dh_auto_install:
+	dh_auto_install --builddirectory=build-qt6 --buildsystem=cmake ..
+	dh_auto_install --builddirectory=build-qt5 --buildsystem=cmake ..
 
 # FIXME: This should say `--derives-from UBports`, but we haven't got time to
 # make a dpkg vendor entry yet.
@@ -37,3 +49,7 @@ SUBST_VAR = $(shell \
 
 override_dh_gencontrol:
 	dh_gencontrol -- $(SUBST_VAR)
+
+override_dh_auto_clean:
+	dh_auto_clean --builddirectory=build-qt6 --buildsystem=cmake ..
+	dh_auto_clean --builddirectory=build-qt5 --buildsystem=cmake ..
