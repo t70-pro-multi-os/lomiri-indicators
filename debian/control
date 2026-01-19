@@ -136,7 +136,7 @@ Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},
          liblomiri-connectivity-qt6-1 (= ${binary:Version}),
-#         liblomiri-api-dev,
+         liblomiri-api-dev,
          qt6-base-dev,
 #Suggests: lomiri-connectivity-doc,
 Description: Lomiri Connectivity Qt 6 API - development files
