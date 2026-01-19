@@ -134,7 +134,7 @@ set(PC_FILE_TARGET "${CMAKE_BINARY_DIR}/${CONNECTIVITY_QT_LIB_TARGET}.pc")
 set(libname ${CONNECTIVITY_QT_LIB_TARGET})
 set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
 set(includedir "${CONNECTIVITY_QT_INCLUDE_DIR}")
-set(requires "Qt${QT_VERSION_MAJOR}DBus")
+set(requires "liblomiri-api Qt${QT_VERSION_MAJOR}DBus")
 set(ABSOLUTE_SO_FILE "${CMAKE_INSTALL_FULL_LIBDIR}/lib${CONNECTIVITY_QT_LIB_TARGET}.so.${SO_VERSION}")
 configure_file("lomiri-connectivity-qt.pc.in" ${PC_FILE_TARGET} @ONLY)
 install(
