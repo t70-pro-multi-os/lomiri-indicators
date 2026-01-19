@@ -3,8 +3,8 @@ includedir=@includedir@
 
 Cflags: -I${includedir}/
 Requires: @requires@
-Libs: -llomiri-connectivity-qt1
+Libs: -l@libname@
 
-Name: lomiri-connectivity-qt1
+Name: @libname@
 Description: Lomiri Connectivity API
 Version: @CONNECTIVITY_QT_VERSION_MAJOR@.@CONNECTIVITY_QT_VERSION_MINOR@
