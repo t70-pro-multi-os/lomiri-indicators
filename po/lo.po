@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2026-01-25 16:49+0000\n"
+"PO-Revision-Date: 2026-01-25 17:19+0000\n"
 "Last-Translator: BoneNI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/lo/>\n"
@@ -21,16 +21,16 @@ msgstr ""
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "ສະຖານະເຄືອຂ່າຍ"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
 msgid "Connect to “%1”"
-msgstr ""
+msgstr "ເຊື່ອມຕໍ່ຫາ “%1”"
 
 #: src/agent/SecretRequest.cpp:66
 msgid "WPA"
-msgstr ""
+msgstr "WPA"
 
 #: src/agent/SecretRequest.cpp:68
 msgid "WEP"
@@ -46,7 +46,7 @@ msgstr "ຍົກເລີກ"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: src/indicator/factory.cpp:198
 msgid "Flight Mode"
@@ -54,7 +54,7 @@ msgstr "ໂໝດເຮືອບິນ"
 
 #: src/indicator/factory.cpp:208
 msgid "Cellular data"
-msgstr ""
+msgstr "ຂໍ້ມູນມືຖື"
 
 #: src/indicator/factory.cpp:221
 msgid "Hotspot"
@@ -62,15 +62,15 @@ msgstr "ຮອດສະປອດ"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
-msgstr ""
+msgstr "ເຄືອຂ່າຍອື່ນ…"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:90
 msgid "No SIM"
-msgstr ""
+msgstr "ບໍ່ມີຊິມ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:97
 msgid "SIM Error"
-msgstr ""
+msgstr "ຊິມຜິດພາດ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:105
 msgid "SIM Locked"
@@ -78,7 +78,7 @@ msgstr "ຊິມຖືກລັອກ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:118
 msgid "Unregistered"
-msgstr ""
+msgstr "ບໍ່ໄດ້ລົງທະບຽນ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
@@ -91,16 +91,16 @@ msgstr "ຖືກປະຕິເສດ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
-msgstr ""
+msgstr "ກຳລັງຄົ້ນຫາ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:145
 msgid "No Signal"
-msgstr ""
+msgstr "ບໍ່ມີສັນຍານ"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:157
 #: src/indicator/menuitems/wwan-link-item.cpp:164
 msgid "Offline"
-msgstr ""
+msgstr "ອອຟລາຍ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:51
 msgid "Unknown error"
@@ -225,135 +225,136 @@ msgstr "ການເຊື່ອມຕໍ່ສຳຮອງຂອງການເ
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "ເປີດຮອດສະປອດບໍ່ສຳເລັດ"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN %1"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
 #: src/indicator/root-state.cpp:314
 msgid "Network"
-msgstr ""
+msgstr "ເຄືອຂ່າຍ"
 
 #: src/indicator/sections/vpn-section.cpp:147
 msgid "VPN settings…"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າ VPN…"
 
 #: src/indicator/sections/wifi-section.cpp:58
 msgid "Wi-Fi settings…"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າ Wi-Fi…"
 
 #: src/indicator/sections/wwan-section.cpp:102
 msgid "Cellular settings…"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າຂໍ້ມູນມືຖື…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
 msgid "Sorry, incorrect %{1} PIN."
-msgstr ""
+msgstr "ຂໍອະໄພ, ລະຫັດ PIN %{1} ບໍ່ຖືກຕ້ອງ."
 
 #: src/indicator/sim-unlock-dialog.cpp:149
 #: src/indicator/sim-unlock-dialog.cpp:178
 msgid "This will be your last attempt."
-msgstr ""
+msgstr "ນີ້ຈະເປັນການລອງເທື່ອສຸດທ້າຍຂອງທ່ານ."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
-msgstr ""
+msgstr "ຖ້າປ້ອນລະຫັດ PIN %{1} ບໍ່ຖືກຕ້ອງ, ທ່ານຈະຕ້ອງໃຊ້ລະຫັດ PUK ເພື່ອປົດລັອກ."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
 msgid "Sorry, your %{1} is now blocked."
-msgstr ""
+msgstr "ຂໍອະໄພ, %{1} ຂອງທ່ານຖືກບລັອກແລ້ວ."
 
 #: src/indicator/sim-unlock-dialog.cpp:166
 msgid "Please enter your PUK code to unblock SIM card."
-msgstr ""
+msgstr "ກະລຸນາປ້ອນລະຫັດ PUK ຂອງທ່ານເພື່ອປົດບລັອກຊິມກາດ."
 
 #: src/indicator/sim-unlock-dialog.cpp:168
 msgid "You may need to contact your network provider for PUK code."
-msgstr ""
+msgstr "ທ່ານອາດຈະຕ້ອງຕິດຕໍ່ຜູ້ໃຫ້ບໍລິການເຄືອຂ່າຍຂອງທ່ານເພື່ອຂໍລະຫັດ PUK."
 
 #: src/indicator/sim-unlock-dialog.cpp:176
 #: src/indicator/sim-unlock-dialog.cpp:190
 msgid "Sorry, incorrect PUK."
-msgstr ""
+msgstr "ຂໍອະໄພ, ລະຫັດ PUK ບໍ່ຖືກຕ້ອງ."
 
 #: src/indicator/sim-unlock-dialog.cpp:180
 msgid ""
 "If PUK code is entered incorrectly, your SIM card will be blocked and needs "
 "replacement."
 msgstr ""
+"ຖ້າປ້ອນລະຫັດ PUK ບໍ່ຖືກຕ້ອງ, ຊິມກາດຂອງທ່ານຈະຖືກບລັອກ ແລະ ຕ້ອງໄດ້ປ່ຽນໃໝ່."
 
 #: src/indicator/sim-unlock-dialog.cpp:182
 msgid "Please contact your network provider."
-msgstr ""
+msgstr "ກະລຸນາຕິດຕໍ່ຜູ້ໃຫ້ບໍລິການເຄືອຂ່າຍຂອງທ່ານ."
 
 #: src/indicator/sim-unlock-dialog.cpp:192
 msgid "Your SIM card is now permanently blocked and needs replacement."
-msgstr ""
+msgstr "ຊິມກາດຂອງທ່ານຖືກບລັອກຖາວອນແລ້ວ ແລະ ຕ້ອງໄດ້ປ່ຽນໃໝ່."
 
 #: src/indicator/sim-unlock-dialog.cpp:194
 msgid "Please contact your service provider."
-msgstr ""
+msgstr "ກະລຸນາຕິດຕໍ່ຜູ້ໃຫ້ບໍລິການຂອງທ່ານ."
 
 #: src/indicator/sim-unlock-dialog.cpp:218
 msgid "Sorry, incorrect PIN"
-msgstr ""
+msgstr "ຂໍອະໄພ, ລະຫັດ PIN ບໍ່ຖືກຕ້ອງ"
 
 #: src/indicator/sim-unlock-dialog.cpp:230
 msgid "Sorry, incorrect PUK"
-msgstr ""
+msgstr "ຂໍອະໄພ, ລະຫັດ PUK ບໍ່ຖືກຕ້ອງ"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
 msgid "Enter %{1} PIN"
-msgstr ""
+msgstr "ປ້ອນລະຫັດ PIN %{1}"
 
 #: src/indicator/sim-unlock-dialog.cpp:300
 msgid "Enter PUK code"
-msgstr ""
+msgstr "ປ້ອນລະຫັດ PUK"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
 msgid "Enter PUK code for %{1}"
-msgstr ""
+msgstr "ປ້ອນລະຫັດ PUK ສຳລັບ %{1}"
 
 #: src/indicator/sim-unlock-dialog.cpp:315
 #, c-format
 msgid "1 attempt remaining"
 msgid_plural "%d attempts remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ເຫຼືອການລອງອີກ %d ເທື່ອ"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
 msgid "Enter new %{1} PIN"
-msgstr ""
+msgstr "ປ້ອນລະຫັດ PIN %{1} ໃໝ່"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
 msgid "Confirm new %{1} PIN"
-msgstr ""
+msgstr "ຢືນຢັນລະຫັດ PIN %{1} ໃໝ່"
 
 #: src/indicator/sim-unlock-dialog.cpp:373
 msgid "PIN codes did not match."
-msgstr ""
+msgstr "ລະຫັດ PIN ບໍ່ກົງກັນ."
 
 #: src/indicator/vpn-status-notifier.cpp:48
 #, qt-format
 msgid "The VPN connection '%1' failed."
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ."
 
 #: src/indicator/vpn-status-notifier.cpp:50
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the network connection was "
 "interrupted."
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ ເພາະວ່າການເຊື່ອມຕໍ່ເຄືອຂ່າຍຖືກລົບກວນ."
 
 #: src/indicator/vpn-status-notifier.cpp:51
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
 msgstr ""
+"ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ ເພາະວ່າບໍລິການ VPN ຢຸດເຮັດວຽກໂດຍບໍ່ຄາດຄິດ."
 
 #: src/indicator/vpn-status-notifier.cpp:52
 #, qt-format
@@ -361,145 +362,146 @@ msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
 msgstr ""
+"ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ ເພາະວ່າບໍລິການ VPN ສົ່ງຄືນການຕັ້ງຄ່າທີ່ບໍ່ຖືກຕ້ອງ."
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the connection attempt timed out."
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ ເພາະວ່າການພະຍາຍາມເຊື່ອມຕໍ່ໝົດເວລາ."
 
 #: src/indicator/vpn-status-notifier.cpp:54
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ ເພາະວ່າບໍລິການ VPN ເລີ່ມຕົ້ນບໍ່ທັນເວລາ."
 
 #: src/indicator/vpn-status-notifier.cpp:55
 #, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ ເພາະວ່າບໍລິການ VPN ເລີ່ມຕົ້ນບໍ່ສຳເລັດ."
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ ເພາະວ່າບໍ່ມີຂໍ້ມູນລັບ VPN ທີ່ຖືກຕ້ອງ."
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN '%1' ລົ້ມເຫຼວ ເພາະວ່າຂໍ້ມູນລັບ VPN ບໍ່ຖືກຕ້ອງ."
 
 #: src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ VPN ລົ້ມເຫຼວ"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "ຍອມຮັບ"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "ຂັ້ນສູງ"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "ໃຊ້ການເຊື່ອມຕໍ່ສຳລັບຊັບພະຍາກອນ VPN ເທົັ້ນັ້ນ"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "ໃຊ້ພອດປະຕູທາງຜ່ານທີ່ກຳນົດເອງ:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "ໃຊ້ໄລຍະຫ່າງຂອງການເຈລະຈາໃໝ່:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "ໃຊ້ການບີບອັດຂໍ້ມູນ LZO"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
 msgid "Use a TCP connection"
-msgstr ""
+msgstr "ໃຊ້ການເຊື່ອມຕໍ່ແບບ TCP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "ໃຊ້ປະເພດອຸປະກອນສະເືອນທີ່ກຳນົດເອງ:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "TUN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "TAP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "(ອັດຕະໂນມັດ)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
-msgstr ""
+msgstr "ແລະ ຊື່:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr ""
+msgstr "ໃຊ້ MTU ຂອງອຸໂມງທີ່ກຳນົດເອງ:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr ""
+msgstr "ໃຊ້ຂະໜາດສ່ວນຍ່ອຍ UDP ທີ່ກຳນົດເອງ:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
-msgstr ""
+msgstr "ຈຳກັດ TCP MSS ຂອງອຸໂມງ"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
-msgstr ""
+msgstr "ສຸ່ມໂຮສປາຍທາງ"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr ""
+msgstr "ພຣັອກຊີ"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr ""
+msgstr "ປະເພດພຣັອກຊີ:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
-msgstr ""
+msgstr "ບໍ່ຕ້ອງການ"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
 msgid "HTTP"
-msgstr ""
+msgstr "HTTP"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
 msgid "SOCKS"
-msgstr ""
+msgstr "SOCKS"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
 msgid "Server address:"
-msgstr ""
+msgstr "ທີ່ຢູ່ເຊີເວີ:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr ""
+msgstr "ພອດ:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
-msgstr ""
+msgstr "ລອງໃໝ່ໄປເລື້ອຍໆ:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
 msgid "Proxy username:"
-msgstr ""
+msgstr "ຊື່ຜູ້ໃຊ້ພຣັອກຊີ:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
 msgid "Proxy password:"
-msgstr ""
+msgstr "ລະຫັດຜ່ານພຣັອກຊີ:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
@@ -508,7 +510,7 @@ msgstr "ຄວາມປອດໄພ"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "ລະຫັດລັບ (Cipher):"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
@@ -517,75 +519,75 @@ msgstr "ຄ່າເລີ່ມຕົ້ນ"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
-msgstr ""
+msgstr "DES-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
 msgid "RC2-CBC"
-msgstr ""
+msgstr "RC2-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
 msgid "DES-EDE-CBC"
-msgstr ""
+msgstr "DES-EDE-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
 msgid "DES-EDE3-CBC"
-msgstr ""
+msgstr "DES-EDE3-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:46
 msgid "DESX-CBC"
-msgstr ""
+msgstr "DESX-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:47
 msgid "RC2-40-CBC"
-msgstr ""
+msgstr "RC2-40-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:48
 msgid "CAST5-CBC"
-msgstr ""
+msgstr "CAST5-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:49
 msgid "AES-128-CBC"
-msgstr ""
+msgstr "AES-128-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:50
 msgid "AES-192-CBC"
-msgstr ""
+msgstr "AES-192-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:51
 msgid "AES-256-CBC"
-msgstr ""
+msgstr "AES-256-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:52
 msgid "CAMELLIA-128-CBC"
-msgstr ""
+msgstr "CAMELLIA-128-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:53
 msgid "CAMELLIA-192-CBC"
-msgstr ""
+msgstr "CAMELLIA-192-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:54
 msgid "CAMELLIA-256-CBC"
-msgstr ""
+msgstr "CAMELLIA-256-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:55
 msgid "SEED-CBC"
-msgstr ""
+msgstr "SEED-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:56
 msgid "AES-128-CBC-HMAC-SHA1"
-msgstr ""
+msgstr "AES-128-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:57
 msgid "AES-256-CBC-HMAC-SHA1"
-msgstr ""
+msgstr "AES-256-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
 msgid "Use cipher key size:"
-msgstr ""
+msgstr "ໃຊ້ຂະໜາດຄີຂອງລະຫັດລັບ:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr ""
+msgstr "ການຢືນຢັນຕົວຕົນ HMAC:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
@@ -595,72 +597,72 @@ msgstr "ບໍ່ມີ"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
-msgstr ""
+msgstr "RSA MD-4"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:86
 msgid "MD-5"
-msgstr ""
+msgstr "MD-5"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:87
 msgid "SHA-1"
-msgstr ""
+msgstr "SHA-1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:88
 msgid "SHA-224"
-msgstr ""
+msgstr "SHA-224"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:89
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:90
 msgid "SHA-384"
-msgstr ""
+msgstr "SHA-384"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:91
 msgid "SHA-512"
-msgstr ""
+msgstr "SHA-512"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:92
 msgid "RIPEMD-160"
-msgstr ""
+msgstr "RIPEMD-160"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:25
 msgid "TLS authentication:"
-msgstr ""
+msgstr "ການຢືນຢັນຕົວຕົນ TLS:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:46
 msgid "Subject match:"
-msgstr ""
+msgstr "ສິ່ງທີ່ກົງກັບຫົວຂໍ້:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr ""
+msgstr "ກວດສອບໃບຢັ້ງຢືນຂອງປາຍທາງ:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr ""
+msgstr "ປະເພດ TLS ຂອງໃບຢັ້ງຢືນປາຍທາງ:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "ເຊີເວີ"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "ລູກຂ່າຍ"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr ""
+msgstr "ໃຊ້ການຢືນຢັນຕົວຕົນ TLS ເພີ່ມເຕີມ:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
-msgstr ""
+msgstr "ໄຟລ໌ຄີ:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr ""
+msgstr "ທິດທາງຂອງຄີ:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
@@ -670,15 +672,15 @@ msgstr "0"
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:88
 #: src/vpn-editor/Openvpn/StaticKey.qml:39
 msgid "1"
-msgstr ""
+msgstr "1"
 
 #: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
 msgid "General"
-msgstr ""
+msgstr "ທົ່ວໄປ"
 
 #: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
 msgid "ID:"
-msgstr ""
+msgstr "ID:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:77
 msgid "Authentication"
@@ -686,11 +688,11 @@ msgstr "ການຢືນຢັນຕົວຕົນ"
 
 #: src/vpn-editor/Openvpn/Editor.qml:86
 msgid "Remote:"
-msgstr ""
+msgstr "ປາຍທາງ:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "ໃບຢັ້ງຢືນ (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
@@ -698,130 +700,130 @@ msgstr "ລະຫັດຜ່ານ"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr ""
+msgstr "ລະຫັດຜ່ານພ້ອມໃບຢັ້ງຢືນ (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr ""
+msgstr "ຄີຄົງທີ່"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
-msgstr ""
+msgstr "ປະເພດ:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:125
 msgid "TLS"
-msgstr ""
+msgstr "TLS"
 
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
 msgid "Username:"
-msgstr ""
+msgstr "ຊື່ຜູ້ໃຊ້:"
 
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr ""
+msgstr "ລະຫັດຜ່ານ:"
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr ""
+msgstr "ໃບຢັ້ງຢືນ CA:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
-msgstr ""
+msgstr "ໃບຢັ້ງຢືນຜູ້ໃຊ້:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr ""
+msgstr "ຄີສ່ວນຕົວ:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr ""
+msgstr "ລະຫັດຜ່ານຄີ:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr ""
+msgstr "ຄີຄົງທີ່:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
-msgstr ""
+msgstr "IP ປາຍທາງ:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr ""
+msgstr "IP ເຄື່ອງນີ້:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
-msgstr ""
+msgstr "ວິທີການຢືນຢັນຕົວຕົນ"
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
 msgid "PAP"
-msgstr ""
+msgstr "PAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:65
 msgid "CHAP"
-msgstr ""
+msgstr "CHAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:75
 msgid "MSCHAP"
-msgstr ""
+msgstr "MSCHAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:84
 msgid "MSCHAPv2"
-msgstr ""
+msgstr "MSCHAPv2"
 
 #: src/vpn-editor/Pptp/Advanced.qml:93
 msgid "EAP"
-msgstr ""
+msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr ""
+msgstr "ໃຊ້ການເຂົ້າລະຫັດແບບ Point-to-Point"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
-msgstr ""
+msgstr "ທັງໝົດທີ່ມີ (ຄ່າເລີ່ມຕົ້ນ)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr ""
+msgstr "128-ບິດ (ປອດໄພທີ່ສຸດ)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr ""
+msgstr "40-ບິດ (ປອດໄພໜ້ອຍກວ່າ)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
-msgstr ""
+msgstr "ອະນຸຍາດການເຂົ້າລະຫັດແບບ stateful"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
-msgstr ""
+msgstr "ການບີບອັດ"
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "ອະນຸຍາດການບີບອັດຂໍ້ມູນ BSD"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr ""
+msgstr "ອະນຸຍາດການບີບອັດຂໍ້ມູນ Deflate"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
-msgstr ""
+msgstr "ໃຊ້ການບີບອັດສ່ວນຫົວ TCP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:157
 msgid "Echo"
-msgstr ""
+msgstr "ເອັກໂກ້"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr ""
+msgstr "ສົ່ງແພັກເກັດ PPP echo"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
-msgstr ""
+msgstr "ປະຕູທາງຜ່ານ:"
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
@@ -829,33 +831,33 @@ msgstr "ທາງເລືອກ"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
-msgstr ""
+msgstr "ຊື່ຜູ້ໃຊ້:"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr ""
+msgstr "ໂດເມນ NT:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
 msgid "Editing: %1"
-msgstr ""
+msgstr "ກຳລັງແກ້ໄຂ: %1"
 
 #: src/vpn-editor/VpnList.qml:26
 msgid "VPN configurations"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າ VPN"
 
 #: src/vpn-editor/VpnList.qml:40
 msgid "OpenVPN"
-msgstr ""
+msgstr "OpenVPN"
 
 #: src/vpn-editor/VpnList.qml:45
 msgid "PPTP"
-msgstr ""
+msgstr "PPTP"
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr ""
+msgstr "ລຶບການຕັ້ງຄ່າ"
 
 #: src/vpn-editor/VpnList.qml:100
 msgid "No VPN connections"
-msgstr ""
+msgstr "ບໍ່ມີການເຊື່ອມຕໍ່ VPN"
