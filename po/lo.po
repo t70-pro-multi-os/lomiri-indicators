@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2026-01-25 17:30+0000\n"
+"PO-Revision-Date: 2026-01-25 17:49+0000\n"
 "Last-Translator: BoneNI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/lo/>\n"
@@ -397,7 +397,7 @@ msgstr "ການເຊື່ອມຕໍ່ VPN ລົ້ມເຫຼວ"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr "ຍອມຮັບ"
+msgstr "ຮັບສາຍ"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
