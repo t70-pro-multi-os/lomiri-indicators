@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2024-06-01 13:22+0000\n"
-"Last-Translator: Ali Beyaz <alipolatbeyaz@gmail.com>\n"
+"PO-Revision-Date: 2026-01-30 10:33+0000\n"
+"Last-Translator: mahmucan nahmudo <erenbalik76@protonmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/tr/>\n"
 "Language: tr\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6-dev\n"
+"X-Generator: Weblate 5.16-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "Ağ Durumu"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
@@ -227,7 +227,7 @@ msgstr "Temel bağlantının ikincil bağlantısı başarısız"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "Erişim noktası etkinleştirilemedi"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
@@ -416,8 +416,9 @@ msgid "VPN Connection Failed"
 msgstr "VPN Bağlantısı Başarısız"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
+#, fuzzy
 msgid "Accept"
-msgstr ""
+msgstr "Kabul et"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
@@ -510,8 +511,9 @@ msgid "Server address:"
 msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
+#, fuzzy
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
@@ -532,7 +534,7 @@ msgstr "Güvenlik"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "Şifre:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
@@ -615,7 +617,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "Hiçbir şey"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
@@ -659,15 +661,15 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr ""
+msgstr "Eş sertifikasını doğrulayın:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr ""
+msgstr "Eş sertifika TLS türü:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "Sunucu"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
@@ -675,7 +677,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr ""
+msgstr "Ek TLS kimlik doğrulamasını kullanın:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
@@ -684,7 +686,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr ""
+msgstr "Anahtar yön:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
@@ -714,7 +716,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "Sertifikalar (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
@@ -722,11 +724,11 @@ msgstr "Şifre"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr ""
+msgstr "Sertifikalı şifre (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr ""
+msgstr "Statik anahtar"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
@@ -749,7 +751,7 @@ msgstr "Şifre:"
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr ""
+msgstr "Sertifikalı CA'lar:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
@@ -757,23 +759,24 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr ""
+msgstr "Özel anahtar:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr ""
+msgstr "Anahtar şifre:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr ""
+msgstr "Statik anahtar:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
+#, fuzzy
 msgid "Remote IP:"
-msgstr ""
+msgstr "Uzak IP:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr ""
+msgstr "Yerel IP:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
