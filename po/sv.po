@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2023-12-06 00:23+0000\n"
-"Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
+"PO-Revision-Date: 2026-02-01 06:04+0000\n"
+"Last-Translator: Daniel Wiik <d.wiik@outlook.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/sv/>\n"
 "Language: sv\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.3-dev\n"
+"X-Generator: Weblate 5.16-dev\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -242,7 +242,7 @@ msgstr "Nätverk"
 
 #: src/indicator/sections/vpn-section.cpp:147
 msgid "VPN settings…"
-msgstr "VPN-inställningar..."
+msgstr "VPN-inställningar…"
 
 #: src/indicator/sections/wifi-section.cpp:58
 msgid "Wi-Fi settings…"
