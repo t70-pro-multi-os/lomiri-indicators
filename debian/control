@@ -70,8 +70,8 @@ Description: Systems settings menu service - Network indicator
 Package: liblomiri-connectivity-qt1-1
 Architecture: any
 Pre-Depends: ${misc:Pre-Depends}
-Replaces: liblomiri-connectivity-qt1 (<< 1.1.2~)
-Breaks: liblomiri-connectivity-qt1 (<< 1.1.2~)
+Replaces: liblomiri-connectivity-qt1 (<< 1.2.0~)
+Breaks: liblomiri-connectivity-qt1 (<< 1.2.0~)
 Multi-Arch: same
 Depends: ${misc:Depends},
          ${shlibs:Depends},

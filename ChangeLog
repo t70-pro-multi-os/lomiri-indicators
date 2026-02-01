@@ -1,6 +1,170 @@
+2026-02-01 Mike Gabriel
+
+        * Release 1.2.0 (HEAD -> main, tag: 1.2.0)
+
+2026-01-31 Daniel Wiik
+
+        * Translated using Weblate (Swedish) (5248f95d)
+
+2026-01-29 mahmucan nahmudo
+
+        * Translated using Weblate (Turkish) (b84e962c)
+
+2026-01-25 BoneNI
+
+        * Translated using Weblate (Lao) (6abaf4cb)
+        * Translated using Weblate (Lao) (c64646e5)
+        * Translated using Weblate (Lao) (309ab152)
+        * Translated using Weblate (Lao) (0989b356)
+        * Translated using Weblate (Lao) (cdbd9d0e)
+
+2026-01-20 Jozef Mlich
+
+        * Translated using Weblate (Czech) (6ae54241)
+
+2026-01-19 Mike Gabriel
+
+        * Merge branch 'personal/gberh/fix-qt5-packaging' into 'main'
+          (1d70eed7)
+
+2026-01-19 Guido Berhoerster
+
+        * Add missing dependency on liblomiri-api to pkg-config file
+          (16e44ed8)
+        * Fix library name in generated pkg-config file (54a8fc75)
+
+2026-01-16 Guido Berhoerster
+
+        * debian: Reinstate dependency on liblomiri-api-dev since it has been
+          ported now (a235e397)
+        * debian: Fix overly broad packaging list of Qt 5 dev package
+          (eaebf9ac)
+
+2026-01-13 Mike Gabriel
+
+        * Merge branch 'personal/gberh/connectivity-qt6' into 'main'
+          (fd76c35e)
+
+2025-12-18 Guido Berhoerster
+
+        * debian: Fix shared library package name (0249956d)
+
+2025-12-16 Guido Berhoerster
+
+        * debian: package Qt 6 build of liblomiri-connectivity-qt and QML
+          bindings (75b77391)
+        * Fix forward declaration of types when building against Qt 6
+          (2fd30c3d)
+
+2025-12-18 Guido Berhoerster
+
+        * Remove superfluous find_package calls (6e73dae3)
+
+2025-12-16 Guido Berhoerster
+
+        * Add optional support for building liblomiri-connectivity-qt against
+          Qt 6 (c7d3d758)
+
+2025-12-15 Guido Berhoerster
+
+        * Allow building liblomiri-connectivity-qt without the indicator
+          (c2349d48)
+
+2026-01-10 BoneNI
+
+        * Translated using Weblate (Lao) (12c51d93)
+
+2025-12-31 Purushotham N
+
+        * Translated using Weblate (Tamil) (3f3e6229)
+
+2025-12-27 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (d7cd538d)
+
+2025-12-20 Vini Moraes
+
+        * Translated using Weblate (Portuguese (Brazil)) (6c852658)
+
+2025-12-10 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/peat-psuwit/ofono-nemo-slotmanager' into
+          'main' (782bde57)
+
+2025-11-19 Ratchanan Srirattanamet
+
+        * nmofono: fix switching data SIM on ofono-sailfish (aa546d26)
+
+2025-12-09 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (58edef4c)
+
+2025-12-09 Guido Berhörster
+
+        * Merge branch 'personal/peat-psuwit/systemd-dev' into 'main'
+          (e7101fbf)
+
+2025-12-08 Ratchanan Srirattanamet
+
+        * d/control: update B-Ds systemd{ => -dev}; fixes Debian testing
+          build (31973057)
+        * Merge branch 'personal/fredldotme/lightdm' into 'main' (42f134af)
+
+2025-11-14 Alfred Neumayer
+
+        * src/indicator/sections: Hide Settings buttons when run as lightdm
+          (c0ab3bc6)
+
+2025-12-05 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (2ac166a4)
+
+2025-11-23 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (11466953)
+
+2025-11-26 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (06e16d17)
+
+2025-11-17 Wenwen Luo
+
+        * Translated using Weblate (Chinese (Simplified) (zh_LATN@pinyin))
+          (271e1c45)
+
+2025-11-11 Wenwen Luo
+
+        * Translated using Weblate (Chinese (Simplified) (zh_LATN@pinyin))
+          (bffa21a9)
+
+2025-10-15 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (a3af1a52)
+
+2025-10-16 Joana R
+
+        * Translated using Weblate (Basque) (560e708f)
+
+2025-10-02 Joana R
+
+        * Translated using Weblate (Basque) (7d4f99a6)
+
+2025-09-21 Libre Fox
+
+        * Translated using Weblate (Ukrainian) (844cc39a)
+        * Translated using Weblate (Ukrainian) (b17ac439)
+
+2025-09-14 Milo Ivir
+
+        * Translated using Weblate (Croatian) (6810f16f)
+
+2025-09-03 Milo Ivir
+
+        * Translated using Weblate (Croatian) (13f05282)
+
 2025-09-06 Mike Gabriel
 
-        * Release 1.1.2 (HEAD -> main, tag: 1.1.2)
+        * Release 1.1.2 (ee3fddcc) (tag: 1.1.2)
 
 2025-08-31 Niko
 
