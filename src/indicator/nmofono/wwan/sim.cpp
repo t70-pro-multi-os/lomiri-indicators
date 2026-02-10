@@ -25,6 +25,11 @@
 #include <qofono-qt5/qofonoconnectionmanager.h>
 #undef slots
 
+#include <NetworkManagerInterface.h>
+#include <NetworkManagerDeviceInterface.h>
+#include <NetworkManagerActiveConnectionInterface.h>
+#include <NetworkManager.h>
+
 using namespace std;
 
 namespace nmofono
@@ -61,6 +66,12 @@ public:
 
     QString m_simIdentifier;
 
+    shared_ptr<OrgFreedesktopNetworkManagerInterface> m_nmInterface;
+    shared_ptr<OrgFreedesktopNetworkManagerDeviceInterface> m_nmDeviceInterface;
+
+    QString m_nmModemPath;
+    QString m_activeConnectionPath;
+
     shared_ptr<QOfonoSimManager> m_simManager;
     shared_ptr<QOfonoConnectionManager> m_connManager;
 
@@ -84,6 +95,19 @@ public:
     Private(Sim &parent)
         : p(parent)
     {
+        m_nmInterface = make_shared<OrgFreedesktopNetworkManagerInterface>("org.freedesktop.NetworkManager", "/org/freedesktop/NetworkManager", QDBusConnection::systemBus());
+        /* Locate the modem device from NetworkManager */
+        auto devices = m_nmInterface->GetDevices().value();
+        Q_FOREACH (QDBusObjectPath devicePath, devices) {
+            qWarning() << "Found a device at path" << devicePath.path();
+            auto device = OrgFreedesktopNetworkManagerDeviceInterface(m_nmInterface->service(), devicePath.path(), m_nmInterface->connection());
+            if (device.deviceType() == 8 /* NM_DEVICE_TYPE_MODEM */) {
+                qWarning() << "It was a modem!";
+                m_nmDeviceInterface = make_shared<OrgFreedesktopNetworkManagerDeviceInterface>(m_nmInterface->service(), devicePath.path(), m_nmInterface->connection());
+                m_nmModemPath = devicePath.path();
+                break;
+            }
+        }
     }
 
     Private(Sim& parent, shared_ptr<QOfonoSimManager> simmgr)
@@ -191,7 +215,7 @@ public Q_SLOTS:
             m_initialDataSet = true;
             m_initialData = m_connManager->powered();
             Q_EMIT p.initialDataOnSet();
-            m_connManager->setPowered(m_mobileDataEnabled);
+            //m_connManager->setPowered(m_mobileDataEnabled);
         }
         update();
     }
@@ -213,7 +237,6 @@ public Q_SLOTS:
                     &QOfonoConnectionManager::roamingAllowedChanged, this,
                     &Private::update);
 
-            m_connManager->setPowered(m_mobileDataEnabled);
             m_connManager->setRoamingAllowed(m_dataRoamingEnabled);
         }
 
@@ -233,7 +256,7 @@ public Q_SLOTS:
              */
             if (m_mobileDataEnabled != powered)
             {
-                m_connManager->setPowered(m_mobileDataEnabled);
+                //m_connManager->setPowered(m_mobileDataEnabled);
             }
             if (m_dataRoamingEnabled != roamingAllowed)
             {
@@ -373,9 +396,13 @@ void Sim::setMobileDataEnabled(bool value)
         return;
     }
     d->m_mobileDataEnabled = value;
-    if (d->m_connManager)
+    qWarning() << "Got a request to modify mobile data state. Path:" << d->m_nmModemPath << value;
+    if (!d->m_nmModemPath.isEmpty())
     {
-        d->m_connManager->setPowered(d->m_mobileDataEnabled);
+        if (value)
+            d->m_nmInterface->ActivateConnection(QDBusObjectPath("/"), QDBusObjectPath(d->m_nmModemPath), QDBusObjectPath("/"));
+        else
+            d->m_nmDeviceInterface->Disconnect();
     }
     Q_EMIT mobileDataEnabledChanged(value);
 }
