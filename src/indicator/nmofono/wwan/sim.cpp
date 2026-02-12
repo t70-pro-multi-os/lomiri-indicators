@@ -70,7 +70,7 @@ public:
     shared_ptr<OrgFreedesktopNetworkManagerDeviceInterface> m_nmDeviceInterface;
 
     QString m_nmModemPath;
-    QString m_activeConnectionPath;
+    QDBusObjectPath m_activeConnectionPath;
 
     shared_ptr<QOfonoSimManager> m_simManager;
     shared_ptr<QOfonoConnectionManager> m_connManager;
@@ -400,9 +400,11 @@ void Sim::setMobileDataEnabled(bool value)
     if (!d->m_nmModemPath.isEmpty())
     {
         if (value)
-            d->m_nmInterface->ActivateConnection(QDBusObjectPath("/"), QDBusObjectPath(d->m_nmModemPath), QDBusObjectPath("/"));
+            d->m_activeConnectionPath = d->m_nmInterface->ActivateConnection(QDBusObjectPath("/"),
+                                                            QDBusObjectPath(d->m_nmModemPath),
+                                                            QDBusObjectPath("/")).value();
         else
-            d->m_nmDeviceInterface->Disconnect();
+            d->m_nmInterface->DeactivateConnection(d->m_activeConnectionPath);
     }
     Q_EMIT mobileDataEnabledChanged(value);
 }
