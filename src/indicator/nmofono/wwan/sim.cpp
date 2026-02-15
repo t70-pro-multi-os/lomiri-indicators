@@ -99,14 +99,18 @@ public:
         /* Locate the modem device from NetworkManager */
         auto devices = m_nmInterface->GetDevices().value();
         Q_FOREACH (QDBusObjectPath devicePath, devices) {
-            qWarning() << "Found a device at path" << devicePath.path();
             auto device = OrgFreedesktopNetworkManagerDeviceInterface(m_nmInterface->service(), devicePath.path(), m_nmInterface->connection());
             if (device.deviceType() == 8 /* NM_DEVICE_TYPE_MODEM */) {
-                qWarning() << "It was a modem!";
                 m_nmDeviceInterface = make_shared<OrgFreedesktopNetworkManagerDeviceInterface>(m_nmInterface->service(), devicePath.path(), m_nmInterface->connection());
                 m_nmModemPath = devicePath.path();
                 break;
             }
+        }
+
+        if (m_nmDeviceInterface)
+        {
+            connect(m_nmDeviceInterface.get(), &OrgFreedesktopNetworkManagerDeviceInterface::StateChanged,
+            this, &Private::stateChanged);
         }
     }
 
@@ -208,16 +212,24 @@ public Q_SLOTS:
         Q_EMIT p.preferredLanguagesChanged();
     }
 
-    void poweredChanged()
+    void stateChanged(uint newState, uint oldState, uint reason)
     {
+        if (newState <= 30 || newState == 110)
+        {
+            m_mobileDataEnabled = false;
+        } else if (newState > 30 && newState < 110) {
+            m_mobileDataEnabled = true;
+        }
+
         if (!m_initialDataSet)
         {
             m_initialDataSet = true;
-            m_initialData = m_connManager->powered();
+            m_initialData = m_mobileDataEnabled;
             Q_EMIT p.initialDataOnSet();
-            //m_connManager->setPowered(m_mobileDataEnabled);
         }
         update();
+
+        Q_EMIT p.mobileDataEnabledChanged(m_mobileDataEnabled);
     }
 
     void setConnManager(shared_ptr<QOfonoConnectionManager> connmgr)
@@ -230,9 +242,6 @@ public Q_SLOTS:
         m_connManager = connmgr;
         if (m_connManager)
         {
-            connect(m_connManager.get(),
-                    &QOfonoConnectionManager::poweredChanged, this,
-                    &Private::poweredChanged);
             connect(m_connManager.get(),
                     &QOfonoConnectionManager::roamingAllowedChanged, this,
                     &Private::update);
@@ -247,17 +256,12 @@ public Q_SLOTS:
     {
         if (m_connManager)
         {
-            bool powered = m_connManager->powered();
             bool roamingAllowed = m_connManager->roamingAllowed();
 
             /*
              * Connectivity Service is the policy manager for the system.
              * If ofono has different settings force them back to stored values.
              */
-            if (m_mobileDataEnabled != powered)
-            {
-                //m_connManager->setPowered(m_mobileDataEnabled);
-            }
             if (m_dataRoamingEnabled != roamingAllowed)
             {
                 m_connManager->setRoamingAllowed(m_dataRoamingEnabled);
@@ -266,6 +270,24 @@ public Q_SLOTS:
         else
         {
             /* empty */
+        }
+
+        if (m_nmDeviceInterface) {
+            /* We do a wide comparison here to grab a modem device in any activation state, rather than
+             * only being activated or deactivated.
+             */
+            bool enabled = m_nmDeviceInterface->state() > 30 && m_nmDeviceInterface->state() < 110;
+
+            if (m_mobileDataEnabled != enabled)
+            {
+                if (m_mobileDataEnabled) {
+                    m_activeConnectionPath = m_nmInterface->ActivateConnection(QDBusObjectPath("/"),
+                                                                QDBusObjectPath(m_nmModemPath),
+                                                                QDBusObjectPath("/")).value();
+                } else {
+                    m_nmInterface->DeactivateConnection(m_activeConnectionPath);
+                }
+            }
         }
     }
 
