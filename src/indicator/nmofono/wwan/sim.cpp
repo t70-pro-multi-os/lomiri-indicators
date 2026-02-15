@@ -66,8 +66,8 @@ public:
 
     QString m_simIdentifier;
 
-    shared_ptr<OrgFreedesktopNetworkManagerInterface> m_nmInterface;
-    shared_ptr<OrgFreedesktopNetworkManagerDeviceInterface> m_nmDeviceInterface;
+    unique_ptr<OrgFreedesktopNetworkManagerInterface> m_nmInterface;
+    unique_ptr<OrgFreedesktopNetworkManagerDeviceInterface> m_nmDeviceInterface;
 
     QString m_nmModemPath;
     QDBusObjectPath m_activeConnectionPath;
@@ -93,29 +93,16 @@ public:
     bool m_initialDataSet = false;
 
     Private(Sim &parent)
-        : p(parent)
+      : p(parent)
+      , m_nmInterface(make_unique<OrgFreedesktopNetworkManagerInterface>(
+                      NM_DBUS_SERVICE, NM_DBUS_PATH, QDBusConnection::systemBus()))
     {
-        m_nmInterface = make_shared<OrgFreedesktopNetworkManagerInterface>("org.freedesktop.NetworkManager", "/org/freedesktop/NetworkManager", QDBusConnection::systemBus());
-        /* Locate the modem device from NetworkManager */
-        auto devices = m_nmInterface->GetDevices().value();
-        Q_FOREACH (QDBusObjectPath devicePath, devices) {
-            auto device = OrgFreedesktopNetworkManagerDeviceInterface(m_nmInterface->service(), devicePath.path(), m_nmInterface->connection());
-            if (device.deviceType() == 8 /* NM_DEVICE_TYPE_MODEM */) {
-                m_nmDeviceInterface = make_shared<OrgFreedesktopNetworkManagerDeviceInterface>(m_nmInterface->service(), devicePath.path(), m_nmInterface->connection());
-                m_nmModemPath = devicePath.path();
-                break;
-            }
-        }
-
-        if (m_nmDeviceInterface)
-        {
-            connect(m_nmDeviceInterface.get(), &OrgFreedesktopNetworkManagerDeviceInterface::StateChanged,
-            this, &Private::stateChanged);
-        }
     }
 
     Private(Sim& parent, shared_ptr<QOfonoSimManager> simmgr)
-        : p(parent)
+      : p(parent)
+      , m_nmInterface(make_unique<OrgFreedesktopNetworkManagerInterface>(
+                      NM_DBUS_SERVICE, NM_DBUS_PATH, QDBusConnection::systemBus()))
     {
         simManagerChanged(simmgr);
 
@@ -127,8 +114,27 @@ public:
         }
     }
 
-public Q_SLOTS:
+    void nmInterfaceChanged(const QString& path)
+    {
+        if (m_nmModemPath == path)
+        {
+            return;
+        }
 
+        m_nmModemPath = path;
+
+        if (!m_nmModemPath.isEmpty()) {
+            m_nmDeviceInterface = make_unique<OrgFreedesktopNetworkManagerDeviceInterface>(NM_DBUS_SERVICE, m_nmModemPath, QDBusConnection::systemBus());
+            connect(m_nmDeviceInterface.get(), &OrgFreedesktopNetworkManagerDeviceInterface::StateChanged,
+                    this, &Private::stateChanged);
+        } else {
+            m_nmDeviceInterface.reset();
+        }
+
+        update();
+    }
+
+public Q_SLOTS:
 
     void simManagerChanged(shared_ptr<QOfonoSimManager> simmgr)
     {
@@ -150,7 +156,31 @@ public Q_SLOTS:
             phoneNumbersChanged(simmgr->subscriberNumbers());
             mccChanged(simmgr->mobileCountryCode());
             mncChanged(simmgr->mobileNetworkCode());
+
+            /* Locate the modem device from NetworkManager */
+            const auto devices = m_nmInterface->GetDevices().value();
+            for (const auto& devicePath : devices) {
+                auto device = OrgFreedesktopNetworkManagerDeviceInterface(m_nmInterface->service(), devicePath.path(), m_nmInterface->connection());
+                /* The UDI is defined as a device hardware identifier. For ModemManager and oFono,
+                * it is the modem path on DBus, which we can use to associate the SIM with the modem device in NetworkManager.
+                */
+                if (device.deviceType() == NM_DEVICE_TYPE_MODEM &&
+                    device.udi() == m_simManager->modemPath())
+                {
+                    nmInterfaceChanged(devicePath.path());
+                    break;
+                }
+
+                /* We didn't find a matching modem device, so set the modem interface to nullptr just in case */
+                nmInterfaceChanged(QString());
+            }
         }
+        else
+        {
+            /* If we had a SIM manager before, we need to clear the modem interface */
+            nmInterfaceChanged(QString());
+        }
+
         update();
 
         Q_EMIT p.presentChanged(m_simManager.get() != nullptr);
@@ -418,7 +448,6 @@ void Sim::setMobileDataEnabled(bool value)
         return;
     }
     d->m_mobileDataEnabled = value;
-    qWarning() << "Got a request to modify mobile data state. Path:" << d->m_nmModemPath << value;
     if (!d->m_nmModemPath.isEmpty())
     {
         if (value)
