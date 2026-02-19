@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2023-06-28 04:33+0000\n"
-"Last-Translator: \"Rudra Harsh V.Singh\" <rudraHarsh45@proton.me>\n"
+"PO-Revision-Date: 2026-02-20 05:09+0000\n"
+"Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/hi/>\n"
 "Language: hi\n"
@@ -17,343 +17,358 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.18.1\n"
+"X-Generator: Weblate 5.16.1-dev\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
-msgstr ""
+msgstr "नेटवर्किंग स्टेटस"
 
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
 msgid "Connect to “%1”"
-msgstr ""
+msgstr "जोड़ें \"%1\""
 
 #: src/agent/SecretRequest.cpp:66
 msgid "WPA"
-msgstr ""
+msgstr "वीपीए (VIPA)"
 
 #: src/agent/SecretRequest.cpp:68
 msgid "WEP"
-msgstr ""
+msgstr "वाईईपी (Wi-Fi)"
 
 #: src/agent/SecretRequest.cpp:74
 msgid "Connect"
-msgstr ""
+msgstr "जोड़ना"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "रद्द करें"
+msgstr "रद्दकरें"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
-msgstr ""
+msgstr "वाई-फाई"
 
 #: src/indicator/factory.cpp:198
 msgid "Flight Mode"
-msgstr ""
+msgstr "उड़ान का मोड"
 
 #: src/indicator/factory.cpp:208
 msgid "Cellular data"
-msgstr ""
+msgstr "सेल्युलर डेटा"
 
 #: src/indicator/factory.cpp:221
 msgid "Hotspot"
-msgstr ""
+msgstr "गोलाकार पॉइंट"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
-msgstr ""
+msgstr "अन्य नेटवर्क…"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:90
 msgid "No SIM"
-msgstr ""
+msgstr "कोई सिम नहीं"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:97
 msgid "SIM Error"
-msgstr ""
+msgstr "Error in सिम (sim)"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:105
 msgid "SIM Locked"
-msgstr ""
+msgstr "बंद हो गया है"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:118
 msgid "Unregistered"
-msgstr ""
+msgstr "अनरजिस्टेड"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:123
 #: src/indicator/nmofono/hotspot-manager.cpp:111
 msgid "Unknown"
-msgstr ""
+msgstr "अज्ञात"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:128
 msgid "Denied"
-msgstr ""
+msgstr "नहीं"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:133
 msgid "Searching"
-msgstr ""
+msgstr "खोज करें"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:145
 msgid "No Signal"
-msgstr ""
+msgstr "कोई सिग्नल नहीं"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:157
 #: src/indicator/menuitems/wwan-link-item.cpp:164
 msgid "Offline"
-msgstr ""
+msgstr "अपने नेटवर्क में कनेक्ट नहीं होने की स्थिति में।"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:51
 msgid "Unknown error"
-msgstr ""
+msgstr "अज्ञात क्रांति"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:53
 msgid "No reason given"
-msgstr ""
+msgstr "कोई कारण नहीं दिया गया"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:55
 msgid "Device is now managed"
-msgstr ""
+msgstr "नहीं है यह डिवाइस अब प्रबंधित हो गया"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:57
 msgid "Device is now unmanaged"
-msgstr ""
+msgstr "निरीक्षण उपकरण अब अनियंत्रित है"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:59
 msgid "The device could not be readied for configuration"
-msgstr ""
+msgstr "निर्मित उपकरण को निष्कर्ष पर तैयार करने के लिए नहीं मिल सका"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:61
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
-msgstr ""
+msgstr "नेटवर्क सेटिंग्स को आरक्षित नहीं कर पाया (अनुपलब्ध पता, टाइमआउट आदि)।"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:63
 msgid "The IP configuration is no longer valid"
-msgstr ""
+msgstr "अपविदित नेटवर्क प्रोटोकॉल के आधार पर आईपी सेटिंग नहीं हैं"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:65
 msgid "Your authentication details were incorrect"
-msgstr ""
+msgstr "आपकी प्रमाणीकरण जानकारी सही नहीं है।"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
 msgid "802.1X supplicant disconnected"
-msgstr ""
+msgstr "मासिक 802.1X सप्लायेंट निष्क्रिय"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:69
 msgid "802.1X supplicant configuration failed"
-msgstr ""
+msgstr "802.1X सुप्लिएंट निगरानी कॉन्फ़िगरेशन विफल हो गया"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:71
 msgid "802.1X supplicant failed"
-msgstr ""
+msgstr "802.1X कlient विफल हुआ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:73
 msgid "802.1X supplicant took too long to authenticate"
-msgstr ""
+msgstr "802.1X उपभोक्ता बहुत अधिक समय ले रहा है प्रमाणीकरण करन"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:75
 msgid "DHCP client failed to start"
-msgstr ""
+msgstr "नेटवर्क से आईपी प्राप्त करने का मेहनत किया - नेटवर्क से आईपी नहीं मिली"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:77
 msgid "DHCP client error"
 msgstr ""
+"नेटवर्क से आईपी प्राप्त करने में असफल (Network unable to obtain IP)\n"
+"\n"
+"OR \n"
+"\n"
+"नेटवर्क से आईपी प्राप्त करने में कोई त्रुटि (Error while obtaining IP from network)"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:79
 msgid "DHCP client failed"
-msgstr ""
+msgstr "नेटवर्क से आईपी प्राप्त करने में विफल हो गया।"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:81
 msgid "Shared connection service failed to start"
-msgstr ""
+msgstr "સाझा कनेक्शन सेवा शुरू करने में विफल हो गई"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:83
 msgid "Shared connection service failed"
-msgstr ""
+msgstr "साझा कनेक्शन सेवा विफल हो गई"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:85
 msgid "Necessary firmware for the device may be missing"
-msgstr ""
+msgstr "मादक सॉफ़्टवेयर डिवाइस के लिए आवश्यक फर्मवेयर मौजूद नहीं हो सकता है।"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:87
 msgid "The device was removed"
-msgstr ""
+msgstr "निर्मित उपकरण को हटा दिया गया"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:89
 msgid "NetworkManager went to sleep"
-msgstr ""
+msgstr "नेटवर्क मैनेजर नींद में गया"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:91
 msgid "The device's active connection disappeared"
-msgstr ""
+msgstr "दिवाइस की सक्रिय कनेक्शन खत्म हो गई।"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:93
 msgid "Device disconnected by user or client"
 msgstr ""
+"नेविगेशन में समस्या हो गई या डिवाइस इंटरफ़ेस से विद्युत तार कट गया, या उपयोगकर्ता या "
+"क्लाइंट द्वारा प्राप्त किया गया"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:95
 msgid "The device's existing connection was assumed"
-msgstr ""
+msgstr "गैजेट का मौजूदा कनेक्शन असumāya tha"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:97
 msgid "The supplicant is now available"
-msgstr ""
+msgstr "प्रार्थक अब उपलब्ध हैं"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:99
 msgid "The modem could not be found"
-msgstr ""
+msgstr "मॉडेम नहीं पाया गया"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:101
 msgid "The Bluetooth connection failed or timed out"
-msgstr ""
+msgstr "ब्लूटूथ कनेक्शन असफल हो गया या समय सीमा समाप्त हो गई"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:103
 msgid "A dependency of the connection failed"
-msgstr ""
+msgstr "संबंध की एक संबद्धता विफल हो गई"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:105
 msgid "ModemManager is unavailable"
-msgstr ""
+msgstr "मॉडेम मैनेजर असमर्थ"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:107
 msgid "The Wi-Fi network could not be found"
-msgstr ""
+msgstr "वाई-फाई नेटवर्क खोजने में असमर्थ था"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:109
 msgid "A secondary connection of the base connection failed"
-msgstr ""
+msgstr "प्राथमिक कनेक्शन के आधार पर कनेक्शन में असफलता हुई"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:654
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "फ़ोटो पॉइंट करने की सुविधा सक्षम नहीं हुई"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"
-msgstr ""
+msgstr "%1 का वीपीएन संबंध"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
 #: src/indicator/root-state.cpp:314
 msgid "Network"
-msgstr ""
+msgstr "नेटवर्क"
 
 #: src/indicator/sections/vpn-section.cpp:147
 msgid "VPN settings…"
-msgstr ""
+msgstr "वाईपीएन सेटिंग्स"
 
 #: src/indicator/sections/wifi-section.cpp:58
 msgid "Wi-Fi settings…"
-msgstr ""
+msgstr "वाई-फाई सेटिंग्स"
 
 #: src/indicator/sections/wwan-section.cpp:102
 msgid "Cellular settings…"
-msgstr ""
+msgstr "मोबाइल सेटिंग्स"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
 msgid "Sorry, incorrect %{1} PIN."
-msgstr ""
+msgstr "खेद, आपके द्वारा दर्ज किए गए %{1} पिन से गलत है।"
 
 #: src/indicator/sim-unlock-dialog.cpp:149
 #: src/indicator/sim-unlock-dialog.cpp:178
 msgid "This will be your last attempt."
-msgstr ""
+msgstr "यह आपका अंतिम प्रयास होगा।"
 
 #: src/indicator/sim-unlock-dialog.cpp:151
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
+"अगर %{1} पिन सही तरीके से दर्ज नहीं किया जाता है, तो आपको अपना प्यू कोड दर्ज करना "
+"होगा आपको डिस्कनेक्ट करने के लिए"
 
 #: src/indicator/sim-unlock-dialog.cpp:161
 msgid "Sorry, your %{1} is now blocked."
-msgstr ""
+msgstr "अपना %{1} अब ब्लॉक किया गया है।"
 
 #: src/indicator/sim-unlock-dialog.cpp:166
 msgid "Please enter your PUK code to unblock SIM card."
-msgstr ""
+msgstr "PUK कोड दर्ज करें ताकि सिम कार्ड ब्लॉक होने पर अनलॉक किया जा सके।"
 
 #: src/indicator/sim-unlock-dialog.cpp:168
 msgid "You may need to contact your network provider for PUK code."
 msgstr ""
+"आप अपने नेटवर्क प्रदाता से PUK कोड को संपर्क करने की आवश्यकता हो सकती है।"
 
 #: src/indicator/sim-unlock-dialog.cpp:176
 #: src/indicator/sim-unlock-dialog.cpp:190
 msgid "Sorry, incorrect PUK."
-msgstr ""
+msgstr "अपवादित पीयू की संख्या सही नहीं है।"
 
 #: src/indicator/sim-unlock-dialog.cpp:180
 msgid ""
 "If PUK code is entered incorrectly, your SIM card will be blocked and needs "
 "replacement."
 msgstr ""
+"पीयू कोड दर्ज करने पर सही तरीके से नहीं होने पर आपका सिम कार्ड ब्लॉक हो जाएगा और इसकी "
+"जगह बदलना पड़ेगा।"
 
 #: src/indicator/sim-unlock-dialog.cpp:182
 msgid "Please contact your network provider."
-msgstr ""
+msgstr "कृपया अपने नेटवर्क प्रदाता से संपर्क करें।"
 
 #: src/indicator/sim-unlock-dialog.cpp:192
 msgid "Your SIM card is now permanently blocked and needs replacement."
 msgstr ""
+"आपकी सिम कार्ड अब हाईरियर रूप से ब्लॉक कर दिया गया है और इसकी आवश्यकता है नया सिम "
+"कार्ड।"
 
 #: src/indicator/sim-unlock-dialog.cpp:194
 msgid "Please contact your service provider."
-msgstr ""
+msgstr "कृपया अपने सेवा प्रदाता से संपर्क करें।"
 
 #: src/indicator/sim-unlock-dialog.cpp:218
 msgid "Sorry, incorrect PIN"
-msgstr ""
+msgstr "ख़ारिज, पीआईएन से गलत है।"
 
 #: src/indicator/sim-unlock-dialog.cpp:230
 msgid "Sorry, incorrect PUK"
-msgstr ""
+msgstr "क्षमा, गलत पीयू कोड है"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
 msgid "Enter %{1} PIN"
-msgstr ""
+msgstr "प्रवेश करें %{1} पिन"
 
 #: src/indicator/sim-unlock-dialog.cpp:300
 msgid "Enter PUK code"
-msgstr ""
+msgstr "दाखिल करें पिकोड"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
 msgid "Enter PUK code for %{1}"
-msgstr ""
+msgstr "पीओयू कोड दर्ज करें %{1}"
 
 #: src/indicator/sim-unlock-dialog.cpp:315
 #, c-format
 msgid "1 attempt remaining"
 msgid_plural "%d attempts remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "अगले प्रयास के लिए बचा है"
+msgstr[1] "%रक्षा की कोशिशों में %d अभी बाकी हैं"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
 msgid "Enter new %{1} PIN"
-msgstr ""
+msgstr "नया %{1} पिन दर्ज करें"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
 msgid "Confirm new %{1} PIN"
-msgstr ""
+msgstr "नया पिन सत्यापित करने को कॉन्फर्म करें"
 
 #: src/indicator/sim-unlock-dialog.cpp:373
 msgid "PIN codes did not match."
-msgstr ""
+msgstr "पिन कोड मैच नहीं हुए।"
 
 #: src/indicator/vpn-status-notifier.cpp:48
 #, qt-format
 msgid "The VPN connection '%1' failed."
-msgstr ""
+msgstr "वीपीएन कनेक्शन '%1' विफल हो गया।"
 
 #: src/indicator/vpn-status-notifier.cpp:50
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the network connection was "
 "interrupted."
-msgstr ""
+msgstr "वीपीएन कनेक्शन '%1' विफल हो गया क्योंकि नेटवर्क कनेक्शन टूट गया।"
 
 #: src/indicator/vpn-status-notifier.cpp:51
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
 msgstr ""
+"वीपीएन संकेत '%1' के लिए विफल हुआ क्योंकि वीपीएन सेवा अप्रत्याशित रूप से बंद हो गई।"
 
 #: src/indicator/vpn-status-notifier.cpp:52
 #, qt-format
@@ -361,501 +376,552 @@ msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
 msgstr ""
+"वीपीएन कनेक्शन '%1' विफल हो गया क्योंकि वीपीएन सेवा द्वारा अवैध प्रारूप में अनुचित सेटिंग "
+"प्रदान किया।"
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the connection attempt timed out."
 msgstr ""
+"वीपीएन कनेक्शन '%1' विफल हो गया क्योंकि कनेक्शन प्रयास समय सीमा समाप्त होने पर असफल "
+"रहा।"
 
 #: src/indicator/vpn-status-notifier.cpp:54
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
 msgstr ""
+"वीपीएन संबंधित विनिर्देशांक '%1' के लिए कनेक्शन असफल हो गया क्योंकि वीपीएन सेवा समय पर "
+"शुरू नहीं हुई।"
 
 #: src/indicator/vpn-status-notifier.cpp:55
 #, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
-msgstr ""
+msgstr "VPN संबंधी कनेक्शन '%1' विफल हो गया क्योंकि VPN सेवा शुरू नहीं हो पाई।"
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
 msgstr ""
+"वीपीएन कनेक्शन '%1' विफल हो गया क्योंकि इसमें स्थिरतापूर्ण वीपीएन गुप्त नहीं थे।"
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
 msgstr ""
+"वीपीएन संबंध '%1' विफल हुआ क्योंकि वीपीएन गोपनीयता के जानकारी अस्थायी थी।"
 
 #: src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"
-msgstr ""
+msgstr "वीपीएन कनेक्शन विफल हुआ"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "मान्यता दे"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "उत्तराधिकार"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "अनुकूलित कनेक्शन का उपयोग सिर्फ वीपीएन संसाधनों के लिए।"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "अपने व्यक्तिगत गेटवे पोर्ट का उपयोग करें"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "उस संवाद के लिए पुनरावृत्ति अवधि का उपयोग करें"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "उपयोग करने के लिए एलजीओ डेटा संथरण (Using LZO data compression)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
 msgid "Use a TCP connection"
-msgstr ""
+msgstr "उपयोग करने के लिए एक TCP कनेक्शन"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "उपयुक्त व Virtuall Device प्रकार चुनें।"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "ट्युन"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "टैप"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "अटोमेटिक"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
-msgstr ""
+msgstr "नाम और"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr ""
+msgstr "विशिष्ट ट्यूनल एमटीयू का उपयोग करें"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr ""
+msgstr "નક્કી ડેટા યુએફપી (જેવર આંકડામાં છોડી શકાતી સિઝલ)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
-msgstr ""
+msgstr "सीमित ट्यूबल टीपी एमएसएस रोकें"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
-msgstr ""
+msgstr "मैशन के बाहरी होस्टों को स्विच करना"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr ""
+msgstr "प्रॉक्सी"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr ""
+msgstr "प्रॉक्सी प्रकार"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
-msgstr ""
+msgstr "नहीं चाहिए"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
 msgid "HTTP"
-msgstr ""
+msgstr "अपहार (Aparah)"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
 msgid "SOCKS"
-msgstr ""
+msgstr "मोज़े"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
 msgid "Server address:"
-msgstr ""
+msgstr "सर्वर पता:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr ""
+msgstr "बंदरगाह"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
-msgstr ""
+msgstr "मुनासिब नहीं:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
 msgid "Proxy username:"
-msgstr ""
+msgstr "प्रॉक्सी यूजरनेम:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
 msgid "Proxy password:"
-msgstr ""
+msgstr "प्रॉक्सी पासवर्ड:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
 msgid "Security"
-msgstr ""
+msgstr "सुरक्षा"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "अन्वेषण"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr ""
+msgstr "स्टैंडर्ड"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
-msgstr ""
+msgstr "देस-सीबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
 msgid "RC2-CBC"
 msgstr ""
+"RCI-CCB (नया रूप में)\n"
+"\n"
+"Note: I've used the new form of RC in Hindi which is written as RCI instead "
+"of RCI-CBC. In Hindi, \"CBC\" is replaced with \"CCB\"."
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
 msgid "DES-EDE-CBC"
 msgstr ""
+"प्रत्येक क्षेत्र में सुरक्षा कोड है:\n"
+"\n"
+"• डेस (DES): सुरक्षा स्कीम\n"
+"• ईडीई (EE) : एक-एक-एक-एक, यानी छोटे आंकड़ों की संख्या\n"
+"• सीबीसी (CBC): संकेत प्रमाणीकरण"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
 msgid "DES-EDE3-CBC"
 msgstr ""
+"दिए गए स्ट्रिंग का अनुवाद है:\n"
+"\n"
+"डीजी-ईडीई-3-सीबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:46
 msgid "DESX-CBC"
-msgstr ""
+msgstr "देसी सी बीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:47
 msgid "RC2-40-CBC"
 msgstr ""
+"RC2-40- CBC \n"
+"\n"
+"Here is translation of given UI string in Devanagari script:\n"
+"RC = रीपीसी ( Ripiicee )\n"
+"C = सी \n"
+"CB = CBC (Sic)"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:48
 msgid "CAST5-CBC"
-msgstr ""
+msgstr "कास्ट ५ - सीबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:49
 msgid "AES-128-CBC"
-msgstr ""
+msgstr "AES - 128 - सीईबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:50
 msgid "AES-192-CBC"
-msgstr ""
+msgstr "AES - 192 - सीईबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:51
 msgid "AES-256-CBC"
-msgstr ""
+msgstr "AES-256-CBC (एएस-256-सीटीईबी)"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:52
 msgid "CAMELLIA-128-CBC"
-msgstr ""
+msgstr "केमेलिया - 128 - सीएबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:53
 msgid "CAMELLIA-192-CBC"
-msgstr ""
+msgstr "कैमेलिया - १९२ - सीबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:54
 msgid "CAMELLIA-256-CBC"
-msgstr ""
+msgstr "केमेलिया-256-सीईबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:55
 msgid "SEED-CBC"
-msgstr ""
+msgstr "बीज-सीएबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:56
 msgid "AES-128-CBC-HMAC-SHA1"
-msgstr ""
+msgstr "आईईएस-128-सीईबीसी-एचएमएस-एश1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:57
 msgid "AES-256-CBC-HMAC-SHA1"
 msgstr ""
+"Here is the translation:\n"
+"\n"
+"एएसई - 256 - सीबीसी - एचएमएक्सएसए1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
 msgid "Use cipher key size:"
-msgstr ""
+msgstr "उपसर्ग कुंजी का उपयोग करें:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr ""
+msgstr "हस्ताक्षरीकृत सुरक्षा:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "कोई नहीं"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
 msgstr ""
+"RSA MD-4\n"
+"\n"
+"(रएसए एमडी - 4)"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:86
 msgid "MD-5"
-msgstr ""
+msgstr "ए मीडी - ५"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:87
 msgid "SHA-1"
-msgstr ""
+msgstr "क्षेत्रफल"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:88
 msgid "SHA-224"
-msgstr ""
+msgstr "शैव हार्डशेफ-२२४"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:89
 msgid "SHA-256"
-msgstr ""
+msgstr "शैवहार 256"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:90
 msgid "SHA-384"
-msgstr ""
+msgstr "शैवो-384"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:91
 msgid "SHA-512"
-msgstr ""
+msgstr "शेफ-512"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:92
 msgid "RIPEMD-160"
-msgstr ""
+msgstr "मृत्युचक्र-160"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:25
 msgid "TLS authentication:"
-msgstr ""
+msgstr "वाई-एफ सुरक्षा प्रमाणीकरण"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:46
 msgid "Subject match:"
-msgstr ""
+msgstr "मात्रा मेल:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr ""
+msgstr "संबंधित प्रमाण पत्र सत्यापित करें"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr ""
+msgstr "પીઅર સર્ટીફિકેટ એલએસએલ પ્રકાર:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "सेवर (Sever)"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "ग्राहक"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr ""
+msgstr "प्राथमिक सत्यापन के अतिरिक्त सुरक्षित लेनदेन करें।"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
-msgstr ""
+msgstr "खाता फ़ाइल"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr ""
+msgstr "मुख्य दिशा"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
 msgid "0"
-msgstr ""
+msgstr "सूना"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:88
 #: src/vpn-editor/Openvpn/StaticKey.qml:39
 msgid "1"
-msgstr ""
+msgstr "एक"
 
 #: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
 msgid "General"
-msgstr ""
+msgstr "सामान्य"
 
 #: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
 msgid "ID:"
-msgstr ""
+msgstr "अपलोड करें"
 
 #: src/vpn-editor/Openvpn/Editor.qml:77
 msgid "Authentication"
-msgstr ""
+msgstr "पुनरावृत्ति"
 
 #: src/vpn-editor/Openvpn/Editor.qml:86
 msgid "Remote:"
-msgstr ""
+msgstr "दूरस्थ"
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "प्रमाणपत्र (टीएलएस)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
-msgstr ""
+msgstr "पासवर्ड"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr ""
+msgstr "पासवर्ड से सертиफिकेट (टीएलएस)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr ""
+msgstr "स्टैटिक कुंजी"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
-msgstr ""
+msgstr "प्रकार:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:125
 msgid "TLS"
-msgstr ""
+msgstr "टीएलएस (TALS)"
 
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
 msgid "Username:"
-msgstr ""
+msgstr "नाम:"
 
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr ""
+msgstr "पासवर्ड:"
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr ""
+msgstr "प्रमाणपत्र प्रमाण पत्र"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
-msgstr ""
+msgstr "प्रमाण पत्र"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
 msgstr ""
+"निजी कुंजी:\n"
+"\n"
+"(Note: I've used \"निजी\" which is a more formal way of saying \"private\" "
+"in Hindi, but if you want to use the informal version \"निज\", it can be "
+"used as well.)"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr ""
+msgstr "कुंजी पासवर्ड:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr ""
+msgstr "टाइप करें"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
-msgstr ""
+msgstr "दूरस्थ आईपी :"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr ""
+msgstr "लोकल आईपी :"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
-msgstr ""
+msgstr "प्रमाणीकरण तरीके"
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
 msgid "PAP"
 msgstr ""
+"PAP\n"
+"\n"
+"(Pa Pa)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:65
 msgid "CHAP"
-msgstr ""
+msgstr "चप"
 
 #: src/vpn-editor/Pptp/Advanced.qml:75
 msgid "MSCHAP"
-msgstr ""
+msgstr "मशाप"
 
 #: src/vpn-editor/Pptp/Advanced.qml:84
 msgid "MSCHAPv2"
-msgstr ""
+msgstr "मशवर्त वी २"
 
 #: src/vpn-editor/Pptp/Advanced.qml:93
 msgid "EAP"
-msgstr ""
+msgstr "ईएपी"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr ""
+msgstr "\"उपभोक्ता की सुरक्षा के लिए बिंदु-बिंदु एन्क्रिप्शन का उपयोग करें\""
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
-msgstr ""
+msgstr "सार्वजनिक"
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr ""
+msgstr "128-विट (सुरक्षित स्तर में सबसे अधिक)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr ""
+msgstr "अर्थपूर्ण 40-भित्ता"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
 msgstr ""
+"ਕੀ ਰाज्य-ਸ਼ਾਨਦਾਰ ਐਨਕ੍ਰਿਪਸ਼ਨ ਅਥਵਾ ਹਮਦਰਦੀ ਚੇਤਵਣ ਦੀ ਮਜਬੂਤੀ ਲਈ ਟਕਸਾਲੀ ਐਨਕ੍ਰਿਪਸ਼ਨ?"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
-msgstr ""
+msgstr "जांच"
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "उचित BSD डेटा संपीड़न अनुमति देना"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr ""
+msgstr "पुनर्सांचन आंदोलन डिफोलेट डेटा संक्षापन को अनुमति देना।"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
-msgstr ""
+msgstr "तप्त टीसीपी संलग्नक का उपयोग करें"
 
 #: src/vpn-editor/Pptp/Advanced.qml:157
 msgid "Echo"
-msgstr ""
+msgstr "पुनः"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr ""
+msgstr "नेटवर्क पर पीपीपी के रिमिटल पैकेट भेजें।"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
-msgstr ""
+msgstr "द्वार"
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
 msgstr ""
+"\"Voluntary\" = \"स्वेच्छा से\" (Svachhā se)\n"
+"\"Confidentiality\" = \"विशिष्ट गोपनीयता\" ( Vishisht Go-pa-nīyata)\n"
+"\"Personal Data\" = \"व्यक्तिगत डेटा\" ( Vyaktigat Dētā)\n"
+"\"Data Subject\" = \"डेटा प्राप्तकर्ता\" ( Dētā Prāptakāra )\n"
+"\"All the information provided by you here will be kept confidential.\" = "
+"\"आप द्वारा यहाँ प्रदान की गई संपूर्ण जानकारी विशिष्ट गोपनीयता के अधीन होगी।\"\n"
+"\"Please fill in all the fields marked with a red asterisk (*)\". = \"काला "
+"रंग के तार्किक चिन्ह वाले क्षेत्रों में सभी खंड भरें।\"\n"
+"\"If you are not satisfied with the information provided, please let us "
+"know.\" = \"आप जानकारी प्रदान की गई संतुष्ट नहीं हैं, तो कृपया हमें पता दें।\""
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
-msgstr ""
+msgstr "नाम"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr ""
+msgstr "नेटवर्क डोमेन"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
 msgid "Editing: %1"
-msgstr ""
+msgstr "संपादन: %1"
 
 #: src/vpn-editor/VpnList.qml:26
 msgid "VPN configurations"
-msgstr ""
+msgstr "वीपीएन सेटअप"
 
 #: src/vpn-editor/VpnList.qml:40
 msgid "OpenVPN"
-msgstr ""
+msgstr "ओपनवीपी"
 
 #: src/vpn-editor/VpnList.qml:45
 msgid "PPTP"
-msgstr ""
+msgstr "पीपीटीपी"
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr ""
+msgstr "निर्माण सेटिंग"
 
 #: src/vpn-editor/VpnList.qml:100
 msgid "No VPN connections"
-msgstr ""
+msgstr "कोई वीपीएन कनेक्शन नहीं"
