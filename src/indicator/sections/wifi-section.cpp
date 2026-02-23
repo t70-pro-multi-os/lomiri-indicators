@@ -81,6 +81,9 @@ public Q_SLOTS:
 
     void updateLinks()
     {
+        if (!m_manager->hasWifi())
+            return;
+
         auto links = m_manager->wifiLinks();
         auto current(m_items.keys().toSet());
 
