@@ -181,6 +181,10 @@ def deactivate_connection(self, active_conn_path):
     for dev_path in NM.GetDevices():
         RemoveActiveConnection(self, dev_path, active_conn_path)
 
+def device_disconnect(self):
+    active_connection = self.Get(DEVICE_IFACE, 'ActiveConnection')
+    NM = dbusmock.get_object(MAIN_OBJ)
+    NM.RemoveActiveConnection(self.path, active_connection)
 
 def add_and_activate_connection(self, conn_conf, dev, ap):
     name = ap.rsplit("/", 1)[1]
@@ -358,7 +362,7 @@ def AddEthernetDevice(self, device_name, iface_name, state):
         "Interface": iface_name,
         "ActiveConnection": dbus.ObjectPath("/"),
         "AvailableConnections": dbus.Array([], signature="o"),
-        "AutoConnect": False,
+        "Autoconnect": False,
         "Managed": True,
         "Driver": "dbusmock",
         "IpInterface": "",
@@ -373,6 +377,10 @@ def AddEthernetDevice(self, device_name, iface_name, state):
                           'TxBytes': dbus.UInt64(0),
                           'RxBytes': dbus.UInt64(0),
                       })
+    obj.disconnect = device_disconnect
+    obj.AddMethods(DEVICE_IFACE, [
+        ('Disconnect', '', '', "self.disconnect(self)")
+    ])
 
     self.object_manager_emit_added(path)
 
@@ -418,6 +426,10 @@ def AddOfonoModemDevice(self, device_name, ofono_path):
             "RxBytes": dbus.UInt64(0),
         }
     )
+    obj.disconnect = device_disconnect
+    obj.AddMethods(DEVICE_IFACE, [
+        ('Disconnect', '', '', "self.disconnect(self)")
+    ])
 
     self.object_manager_emit_added(path)
 
@@ -827,10 +839,28 @@ def SettingsAddConnection(self, connection_settings):
     If you omit uuid, this method adds one for you.
     """
 
-    if "uuid" not in connection_settings["connection"]:
-        connection_settings["connection"]["uuid"] = str(uuid.uuid4())
-
     NM = dbusmock.get_object(MANAGER_OBJ)
+    devices = NM.GetDevices()
+
+    dev = None
+
+    auto_connect = False
+    if 'autoconnect' in connection_settings['connection']:
+        auto_connect = connection_settings['connection']['autoconnect']
+
+    # Grab the first device if we are to auto-connect
+    if auto_connect and len(devices) > 0:
+        dev = devices[0]
+
+    connection_path = self.AddDeviceConnection(dev or '/', connection_settings)
+
+    if auto_connect and dev:
+        activate_connection(NM, connection_path, dev, connection_path)
+
+    return connection_path
+
+@dbus.service.method(MOCK_IFACE, in_signature="sa{sa{sv}}", out_signature="s")
+def AddDeviceConnection(self, device, settings):
     settings_obj = dbusmock.get_object(SETTINGS_OBJ)
     main_connections = settings_obj.ListConnections()
 
@@ -842,6 +872,12 @@ def SettingsAddConnection(self, connection_settings):
             break
         count += 1
     connection_path = str(connection_obj_path)
+
+    if not 'connection' in settings:
+        settings['connection'] = {}
+
+    if not 'uuid' in settings['connection']:
+        settings['connection']['uuid'] = str(uuid.uuid4())
 
     self.AddObject(
         connection_path,
@@ -857,35 +893,25 @@ def SettingsAddConnection(self, connection_settings):
     self.object_manager_emit_added(connection_path)
 
     connection_obj = dbusmock.get_object(connection_path)
-    connection_obj.settings = connection_settings
+    connection_obj.settings = settings
     connection_obj.connection_path = connection_path
     connection_obj.ConnectionDelete = ConnectionDelete
     connection_obj.ConnectionGetSettings = ConnectionGetSettings
     connection_obj.ConnectionGetSecrets = ConnectionGetSecrets
     connection_obj.ConnectionUpdate = ConnectionUpdate
 
+    if device and device != '' and device != '/':
+        dev_obj = dbusmock.get_object(device)
+        connections = dev_obj.Get(DEVICE_IFACE, 'AvailableConnections')
+        connections.append(dbus.ObjectPath(connection_path))
+        dev_obj.Set(DEVICE_IFACE, 'AvailableConnections', connections)
+
     main_connections.append(connection_path)
     settings_obj.Set(SETTINGS_IFACE, "Connections", main_connections)
 
     settings_obj.EmitSignal(SETTINGS_IFACE, "NewConnection", "o", [connection_path])
 
-    auto_connect = False
-    if "autoconnect" in connection_settings["connection"]:
-        auto_connect = connection_settings["connection"]["autoconnect"]
-
-    if auto_connect:
-        dev = None
-        devices = NM.GetDevices()
-
-        # Grab the first device.
-        if len(devices) > 0:
-            dev = devices[0]
-
-        if dev:
-            activate_connection(NM, connection_path, dev, connection_path)
-
     return connection_path
-
 
 @dbus.service.method(SETTINGS_IFACE, in_signature="s", out_signature="o")
 def SettingsGetConnectionByUuid(self, conn_uuid):
