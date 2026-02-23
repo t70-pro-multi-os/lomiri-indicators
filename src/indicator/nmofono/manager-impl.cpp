@@ -78,9 +78,8 @@ public:
 
     bool m_modemAvailable = false;
 
-    QList<QDBusObjectPath> m_nmDevices;
+    QMap<QDBusObjectPath, Link::SPtr> m_nmDevices;
 
-    QSet<Link::SPtr> m_nmLinks;
     QMap<QString, wwan::Modem::Ptr> m_ofonoLinks;
 
     SimUnlockDialog::Ptr m_unlockDialog;
@@ -310,7 +309,7 @@ public Q_SLOTS:
 
         // ok, killswitch not supported, but we still might have wifi devices
         bool hasWifi = false;
-        for (auto link : m_nmLinks)
+        for (auto link : m_nmDevices.values())
         {
             if (link->type() == Link::Type::wifi)
             {
@@ -409,7 +408,7 @@ public Q_SLOTS:
             if (!m_deferredUnlockAllModemTimer.hasExpired())
                 p.unlockModem(modem);
 
-            for (const auto &nmobjpath : m_nmDevices)
+            for (const auto &nmobjpath : m_nmDevices.keys())
             {
                 auto dev = make_shared<OrgFreedesktopNetworkManagerDeviceInterface>(
                             NM_DBUS_SERVICE,
@@ -734,23 +733,22 @@ ManagerImpl::device_removed(const QDBusObjectPath &path)
 {
     qDebug() << "Device Removed:" << path.path();
 
-    d->m_nmDevices.removeAll(path);
-
     d->m_statisticsMonitor->remove(path.path());
 
     Link::SPtr toRemove;
-    for (auto dev : d->m_nmLinks)
+    for (auto it = d->m_nmDevices.cbegin(); it != d->m_nmDevices.cend(); ++it)
     {
-        auto wifiLink = dynamic_pointer_cast<wifi::WifiLinkImpl>(dev);
-        if (wifiLink && wifiLink->device_path() == path)
+        auto link = it.value();
+
+        if (link && it.key() == path)
         {
-            toRemove = dev;
+            toRemove = link;
             break;
         }
     }
     if (toRemove)
     {
-        d->m_nmLinks.remove(toRemove);
+        d->m_nmDevices.remove(path);
         Q_EMIT linksUpdated();
         d->updateHasWifi();
     }
@@ -761,9 +759,7 @@ ManagerImpl::device_added(const QDBusObjectPath &path)
 {
     qDebug() << "Device Added:" << path.path();
 
-    d->m_nmDevices.append(path);
-
-    for (const auto &dev : d->m_nmLinks)
+    for (const auto &dev : d->m_nmDevices.values())
     {
         auto wifiLink = dynamic_pointer_cast<wifi::WifiLinkImpl>(dev);
         if (wifiLink && wifiLink->device_path() == path) {
@@ -829,7 +825,7 @@ ManagerImpl::device_added(const QDBusObjectPath &path)
     }
 
     if (link) {
-        d->m_nmLinks.insert(link);
+        d->m_nmDevices.insert(path, link);
         Q_EMIT linksUpdated();
 
         d->m_statisticsMonitor->addLink(link);
@@ -848,12 +844,12 @@ ManagerImpl::unstoppableOperationHappening() const
 QSet<Link::SPtr>
 ManagerImpl::links() const
 {
-    QSet<Link::SPtr> result(d->m_nmLinks);
-    for(auto i: d->m_ofonoLinks)
-    {
-        result.insert(i);
+    QList<Link::SPtr> result(d->m_nmDevices.values());
+    for (auto modem : d->m_ofonoLinks) {
+        result.append(modem);
     }
-    return result;
+
+    return result.toSet();
 }
 
 Manager::NetworkingStatus
@@ -959,7 +955,7 @@ QSet<wifi::WifiLink::SPtr>
 ManagerImpl::wifiLinks() const
 {
     QSet<wifi::WifiLink::SPtr> result;
-    for(auto link: d->m_nmLinks)
+    for(auto link: d->m_nmDevices.values())
     {
         if (link->type() == Link::Type::wifi && link->isManaged())
         {
@@ -973,7 +969,7 @@ QSet<ethernet::EthernetLink::SPtr>
 ManagerImpl::ethernetLinks() const
 {
     QSet<ethernet::EthernetLink::SPtr> result;
-    for(auto link: d->m_nmLinks)
+    for(auto link: d->m_nmDevices.values())
     {
         if (link->type() == Link::Type::ethernet)
         {
