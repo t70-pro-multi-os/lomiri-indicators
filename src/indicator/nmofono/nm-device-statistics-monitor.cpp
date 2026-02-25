@@ -28,6 +28,7 @@
 #include <QDebug>
 
 #include <NetworkManagerDeviceStatisticsInterface.h>
+#include <PropertiesInterface.h>
 
 #include <gio/gio.h>
 #define G_SETTINGS_ENABLE_BACKEND
@@ -41,6 +42,9 @@ using namespace std;
 namespace nmofono
 {
 
+constexpr uint32_t REFRESH_RATE_ENABLED = 500;
+constexpr uint32_t REFRESH_RATE_DISABLED = 0;
+
 class NMDeviceStatisticsMonitor::Private : public QObject, public std::enable_shared_from_this<Private>
 {
     Q_OBJECT
@@ -49,7 +53,7 @@ class NMDeviceStatisticsMonitor::Private : public QObject, public std::enable_sh
 
 public:
 
-    QMap<QString, std::shared_ptr<OrgFreedesktopNetworkManagerDeviceStatisticsInterface>> m_interfaces;
+    QMap<QString, std::shared_ptr<OrgFreedesktopDBusPropertiesInterface>> m_interfaces;
     QTimer m_txTimer;
     QTimer m_rxTimer;
 
@@ -57,6 +61,8 @@ public:
     bool m_rx{false};
 
     bool m_enabled{false};
+
+    GSettings* m_settings{nullptr};
 
     /***************/
     // This QDBusInterface magic is blatantly adapted from unity8: src/plugins/Powerd/Powerd.cpp
@@ -77,10 +83,21 @@ public:
                                   // BUG: https://bugs.launchpad.net/ubuntu/+source/repowerd/+bug/1637722
     /***************/
 
+    static void dataUsageIndicationChanged(GSettings *settings, const gchar *key, gpointer user_data) {
+        Private* priv = static_cast<Private*>(user_data);
+        priv->m_enabled = g_settings_get_boolean(settings, "data-usage-indication");
+
+        /* Update all available interfaces too */
+        if (priv->m_enabled) {
+            priv->connectAllInterfaces();
+        } else {
+            priv->disconnectAllInterfaces();
+        }
+    }
+
     Private(NMDeviceStatisticsMonitor& parent)
         : p(parent)
     {
-        GSettings *settings{nullptr};
         if (qEnvironmentVariableIsSet("INDICATOR_NETWORK_UNDER_TESTING"))
         {
             Q_ASSERT(qEnvironmentVariableIsSet("INDICATOR_NETWORK_TESTING_GSETTINGS_INI"));
@@ -90,17 +107,19 @@ public:
                                                                        "/com/lomiri/indicator/network/",
                                                                        "root");
 
-            settings = g_settings_new_with_backend("com.lomiri.indicator.network",
-                                                   backend);
+            m_settings = g_settings_new_with_backend("com.lomiri.indicator.network",
+                                                     backend);
             g_object_unref(backend);
         }
         else
         {
-            settings = g_settings_new("com.lomiri.indicator.network");
+            m_settings = g_settings_new("com.lomiri.indicator.network");
         }
-        m_enabled = g_settings_get_boolean(settings,
+        m_enabled = g_settings_get_boolean(m_settings,
                                            "data-usage-indication");
-        g_object_unref(settings);
+
+        g_signal_connect(m_settings, "changed::data-usage-indication", G_CALLBACK(dataUsageIndicationChanged), this);
+
 #ifdef INDICATOR_NETWORK_TRACE_MESSAGES
         qDebug() << "enabled:" << m_enabled;
 #endif
@@ -127,6 +146,7 @@ public:
         {
             resetInterface(path);
         }
+        g_object_unref(m_settings);
     }
 
     void setTx(bool value)
@@ -166,8 +186,8 @@ public:
 
         auto iface = m_interfaces[path];
 
-        connect(iface.get(), &OrgFreedesktopNetworkManagerDeviceStatisticsInterface::PropertiesChanged, this, &Private::propertiesChanged);
-        iface->setRefreshRateMs(500);
+        connect(iface.get(), &OrgFreedesktopDBusPropertiesInterface::PropertiesChanged, this, &Private::propertiesChanged);
+        iface->Set("org.freedesktop.NetworkManager.Device.Statistics", "RefreshRateMs", QDBusVariant(REFRESH_RATE_ENABLED));
     }
 
     void resetInterface(const QString &path)
@@ -177,8 +197,8 @@ public:
             return;
         }
         auto iface = m_interfaces[path];
-        disconnect(iface.get(), &OrgFreedesktopNetworkManagerDeviceStatisticsInterface::PropertiesChanged, this, &Private::propertiesChanged);
-        iface->setRefreshRateMs(0);
+        disconnect(iface.get(), &OrgFreedesktopDBusPropertiesInterface::PropertiesChanged, this, &Private::propertiesChanged);
+        iface->Set("org.freedesktop.NetworkManager.Device.Statistics", "RefreshRateMs", QDBusVariant(REFRESH_RATE_DISABLED));
     }
 
     void connectAllInterfaces()
@@ -220,12 +240,12 @@ public Q_SLOTS:
         }
     }
 
-    void propertiesChanged(const QVariantMap &properties)
+    void propertiesChanged(const QString &interface, const QVariantMap &properties, const QStringList)
     {
         if (properties.contains("TxBytes"))
         {
 #ifdef INDICATOR_NETWORK_TRACE_MESSAGES
-            OrgFreedesktopNetworkManagerDeviceStatisticsInterface *iface = qobject_cast<OrgFreedesktopNetworkManagerDeviceStatisticsInterface*>(sender());
+            OrgFreedesktopDBusPropertiesInterface *iface = qobject_cast<OrgFreedesktopDBusPropertiesInterface*>(sender());
             qDebug() << "TxBytes updated on" << iface->path();
 #endif
                setTx(true);
@@ -235,7 +255,7 @@ public Q_SLOTS:
         if (properties.contains("RxBytes"))\
         {
 #ifdef INDICATOR_NETWORK_TRACE_MESSAGES
-            OrgFreedesktopNetworkManagerDeviceStatisticsInterface *iface = qobject_cast<OrgFreedesktopNetworkManagerDeviceStatisticsInterface*>(sender());
+            OrgFreedesktopDBusPropertiesInterface *iface = qobject_cast<OrgFreedesktopDBusPropertiesInterface*>(sender());
             qDebug() << "RxBytes updated on" << iface->path();
 #endif
             setRx(true);
@@ -301,7 +321,7 @@ NMDeviceStatisticsMonitor::addLink(Link::SPtr link)
         return;
     }
 
-    auto dev = make_shared<OrgFreedesktopNetworkManagerDeviceStatisticsInterface>(
+    auto dev = make_shared<OrgFreedesktopDBusPropertiesInterface>(
                 NM_DBUS_SERVICE,
                 path,
                 QDBusConnection::systemBus());
