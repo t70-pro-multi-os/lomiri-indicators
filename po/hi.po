@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2026-02-20 05:09+0000\n"
+"PO-Revision-Date: 2026-03-01 03:09+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/hi/>\n"
@@ -100,7 +100,7 @@ msgstr "कोई सिग्नल नहीं"
 #: src/indicator/menuitems/wwan-link-item.cpp:157
 #: src/indicator/menuitems/wwan-link-item.cpp:164
 msgid "Offline"
-msgstr "अपने नेटवर्क में कनेक्ट नहीं होने की स्थिति में।"
+msgstr "ऑफलाइन"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:51
 msgid "Unknown error"
@@ -125,7 +125,8 @@ msgstr "निर्मित उपकरण को निष्कर्ष �
 #: src/indicator/nmofono/hotspot-manager.cpp:61
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
-msgstr "नेटवर्क सेटिंग्स को आरक्षित नहीं कर पाया (अनुपलब्ध पता, टाइमआउट आदि)।"
+msgstr ""
+"आईपी कॉन्फ़िगरेशन आरक्षित नहीं किया जा सका (कोई उपलब्ध पता नहीं, टाइमआउट, आदि)"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:63
 msgid "The IP configuration is no longer valid"
@@ -133,7 +134,7 @@ msgstr "अपविदित नेटवर्क प्रोटोकॉल 
 
 #: src/indicator/nmofono/hotspot-manager.cpp:65
 msgid "Your authentication details were incorrect"
-msgstr "आपकी प्रमाणीकरण जानकारी सही नहीं है।"
+msgstr "आपकी प्रमाणीकरण जानकारी गलत थी"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
 msgid "802.1X supplicant disconnected"
