@@ -127,6 +127,9 @@ public:
             m_nmDeviceInterface = make_unique<OrgFreedesktopNetworkManagerDeviceInterface>(NM_DBUS_SERVICE, m_nmModemPath, QDBusConnection::systemBus());
             connect(m_nmDeviceInterface.get(), &OrgFreedesktopNetworkManagerDeviceInterface::StateChanged,
                     this, &Private::stateChanged);
+
+            /* Disable the `Autoconnect` property, as we want to control mobile data ourselves */
+            m_nmDeviceInterface->setAutoconnect(false);
         } else {
             m_nmDeviceInterface.reset();
         }
@@ -244,22 +247,13 @@ public Q_SLOTS:
 
     void stateChanged(uint newState, uint oldState, uint reason)
     {
-        if (newState <= 30 || newState == 110)
-        {
-            m_mobileDataEnabled = false;
-        } else if (newState > 30 && newState < 110) {
-            m_mobileDataEnabled = true;
-        }
-
         if (!m_initialDataSet)
         {
             m_initialDataSet = true;
-            m_initialData = m_mobileDataEnabled;
+            m_initialData = newState == NM_DEVICE_STATE_ACTIVATED;
             Q_EMIT p.initialDataOnSet();
         }
         update();
-
-        Q_EMIT p.mobileDataEnabledChanged(m_mobileDataEnabled);
     }
 
     void setConnManager(shared_ptr<QOfonoConnectionManager> connmgr)
