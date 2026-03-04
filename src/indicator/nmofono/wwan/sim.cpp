@@ -280,6 +280,7 @@ public Q_SLOTS:
     {
         if (m_connManager)
         {
+            bool powered = m_connManager->powered();
             bool roamingAllowed = m_connManager->roamingAllowed();
 
             /*
@@ -289,6 +290,12 @@ public Q_SLOTS:
             if (m_dataRoamingEnabled != roamingAllowed)
             {
                 m_connManager->setRoamingAllowed(m_dataRoamingEnabled);
+            }
+
+            /* Enable ConnMan if not enabled already */
+            if (m_mobileDataEnabled && !powered)
+            {
+                m_connManager->setPowered(true);
             }
         }
         else
@@ -442,6 +449,15 @@ void Sim::setMobileDataEnabled(bool value)
         return;
     }
     d->m_mobileDataEnabled = value;
+
+    if (d->m_connManager)
+    {
+        if (value && !d->m_connManager->powered())
+        {
+            d->m_connManager->setPowered(true);
+        }
+    }
+
     if (!d->m_nmModemPath.isEmpty())
     {
         if (value)
