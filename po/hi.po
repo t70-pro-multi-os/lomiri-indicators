@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2026-03-01 03:09+0000\n"
+"PO-Revision-Date: 2026-03-09 11:09+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/hi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.16.1-dev\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
@@ -158,16 +158,11 @@ msgstr "नेटवर्क से आईपी प्राप्त कर�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:77
 msgid "DHCP client error"
-msgstr ""
-"नेटवर्क से आईपी प्राप्त करने में असफल (Network unable to obtain IP)\n"
-"\n"
-"OR \n"
-"\n"
-"नेटवर्क से आईपी प्राप्त करने में कोई त्रुटि (Error while obtaining IP from network)"
+msgstr "डीएचसीपी क्लाइंट त्रुटि"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:79
 msgid "DHCP client failed"
-msgstr "नेटवर्क से आईपी प्राप्त करने में विफल हो गया।"
+msgstr "DHCP क्लाइंट विफल"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:81
 msgid "Shared connection service failed to start"
@@ -179,7 +174,7 @@ msgstr "साझा कनेक्शन सेवा विफल हो ग�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:85
 msgid "Necessary firmware for the device may be missing"
-msgstr "मादक सॉफ़्टवेयर डिवाइस के लिए आवश्यक फर्मवेयर मौजूद नहीं हो सकता है।"
+msgstr "डिवाइस के लिए आवश्यक फर्मवेयर अनुपस्थित हो सकता है।"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:87
 msgid "The device was removed"
@@ -191,7 +186,7 @@ msgstr "नेटवर्क मैनेजर नींद में गय�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:91
 msgid "The device's active connection disappeared"
-msgstr "दिवाइस की सक्रिय कनेक्शन खत्म हो गई।"
+msgstr "डिवाइस का सक्रिय कनेक्शन गायब हो गया"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:93
 msgid "Device disconnected by user or client"
@@ -511,7 +506,7 @@ msgstr "सर्वर पता:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr "बंदरगाह"
+msgstr "पोर्ट:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
@@ -708,7 +703,7 @@ msgstr "खाता फ़ाइल"
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr "मुख्य दिशा"
+msgstr "मुख्य दिशा:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
@@ -773,7 +768,7 @@ msgstr "पासवर्ड:"
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr "प्रमाणपत्र प्रमाण पत्र"
+msgstr "प्रमाणित सीए:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
@@ -781,12 +776,7 @@ msgstr "प्रमाण पत्र"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr ""
-"निजी कुंजी:\n"
-"\n"
-"(Note: I've used \"निजी\" which is a more formal way of saying \"private\" "
-"in Hindi, but if you want to use the informal version \"निज\", it can be "
-"used as well.)"
+msgstr "निजी कुंजी:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
@@ -794,7 +784,7 @@ msgstr "कुंजी पासवर्ड:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr "टाइप करें"
+msgstr "स्थैतिक कुंजी"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
