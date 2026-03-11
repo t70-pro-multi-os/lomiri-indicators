@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2026-03-11 04:18+0000\n"
+"PO-Revision-Date: 2026-03-11 21:29+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/hi/>\n"
@@ -310,7 +310,7 @@ msgstr "कृपया अपने सेवा प्रदाता से �
 
 #: src/indicator/sim-unlock-dialog.cpp:218
 msgid "Sorry, incorrect PIN"
-msgstr "ख़ारिज, पीआईएन से गलत है।"
+msgstr "ख़ारिज, पीआईएन से गलत है"
 
 #: src/indicator/sim-unlock-dialog.cpp:230
 msgid "Sorry, incorrect PUK"
@@ -425,7 +425,7 @@ msgstr "उत्तराधिकार"
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr "अनुकूलित कनेक्शन का उपयोग सिर्फ वीपीएन संसाधनों के लिए।"
+msgstr "केवल वीपीएन संसाधनों के लिए कनेक्शन का उपयोग करें"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
@@ -445,7 +445,7 @@ msgstr "उपयोग करने के लिए एक TCP कनेक्
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr "उपयुक्त व Virtuall Device प्रकार चुनें।"
+msgstr "कस्टम वर्चुअल डिवाइस प्रकार का उपयोग करें:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
@@ -540,11 +540,7 @@ msgstr "देस-सीबीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
 msgid "RC2-CBC"
-msgstr ""
-"RCI-CCB (नया रूप में)\n"
-"\n"
-"Note: I've used the new form of RC in Hindi which is written as RCI instead "
-"of RCI-CBC. In Hindi, \"CBC\" is replaced with \"CCB\"."
+msgstr "RC2-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
 msgid "DES-EDE-CBC"
@@ -557,10 +553,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
 msgid "DES-EDE3-CBC"
-msgstr ""
-"दिए गए स्ट्रिंग का अनुवाद है:\n"
-"\n"
-"डीजी-ईडीई-3-सीबीसी"
+msgstr "DES-EDE3-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:46
 msgid "DESX-CBC"
@@ -568,13 +561,7 @@ msgstr "देसी सी बीसी"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:47
 msgid "RC2-40-CBC"
-msgstr ""
-"RC2-40- CBC \n"
-"\n"
-"Here is translation of given UI string in Devanagari script:\n"
-"RC = रीपीसी ( Ripiicee )\n"
-"C = सी \n"
-"CB = CBC (Sic)"
+msgstr "RC2-40- CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:48
 msgid "CAST5-CBC"
@@ -614,10 +601,7 @@ msgstr "आईईएस-128-सीईबीसी-एचएमएस-एश1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:57
 msgid "AES-256-CBC-HMAC-SHA1"
-msgstr ""
-"Here is the translation:\n"
-"\n"
-"एएसई - 256 - सीबीसी - एचएमएक्सएसए1"
+msgstr "AES-256-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
 msgid "Use cipher key size:"
@@ -635,10 +619,7 @@ msgstr "कोई नहीं"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
-msgstr ""
-"RSA MD-4\n"
-"\n"
-"(रएसए एमडी - 4)"
+msgstr "RSA MD-4"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:86
 msgid "MD-5"
@@ -800,10 +781,7 @@ msgstr "प्रमाणीकरण तरीके"
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
 msgid "PAP"
-msgstr ""
-"PAP\n"
-"\n"
-"(Pa Pa)"
+msgstr "PAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:65
 msgid "CHAP"
@@ -851,7 +829,7 @@ msgstr "उचित BSD डेटा संपीड़न अनुमति �
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr "पुनर्सांचन आंदोलन डिफोलेट डेटा संक्षापन को अनुमति देना।"
+msgstr "डिफ्लेट डेटा संपीड़न की अनुमति दें"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
@@ -863,7 +841,7 @@ msgstr "पुनः"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr "नेटवर्क पर पीपीपी के रिमिटल पैकेट भेजें।"
+msgstr "पीपीपी इको पैकेट भेजें"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
@@ -871,17 +849,7 @@ msgstr "द्वार"
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
-msgstr ""
-"\"Voluntary\" = \"स्वेच्छा से\" (Svachhā se)\n"
-"\"Confidentiality\" = \"विशिष्ट गोपनीयता\" ( Vishisht Go-pa-nīyata)\n"
-"\"Personal Data\" = \"व्यक्तिगत डेटा\" ( Vyaktigat Dētā)\n"
-"\"Data Subject\" = \"डेटा प्राप्तकर्ता\" ( Dētā Prāptakāra )\n"
-"\"All the information provided by you here will be kept confidential.\" = "
-"\"आप द्वारा यहाँ प्रदान की गई संपूर्ण जानकारी विशिष्ट गोपनीयता के अधीन होगी।\"\n"
-"\"Please fill in all the fields marked with a red asterisk (*)\". = \"काला "
-"रंग के तार्किक चिन्ह वाले क्षेत्रों में सभी खंड भरें।\"\n"
-"\"If you are not satisfied with the information provided, please let us "
-"know.\" = \"आप जानकारी प्रदान की गई संतुष्ट नहीं हैं, तो कृपया हमें पता दें।\""
+msgstr "वैकल्पिक"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
