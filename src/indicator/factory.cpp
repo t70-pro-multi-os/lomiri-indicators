@@ -84,7 +84,10 @@ struct Factory::Private
 
             OrgFreedesktopHostname1Interface hostnameInterface(DBusTypes::HOSTNAME_BUS_NAME, DBusTypes::HOSTNAME_OBJ_PATH, QDBusConnection::systemBus());
 
-            if (QSet<QString>{"handset", "tablet"}.contains(hostnameInterface.chassis()))
+            // If URfkill is available on the current system, use that instead of NetworkManager for radio control
+            bool hasURfkill = QDBusConnection::systemBus().interface()->isServiceRegistered(DBusTypes::URFKILL_BUS_NAME);
+
+            if (hasURfkill)
             {
                 qDebug() << "Using URFKill to toggle WiFi";
                 flightModeToggle = make_unique<nmofono::UrfkillFlightModeToggle>(QDBusConnection::systemBus());
