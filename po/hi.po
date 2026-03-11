@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2026-03-09 11:09+0000\n"
+"PO-Revision-Date: 2026-03-11 04:18+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/hi/>\n"
@@ -242,15 +242,15 @@ msgstr "नेटवर्क"
 
 #: src/indicator/sections/vpn-section.cpp:147
 msgid "VPN settings…"
-msgstr "वाईपीएन सेटिंग्स"
+msgstr "वाईपीएन सेटिंग्स…"
 
 #: src/indicator/sections/wifi-section.cpp:58
 msgid "Wi-Fi settings…"
-msgstr "वाई-फाई सेटिंग्स"
+msgstr "वाई-फाई सेटिंग्स.."
 
 #: src/indicator/sections/wwan-section.cpp:102
 msgid "Cellular settings…"
-msgstr "मोबाइल सेटिंग्स"
+msgstr "मोबाइल सेटिंग्स…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
 msgid "Sorry, incorrect %{1} PIN."
@@ -266,7 +266,7 @@ msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
 "अगर %{1} पिन सही तरीके से दर्ज नहीं किया जाता है, तो आपको अपना प्यू कोड दर्ज करना "
-"होगा आपको डिस्कनेक्ट करने के लिए"
+"होगा आपको डिस्कनेक्ट करने के लिए।"
 
 #: src/indicator/sim-unlock-dialog.cpp:161
 msgid "Sorry, your %{1} is now blocked."
@@ -332,8 +332,8 @@ msgstr "पीओयू कोड दर्ज करें %{1}"
 #, c-format
 msgid "1 attempt remaining"
 msgid_plural "%d attempts remaining"
-msgstr[0] "अगले प्रयास के लिए बचा है"
-msgstr[1] "%रक्षा की कोशिशों में %d अभी बाकी हैं"
+msgstr[0] "%dअगले प्रयास के लिए बचा है"
+msgstr[1] "%d शेष प्रयास"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
 msgid "Enter new %{1} PIN"
@@ -527,7 +527,7 @@ msgstr "सुरक्षा"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr "अन्वेषण"
+msgstr "सिफर:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
@@ -678,7 +678,7 @@ msgstr "मात्रा मेल:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr "संबंधित प्रमाण पत्र सत्यापित करें"
+msgstr "सहकर्मी प्रमाणपत्र सत्यापित करें:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
@@ -694,7 +694,7 @@ msgstr "ग्राहक"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr "प्राथमिक सत्यापन के अतिरिक्त सुरक्षित लेनदेन करें।"
+msgstr "अतिरिक्त TLS प्रमाणीकरण का उपयोग करें:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
@@ -839,8 +839,7 @@ msgstr "अर्थपूर्ण 40-भित्ता"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
-msgstr ""
-"ਕੀ ਰाज्य-ਸ਼ਾਨਦਾਰ ਐਨਕ੍ਰਿਪਸ਼ਨ ਅਥਵਾ ਹਮਦਰਦੀ ਚੇਤਵਣ ਦੀ ਮਜਬੂਤੀ ਲਈ ਟਕਸਾਲੀ ਐਨਕ੍ਰਿਪਸ਼ਨ?"
+msgstr "स्टेटफुल एन्क्रिप्शन की अनुमति दें"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
@@ -890,7 +889,7 @@ msgstr "नाम"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr "नेटवर्क डोमेन"
+msgstr "NT डोमेन:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
