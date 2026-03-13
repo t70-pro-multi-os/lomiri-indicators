@@ -20,7 +20,7 @@
 
 #include <connectivityqt/sim.h>
 #include <connectivityqt/sims-list-model.h>
-#include <indicator-network-test-base.h>
+#include <indicator-network-test-base-phone.h>
 #include <dbus-types.h>
 #include <NetworkManagerSettingsInterface.h>
 
@@ -77,7 +77,7 @@ namespace {
                 << "Present: " << (simState.present ? "y" : "n") << ", "
                 << "MCC: " << simState.mcc.toStdString () << ", "
                 << "MNC: " << simState.mnc.toStdString () << ", "
-                << "Langs: " << QStringList(simState.preferredLanguages).join (",").toStdString () << ", "
+                << "Langs: [" << QStringList(simState.preferredLanguages).join (",").toStdString () << "], "
                 << "Roaming: " << (simState.dataRoamingEnabled ? "y" : "n")
                 << ")";
     }
@@ -90,7 +90,7 @@ using namespace connectivityqt;
 namespace
 {
 
-class TestConnectivityApiSim: public IndicatorNetworkTestBase
+class TestConnectivityApiSim: public IndicatorNetworkTestBasePhone
 {
 protected:
     static void SetUpTestCase()

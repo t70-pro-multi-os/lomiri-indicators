@@ -1,5 +1,5 @@
 /*
- * Copyright © 2014 Canonical Ltd.
+ * Copyright © 2016 Canonical Ltd.
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Lesser General Public License version 3,
@@ -19,48 +19,47 @@
 
 #pragma once
 
-#include <QDBusConnection>
 #include <QObject>
-#include <QString>
-#include <memory>
 
+#include <exception>
 #include <lomiri/util/DefinesPtrs.h>
 
-namespace connectivityqt
+namespace nmofono
 {
-namespace internal
+namespace wifi
 {
 
-class DBusPropertyCache: public QObject
+class WifiToggle : public QObject
 {
-    Q_OBJECT
-
+Q_OBJECT
 public:
-    LOMIRI_DEFINES_PTRS(DBusPropertyCache);
+    LOMIRI_DEFINES_PTRS(WifiToggle);
 
-    DBusPropertyCache(const QString &service, const QString& interface,
-                      const QString &path, const QDBusConnection &connection);
+    enum class State
+    {
+        not_available = -1,
+        first_ = not_available,
+        unblocked = 0,
+        soft_blocked = 1,
+        hard_blocked = 2,
+        last_ = hard_blocked
+    };
 
-    ~DBusPropertyCache();
+    WifiToggle() = default;
 
-    void set(const QString& name, const QVariant& value);
+    virtual ~WifiToggle() = default;
 
-    QVariant get(const QString& name) const;
+    virtual State state() const = 0;
 
-    bool isInitialized() const;
+    virtual bool isEnabled() const = 0;
 
-    QDBusConnection connection() const;
-
-    void refreshAllProperties();
+public Q_SLOTS:
+    virtual void setEnabled(bool) = 0;
 
 Q_SIGNALS:
-    void propertyChanged(const QString& name, const QVariant& value);
+    void stateChanged(State);
 
-    void initialized();
-
-protected:
-    class Priv;
-    std::shared_ptr<Priv> d;
+    void enabledChanged(bool);
 };
 
 }

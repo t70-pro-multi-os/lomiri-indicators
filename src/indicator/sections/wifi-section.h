@@ -30,7 +30,8 @@ class WifiSection : public Section
     std::shared_ptr<Private> d;
 
 public:
-    typedef std::shared_ptr<WifiSection> Ptr;
+    LOMIRI_DEFINES_PTRS(WifiSection);
+
     explicit WifiSection(nmofono::Manager::Ptr manager, SwitchItem::Ptr wifiSwitch);
     virtual ~WifiSection();
 
