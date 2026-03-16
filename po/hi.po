@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2026-03-11 21:29+0000\n"
+"PO-Revision-Date: 2026-03-22 12:09+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/hi/>\n"
@@ -429,11 +429,11 @@ msgstr "केवल वीपीएन संसाधनों के लि�
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr "अपने व्यक्तिगत गेटवे पोर्ट का उपयोग करें"
+msgstr "कस्टम गेटवे पोर्ट का उपयोग करें:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr "उस संवाद के लिए पुनरावृत्ति अवधि का उपयोग करें"
+msgstr "पुनर्योजी अंतराल का उपयोग करें:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
@@ -461,15 +461,15 @@ msgstr "अटोमेटिक"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
-msgstr "नाम और"
+msgstr "और नाम:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr "विशिष्ट ट्यूनल एमटीयू का उपयोग करें"
+msgstr "कस्टम सुरंग MTU का उपयोग करें:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr "નક્કી ડેટા યુએફપી (જેવર આંકડામાં છોડી શકાતી સિઝલ)"
+msgstr "कस्टम UDP खंड आकार का उपयोग करें:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
@@ -486,7 +486,7 @@ msgstr "प्रॉक्सी"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr "प्रॉक्सी प्रकार"
+msgstr "प्रॉक्सी प्रकार:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
@@ -544,12 +544,7 @@ msgstr "RC2-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
 msgid "DES-EDE-CBC"
-msgstr ""
-"प्रत्येक क्षेत्र में सुरक्षा कोड है:\n"
-"\n"
-"• डेस (DES): सुरक्षा स्कीम\n"
-"• ईडीई (EE) : एक-एक-एक-एक, यानी छोटे आंकड़ों की संख्या\n"
-"• सीबीसी (CBC): संकेत प्रमाणीकरण"
+msgstr "DES-EDE-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
 msgid "DES-EDE3-CBC"
@@ -651,7 +646,7 @@ msgstr "मृत्युचक्र-160"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:25
 msgid "TLS authentication:"
-msgstr "वाई-एफ सुरक्षा प्रमाणीकरण"
+msgstr "TLS प्रमाणीकरण:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:46
 msgid "Subject match:"
@@ -679,7 +674,7 @@ msgstr "अतिरिक्त TLS प्रमाणीकरण का उ�
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
-msgstr "खाता फ़ाइल"
+msgstr "कुंजी फ़ाइल:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
@@ -702,7 +697,7 @@ msgstr "सामान्य"
 
 #: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
 msgid "ID:"
-msgstr "अपलोड करें"
+msgstr "आईडी:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:77
 msgid "Authentication"
@@ -710,7 +705,7 @@ msgstr "पुनरावृत्ति"
 
 #: src/vpn-editor/Openvpn/Editor.qml:86
 msgid "Remote:"
-msgstr "दूरस्थ"
+msgstr "रिमोट:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
@@ -753,7 +748,7 @@ msgstr "प्रमाणित सीए:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
-msgstr "प्रमाण पत्र"
+msgstr "उपयोगकर्ता प्रमाणपत्र:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
@@ -845,7 +840,7 @@ msgstr "पीपीपी इको पैकेट भेजें"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
-msgstr "द्वार"
+msgstr "गेटवे:"
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
@@ -853,7 +848,7 @@ msgstr "वैकल्पिक"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
-msgstr "नाम"
+msgstr "उपयोगकर्ता का नाम:"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
