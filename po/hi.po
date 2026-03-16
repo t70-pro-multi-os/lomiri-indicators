@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-22 19:43+0000\n"
-"PO-Revision-Date: 2026-02-20 16:28+0000\n"
+"PO-Revision-Date: 2026-03-23 05:09+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-location/hi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.16.1-dev\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
@@ -29,4 +29,4 @@ msgstr "स्थान संशोधन"
 
 #: src/phone.cc:309
 msgid "Location settings…"
-msgstr "स्थान सेटिंग्स.."
+msgstr "स्थान सेटिंग्स…"
