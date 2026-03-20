@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-08-01 05:18+0000\n"
+"PO-Revision-Date: 2026-03-22 12:09+0000\n"
 "Last-Translator: ButterflyOfFire <boffire@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Kabyle <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/kab/>\n"
+"Language-Team: Kabyle <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/kab/>\n"
 "Language: kab\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
@@ -46,7 +46,7 @@ msgstr "Semmet"
 
 #: src/indicator/factory.cpp:187
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: src/indicator/factory.cpp:198
 msgid "Flight Mode"
@@ -647,7 +647,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "Amsaɣ"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
