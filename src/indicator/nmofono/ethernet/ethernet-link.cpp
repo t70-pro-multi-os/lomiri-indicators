@@ -58,10 +58,12 @@ public Q_SLOTS:
 
         switch (new_state)
         {
-            case NM_DEVICE_STATE_DISCONNECTED:
-            case NM_DEVICE_STATE_DEACTIVATING:
             case NM_DEVICE_STATE_UNMANAGED:
             case NM_DEVICE_STATE_UNAVAILABLE:
+                status = Status::disabled;
+                break;
+            case NM_DEVICE_STATE_DISCONNECTED:
+            case NM_DEVICE_STATE_DEACTIVATING:
                 status = Status::offline;
                 break;
             case NM_DEVICE_STATE_UNKNOWN:

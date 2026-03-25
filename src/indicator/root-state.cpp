@@ -216,6 +216,10 @@ RootState::Private::updateNetworkingIcon()
                     &Private::updateNetworkingIcon, Qt::UniqueConnection);
 
             auto status = ethernetLink->status();
+
+            if (status == Link::Status::disabled)
+                continue;
+
             m_networkingIcons << Icons::ethernetIcon(status);
         }
 

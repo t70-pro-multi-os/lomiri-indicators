@@ -971,7 +971,7 @@ ManagerImpl::ethernetLinks() const
     QSet<ethernet::EthernetLink::SPtr> result;
     for(auto link: d->m_nmDevices.values())
     {
-        if (link->type() == Link::Type::ethernet)
+        if (link->type() == Link::Type::ethernet && link->isManaged())
         {
             result.insert(dynamic_pointer_cast<ethernet::EthernetLink>(link));
         }
