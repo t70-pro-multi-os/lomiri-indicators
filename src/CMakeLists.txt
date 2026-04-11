@@ -4,9 +4,9 @@ include_directories("${CMAKE_BINARY_DIR}/src/qdbus-stubs")
 
 add_subdirectory(connectivity-api)
 add_subdirectory(qdbus-stubs)
+add_subdirectory(util)
 
 if(NOT BUILD_LIBCONNECTIVITY_ONLY)
-    add_subdirectory(util)
     add_subdirectory(agent)
     add_subdirectory(indicator)
     add_subdirectory(menumodel-cpp)
