@@ -5,40 +5,41 @@
 
 include /usr/share/dpkg/default.mk
 
-export DPKG_GENSYMBOLS_CHECK_LEVEL = 4
-
-ENABLE_TESTS = ON
-ifneq (,$(filter $(DEB_HOST_ARCH),s390x powerpc ppc64el))
-        ENABLE_TESTS = OFF
-endif
+export DEB_BUILD_MAINT_OPTIONS=hardening=+all
+include /usr/share/dpkg/buildflags.mk
 
 %:
 	dh $@
 
 override_dh_auto_configure:
-	dh_auto_configure --builddirectory=build-qt6 --buildsystem=cmake .. -- \
-		-DENABLE_TESTS=OFF \
+	dh_auto_configure --builddirectory=build-qt6 -- \
+		-DENABLE_TESTS=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON) \
 		-DENABLE_UBUNTU_COMPAT=OFF \
 		-DENABLE_QT6=ON \
 		-DBUILD_LIBCONNECTIVITY_ONLY=ON
-	dh_auto_configure --builddirectory=build-qt5 --buildsystem=cmake .. -- \
+	dh_auto_configure --builddirectory=build-qt5 -- \
 		-DENABLE_MECHANICD=ON \
-		-DENABLE_TESTS=${ENABLE_TESTS} \
+		-DENABLE_TESTS=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON) \
 		-DENABLE_UBUNTU_COMPAT=ON \
 		-DENABLE_QT6=OFF \
 		-DBUILD_LIBCONNECTIVITY_ONLY=OFF
 
 override_dh_auto_build:
-	dh_auto_build --builddirectory=build-qt6 --buildsystem=cmake ..
-	dh_auto_build --builddirectory=build-qt5 --buildsystem=cmake ..
+	dh_auto_build --builddirectory=build-qt6
+	dh_auto_build --builddirectory=build-qt5
 
 override_dh_auto_test:
-	dh_auto_build --no-parallel --builddirectory=build-qt6 --buildsystem=cmake ..
-	dh_auto_build --no-parallel --builddirectory=build-qt5 --buildsystem=cmake ..
+	dh_auto_build --no-parallel --builddirectory=build-qt6
+	dh_auto_build --no-parallel --builddirectory=build-qt5
 
 override_dh_auto_install:
-	dh_auto_install --builddirectory=build-qt6 --buildsystem=cmake ..
-	dh_auto_install --builddirectory=build-qt5 --buildsystem=cmake ..
+	dh_auto_install --builddirectory=build-qt6
+	dh_auto_install --builddirectory=build-qt5
+	rmdir debian/tmp/usr/share/doc/lomiri-indicator-network/qml/html/images/
+
+override_dh_auto_clean:
+	dh_auto_clean --builddirectory=build-qt6
+	dh_auto_clean --builddirectory=build-qt5
 
 # FIXME: This should say `--derives-from UBports`, but we haven't got time to
 # make a dpkg vendor entry yet.
@@ -50,6 +51,5 @@ SUBST_VAR = $(shell \
 override_dh_gencontrol:
 	dh_gencontrol -- $(SUBST_VAR)
 
-override_dh_auto_clean:
-	dh_auto_clean --builddirectory=build-qt6 --buildsystem=cmake ..
-	dh_auto_clean --builddirectory=build-qt5 --buildsystem=cmake ..
+get-orig-source:
+	uscan --noconf --force-download --rename --download-current-version --destdir=..

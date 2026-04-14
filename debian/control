@@ -1,88 +1,94 @@
 Source: lomiri-indicator-network
-Section: gnome
-Priority: optional
+Standards-Version: 4.7.4
 Maintainer: UBports Developers <developers@ubports.com>
-Build-Depends: cmake,
-               cmake-extras (>= 0.4),
-               dbus,
-               debhelper-compat (=13),
+Uploaders: Mike Gabriel <sunweaver@debian.org>,
+           Marius Gripsgard <mariogrip@debian.org>,
+Section: misc
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               cmake-extras,
+               dbus-daemon <!nocheck>,
                doxygen,
-               googletest (>= 1.10),
-               libgtest-dev,
+               googletest <!nocheck>,
                graphviz,
                intltool,
                libglib2.0-dev,
-               libgmenuharness-dev (>= 0.1.2),
+               libgmenuharness-dev,
+               libgtest-dev <!nocheck>,
+               liblomiri-api-dev,
+               liblomiri-url-dispatcher-dev,
+               libnm-dev,
                libqofono-dev,
                libqofono-qt5-0,
-               libqtdbusmock1-dev (>= 0.6),
-               libqtdbustest1-dev,
+               libqtdbusmock1-dev <!nocheck>,
+               libqtdbustest1-dev <!nocheck>,
                libsecret-1-dev,
-               liblomiri-url-dispatcher-dev,
-               liblomiri-api-dev,
-               libnm-dev,
-               network-manager-openvpn,
+               network-manager-openvpn <!nocheck>,
                ofono-dev,
-               pkg-config,
+               pkgconf,
                python3-all:native,
-               python3-dbusmock (>= 0.16.3),
+               python3-dbusmock,
+               qml6-module-qtquick,
+               qt6-base-dev,
+               qt6-declarative-dev,
                qtbase5-dev,
                qtbase5-dev-tools,
                qtdeclarative5-dev,
                qtdeclarative5-dev-tools,
                qttools5-dev-tools,
-               qt6-base-dev,
-               qt6-declarative-dev,
-               qml6-module-qtquick,
-               valgrind [amd64 armhf i386 powerpc],
-               systemd-dev,
-Standards-Version: 3.9.5
-Vcs-Git: https://gitlab.com/ubports/core/lomiri-indicator-network.git
+               systemd-dev [linux-any],
+               valgrind-if-available,
 Vcs-Browser: https://gitlab.com/ubports/core/lomiri-indicator-network
-Homepage: https://gitlab.com/ubports/core/lomiri-indicator-network
-X-Ubuntu-Use-Langpack: yes
+Vcs-Git: https://gitlab.com/ubports/core/lomiri-indicator-network.git
+Homepage: https://gitlab.com/ubports/development/core/lomiri-indicator-network
 
 Package: lomiri-indicator-network
 Architecture: any
 Multi-Arch: foreign
-Depends: ${misc:Depends},
-         ${shlibs:Depends},
-         ${mechanicd:Depends},
+Depends: ayatana-indicator-common,
          network-manager,
          network-manager-openvpn,
          network-manager-pptp,
-         suru-icon-theme,
-Suggests: ${mechanicd:Suggests},
-          ofono,
-          urfkill
+         suru-icon-theme (>= 2024.10.13~),
+         urfkill,
+         ${mechanicd:Depends},
+         ${misc:Depends},
+         ${shlibs:Depends},
+Suggests: ofono,
 Conflicts: chewie,
-           indicators-client-plugin-network,
            indicator-network-autopilot,
            indicator-network-tools,
-Replaces: indicator-network-autopilot,
-          indicator-network-tools,
+           indicators-client-plugin-network,
 Provides: indicator-network-autopilot,
           indicator-network-tools,
+Replaces: indicator-network-autopilot,
+          indicator-network-tools,
 Description: Systems settings menu service - Network indicator
- The Lomiri-indicator-network service is responsible for exporting the system settings
- menu through dbus.
+ The Lomiri-indicator-network service is responsible for exporting the system
+ settings menu through D-Bus.
+ .
+ This indicator is basically an Ayatana system indicator, but it has been
+ specifically been designed for the Lomiri Operating Environment. If you
+ try using it with another desktop environment, note that you are on
+ unexplored territory.
 
 Package: liblomiri-connectivity-qt1-1
 Architecture: any
-Pre-Depends: ${misc:Pre-Depends}
-Replaces: liblomiri-connectivity-qt1 (<< 1.2.0~)
-Breaks: liblomiri-connectivity-qt1 (<< 1.2.0~)
 Multi-Arch: same
+Section: libs
 Depends: ${misc:Depends},
          ${shlibs:Depends},
 Recommends: lomiri-indicator-network (>= ${source:Version}),
+Breaks: liblomiri-connectivity-qt1 (<< 1.2.0~),
+Replaces: liblomiri-connectivity-qt1 (<< 1.2.0~),
 Description: Lomiri Connectivity Qt 5 API
  Lomiri Connectivity API - Qt 5 bindings
+ .
+ This package contains the shared library.
 
 Package: liblomiri-connectivity-qt1
 Architecture: all
 Section: oldlibs
-Priority: optional
 Depends: ${misc:Depends},
          liblomiri-connectivity-qt1-1 (= ${binary:Version}),
 Description: Lomiri Connectivity Qt 5 API (transitional package)
@@ -91,37 +97,36 @@ Description: Lomiri Connectivity Qt 5 API (transitional package)
  This package is a transitional package and can safely be removed.
 
 Package: liblomiri-connectivity-qt1-dev
-Section: libdevel
 Architecture: any
-Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
-Depends: ${misc:Depends},
-         ${shlibs:Depends},
+Section: libdevel
+Depends: liblomiri-api-dev,
          liblomiri-connectivity-qt1-1 (= ${binary:Version}),
-         liblomiri-api-dev,
-         qtbase5-dev
+         qtbase5-dev,
+         ${misc:Depends},
 Suggests: lomiri-connectivity-doc,
 Description: Lomiri Connectivity Qt 5 API - development files
  Lomiri Connectivity API - Qt 5 bindings
  .
- This package contains development files to develop against the Qt 5 library.
+ This package contains development files to develop against the
+ Qt 5 library.
 
 Package: qml-module-lomiri-connectivity
 Architecture: any
-Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
-Depends: ${misc:Depends},
+Depends: liblomiri-connectivity-qt1-1 (= ${binary:Version}),
+         ${misc:Depends},
          ${shlibs:Depends},
-         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
 Description: Lomiri Connectivity API Qt 5 QML Components
  Lomiri Connectivity API - Qt 5 QML bindings
  .
- This package contains the Qt 5 QML bindings for the Lomiri connectivity API.
+ This package contains the Qt 5 QML bindings for the Lomiri connectivity
+ API.
 
 Package: liblomiri-connectivity-qt6-1
 Architecture: any
-Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
+Section: libs
 Depends: ${misc:Depends},
          ${shlibs:Depends},
 Recommends: lomiri-indicator-network (>= ${source:Version}),
@@ -129,40 +134,39 @@ Description: Lomiri Connectivity Qt 6 API
  Lomiri Connectivity API - Qt 6 bindings
 
 Package: liblomiri-connectivity-qt6-dev
-Section: libdevel
 Architecture: any
-Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
-Depends: ${misc:Depends},
-         ${shlibs:Depends},
+Section: libdevel
+Depends: liblomiri-api-dev,
          liblomiri-connectivity-qt6-1 (= ${binary:Version}),
-         liblomiri-api-dev,
          qt6-base-dev,
+         ${misc:Depends},
 #Suggests: lomiri-connectivity-doc,
 Description: Lomiri Connectivity Qt 6 API - development files
  Lomiri Connectivity API - Qt 6 bindings
  .
- This package contains development files to develop against the Qt 6 library.
+ This package contains development files to develop against the
+ Qt 6 library.
 
 Package: qml6-module-lomiri-connectivity
 Architecture: any
-Pre-Depends: ${misc:Pre-Depends}
 Multi-Arch: same
-Depends: ${misc:Depends},
+Depends: liblomiri-connectivity-qt6-1 (= ${binary:Version}),
+         ${misc:Depends},
          ${shlibs:Depends},
-         liblomiri-connectivity-qt6-1 (= ${binary:Version}),
 Description: Lomiri Connectivity API Qt 6 QML Components
  Lomiri Connectivity API - Qt 6 QML bindings
  .
- This package contains the Qt 6 QML bindings for the Lomiri connectivity API.
+ This package contains the Qt 6 QML bindings for the Lomiri connectivity
+ API.
 
 Package: lomiri-connectivity-doc
-Section: doc
 Architecture: all
+Multi-Arch: foreign
+Section: doc
 Depends: ${misc:Depends},
-         ${shlibs:Depends},
 Description: Lomiri Connectivity API - documentation
- Lomiri Connectivity API
+ Lomiri Connectivity API.
  .
  This package contains developer documentation.
 
