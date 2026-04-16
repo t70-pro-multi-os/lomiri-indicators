@@ -258,7 +258,7 @@ public Q_SLOTS:
         if (!m_initialDataSet)
         {
             m_initialDataSet = true;
-            m_initialData = newState == NM_DEVICE_STATE_ACTIVATED;
+            m_initialData = false;
             Q_EMIT p.initialDataOnSet();
         }
         update();
