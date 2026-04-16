@@ -55,6 +55,8 @@ public:
 
     ConnectivityServiceSettings::Ptr m_settings;
 
+    connection::ActiveConnectionManager::SPtr m_activeConnectionManager;
+
     Private(SimManager& parent)
         : p(parent)
     {
@@ -239,15 +241,17 @@ public Q_SLOTS:
 
 
 
-SimManager::SimManager(shared_ptr<QOfonoManager> ofono, ConnectivityServiceSettings::Ptr settings)
+SimManager::SimManager(shared_ptr<QOfonoManager> ofono, ConnectivityServiceSettings::Ptr settings,
+                       connection::ActiveConnectionManager::SPtr activeConnectionManager)
     : d{new Private(*this)}
 {
     d->m_ofono = ofono;
     d->m_settings = settings;
+    d->m_activeConnectionManager = activeConnectionManager;
 
     QStringList iccids = d->m_settings->knownSims();
     for(auto iccid : iccids) {
-        auto sim = d->m_settings->createSimFromSettings(iccid);
+        auto sim = d->m_settings->createSimFromSettings(iccid, activeConnectionManager);
         connect(sim.get(), &Sim::dataRoamingEnabledChanged, d.get(), &Private::simDataRoamingEnabledChanged);
         if (!sim)
         {

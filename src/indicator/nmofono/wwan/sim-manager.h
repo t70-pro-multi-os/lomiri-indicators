@@ -46,7 +46,8 @@ public:
     typedef std::shared_ptr<SimManager> Ptr;
     typedef std::weak_ptr<SimManager> WeakPtr;
 
-    SimManager(std::shared_ptr<QOfonoManager> ofono, ConnectivityServiceSettings::Ptr settings);
+    SimManager(std::shared_ptr<QOfonoManager> ofono, ConnectivityServiceSettings::Ptr settings,
+               connection::ActiveConnectionManager::SPtr activeConnectionManager);
     ~SimManager();
 
     QList<Sim::Ptr> knownSims() const;

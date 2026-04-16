@@ -553,7 +553,7 @@ ManagerImpl::ManagerImpl(notify::NotificationManager::SPtr notificationManager,
 
     // Load the SIM manager before we connect to the signals
     d->m_settings = make_shared<ConnectivityServiceSettings>();
-    d->m_simManager = make_shared<wwan::SimManager>(d->m_ofono, d->m_settings);
+    d->m_simManager = make_shared<wwan::SimManager>(d->m_ofono, d->m_settings, d->m_activeConnectionManager);
     connect(d->m_simManager.get(), &wwan::SimManager::simAdded, d.get(), &Private::simAdded);
     d->m_sims = d->m_simManager->knownSims();
     for (auto sim : d->m_sims)

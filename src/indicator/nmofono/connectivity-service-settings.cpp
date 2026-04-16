@@ -46,7 +46,7 @@ Q_SIGNALS:
 
 };
 
-ConnectivityServiceSettings::ConnectivityServiceSettings(QObject *parent)
+ConnectivityServiceSettings::ConnectivityServiceSettings(QObject* parent)
     : QObject(parent),
       d{new Private(*this)}
 {
@@ -110,7 +110,7 @@ void ConnectivityServiceSettings::setKnownSims(const QStringList &list)
     d->m_settings->setValue("KnownSims", QVariant(list));
 }
 
-wwan::Sim::Ptr ConnectivityServiceSettings::createSimFromSettings(const QString &iccid)
+wwan::Sim::Ptr ConnectivityServiceSettings::createSimFromSettings(const QString &iccid, connection::ActiveConnectionManager::SPtr activeConnectionManager)
 {
     d->m_settings->beginGroup(QString("Sims/%1/").arg(iccid));
     QVariant imsi_var = d->m_settings->value("Imsi");
@@ -140,7 +140,8 @@ wwan::Sim::Ptr ConnectivityServiceSettings::createSimFromSettings(const QString 
                                         mcc_var.toString(),
                                         mnc_var.toString(),
                                         preferredLanguages_var.toStringList(),
-                                        dataRoamingEnabled_var.toBool()));
+                                        dataRoamingEnabled_var.toBool(),
+                                        activeConnectionManager));
 }
 
 void ConnectivityServiceSettings::saveSimToSettings(wwan::Sim::Ptr sim)

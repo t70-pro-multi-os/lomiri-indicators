@@ -27,8 +27,6 @@
 
 #include <NetworkManagerInterface.h>
 #include <NetworkManagerDeviceInterface.h>
-#include <NetworkManagerActiveConnectionInterface.h>
-#include <NetworkManager.h>
 
 using namespace std;
 
@@ -41,7 +39,8 @@ namespace
 
 }
 
-Sim::Ptr Sim::fromQOfonoSimWrapper(const QOfonoSimWrapper *wrapper)
+Sim::Ptr Sim::fromQOfonoSimWrapper(const QOfonoSimWrapper *wrapper,
+                                   connection::ActiveConnectionManager::SPtr activeConnectionManager)
 {
     auto sim = Sim::Ptr(new Sim(wrapper->iccid(),
                                 "",
@@ -49,7 +48,8 @@ Sim::Ptr Sim::fromQOfonoSimWrapper(const QOfonoSimWrapper *wrapper)
                                 "",
                                 "",
                                 {},
-                                false));
+                                false,
+                                activeConnectionManager));
     sim->setOfonoSimManager(wrapper->ofonoSimManager());
     return sim;
 }
@@ -66,11 +66,12 @@ public:
 
     QString m_simIdentifier;
 
+    connection::ActiveConnectionManager::SPtr m_activeConnectionManager;
     unique_ptr<OrgFreedesktopNetworkManagerInterface> m_nmInterface;
     unique_ptr<OrgFreedesktopNetworkManagerDeviceInterface> m_nmDeviceInterface;
 
     QString m_nmModemPath;
-    QDBusObjectPath m_activeConnectionPath;
+    connection::ActiveConnection::SPtr m_activeConnection;
 
     shared_ptr<QOfonoSimManager> m_simManager;
     shared_ptr<QOfonoConnectionManager> m_connManager;
@@ -130,6 +131,13 @@ public:
 
             /* Disable the `Autoconnect` property, as we want to control mobile data ourselves */
             m_nmDeviceInterface->setAutoconnect(false);
+
+            /* Check if the device has an active connection already */
+            auto connection = m_nmDeviceInterface->activeConnection();
+            if (!connection.path().isEmpty())
+            {
+                m_activeConnection = m_activeConnectionManager->connection(connection);
+            }
         } else {
             m_nmDeviceInterface.reset();
         }
@@ -312,11 +320,11 @@ public Q_SLOTS:
             if (m_mobileDataEnabled != enabled)
             {
                 if (m_mobileDataEnabled) {
-                    m_activeConnectionPath = m_nmInterface->ActivateConnection(QDBusObjectPath("/"),
-                                                                QDBusObjectPath(m_nmModemPath),
-                                                                QDBusObjectPath("/")).value();
+                    m_activeConnection = m_activeConnectionManager->activate(QDBusObjectPath("/"),
+                                                                             QDBusObjectPath(m_nmModemPath),
+                                                                             QDBusObjectPath("/"));
                 } else {
-                    m_nmInterface->DeactivateConnection(m_activeConnectionPath);
+                    m_activeConnectionManager->deactivate(m_activeConnection);
                 }
             }
         }
@@ -357,7 +365,8 @@ Sim::Sim(const QString &iccid,
          const QString &mcc,
          const QString &mnc,
          const QStringList &preferredLanguages,
-         bool dataRoamingEnabled)
+         bool dataRoamingEnabled,
+         connection::ActiveConnectionManager::SPtr activeConnectionManager)
     : d{new Private(*this)}
 {
     d->m_iccid = iccid;
@@ -367,6 +376,8 @@ Sim::Sim(const QString &iccid,
     d->m_mnc = mnc;
     d->m_preferredLanguages = preferredLanguages;
     d->m_dataRoamingEnabled = dataRoamingEnabled;
+
+    d->m_activeConnectionManager = activeConnectionManager;
 }
 
 Sim::~Sim()
@@ -461,11 +472,11 @@ void Sim::setMobileDataEnabled(bool value)
     if (!d->m_nmModemPath.isEmpty())
     {
         if (value)
-            d->m_activeConnectionPath = d->m_nmInterface->ActivateConnection(QDBusObjectPath("/"),
-                                                            QDBusObjectPath(d->m_nmModemPath),
-                                                            QDBusObjectPath("/")).value();
+            d->m_activeConnection = d->m_activeConnectionManager->activate(QDBusObjectPath("/"),
+                                                                           QDBusObjectPath(d->m_nmModemPath),
+                                                                           QDBusObjectPath("/"));
         else
-            d->m_nmInterface->DeactivateConnection(d->m_activeConnectionPath);
+            d->m_activeConnectionManager->deactivate(d->m_activeConnection);
     }
     Q_EMIT mobileDataEnabledChanged(value);
 }
