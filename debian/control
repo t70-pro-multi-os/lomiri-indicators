@@ -1,30 +1,34 @@
 Source: lomiri-indicator-location
-Section: misc
-Priority: optional
-Maintainer: UBports Developers <devs@ubports.com>
-Build-Depends: cmake,
-               dbus,
-               debhelper-compat (= 12),
-               intltool (>= 0.35.0),
-               libglib2.0-dev (>= 2.36),
-               libgtest-dev,
-               liblomiri-app-launch-dev,
-               liblomiri-url-dispatcher-dev,
-               libproperties-cpp-dev,
-# for systemd unit
-               systemd,
-Standards-Version: 3.9.4
-Homepage: https://gitlab.com/ubports/development/core/indicator-location
-Vcs-Git: https://gitlab.com/ubports/development/core/indicator-location.git
+Standards-Version: 4.7.4
+Maintainer: UBports Developers <developers@ubports.com>
+Uploaders:
+ Mike Gabriel <sunweaver@debian.org>,
+Section: x11
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ dbus-daemon <!nocheck>,
+ intltool,
+ libglib2.0-dev,
+ libgtest-dev,
+ liblomiri-app-launch-dev,
+ liblomiri-url-dispatcher-dev,
+ libproperties-cpp-dev,
+ pkgconf,
+ systemd-dev [linux-any],
 Vcs-Browser: https://gitlab.com/ubports/development/core/indicator-location
-X-Ubuntu-Use-Langpack: yes
+Vcs-Git: https://gitlab.com/ubports/development/core/indicator-location.git
+Homepage: https://gitlab.com/ubports/development/core/lomiri-indicator-location
 
 Package: lomiri-indicator-location
 Architecture: any
-Breaks: indicator-location
-Replaces: indicator-location
-Depends: ${shlibs:Depends},
-         ${misc:Depends},
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+Breaks:
+ indicator-location,
+Replaces:
+ indicator-location,
 Description: Indicator controlling access to physical location data
- Indicator to show when the system is using your physical location data and
- allow the user to toggle permissions on its use.
+ The Lomiri Location Indicator shows whether the system is using physical
+ location data and allows the user to control the permissions on its use.

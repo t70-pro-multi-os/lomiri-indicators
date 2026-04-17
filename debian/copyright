@@ -1,21 +1,75 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: indicator-location
-Source: http://launchpad.net/indicator-location
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://gitlab.com/ubports/development/core/lomiri-indicator-location
+Upstream-Name: lomiri-indicator-location
 
-Files: *
-Copyright: 2012, Canonical Ltd.
+Files: AUTHORS
+ CMakeLists.txt
+ ChangeLog
+ MERGE-REVIEW
+ NEWS
+ README
+ cmake/GCov.cmake
+ cmake/Translations.cmake
+ data/CMakeLists.txt
+ data/com.lomiri.indicator.location
+ data/lomiri-indicator-location.desktop.in
+ data/lomiri-indicator-location.service.in
+ po/CMakeLists.txt
+ po/POTFILES.in
+ po/update-pot.sh
+ src/CMakeLists.txt
+ tests/CMakeLists.txt
+ tests/manual
+ trim-lcov.py
+Copyright: 2012-2016, Canonical Ltd.
 License: GPL-3
- This package is free software; you can redistribute it and/or modify
+ Files contain no license header, assuming license and copyright
+ from code files in this project.
+
+Files: po/*.po
+ po/lomiri-indicator-location.pot
+Copyright: 2014, Rosetta Contributors and Canonical Ltd 2014
+License: GPL-3
+Comment:
+ Some .po files contain no license or copyright statements, assuming license
+ and copyright from code files in this project.
+
+Files: debian/*
+Copyright: 2025, Guido Berhoerster <guido+debian@berhoerster.name>
+  2025, Mike Gabriel <mike.gabriel@das-netzwerkteam.de>
+License: GPL-3
+
+Files: src/controller.cc
+ src/controller.h
+ src/dbus-shared.h
+ src/location-service-controller.cc
+ src/location-service-controller.h
+ src/main.cc
+ src/phone.cc
+ src/phone.h
+ src/service.cc
+ src/service.h
+ src/utils.h
+ tests/controller-mock.h
+ tests/gtest-dbus-fixture.h
+ tests/gtest-dbus-indicator-fixture.h
+ tests/phone-test.cc
+ INSTALL
+Copyright: 2012-2016, Canonical Ltd.
+License: GPL-3
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
- the Free Software Foundation; version 3 of the License.
+ the Free Software Foundation, version 3 of the License.
  .
- This package is distributed in the hope that it will be useful,
+ This program is distributed in the hope that it will be useful,
  but WITHOUT ANY WARRANTY; without even the implied warranty of
  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  GNU General Public License for more details.
  .
  You should have received a copy of the GNU General Public License
- along with this program. If not, see <http://www.gnu.org/licenses/>
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
  .
- On Debian systems, the complete text of the GNU General
- Public License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+ On Debian systems, the complete text of the GNU General Public License
+ can be found in `/usr/share/common-licenses/GPL-3'
