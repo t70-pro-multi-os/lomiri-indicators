@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-25 18:01+0000\n"
-"PO-Revision-Date: 2025-08-27 20:31+0000\n"
-"Last-Translator: Nausi Llon <Nausill_on@proton.me>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/fr/>\n"
+"PO-Revision-Date: 2026-05-04 15:09+0000\n"
+"Last-Translator: libermax <libremax@protonmail.com>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.13\n"
+"X-Generator: Weblate 5.17.1\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -39,7 +39,7 @@ msgstr "WEP"
 
 #: src/agent/SecretRequest.cpp:74
 msgid "Connect"
-msgstr "Se connecter"
+msgstr "Connecter"
 
 #: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
@@ -136,11 +136,11 @@ msgstr "La configuration IP n'est plus valide"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:65
 msgid "Your authentication details were incorrect"
-msgstr "Vos détails d'authentification étaient incorrects"
+msgstr "Vos données d'authentification étaient incorrects"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:67
 msgid "802.1X supplicant disconnected"
-msgstr "Le demandeur 802.1X est déconnecté"
+msgstr "Le demandeur (supplicant) 802.1X est déconnecté"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:69
 msgid "802.1X supplicant configuration failed"
