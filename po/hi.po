@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-04-25 18:01+0000\n"
+"POT-Creation-Date: 2026-05-27 10:44+0000\n"
 "PO-Revision-Date: 2026-03-22 12:09+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -36,27 +36,31 @@ msgstr "वीपीए (VIPA)"
 msgid "WEP"
 msgstr "वाईईपी (Wi-Fi)"
 
-#: src/agent/SecretRequest.cpp:74
+#: src/agent/SecretRequest.cpp:70
+msgid "WPA3"
+msgstr ""
+
+#: src/agent/SecretRequest.cpp:76
 msgid "Connect"
 msgstr "जोड़ना"
 
-#: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
+#: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
 msgstr "रद्दकरें"
 
-#: src/indicator/factory.cpp:187
+#: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
 msgstr "वाई-फाई"
 
-#: src/indicator/factory.cpp:198
+#: src/indicator/factory.cpp:221
 msgid "Flight Mode"
 msgstr "उड़ान का मोड"
 
-#: src/indicator/factory.cpp:208
+#: src/indicator/factory.cpp:231
 msgid "Cellular data"
 msgstr "सेल्युलर डेटा"
 
-#: src/indicator/factory.cpp:221
+#: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "गोलाकार पॉइंट"
 
@@ -68,165 +72,165 @@ msgstr "अन्य नेटवर्क…"
 msgid "No SIM"
 msgstr "कोई सिम नहीं"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:97
+#: src/indicator/menuitems/wwan-link-item.cpp:98
 msgid "SIM Error"
 msgstr "Error in सिम (sim)"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:105
+#: src/indicator/menuitems/wwan-link-item.cpp:107
 msgid "SIM Locked"
 msgstr "बंद हो गया है"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:118
+#: src/indicator/menuitems/wwan-link-item.cpp:121
 msgid "Unregistered"
 msgstr "अनरजिस्टेड"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:123
-#: src/indicator/nmofono/hotspot-manager.cpp:111
+#: src/indicator/menuitems/wwan-link-item.cpp:126
+#: src/indicator/nmofono/hotspot-manager.cpp:116
 msgid "Unknown"
 msgstr "अज्ञात"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:128
+#: src/indicator/menuitems/wwan-link-item.cpp:132
 msgid "Denied"
 msgstr "नहीं"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:133
+#: src/indicator/menuitems/wwan-link-item.cpp:138
 msgid "Searching"
 msgstr "खोज करें"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:145
+#: src/indicator/menuitems/wwan-link-item.cpp:151
 msgid "No Signal"
 msgstr "कोई सिग्नल नहीं"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:157
-#: src/indicator/menuitems/wwan-link-item.cpp:164
+#: src/indicator/menuitems/wwan-link-item.cpp:170
+#: src/indicator/menuitems/wwan-link-item.cpp:178
 msgid "Offline"
 msgstr "ऑफलाइन"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:51
+#: src/indicator/nmofono/hotspot-manager.cpp:56
 msgid "Unknown error"
 msgstr "अज्ञात क्रांति"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:53
+#: src/indicator/nmofono/hotspot-manager.cpp:58
 msgid "No reason given"
 msgstr "कोई कारण नहीं दिया गया"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:55
+#: src/indicator/nmofono/hotspot-manager.cpp:60
 msgid "Device is now managed"
 msgstr "नहीं है यह डिवाइस अब प्रबंधित हो गया"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:57
+#: src/indicator/nmofono/hotspot-manager.cpp:62
 msgid "Device is now unmanaged"
 msgstr "निरीक्षण उपकरण अब अनियंत्रित है"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:59
+#: src/indicator/nmofono/hotspot-manager.cpp:64
 msgid "The device could not be readied for configuration"
 msgstr "निर्मित उपकरण को निष्कर्ष पर तैयार करने के लिए नहीं मिल सका"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:61
+#: src/indicator/nmofono/hotspot-manager.cpp:66
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr ""
 "आईपी कॉन्फ़िगरेशन आरक्षित नहीं किया जा सका (कोई उपलब्ध पता नहीं, टाइमआउट, आदि)"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:63
+#: src/indicator/nmofono/hotspot-manager.cpp:68
 msgid "The IP configuration is no longer valid"
 msgstr "अपविदित नेटवर्क प्रोटोकॉल के आधार पर आईपी सेटिंग नहीं हैं"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:65
+#: src/indicator/nmofono/hotspot-manager.cpp:70
 msgid "Your authentication details were incorrect"
 msgstr "आपकी प्रमाणीकरण जानकारी गलत थी"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:67
+#: src/indicator/nmofono/hotspot-manager.cpp:72
 msgid "802.1X supplicant disconnected"
 msgstr "मासिक 802.1X सप्लायेंट निष्क्रिय"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:69
+#: src/indicator/nmofono/hotspot-manager.cpp:74
 msgid "802.1X supplicant configuration failed"
 msgstr "802.1X सुप्लिएंट निगरानी कॉन्फ़िगरेशन विफल हो गया"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:71
+#: src/indicator/nmofono/hotspot-manager.cpp:76
 msgid "802.1X supplicant failed"
 msgstr "802.1X कlient विफल हुआ"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:73
+#: src/indicator/nmofono/hotspot-manager.cpp:78
 msgid "802.1X supplicant took too long to authenticate"
 msgstr "802.1X उपभोक्ता बहुत अधिक समय ले रहा है प्रमाणीकरण करन"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:75
+#: src/indicator/nmofono/hotspot-manager.cpp:80
 msgid "DHCP client failed to start"
 msgstr "नेटवर्क से आईपी प्राप्त करने का मेहनत किया - नेटवर्क से आईपी नहीं मिली"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:77
+#: src/indicator/nmofono/hotspot-manager.cpp:82
 msgid "DHCP client error"
 msgstr "डीएचसीपी क्लाइंट त्रुटि"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:79
+#: src/indicator/nmofono/hotspot-manager.cpp:84
 msgid "DHCP client failed"
 msgstr "DHCP क्लाइंट विफल"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:81
+#: src/indicator/nmofono/hotspot-manager.cpp:86
 msgid "Shared connection service failed to start"
 msgstr "સाझा कनेक्शन सेवा शुरू करने में विफल हो गई"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:83
+#: src/indicator/nmofono/hotspot-manager.cpp:88
 msgid "Shared connection service failed"
 msgstr "साझा कनेक्शन सेवा विफल हो गई"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:85
+#: src/indicator/nmofono/hotspot-manager.cpp:90
 msgid "Necessary firmware for the device may be missing"
 msgstr "डिवाइस के लिए आवश्यक फर्मवेयर अनुपस्थित हो सकता है।"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:87
+#: src/indicator/nmofono/hotspot-manager.cpp:92
 msgid "The device was removed"
 msgstr "निर्मित उपकरण को हटा दिया गया"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:89
+#: src/indicator/nmofono/hotspot-manager.cpp:94
 msgid "NetworkManager went to sleep"
 msgstr "नेटवर्क मैनेजर नींद में गया"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:91
+#: src/indicator/nmofono/hotspot-manager.cpp:96
 msgid "The device's active connection disappeared"
 msgstr "डिवाइस का सक्रिय कनेक्शन गायब हो गया"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:93
+#: src/indicator/nmofono/hotspot-manager.cpp:98
 msgid "Device disconnected by user or client"
 msgstr ""
 "नेविगेशन में समस्या हो गई या डिवाइस इंटरफ़ेस से विद्युत तार कट गया, या उपयोगकर्ता या "
 "क्लाइंट द्वारा प्राप्त किया गया"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:95
+#: src/indicator/nmofono/hotspot-manager.cpp:100
 msgid "The device's existing connection was assumed"
 msgstr "गैजेट का मौजूदा कनेक्शन असumāya tha"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:97
+#: src/indicator/nmofono/hotspot-manager.cpp:102
 msgid "The supplicant is now available"
 msgstr "प्रार्थक अब उपलब्ध हैं"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:99
+#: src/indicator/nmofono/hotspot-manager.cpp:104
 msgid "The modem could not be found"
 msgstr "मॉडेम नहीं पाया गया"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:101
+#: src/indicator/nmofono/hotspot-manager.cpp:106
 msgid "The Bluetooth connection failed or timed out"
 msgstr "ब्लूटूथ कनेक्शन असफल हो गया या समय सीमा समाप्त हो गई"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:103
+#: src/indicator/nmofono/hotspot-manager.cpp:108
 msgid "A dependency of the connection failed"
 msgstr "संबंध की एक संबद्धता विफल हो गई"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:105
+#: src/indicator/nmofono/hotspot-manager.cpp:110
 msgid "ModemManager is unavailable"
 msgstr "मॉडेम मैनेजर असमर्थ"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:107
+#: src/indicator/nmofono/hotspot-manager.cpp:112
 msgid "The Wi-Fi network could not be found"
 msgstr "वाई-फाई नेटवर्क खोजने में असमर्थ था"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:109
+#: src/indicator/nmofono/hotspot-manager.cpp:114
 msgid "A secondary connection of the base connection failed"
 msgstr "प्राथमिक कनेक्शन के आधार पर कनेक्शन में असफलता हुई"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:654
+#: src/indicator/nmofono/hotspot-manager.cpp:671
 msgid "Failed to enable hotspot"
 msgstr "फ़ोटो पॉइंट करने की सुविधा सक्षम नहीं हुई"
 
@@ -236,19 +240,19 @@ msgid "VPN connection %1"
 msgstr "%1 का वीपीएन संबंध"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
-#: src/indicator/root-state.cpp:314
+#: src/indicator/root-state.cpp:352
 msgid "Network"
 msgstr "नेटवर्क"
 
-#: src/indicator/sections/vpn-section.cpp:147
+#: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "वाईपीएन सेटिंग्स…"
 
-#: src/indicator/sections/wifi-section.cpp:58
+#: src/indicator/sections/wifi-section.cpp:63
 msgid "Wi-Fi settings…"
 msgstr "वाई-फाई सेटिंग्स.."
 
-#: src/indicator/sections/wwan-section.cpp:102
+#: src/indicator/sections/wwan-section.cpp:104
 msgid "Cellular settings…"
 msgstr "मोबाइल सेटिंग्स…"
 
@@ -278,8 +282,7 @@ msgstr "PUK कोड दर्ज करें ताकि सिम कार
 
 #: src/indicator/sim-unlock-dialog.cpp:168
 msgid "You may need to contact your network provider for PUK code."
-msgstr ""
-"आप अपने नेटवर्क प्रदाता से PUK कोड को संपर्क करने की आवश्यकता हो सकती है।"
+msgstr "आप अपने नेटवर्क प्रदाता से PUK कोड को संपर्क करने की आवश्यकता हो सकती है।"
 
 #: src/indicator/sim-unlock-dialog.cpp:176
 #: src/indicator/sim-unlock-dialog.cpp:190
@@ -399,14 +402,12 @@ msgstr "VPN संबंधी कनेक्शन '%1' विफल हो �
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
-msgstr ""
-"वीपीएन कनेक्शन '%1' विफल हो गया क्योंकि इसमें स्थिरतापूर्ण वीपीएन गुप्त नहीं थे।"
+msgstr "वीपीएन कनेक्शन '%1' विफल हो गया क्योंकि इसमें स्थिरतापूर्ण वीपीएन गुप्त नहीं थे।"
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
-msgstr ""
-"वीपीएन संबंध '%1' विफल हुआ क्योंकि वीपीएन गोपनीयता के जानकारी अस्थायी थी।"
+msgstr "वीपीएन संबंध '%1' विफल हुआ क्योंकि वीपीएन गोपनीयता के जानकारी अस्थायी थी।"
 
 #: src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"

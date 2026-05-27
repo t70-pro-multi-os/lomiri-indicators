@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-04-25 18:01+0000\n"
+"POT-Creation-Date: 2026-05-27 10:44+0000\n"
 "PO-Revision-Date: 2026-05-18 22:11+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -36,27 +36,31 @@ msgstr "WPA"
 msgid "WEP"
 msgstr "WEP"
 
-#: src/agent/SecretRequest.cpp:74
+#: src/agent/SecretRequest.cpp:70
+msgid "WPA3"
+msgstr ""
+
+#: src/agent/SecretRequest.cpp:76
 msgid "Connect"
 msgstr "Ühenda"
 
-#: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
+#: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
 msgstr "Katkesta"
 
-#: src/indicator/factory.cpp:187
+#: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
 msgstr "WiFi"
 
-#: src/indicator/factory.cpp:198
+#: src/indicator/factory.cpp:221
 msgid "Flight Mode"
 msgstr "Lennurežiim"
 
-#: src/indicator/factory.cpp:208
+#: src/indicator/factory.cpp:231
 msgid "Cellular data"
 msgstr "Mobiilne andmeside"
 
-#: src/indicator/factory.cpp:221
+#: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "Kuumkoht"
 
@@ -68,164 +72,164 @@ msgstr "Muu võrk…"
 msgid "No SIM"
 msgstr "SIM-kaarti pole"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:97
+#: src/indicator/menuitems/wwan-link-item.cpp:98
 msgid "SIM Error"
 msgstr "SIM-kaardi viga"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:105
+#: src/indicator/menuitems/wwan-link-item.cpp:107
 msgid "SIM Locked"
 msgstr "SIM-kaart on lukustatud"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:118
+#: src/indicator/menuitems/wwan-link-item.cpp:121
 msgid "Unregistered"
 msgstr "Registreerimata"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:123
-#: src/indicator/nmofono/hotspot-manager.cpp:111
+#: src/indicator/menuitems/wwan-link-item.cpp:126
+#: src/indicator/nmofono/hotspot-manager.cpp:116
 msgid "Unknown"
 msgstr "Tundmatu"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:128
+#: src/indicator/menuitems/wwan-link-item.cpp:132
 msgid "Denied"
 msgstr "Keelatud"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:133
+#: src/indicator/menuitems/wwan-link-item.cpp:138
 msgid "Searching"
 msgstr "Otsin"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:145
+#: src/indicator/menuitems/wwan-link-item.cpp:151
 msgid "No Signal"
 msgstr "Signaali pole"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:157
-#: src/indicator/menuitems/wwan-link-item.cpp:164
+#: src/indicator/menuitems/wwan-link-item.cpp:170
+#: src/indicator/menuitems/wwan-link-item.cpp:178
 msgid "Offline"
 msgstr "Pole võrgus"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:51
+#: src/indicator/nmofono/hotspot-manager.cpp:56
 msgid "Unknown error"
 msgstr "Tundmatu viga"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:53
+#: src/indicator/nmofono/hotspot-manager.cpp:58
 msgid "No reason given"
 msgstr "Põhjus on märkimata"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:55
+#: src/indicator/nmofono/hotspot-manager.cpp:60
 msgid "Device is now managed"
 msgstr "Seade on nüüd hallatud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:57
+#: src/indicator/nmofono/hotspot-manager.cpp:62
 msgid "Device is now unmanaged"
 msgstr "Seade pole enam hallatud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:59
+#: src/indicator/nmofono/hotspot-manager.cpp:64
 msgid "The device could not be readied for configuration"
 msgstr "Seadet polnud võimalik seadistamiseks ette valmistada"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:61
+#: src/indicator/nmofono/hotspot-manager.cpp:66
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr ""
-"IP-seadistust ei õnnestunud reserveerida "
-"(aadress pole saadaval, aegumine, jne.)"
+"IP-seadistust ei õnnestunud reserveerida (aadress pole saadaval, aegumine, "
+"jne.)"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:63
+#: src/indicator/nmofono/hotspot-manager.cpp:68
 msgid "The IP configuration is no longer valid"
 msgstr "Antud IP-seadistus pole enam kehtiv"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:65
+#: src/indicator/nmofono/hotspot-manager.cpp:70
 msgid "Your authentication details were incorrect"
 msgstr "Sinu autentimisandmed polnud korrektsed"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:67
+#: src/indicator/nmofono/hotspot-manager.cpp:72
 msgid "802.1X supplicant disconnected"
 msgstr "802.1X päringuhaldur katkestas ühenduse"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:69
+#: src/indicator/nmofono/hotspot-manager.cpp:74
 msgid "802.1X supplicant configuration failed"
 msgstr "802.1X päringuhalduri seadistamine ei õnnestunud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:71
+#: src/indicator/nmofono/hotspot-manager.cpp:76
 msgid "802.1X supplicant failed"
 msgstr "802.1X päringuhaldur ebaõnnestus"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:73
+#: src/indicator/nmofono/hotspot-manager.cpp:78
 msgid "802.1X supplicant took too long to authenticate"
 msgstr "802.1X päringuhalduril kulus autentimiseks liiga kaua aega"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:75
+#: src/indicator/nmofono/hotspot-manager.cpp:80
 msgid "DHCP client failed to start"
 msgstr "DHCP kliendi käivitamine ei õnnestunud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:77
+#: src/indicator/nmofono/hotspot-manager.cpp:82
 msgid "DHCP client error"
 msgstr "DHCP kliendi viga"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:79
+#: src/indicator/nmofono/hotspot-manager.cpp:84
 msgid "DHCP client failed"
 msgstr "DHCP kliendi tegevus ebaõnnestus"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:81
+#: src/indicator/nmofono/hotspot-manager.cpp:86
 msgid "Shared connection service failed to start"
 msgstr "Jagatud ühenduse teenuse käivitamine ei õnnestunud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:83
+#: src/indicator/nmofono/hotspot-manager.cpp:88
 msgid "Shared connection service failed"
 msgstr "Jagatud ühenduse teenus ebaõnnestus"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:85
+#: src/indicator/nmofono/hotspot-manager.cpp:90
 msgid "Necessary firmware for the device may be missing"
 msgstr "Selle seadme jaoks vajalik püsivara võib olla puudu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:87
+#: src/indicator/nmofono/hotspot-manager.cpp:92
 msgid "The device was removed"
 msgstr "Seade on eemaldatud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:89
+#: src/indicator/nmofono/hotspot-manager.cpp:94
 msgid "NetworkManager went to sleep"
 msgstr "NetworkManager jäi ooterežiimi"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:91
+#: src/indicator/nmofono/hotspot-manager.cpp:96
 msgid "The device's active connection disappeared"
 msgstr "Selle seadme aktiivne võrguühendus kadus"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:93
+#: src/indicator/nmofono/hotspot-manager.cpp:98
 msgid "Device disconnected by user or client"
 msgstr "Kasutaja või klient ühendas seadme lahti"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:95
+#: src/indicator/nmofono/hotspot-manager.cpp:100
 msgid "The device's existing connection was assumed"
 msgstr "Seadme olemasolev ühendus on eeldatud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:97
+#: src/indicator/nmofono/hotspot-manager.cpp:102
 msgid "The supplicant is now available"
 msgstr "802.1X päringuhaldur on nüüd saadaval"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:99
+#: src/indicator/nmofono/hotspot-manager.cpp:104
 msgid "The modem could not be found"
 msgstr "Modemit ei leidu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:101
+#: src/indicator/nmofono/hotspot-manager.cpp:106
 msgid "The Bluetooth connection failed or timed out"
 msgstr "Bluetoothi ühendude loomine ei õnnestunud või ühendus aegus"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:103
+#: src/indicator/nmofono/hotspot-manager.cpp:108
 msgid "A dependency of the connection failed"
 msgstr "Ühenduse sõltuvus ei toiminud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:105
+#: src/indicator/nmofono/hotspot-manager.cpp:110
 msgid "ModemManager is unavailable"
 msgstr "ModemManager pole saadaval"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:107
+#: src/indicator/nmofono/hotspot-manager.cpp:112
 msgid "The Wi-Fi network could not be found"
 msgstr "WiFi-võrku ei leidu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:109
+#: src/indicator/nmofono/hotspot-manager.cpp:114
 msgid "A secondary connection of the base connection failed"
 msgstr "Põhiühenduse teisena ühendus ei toiminud"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:654
+#: src/indicator/nmofono/hotspot-manager.cpp:671
 msgid "Failed to enable hotspot"
 msgstr "Kuumkoha sisselülitamine ei õnnestunud"
 
@@ -235,19 +239,19 @@ msgid "VPN connection %1"
 msgstr "VPN-ühendus %1"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
-#: src/indicator/root-state.cpp:314
+#: src/indicator/root-state.cpp:352
 msgid "Network"
 msgstr "Võrk"
 
-#: src/indicator/sections/vpn-section.cpp:147
+#: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "VPN-i seadistused…"
 
-#: src/indicator/sections/wifi-section.cpp:58
+#: src/indicator/sections/wifi-section.cpp:63
 msgid "Wi-Fi settings…"
 msgstr "WiFi seadistused…"
 
-#: src/indicator/sections/wwan-section.cpp:102
+#: src/indicator/sections/wwan-section.cpp:104
 msgid "Cellular settings…"
 msgstr "Mobiilivõrgu seadistused…"
 
@@ -359,7 +363,8 @@ msgstr "Kuna võrguühendus katkes, siis VPN-ühendus „%1“ ei toiminud."
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
-msgstr "Kuna VPN-i teenus peatus ootamatult, siis VPN-ühendus „%1“ ei toiminud."
+msgstr ""
+"Kuna VPN-i teenus peatus ootamatult, siis VPN-ühendus „%1“ ei toiminud."
 
 #: src/indicator/vpn-status-notifier.cpp:52
 #, qt-format

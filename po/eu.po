@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-04-25 18:01+0000\n"
+"POT-Creation-Date: 2026-05-27 10:44+0000\n"
 "PO-Revision-Date: 2025-10-22 17:02+0000\n"
 "Last-Translator: Joana R <git@joana.click>\n"
-"Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-indicator-network/eu/>\n"
+"Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/eu/>\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -37,27 +37,31 @@ msgstr "WPA"
 msgid "WEP"
 msgstr "WEP"
 
-#: src/agent/SecretRequest.cpp:74
+#: src/agent/SecretRequest.cpp:70
+msgid "WPA3"
+msgstr ""
+
+#: src/agent/SecretRequest.cpp:76
 msgid "Connect"
 msgstr "Konektatu"
 
-#: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
+#: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
 msgstr "Utzi"
 
-#: src/indicator/factory.cpp:187
+#: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
 msgstr "Wifia"
 
-#: src/indicator/factory.cpp:198
+#: src/indicator/factory.cpp:221
 msgid "Flight Mode"
 msgstr "Hegaldi modua"
 
-#: src/indicator/factory.cpp:208
+#: src/indicator/factory.cpp:231
 msgid "Cellular data"
 msgstr "Mugikorreko datuak"
 
-#: src/indicator/factory.cpp:221
+#: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "Wifigunea"
 
@@ -69,164 +73,164 @@ msgstr "Beste sare bat..."
 msgid "No SIM"
 msgstr "SIMik ez"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:97
+#: src/indicator/menuitems/wwan-link-item.cpp:98
 msgid "SIM Error"
 msgstr "SIM errorea"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:105
+#: src/indicator/menuitems/wwan-link-item.cpp:107
 msgid "SIM Locked"
 msgstr "SIMa blokeatuta"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:118
+#: src/indicator/menuitems/wwan-link-item.cpp:121
 msgid "Unregistered"
 msgstr "Erregistratu gabea"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:123
-#: src/indicator/nmofono/hotspot-manager.cpp:111
+#: src/indicator/menuitems/wwan-link-item.cpp:126
+#: src/indicator/nmofono/hotspot-manager.cpp:116
 msgid "Unknown"
 msgstr "Ezezaguna"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:128
+#: src/indicator/menuitems/wwan-link-item.cpp:132
 msgid "Denied"
 msgstr "Ukatuta"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:133
+#: src/indicator/menuitems/wwan-link-item.cpp:138
 msgid "Searching"
 msgstr "Bilatzen"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:145
+#: src/indicator/menuitems/wwan-link-item.cpp:151
 msgid "No Signal"
 msgstr "Seinalerik ez"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:157
-#: src/indicator/menuitems/wwan-link-item.cpp:164
+#: src/indicator/menuitems/wwan-link-item.cpp:170
+#: src/indicator/menuitems/wwan-link-item.cpp:178
 msgid "Offline"
 msgstr "Lineaz kanpo"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:51
+#: src/indicator/nmofono/hotspot-manager.cpp:56
 msgid "Unknown error"
 msgstr "Errore ezezaguna"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:53
+#: src/indicator/nmofono/hotspot-manager.cpp:58
 msgid "No reason given"
 msgstr "Ez da arrazoirik eman"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:55
+#: src/indicator/nmofono/hotspot-manager.cpp:60
 msgid "Device is now managed"
 msgstr "Gailua orain kudeatuta dago"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:57
+#: src/indicator/nmofono/hotspot-manager.cpp:62
 msgid "Device is now unmanaged"
 msgstr "Gailua orain kudeatu gabe dago"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:59
+#: src/indicator/nmofono/hotspot-manager.cpp:64
 msgid "The device could not be readied for configuration"
 msgstr "Gailua ezin izan da konfiguraziorako prestatu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:61
+#: src/indicator/nmofono/hotspot-manager.cpp:66
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr ""
 "IP konfigurazioa ezin izan da gorde (helbide, denbora-muga, etab. "
 "erabilgarririk ez)"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:63
+#: src/indicator/nmofono/hotspot-manager.cpp:68
 msgid "The IP configuration is no longer valid"
 msgstr "IP konfigurazioa dagoeneko ez da baliozkoa"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:65
+#: src/indicator/nmofono/hotspot-manager.cpp:70
 msgid "Your authentication details were incorrect"
 msgstr "Zure autentifikazio-xehetasunak ez dira zuzenak"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:67
+#: src/indicator/nmofono/hotspot-manager.cpp:72
 msgid "802.1X supplicant disconnected"
 msgstr "802.1X eskatzailea deskonektatuta"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:69
+#: src/indicator/nmofono/hotspot-manager.cpp:74
 msgid "802.1X supplicant configuration failed"
 msgstr "802.1X eskatzailearen konfigurazioak huts egin du"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:71
+#: src/indicator/nmofono/hotspot-manager.cpp:76
 msgid "802.1X supplicant failed"
 msgstr "802.1X eskatzaileak huts egin du"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:73
+#: src/indicator/nmofono/hotspot-manager.cpp:78
 msgid "802.1X supplicant took too long to authenticate"
 msgstr "802.1X eskatzaileak denbora gehiegi egin du autentifikatzeko"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:75
+#: src/indicator/nmofono/hotspot-manager.cpp:80
 msgid "DHCP client failed to start"
 msgstr "DHCP bezeroak huts egin du abiaraztean"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:77
+#: src/indicator/nmofono/hotspot-manager.cpp:82
 msgid "DHCP client error"
 msgstr "DHCP bezeroaren errorea"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:79
+#: src/indicator/nmofono/hotspot-manager.cpp:84
 msgid "DHCP client failed"
 msgstr "DHCP bezeroak huts egin du"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:81
+#: src/indicator/nmofono/hotspot-manager.cpp:86
 msgid "Shared connection service failed to start"
 msgstr "Partekatutako konexioaren zerbitzuak huts egin du abiatzean"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:83
+#: src/indicator/nmofono/hotspot-manager.cpp:88
 msgid "Shared connection service failed"
 msgstr "Partekatutako konexioaren zerbitzuak huts egin du"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:85
+#: src/indicator/nmofono/hotspot-manager.cpp:90
 msgid "Necessary firmware for the device may be missing"
 msgstr "Baliteke gailuarentzat beharrezko firmwarea faltatzea"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:87
+#: src/indicator/nmofono/hotspot-manager.cpp:92
 msgid "The device was removed"
 msgstr "Gailua kendu egin da"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:89
+#: src/indicator/nmofono/hotspot-manager.cpp:94
 msgid "NetworkManager went to sleep"
 msgstr "NetworkManager lo dago"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:91
+#: src/indicator/nmofono/hotspot-manager.cpp:96
 msgid "The device's active connection disappeared"
 msgstr "Gailuaren konexio aktiboa desagertu da"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:93
+#: src/indicator/nmofono/hotspot-manager.cpp:98
 msgid "Device disconnected by user or client"
 msgstr "Gailua erabiltzaileak edo bezeroak deskonektatu du"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:95
+#: src/indicator/nmofono/hotspot-manager.cpp:100
 msgid "The device's existing connection was assumed"
 msgstr "Existitzen den gailuaren konexioa hartu da"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:97
+#: src/indicator/nmofono/hotspot-manager.cpp:102
 msgid "The supplicant is now available"
 msgstr "Eskatzailea orain erabilgarri dago"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:99
+#: src/indicator/nmofono/hotspot-manager.cpp:104
 msgid "The modem could not be found"
 msgstr "Ezin izan da modema aurkitu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:101
+#: src/indicator/nmofono/hotspot-manager.cpp:106
 msgid "The Bluetooth connection failed or timed out"
 msgstr "Bluetooth-konexioak huts egin edo denbora-muga gainditu du"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:103
+#: src/indicator/nmofono/hotspot-manager.cpp:108
 msgid "A dependency of the connection failed"
 msgstr "Konexioaren mendekotasun batek huts egin du"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:105
+#: src/indicator/nmofono/hotspot-manager.cpp:110
 msgid "ModemManager is unavailable"
 msgstr "ModemManager ez dago erabilgarri"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:107
+#: src/indicator/nmofono/hotspot-manager.cpp:112
 msgid "The Wi-Fi network could not be found"
 msgstr "Ezin izan da wifi sarea aurkitu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:109
+#: src/indicator/nmofono/hotspot-manager.cpp:114
 msgid "A secondary connection of the base connection failed"
 msgstr "Oinarrizko konexioaren bigarren mailako konexio batek huts egin du"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:654
+#: src/indicator/nmofono/hotspot-manager.cpp:671
 msgid "Failed to enable hotspot"
 msgstr ""
 
@@ -236,19 +240,19 @@ msgid "VPN connection %1"
 msgstr "%1 VPN konexioa"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
-#: src/indicator/root-state.cpp:314
+#: src/indicator/root-state.cpp:352
 msgid "Network"
 msgstr "Sarea"
 
-#: src/indicator/sections/vpn-section.cpp:147
+#: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "VPN ezarpenak..."
 
-#: src/indicator/sections/wifi-section.cpp:58
+#: src/indicator/sections/wifi-section.cpp:63
 msgid "Wi-Fi settings…"
 msgstr "Wifiaren ezarpenak..."
 
-#: src/indicator/sections/wwan-section.cpp:102
+#: src/indicator/sections/wwan-section.cpp:104
 msgid "Cellular settings…"
 msgstr "Datu mugikorren ezarpenak..."
 

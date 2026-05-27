@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-04-25 18:01+0000\n"
+"POT-Creation-Date: 2026-05-27 10:44+0000\n"
 "PO-Revision-Date: 2023-03-02 15:36+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Sardinian <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -36,27 +36,31 @@ msgstr "WPA"
 msgid "WEP"
 msgstr "WEP"
 
-#: src/agent/SecretRequest.cpp:74
+#: src/agent/SecretRequest.cpp:70
+msgid "WPA3"
+msgstr ""
+
+#: src/agent/SecretRequest.cpp:76
 msgid "Connect"
 msgstr "Connete"
 
-#: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
+#: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
 msgstr "Annulla"
 
-#: src/indicator/factory.cpp:187
+#: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/indicator/factory.cpp:198
+#: src/indicator/factory.cpp:221
 msgid "Flight Mode"
 msgstr "Modalidade aèreu"
 
-#: src/indicator/factory.cpp:208
+#: src/indicator/factory.cpp:231
 msgid "Cellular data"
 msgstr "Datos mòbiles"
 
-#: src/indicator/factory.cpp:221
+#: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "Puntu de atzessu Wi-Fi"
 
@@ -68,166 +72,166 @@ msgstr "Un'àtera rete…"
 msgid "No SIM"
 msgstr "Peruna SIM"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:97
+#: src/indicator/menuitems/wwan-link-item.cpp:98
 msgid "SIM Error"
 msgstr "Faddina de sa SIM"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:105
+#: src/indicator/menuitems/wwan-link-item.cpp:107
 msgid "SIM Locked"
 msgstr "SIM blocada"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:118
+#: src/indicator/menuitems/wwan-link-item.cpp:121
 msgid "Unregistered"
 msgstr "Non registradu"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:123
-#: src/indicator/nmofono/hotspot-manager.cpp:111
+#: src/indicator/menuitems/wwan-link-item.cpp:126
+#: src/indicator/nmofono/hotspot-manager.cpp:116
 msgid "Unknown"
 msgstr "Disconnotu"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:128
+#: src/indicator/menuitems/wwan-link-item.cpp:132
 msgid "Denied"
 msgstr "Dennegadu"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:133
+#: src/indicator/menuitems/wwan-link-item.cpp:138
 msgid "Searching"
 msgstr "Chirchende"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:145
+#: src/indicator/menuitems/wwan-link-item.cpp:151
 msgid "No Signal"
 msgstr "Perunu signale"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:157
-#: src/indicator/menuitems/wwan-link-item.cpp:164
+#: src/indicator/menuitems/wwan-link-item.cpp:170
+#: src/indicator/menuitems/wwan-link-item.cpp:178
 msgid "Offline"
 msgstr "Foras de lìnia"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:51
+#: src/indicator/nmofono/hotspot-manager.cpp:56
 msgid "Unknown error"
 msgstr "Faddina disconnota"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:53
+#: src/indicator/nmofono/hotspot-manager.cpp:58
 msgid "No reason given"
 msgstr "Perunu motivu inditadu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:55
+#: src/indicator/nmofono/hotspot-manager.cpp:60
 msgid "Device is now managed"
 msgstr "Su dispositivu est immoe gestidu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:57
+#: src/indicator/nmofono/hotspot-manager.cpp:62
 msgid "Device is now unmanaged"
 msgstr "Su dispositivu immoe no est gestidu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:59
+#: src/indicator/nmofono/hotspot-manager.cpp:64
 msgid "The device could not be readied for configuration"
 msgstr "Impossìbile preparare su dispositivu pro sa cunfiguratzione"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:61
+#: src/indicator/nmofono/hotspot-manager.cpp:66
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr ""
 "Sa cunfiguratzione IP no at pòdidu èssere riservada (fortzes non bi fiat "
 "perunu indiritzu disponìbile, o est acabadu su tempus de isettare)"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:63
+#: src/indicator/nmofono/hotspot-manager.cpp:68
 msgid "The IP configuration is no longer valid"
 msgstr "Sa cunfiguratzione IP no est prus vàlida"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:65
+#: src/indicator/nmofono/hotspot-manager.cpp:70
 msgid "Your authentication details were incorrect"
 msgstr "Detàllios de autenticatzione no vàlidos"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:67
+#: src/indicator/nmofono/hotspot-manager.cpp:72
 msgid "802.1X supplicant disconnected"
 msgstr "Suplicante de protocollu 802.1X disconnètidu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:69
+#: src/indicator/nmofono/hotspot-manager.cpp:74
 msgid "802.1X supplicant configuration failed"
 msgstr "Faddina in sa cunfiguratzione de su suplicante de protocollu 802.1X"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:71
+#: src/indicator/nmofono/hotspot-manager.cpp:76
 msgid "802.1X supplicant failed"
 msgstr "Faddina de su suplicante de protocollu 802.1X"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:73
+#: src/indicator/nmofono/hotspot-manager.cpp:78
 msgid "802.1X supplicant took too long to authenticate"
 msgstr ""
 "S'autenticatzione de su suplicante de protocollu 802.1X at trigadu tropu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:75
+#: src/indicator/nmofono/hotspot-manager.cpp:80
 msgid "DHCP client failed to start"
 msgstr "Faddina in s'aviu de su cliente DHCP"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:77
+#: src/indicator/nmofono/hotspot-manager.cpp:82
 msgid "DHCP client error"
 msgstr "Faddina de su cliente DHCP"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:79
+#: src/indicator/nmofono/hotspot-manager.cpp:84
 msgid "DHCP client failed"
 msgstr "Faddina in su cliente DHCP"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:81
+#: src/indicator/nmofono/hotspot-manager.cpp:86
 msgid "Shared connection service failed to start"
 msgstr "Faddina in s'aviu de su servìtziu de connessione cumpartzida"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:83
+#: src/indicator/nmofono/hotspot-manager.cpp:88
 msgid "Shared connection service failed"
 msgstr "Faddina in su servìtziu de connessione cumpartzida"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:85
+#: src/indicator/nmofono/hotspot-manager.cpp:90
 msgid "Necessary firmware for the device may be missing"
 msgstr ""
 "Pòdet èssere chi ammanchet su microprogramma rechèdidu pro su dispositivu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:87
+#: src/indicator/nmofono/hotspot-manager.cpp:92
 msgid "The device was removed"
 msgstr "Su dispositivu est istadu tiradu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:89
+#: src/indicator/nmofono/hotspot-manager.cpp:94
 msgid "NetworkManager went to sleep"
 msgstr "NetworkManager s'est asseliadu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:91
+#: src/indicator/nmofono/hotspot-manager.cpp:96
 msgid "The device's active connection disappeared"
 msgstr "Est isparèssida sa connessione ativa de su dispositivu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:93
+#: src/indicator/nmofono/hotspot-manager.cpp:98
 msgid "Device disconnected by user or client"
 msgstr "Dispositivu disconnètidu dae s'usuàriu o cliente"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:95
+#: src/indicator/nmofono/hotspot-manager.cpp:100
 msgid "The device's existing connection was assumed"
 msgstr "S'est assùmida sa connessione ativa de su dispositivu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:97
+#: src/indicator/nmofono/hotspot-manager.cpp:102
 msgid "The supplicant is now available"
 msgstr "Su suplicante est a disponimentu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:99
+#: src/indicator/nmofono/hotspot-manager.cpp:104
 msgid "The modem could not be found"
 msgstr "Perunu modem agatadu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:101
+#: src/indicator/nmofono/hotspot-manager.cpp:106
 msgid "The Bluetooth connection failed or timed out"
 msgstr "Faddina in sa connessione Bluetooth o tempus iscàdidu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:103
+#: src/indicator/nmofono/hotspot-manager.cpp:108
 msgid "A dependency of the connection failed"
 msgstr "Faddina in una dipendèntzia de sa connessione"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:105
+#: src/indicator/nmofono/hotspot-manager.cpp:110
 msgid "ModemManager is unavailable"
 msgstr "Su ModemManager no est a disponimentu"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:107
+#: src/indicator/nmofono/hotspot-manager.cpp:112
 msgid "The Wi-Fi network could not be found"
 msgstr "Peruna rete Wi-Fi agatada"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:109
+#: src/indicator/nmofono/hotspot-manager.cpp:114
 msgid "A secondary connection of the base connection failed"
 msgstr "Faddina in una connessione segundària de sa connessione printzipale"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:654
+#: src/indicator/nmofono/hotspot-manager.cpp:671
 msgid "Failed to enable hotspot"
 msgstr ""
 
@@ -237,19 +241,19 @@ msgid "VPN connection %1"
 msgstr "Connessione VPN %1"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
-#: src/indicator/root-state.cpp:314
+#: src/indicator/root-state.cpp:352
 msgid "Network"
 msgstr "Rete"
 
-#: src/indicator/sections/vpn-section.cpp:147
+#: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "Cunfiguratzione VPN…"
 
-#: src/indicator/sections/wifi-section.cpp:58
+#: src/indicator/sections/wifi-section.cpp:63
 msgid "Wi-Fi settings…"
 msgstr "Cunfiguratzione Wi-Fi…"
 
-#: src/indicator/sections/wwan-section.cpp:102
+#: src/indicator/sections/wwan-section.cpp:104
 msgid "Cellular settings…"
 msgstr "Cunfiguratzione de sa rete mòbile…"
 

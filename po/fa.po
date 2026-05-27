@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-04-25 18:01+0000\n"
+"POT-Creation-Date: 2026-05-27 10:44+0000\n"
 "PO-Revision-Date: 2023-03-02 15:36+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -37,27 +37,31 @@ msgstr "WPA"
 msgid "WEP"
 msgstr "WEP"
 
-#: src/agent/SecretRequest.cpp:74
+#: src/agent/SecretRequest.cpp:70
+msgid "WPA3"
+msgstr ""
+
+#: src/agent/SecretRequest.cpp:76
 msgid "Connect"
 msgstr "اتّصال"
 
-#: src/agent/SecretRequest.cpp:75 src/vpn-editor/DialogFile/DialogFile.qml:156
+#: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
 msgstr "انصراف"
 
-#: src/indicator/factory.cpp:187
+#: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
 msgstr "بی‌سیم"
 
-#: src/indicator/factory.cpp:198
+#: src/indicator/factory.cpp:221
 msgid "Flight Mode"
 msgstr "حالت هواپیما"
 
-#: src/indicator/factory.cpp:208
+#: src/indicator/factory.cpp:231
 msgid "Cellular data"
 msgstr "دادهٔ سلّولی"
 
-#: src/indicator/factory.cpp:221
+#: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "نقطهٔ داغ"
 
@@ -69,162 +73,162 @@ msgstr "شبکه‌های دیگر…"
 msgid "No SIM"
 msgstr "سیم‌کارت موجود نیست"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:97
+#: src/indicator/menuitems/wwan-link-item.cpp:98
 msgid "SIM Error"
 msgstr "خطای سیم‌کارت"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:105
+#: src/indicator/menuitems/wwan-link-item.cpp:107
 msgid "SIM Locked"
 msgstr "سیم‌کارت قفل شده"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:118
+#: src/indicator/menuitems/wwan-link-item.cpp:121
 msgid "Unregistered"
 msgstr "ثبت نشده"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:123
-#: src/indicator/nmofono/hotspot-manager.cpp:111
+#: src/indicator/menuitems/wwan-link-item.cpp:126
+#: src/indicator/nmofono/hotspot-manager.cpp:116
 msgid "Unknown"
 msgstr "ناشناس"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:128
+#: src/indicator/menuitems/wwan-link-item.cpp:132
 msgid "Denied"
 msgstr "رد‌شده"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:133
+#: src/indicator/menuitems/wwan-link-item.cpp:138
 msgid "Searching"
 msgstr "در حال جست‌وجو"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:145
+#: src/indicator/menuitems/wwan-link-item.cpp:151
 msgid "No Signal"
 msgstr "سیگنال موجود نیست"
 
-#: src/indicator/menuitems/wwan-link-item.cpp:157
-#: src/indicator/menuitems/wwan-link-item.cpp:164
+#: src/indicator/menuitems/wwan-link-item.cpp:170
+#: src/indicator/menuitems/wwan-link-item.cpp:178
 msgid "Offline"
 msgstr "برون‌خط"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:51
+#: src/indicator/nmofono/hotspot-manager.cpp:56
 msgid "Unknown error"
 msgstr "خطای ناشناخته"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:53
+#: src/indicator/nmofono/hotspot-manager.cpp:58
 msgid "No reason given"
 msgstr "هیچ دلیلی داده نشد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:55
+#: src/indicator/nmofono/hotspot-manager.cpp:60
 msgid "Device is now managed"
 msgstr "دستگاه هم‌اکنون مدیریت شده است"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:57
+#: src/indicator/nmofono/hotspot-manager.cpp:62
 msgid "Device is now unmanaged"
 msgstr "دستگاه هم‌اکنون مدیریت نشده است"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:59
+#: src/indicator/nmofono/hotspot-manager.cpp:64
 msgid "The device could not be readied for configuration"
 msgstr "این دستگاه نتوانست برای پیکربندی آماده شود"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:61
+#: src/indicator/nmofono/hotspot-manager.cpp:66
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr "پیکربندی IP نتوانست اندوخته شود (نبود نشانی معتبر و…)"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:63
+#: src/indicator/nmofono/hotspot-manager.cpp:68
 msgid "The IP configuration is no longer valid"
 msgstr "پیکربندی IP دیگر معتبر نیست"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:65
+#: src/indicator/nmofono/hotspot-manager.cpp:70
 msgid "Your authentication details were incorrect"
 msgstr "جزئیات تأییدیه‌ی شما نادرست بود"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:67
+#: src/indicator/nmofono/hotspot-manager.cpp:72
 msgid "802.1X supplicant disconnected"
 msgstr "درخواست کننده‌ی 802.1X قطع شد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:69
+#: src/indicator/nmofono/hotspot-manager.cpp:74
 msgid "802.1X supplicant configuration failed"
 msgstr "پیکربندی درخواست کننده‌ی 802.1X شکست خورد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:71
+#: src/indicator/nmofono/hotspot-manager.cpp:76
 msgid "802.1X supplicant failed"
 msgstr "درخواست کننده‌ی 802.1X شکست خورد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:73
+#: src/indicator/nmofono/hotspot-manager.cpp:78
 msgid "802.1X supplicant took too long to authenticate"
 msgstr "درخواست کننده‌ی 802.1X برای تأیید زمان زیادی مصرف کرد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:75
+#: src/indicator/nmofono/hotspot-manager.cpp:80
 msgid "DHCP client failed to start"
 msgstr "کارگیر DHCP در شروع شکست خورد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:77
+#: src/indicator/nmofono/hotspot-manager.cpp:82
 msgid "DHCP client error"
 msgstr "خطای کارگیر DHCP"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:79
+#: src/indicator/nmofono/hotspot-manager.cpp:84
 msgid "DHCP client failed"
 msgstr "کارگیر DHCP شکست خورد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:81
+#: src/indicator/nmofono/hotspot-manager.cpp:86
 msgid "Shared connection service failed to start"
 msgstr "خدمت اتّصال اشتراک گذاری شده در شروع شکست خورد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:83
+#: src/indicator/nmofono/hotspot-manager.cpp:88
 msgid "Shared connection service failed"
 msgstr "خدمت اتّصال اشتراک گذاری شده شکست خورد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:85
+#: src/indicator/nmofono/hotspot-manager.cpp:90
 msgid "Necessary firmware for the device may be missing"
 msgstr "ممکن است فرم‌ویر لازم برای دستگاه غایب باشد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:87
+#: src/indicator/nmofono/hotspot-manager.cpp:92
 msgid "The device was removed"
 msgstr "دستگاه برداشته شد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:89
+#: src/indicator/nmofono/hotspot-manager.cpp:94
 msgid "NetworkManager went to sleep"
 msgstr "مدیرشبکه به خواب رفت"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:91
+#: src/indicator/nmofono/hotspot-manager.cpp:96
 msgid "The device's active connection disappeared"
 msgstr "اتّصال فعّال دستگاه ناپدید شد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:93
+#: src/indicator/nmofono/hotspot-manager.cpp:98
 msgid "Device disconnected by user or client"
 msgstr "دستگاه توسّط کاربر یا کارگیر قطع شد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:95
+#: src/indicator/nmofono/hotspot-manager.cpp:100
 msgid "The device's existing connection was assumed"
 msgstr "اتّصال موجود دستگاه در دست گرفته شد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:97
+#: src/indicator/nmofono/hotspot-manager.cpp:102
 msgid "The supplicant is now available"
 msgstr "درخواست کننده اکنون موجود است"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:99
+#: src/indicator/nmofono/hotspot-manager.cpp:104
 msgid "The modem could not be found"
 msgstr "مودم نتوانست پیدا شود"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:101
+#: src/indicator/nmofono/hotspot-manager.cpp:106
 msgid "The Bluetooth connection failed or timed out"
 msgstr "اتّصال بلوتوث شکست خورد یا زمان آن به اتمام رسید"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:103
+#: src/indicator/nmofono/hotspot-manager.cpp:108
 msgid "A dependency of the connection failed"
 msgstr "یک پیش‌نیاز اتّصال شکست خورد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:105
+#: src/indicator/nmofono/hotspot-manager.cpp:110
 msgid "ModemManager is unavailable"
 msgstr "مدیرمودم موجود نیست"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:107
+#: src/indicator/nmofono/hotspot-manager.cpp:112
 msgid "The Wi-Fi network could not be found"
 msgstr "شبکه‌ی بی‌سیم نتوانست پیدا شود"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:109
+#: src/indicator/nmofono/hotspot-manager.cpp:114
 msgid "A secondary connection of the base connection failed"
 msgstr "اتّصال ثانویه‌ای از اتّصال پایه شکست خورد"
 
-#: src/indicator/nmofono/hotspot-manager.cpp:654
+#: src/indicator/nmofono/hotspot-manager.cpp:671
 msgid "Failed to enable hotspot"
 msgstr ""
 
@@ -234,19 +238,19 @@ msgid "VPN connection %1"
 msgstr "اتّصال وی‌پی‌ان %1"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
-#: src/indicator/root-state.cpp:314
+#: src/indicator/root-state.cpp:352
 msgid "Network"
 msgstr "شبکه"
 
-#: src/indicator/sections/vpn-section.cpp:147
+#: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "تنظیمات وی‌پی‌ان…"
 
-#: src/indicator/sections/wifi-section.cpp:58
+#: src/indicator/sections/wifi-section.cpp:63
 msgid "Wi-Fi settings…"
 msgstr "تنظیمات بی‌سیم…"
 
-#: src/indicator/sections/wwan-section.cpp:102
+#: src/indicator/sections/wwan-section.cpp:104
 msgid "Cellular settings…"
 msgstr "تنظیمات سلّولی…"
 
