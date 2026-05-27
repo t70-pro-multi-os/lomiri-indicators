@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-05-27 10:44+0000\n"
-"PO-Revision-Date: 2026-05-18 22:11+0000\n"
+"PO-Revision-Date: 2026-05-28 09:50+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/et/>\n"
@@ -38,7 +38,7 @@ msgstr "WEP"
 
 #: src/agent/SecretRequest.cpp:70
 msgid "WPA3"
-msgstr ""
+msgstr "WPA3"
 
 #: src/agent/SecretRequest.cpp:76
 msgid "Connect"
