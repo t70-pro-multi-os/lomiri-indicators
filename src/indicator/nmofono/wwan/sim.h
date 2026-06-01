@@ -112,8 +112,6 @@ public:
 
     QString ofonoPath() const;
 
-    bool initialDataOn() const;
-
 public Q_SLOTS:
     void unlock();
 
@@ -138,8 +136,6 @@ Q_SIGNALS:
     void dataRoamingEnabledChanged(bool value);
 
     void mobileDataEnabledChanged(bool value);
-
-    void initialDataOnSet();
 };
 
 }

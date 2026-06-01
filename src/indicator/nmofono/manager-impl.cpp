@@ -88,10 +88,8 @@ public:
     HotspotManager::SPtr m_hotspotManager;
 
     bool m_mobileDataEnabled = false;
-    bool m_mobileDataEnabledPending = false;
 
     wwan::Sim::Ptr m_simForMobileData;
-    bool m_simForMobileDataPending = false;
 
     QList<wwan::Modem::Ptr> m_modems;
     QList<wwan::Sim::Ptr> m_sims;
@@ -160,14 +158,6 @@ public Q_SLOTS:
                     match = true;
                     modem->setSim(sim);
 
-                    if (m_mobileDataEnabledPending || m_simForMobileDataPending)
-                    {
-                        connect(modem->sim().get(), &wwan::Sim::initialDataOnSet, this, &Private::initialDataOnSet);
-                        if (modem->sim()->initialDataOn())
-                        {
-                            modem->sim()->initialDataOnSet();
-                        }
-                    }
                     break;
                 }
             }
@@ -195,28 +185,6 @@ public Q_SLOTS:
 
         matchModemsAndSims();
         m_checkSimForMobileDataTimer.start();
-    }
-
-    void initialDataOnSet()
-    {
-        wwan::Sim *sim_raw = qobject_cast<wwan::Sim*>(sender());
-        if (!sim_raw)
-        {
-            Q_ASSERT(0);
-            return;
-        }
-        wwan::Sim::Ptr sim = sim_raw->shared_from_this();
-
-        if (!m_mobileDataEnabledPending && !m_simForMobileDataPending)
-        {
-            return;
-        }
-
-        if (sim->initialDataOn())
-        {
-            setMobileDataEnabled(true);
-            setSimForMobileData(sim);
-        }
     }
 
     void modemReady()
@@ -257,10 +225,8 @@ public Q_SLOTS:
         {
             /* This is the first time we are running on a system.
              *
-             * We need to figure out the status of mobile data from looking
-             * at the individual modems.
+             * Default to mobile data turned off, the user can enable it later.
              */
-            m_mobileDataEnabledPending = true;
             m_settings->setMobileDataEnabled(false);
         }
         else
@@ -273,10 +239,8 @@ public Q_SLOTS:
         {
             /* This is the first time we are running on a system.
              *
-             * We need to figure out the SIM used for mobile data
-             * from the individual modems.
+             * Default to no SIM active for mobile data.
              */
-            m_simForMobileDataPending = true;
             m_settings->setSimForMobileData(QString());
         }
         else
@@ -429,11 +393,10 @@ public Q_SLOTS:
     }
 
     void setMobileDataEnabled(bool value) {
-        if (m_mobileDataEnabled == value && !m_mobileDataEnabledPending)
+        if (m_mobileDataEnabled == value)
         {
             return;
         }
-        m_mobileDataEnabledPending = false;
 
         m_settings->setMobileDataEnabled(value);
         m_mobileDataEnabled = value;
@@ -461,13 +424,9 @@ public Q_SLOTS:
     }
 
     void setSimForMobileData(wwan::Sim::Ptr sim) {
-        if (m_simForMobileData == sim && !m_simForMobileDataPending)
+        if (m_simForMobileData == sim)
         {
             return;
-        }
-        if (m_simForMobileDataPending) {
-            m_simForMobileDataPending = false;
-            setMobileDataEnabled(m_mobileDataEnabled);
         }
 
         if (m_simForMobileData)

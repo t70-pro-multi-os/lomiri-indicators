@@ -90,9 +90,6 @@ public:
 
     bool m_locked = false;
 
-    bool m_initialData = false;
-    bool m_initialDataSet = false;
-
     Private(Sim &parent)
       : p(parent)
       , m_nmInterface(make_unique<OrgFreedesktopNetworkManagerInterface>(
@@ -255,12 +252,6 @@ public Q_SLOTS:
 
     void stateChanged(uint newState, uint oldState, uint reason)
     {
-        if (!m_initialDataSet)
-        {
-            m_initialDataSet = true;
-            m_initialData = false;
-            Q_EMIT p.initialDataOnSet();
-        }
         update();
     }
 
@@ -499,12 +490,6 @@ void Sim::setOfonoSimManager(std::shared_ptr<QOfonoSimManager> simmgr)
 {
     d->setOfono(simmgr);
 }
-
-bool Sim::initialDataOn() const
-{
-    return d->m_initialData;
-}
-
 
 }
 }
