@@ -29,6 +29,7 @@
 #include <qofono-qt5/qofonosimmanager.h>
 #undef slots
 
+#include <nmofono/connection/active-connection-manager.h>
 #include <nmofono/wwan/qofono-sim-wrapper.h>
 
 class QOfonoModem;
@@ -57,7 +58,8 @@ public:
 
     Sim() = delete;
 
-    static Sim::Ptr fromQOfonoSimWrapper(const QOfonoSimWrapper *wrapper);
+    static Sim::Ptr fromQOfonoSimWrapper(const QOfonoSimWrapper *wrapper,
+                                         connection::ActiveConnectionManager::SPtr activeConnectionManager);
 
 private:
     Sim(const QString &iccid,
@@ -66,7 +68,8 @@ private:
         const QString &mcc,
         const QString &mnc,
         const QStringList &preferredLanguages,
-        bool dataRoamingEnabled);
+        bool dataRoamingEnabled,
+        connection::ActiveConnectionManager::SPtr activeConnectionManager);
 
 public:
     ~Sim();
@@ -109,8 +112,6 @@ public:
 
     QString ofonoPath() const;
 
-    bool initialDataOn() const;
-
 public Q_SLOTS:
     void unlock();
 
@@ -135,8 +136,6 @@ Q_SIGNALS:
     void dataRoamingEnabledChanged(bool value);
 
     void mobileDataEnabledChanged(bool value);
-
-    void initialDataOnSet();
 };
 
 }

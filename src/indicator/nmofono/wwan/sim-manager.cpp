@@ -55,6 +55,8 @@ public:
 
     ConnectivityServiceSettings::Ptr m_settings;
 
+    connection::ActiveConnectionManager::SPtr m_activeConnectionManager;
+
     Private(SimManager& parent)
         : p(parent)
     {
@@ -208,8 +210,13 @@ public Q_SLOTS:
         }
         if (!found)
         {
-            auto sim = Sim::fromQOfonoSimWrapper(wrapper);
-            connect(sim.get(), &Sim::dataRoamingEnabledChanged, this, &Private::simDataRoamingEnabledChanged);
+            auto sim = Sim::fromQOfonoSimWrapper(wrapper, m_activeConnectionManager);
+            connect(sim.get(), &Sim::dataRoamingEnabledChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::imsiChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::mccChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::mncChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::primaryPhoneNumberChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::preferredLanguagesChanged, this, &Private::simSaveSettings);
             m_settings->saveSimToSettings(sim);
             m_knownSims[sim->iccid()] = sim;
             m_settings->setKnownSims(m_knownSims.keys());
@@ -217,10 +224,8 @@ public Q_SLOTS:
         }
     }
 
-    void simDataRoamingEnabledChanged(bool value)
+    void simSaveSettings()
     {
-        Q_UNUSED(value)
-
         auto sim_raw = qobject_cast<Sim*>(sender());
         if (!sim_raw)
         {
@@ -239,16 +244,23 @@ public Q_SLOTS:
 
 
 
-SimManager::SimManager(shared_ptr<QOfonoManager> ofono, ConnectivityServiceSettings::Ptr settings)
+SimManager::SimManager(shared_ptr<QOfonoManager> ofono, ConnectivityServiceSettings::Ptr settings,
+                       connection::ActiveConnectionManager::SPtr activeConnectionManager)
     : d{new Private(*this)}
 {
     d->m_ofono = ofono;
     d->m_settings = settings;
+    d->m_activeConnectionManager = activeConnectionManager;
 
     QStringList iccids = d->m_settings->knownSims();
     for(auto iccid : iccids) {
-        auto sim = d->m_settings->createSimFromSettings(iccid);
-        connect(sim.get(), &Sim::dataRoamingEnabledChanged, d.get(), &Private::simDataRoamingEnabledChanged);
+        auto sim = d->m_settings->createSimFromSettings(iccid, activeConnectionManager);
+        connect(sim.get(), &Sim::dataRoamingEnabledChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::imsiChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::mccChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::mncChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::primaryPhoneNumberChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::preferredLanguagesChanged, d.get(), &Private::simSaveSettings);
         if (!sim)
         {
             continue;

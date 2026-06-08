@@ -226,10 +226,6 @@ public Q_SLOTS:
         if (m_connectionManager)
         {
             connect(m_connectionManager.get(),
-                    &QOfonoConnectionManager::poweredChanged, this,
-                    &Private::update);
-
-            connect(m_connectionManager.get(),
                     &QOfonoConnectionManager::bearerChanged, this,
                     &Private::update);
         }
@@ -424,9 +420,9 @@ public Q_SLOTS:
         }
 
 
-        if (m_connectionManager)
+        if (m_sim && m_connectionManager)
         {
-            setDataEnabled(m_connectionManager->powered());
+            setDataEnabled(m_sim->mobileDataEnabled());
             setBearer(str2technology(m_connectionManager->bearer()));
         }
         else
@@ -934,7 +930,17 @@ Modem::setSim(Sim::Ptr sim)
     {
         return;
     }
+
+    if (d->m_sim) {
+        disconnect(d->m_sim.get(), nullptr, nullptr, nullptr);
+    }
+
     d->m_sim = sim;
+
+    if (sim) {
+        connect(sim.get(), &Sim::mobileDataEnabledChanged, d.get(), &Private::update);
+    }
+
     Q_EMIT simUpdated();
     d->update();
 }

@@ -23,6 +23,7 @@
 #include <QSettings>
 #include <QString>
 
+#include <nmofono/connection/active-connection-manager.h>
 #include <nmofono/wwan/sim.h>
 
 #include <memory>
@@ -43,7 +44,7 @@ public:
     typedef std::shared_ptr<ConnectivityServiceSettings> Ptr;
     typedef std::weak_ptr<ConnectivityServiceSettings> WeakPtr;
 
-    ConnectivityServiceSettings(QObject *parent = 0);
+    ConnectivityServiceSettings(QObject* parent = 0);
     virtual ~ConnectivityServiceSettings();
 
     QVariant mobileDataEnabled();
@@ -55,7 +56,7 @@ public:
     QStringList knownSims();
     void setKnownSims(const QStringList &list);
 
-    wwan::Sim::Ptr createSimFromSettings(const QString &iccid);
+    wwan::Sim::Ptr createSimFromSettings(const QString &iccid, connection::ActiveConnectionManager::SPtr activeConnectionManager);
     void saveSimToSettings(wwan::Sim::Ptr sim);
 
 public Q_SLOTS:
