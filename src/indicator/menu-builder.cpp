@@ -169,22 +169,18 @@ MenuBuilder::MenuBuilder(nmofono::Manager::Ptr manager, Factory& factory) :
     d->m_desktopMenu->addSection(d->m_wwanSection);
     d->m_desktopGreeterMenu->addSection(d->m_wwanSection);
     d->m_phoneMenu->addSection(d->m_wwanSection);
-    d->m_phoneGreeterMenu->addSection(d->m_wwanSection);
 
     d->m_desktopMenu->addSection(d->m_ethernetSection);
     d->m_desktopGreeterMenu->addSection(d->m_ethernetSection);
     d->m_phoneMenu->addSection(d->m_ethernetSection);
-    d->m_phoneGreeterMenu->addSection(d->m_ethernetSection);
 
     d->m_desktopMenu->addSection(d->m_wifiSection);
     d->m_desktopGreeterMenu->addSection(d->m_wifiSection);
     d->m_phoneMenu->addSection(d->m_wifiSection);
-    d->m_phoneGreeterMenu->addSection(d->m_wifiSection);
 
     d->m_desktopMenu->addSection(d->m_vpnSection);
     d->m_desktopGreeterMenu->addSection(d->m_vpnSection);
     d->m_phoneMenu->addSection(d->m_vpnSection);
-    d->m_phoneGreeterMenu->addSection(d->m_vpnSection);
 
     // we have a single actiongroup for all the menus.
     d->m_actionGroupMerger = factory.newActionGroupMerger();
