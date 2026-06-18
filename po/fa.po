@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-27 10:44+0000\n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
 "PO-Revision-Date: 2023-03-02 15:36+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -64,6 +64,47 @@ msgstr "دادهٔ سلّولی"
 #: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "نقطهٔ داغ"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+#, fuzzy
+#| msgid "Connect"
+msgid "Connected"
+msgstr "اتّصال"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+#, fuzzy
+#| msgid "Connect"
+msgid "Connecting"
+msgstr "اتّصال"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+#, fuzzy
+#| msgid "Connect"
+msgid "Disconnected"
+msgstr "اتّصال"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+#, fuzzy
+#| msgid "Offline"
+msgid "Online"
+msgstr "برون‌خط"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr ""
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -242,6 +283,12 @@ msgstr "اتّصال وی‌پی‌ان %1"
 msgid "Network"
 msgstr "شبکه"
 
+#: src/indicator/sections/ethernet-section.cpp:114
+#, fuzzy
+#| msgid "Cellular settings…"
+msgid "Ethernet settings…"
+msgstr "تنظیمات سلّولی…"
+
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "تنظیمات وی‌پی‌ان…"
@@ -255,6 +302,7 @@ msgid "Cellular settings…"
 msgstr "تنظیمات سلّولی…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
 msgid "Sorry, incorrect %{1} PIN."
 msgstr "متأسّفیم، PIN %{1} نادرست است"
 
@@ -264,12 +312,14 @@ msgid "This will be your last attempt."
 msgstr "این آخرین تلاش شما خواهد بود."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
 "اگر PIN %{1} نادرست وارد شود، برای باز کردن قفل به PUK خود نیاز خواهید داشت."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
 msgid "Sorry, your %{1} is now blocked."
 msgstr "متأسّفیم، %{1} شما مسدود شد."
 
@@ -315,6 +365,7 @@ msgid "Sorry, incorrect PUK"
 msgstr "متأسّفیم، PUK نادرست است"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
 msgid "Enter %{1} PIN"
 msgstr "PIN %{1} را وارد کنید"
 
@@ -323,6 +374,7 @@ msgid "Enter PUK code"
 msgstr "PUK سیم‌کارت را وارد کنید"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
 msgid "Enter PUK code for %{1}"
 msgstr "رمز PUK را برای %{1} وارد کنید"
 
@@ -333,10 +385,12 @@ msgid_plural "%d attempts remaining"
 msgstr[0] "%d تلاش باقی مانده"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
 msgid "Enter new %{1} PIN"
 msgstr "PIN جدید %{1} را وارد کنید"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
 msgid "Confirm new %{1} PIN"
 msgstr "PIN جدید %{1} را تأیید کنید"
 

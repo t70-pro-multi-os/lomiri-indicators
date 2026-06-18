@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-27 10:44+0000\n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
 "PO-Revision-Date: 2026-04-17 21:00+0000\n"
 "Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -64,6 +64,47 @@ msgstr "நகர்ப்பேசித் தரவுன"
 #: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "பகிரலை"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+#, fuzzy
+#| msgid "Connect"
+msgid "Connected"
+msgstr "இணைக்கவும்"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+#, fuzzy
+#| msgid "Connect"
+msgid "Connecting"
+msgstr "இணைக்கவும்"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+#, fuzzy
+#| msgid "Connect"
+msgid "Disconnected"
+msgstr "இணைக்கவும்"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+#, fuzzy
+#| msgid "Offline"
+msgid "Online"
+msgstr "அகல்நிலை"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr ""
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -243,6 +284,12 @@ msgstr "மெய்நிகர் தனியார் பிணைய இண
 msgid "Network"
 msgstr "இணைப்பு"
 
+#: src/indicator/sections/ethernet-section.cpp:114
+#, fuzzy
+#| msgid "Cellular settings…"
+msgid "Ethernet settings…"
+msgstr "நகர்ப்பேசியின் அமைப்புக்கள்…"
+
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "மெய்நிகர் தனியார் பிணையத்தின் அமைப்புக்கள்…"
@@ -256,6 +303,7 @@ msgid "Cellular settings…"
 msgstr "நகர்ப்பேசியின் அமைப்புக்கள்…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
 msgid "Sorry, incorrect %{1} PIN."
 msgstr "மன்னிக்கவும், தவறான %{1} குறியீட்டு எண்."
 
@@ -265,11 +313,13 @@ msgid "This will be your last attempt."
 msgstr "இதுவே உங்களின் இறுதி முயற்சிக்கான வாய்ப்பு."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr "தவறான %{1} குறியீட்டு எண் உள்ளிடப்பட்டால், நீங்கள் PUK குறியீடை உள்ளிட நேரிடும்."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
 msgid "Sorry, your %{1} is now blocked."
 msgstr "மன்னிக்கவும், தங்களின் %{1} தடைசெய்யப்பட்டுவிட்டது."
 
@@ -313,6 +363,7 @@ msgid "Sorry, incorrect PUK"
 msgstr "மன்னிக்கவும், தவறான PUK"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
 msgid "Enter %{1} PIN"
 msgstr "%{1} குறியீட்டு எண்ணை உள்ளிடவும்"
 
@@ -321,6 +372,7 @@ msgid "Enter PUK code"
 msgstr "PUK குறியீட்டு எண்ணை உள்ளிடவும்"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
 msgid "Enter PUK code for %{1}"
 msgstr "%{1} ற்கான PUK குறியீட்டு எண்ணை உள்ளிடவும்"
 
@@ -332,10 +384,12 @@ msgstr[0] "1 வாய்பு மீதமுள்ளது"
 msgstr[1] "%d வாய்புகள் மீதமுள்ளது"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
 msgid "Enter new %{1} PIN"
 msgstr "புதிய %{1} குறியீட்டு எண்ணை உள்ளிடவும்"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
 msgid "Confirm new %{1} PIN"
 msgstr "புதிய %{1} குறியீட்டு எண்ணை உறுதிப்படுத்துக"
 

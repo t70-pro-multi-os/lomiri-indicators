@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-27 10:44+0000\n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
 "PO-Revision-Date: 2023-04-13 05:14+0000\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -64,6 +64,47 @@ msgstr "ფიჭური მონაცემები"
 #: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "წვდომის წერტილი"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+#, fuzzy
+#| msgid "Connect"
+msgid "Connected"
+msgstr "დაკავშირება"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+#, fuzzy
+#| msgid "Connect"
+msgid "Connecting"
+msgstr "დაკავშირება"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+#, fuzzy
+#| msgid "Connect"
+msgid "Disconnected"
+msgstr "დაკავშირება"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+#, fuzzy
+#| msgid "Offline"
+msgid "Online"
+msgstr "ხაზგარეშე"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr ""
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -242,6 +283,12 @@ msgstr "VPN დაუკავშირდა %1"
 msgid "Network"
 msgstr "ქსელი"
 
+#: src/indicator/sections/ethernet-section.cpp:114
+#, fuzzy
+#| msgid "Cellular settings…"
+msgid "Ethernet settings…"
+msgstr "ფიჭური პარამეტრები…"
+
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "VPN პარამეტრები…"
@@ -255,6 +302,7 @@ msgid "Cellular settings…"
 msgstr "ფიჭური პარამეტრები…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
 msgid "Sorry, incorrect %{1} PIN."
 msgstr "უკაცრავად, %{1} არასწორი PIN კოდია."
 
@@ -264,12 +312,14 @@ msgid "This will be your last attempt."
 msgstr "ეს იქნება თქვენი ბოლო მცდელობა."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
 "თუ შეყვანინი %{1} PIN არასწორია თქვენ დაგჭირდებათ PUK კოდი განსაბლოკად."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
 msgid "Sorry, your %{1} is now blocked."
 msgstr "უკაცრავად, თქვენი %{1} ახლა დაბლოკილია."
 
@@ -316,6 +366,7 @@ msgid "Sorry, incorrect PUK"
 msgstr "უკაცრავად, PUK კოდი არასწორია"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
 msgid "Enter %{1} PIN"
 msgstr "შეიყვანეთ %{1} PIN კოდი"
 
@@ -324,6 +375,7 @@ msgid "Enter PUK code"
 msgstr "შეიყვანეთ PUK კოდი"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
 msgid "Enter PUK code for %{1}"
 msgstr "შეიყვანეთ PUK კოდი %{1}-სთვის"
 
@@ -334,10 +386,12 @@ msgid_plural "%d attempts remaining"
 msgstr[0] "დარჩა %d მცდელობა"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
 msgid "Enter new %{1} PIN"
 msgstr "შეიყვანეთ ახალი PIN კოდი: %{1}"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
 msgid "Confirm new %{1} PIN"
 msgstr "დაადასტურეთ ახალი PIN კოდი: %{1}"
 

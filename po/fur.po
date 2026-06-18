@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-27 10:44+0000\n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
 "PO-Revision-Date: 2023-01-05 10:37+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Friulian <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -63,6 +63,39 @@ msgstr ""
 
 #: src/indicator/factory.cpp:244
 msgid "Hotspot"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+msgid "Connected"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+msgid "Connecting"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+msgid "Disconnected"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+msgid "Online"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
 msgstr ""
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
@@ -242,6 +275,10 @@ msgstr ""
 msgid "Network"
 msgstr ""
 
+#: src/indicator/sections/ethernet-section.cpp:114
+msgid "Ethernet settings…"
+msgstr ""
+
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr ""
@@ -255,6 +292,7 @@ msgid "Cellular settings…"
 msgstr ""
 
 #: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
 msgid "Sorry, incorrect %{1} PIN."
 msgstr ""
 
@@ -264,11 +302,13 @@ msgid "This will be your last attempt."
 msgstr ""
 
 #: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
 
 #: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
 msgid "Sorry, your %{1} is now blocked."
 msgstr ""
 
@@ -312,6 +352,7 @@ msgid "Sorry, incorrect PUK"
 msgstr ""
 
 #: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
 msgid "Enter %{1} PIN"
 msgstr ""
 
@@ -320,6 +361,7 @@ msgid "Enter PUK code"
 msgstr ""
 
 #: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
 msgid "Enter PUK code for %{1}"
 msgstr ""
 
@@ -331,10 +373,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
 msgid "Enter new %{1} PIN"
 msgstr ""
 
 #: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
 msgid "Confirm new %{1} PIN"
 msgstr ""
 

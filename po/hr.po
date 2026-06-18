@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-27 10:44+0000\n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
 "PO-Revision-Date: 2025-09-21 14:01+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -65,6 +65,47 @@ msgstr "Mobilni podaci"
 #: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "Hotspot"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+#, fuzzy
+#| msgid "Connect"
+msgid "Connected"
+msgstr "Poveži"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+#, fuzzy
+#| msgid "Connect"
+msgid "Connecting"
+msgstr "Poveži"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+#, fuzzy
+#| msgid "Connect"
+msgid "Disconnected"
+msgstr "Poveži"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+#, fuzzy
+#| msgid "Offline"
+msgid "Online"
+msgstr "Nije povezano"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr ""
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -245,6 +286,12 @@ msgstr "VPN veza %1"
 msgid "Network"
 msgstr "Mreža"
 
+#: src/indicator/sections/ethernet-section.cpp:114
+#, fuzzy
+#| msgid "Cellular settings…"
+msgid "Ethernet settings…"
+msgstr "Postavke mobilne mreže …"
+
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "VPN postavke…"
@@ -258,6 +305,7 @@ msgid "Cellular settings…"
 msgstr "Postavke mobilne mreže …"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
 msgid "Sorry, incorrect %{1} PIN."
 msgstr "Isprika, neispravan %{1} PIN."
 
@@ -267,12 +315,14 @@ msgid "This will be your last attempt."
 msgstr "Ovo je vaš posljednji pokušaj."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
 "Ako je %{1} PIN neispravno upisan, trebat će vam PUK kod za otključavanje."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
 msgid "Sorry, your %{1} is now blocked."
 msgstr "Isprika, vaš %{1} je sada blokiran."
 
@@ -319,6 +369,7 @@ msgid "Sorry, incorrect PUK"
 msgstr "Isprika, neispravan PUK"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
 msgid "Enter %{1} PIN"
 msgstr "Upišite %{1} PIN"
 
@@ -327,6 +378,7 @@ msgid "Enter PUK code"
 msgstr "Upišite PUK kod"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
 msgid "Enter PUK code for %{1}"
 msgstr "Upišite PUK kod za %{1}"
 
@@ -339,10 +391,12 @@ msgstr[1] "%d pokušaja preostala"
 msgstr[2] "%d pokušaja preostalo"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
 msgid "Enter new %{1} PIN"
 msgstr "Upišite novi %{1} PIN"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
 msgid "Confirm new %{1} PIN"
 msgstr "Potvrdite novi %{1} PIN"
 

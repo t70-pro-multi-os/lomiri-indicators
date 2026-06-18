@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-27 10:44+0000\n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
 "PO-Revision-Date: 2023-10-18 05:46+0000\n"
 "Last-Translator: Lundrin <berenyi.vilmos@tutanota.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -64,6 +64,47 @@ msgstr "Mobiladatok"
 #: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "Hotspot"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+#, fuzzy
+#| msgid "Connect"
+msgid "Connected"
+msgstr "Csatlakozás"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+#, fuzzy
+#| msgid "Connect"
+msgid "Connecting"
+msgstr "Csatlakozás"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+#, fuzzy
+#| msgid "Connect"
+msgid "Disconnected"
+msgstr "Csatlakozás"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+#, fuzzy
+#| msgid "Offline"
+msgid "Online"
+msgstr "Nem elérhető"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr ""
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -244,6 +285,12 @@ msgstr "%1 VPN kapcsolat"
 msgid "Network"
 msgstr "Hálózat"
 
+#: src/indicator/sections/ethernet-section.cpp:114
+#, fuzzy
+#| msgid "Cellular settings…"
+msgid "Ethernet settings…"
+msgstr "Mobilhálózat beállítások…"
+
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "VPN beállítások…"
@@ -257,6 +304,7 @@ msgid "Cellular settings…"
 msgstr "Mobilhálózat beállítások…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
 msgid "Sorry, incorrect %{1} PIN."
 msgstr "Elnézést, helytelen  %{1} PIN."
 
@@ -266,12 +314,14 @@ msgid "This will be your last attempt."
 msgstr "Ez az utolsó próbálkozási lehetősége."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
 "Ha elrontja a(z) %{1} PIN kódját, a PUK kódra lesz szüksége a feloldáshoz."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
 msgid "Sorry, your %{1} is now blocked."
 msgstr "Sajnáljuk, a(z) %{1} blokkolva lett."
 
@@ -319,6 +369,7 @@ msgid "Sorry, incorrect PUK"
 msgstr "Sajnáljuk, helytelen PUK"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
 msgid "Enter %{1} PIN"
 msgstr "%{1} PIN kód megadása"
 
@@ -327,6 +378,7 @@ msgid "Enter PUK code"
 msgstr "Adja meg a PUK kódót"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
 msgid "Enter PUK code for %{1}"
 msgstr "Adja meg a PUK kódot a következőhöz: %{1}"
 
@@ -338,10 +390,12 @@ msgstr[0] "1 próbálkozás maradt"
 msgstr[1] "%d próbálkozás maradt"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
 msgid "Enter new %{1} PIN"
 msgstr "Új %{1} PIN kód megadása"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
 msgid "Confirm new %{1} PIN"
 msgstr "Új %{1} PIN megerősítése"
 

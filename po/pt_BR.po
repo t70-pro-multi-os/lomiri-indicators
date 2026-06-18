@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-27 10:44+0000\n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
 "PO-Revision-Date: 2025-12-25 03:39+0000\n"
 "Last-Translator: Vini Moraes <viniciussmoraes40@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -64,6 +64,47 @@ msgstr "Dados do celular"
 #: src/indicator/factory.cpp:244
 msgid "Hotspot"
 msgstr "Ponto de acesso (Hotspot)"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+#, fuzzy
+#| msgid "Connect"
+msgid "Connected"
+msgstr "Conectar"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+#, fuzzy
+#| msgid "Connect"
+msgid "Connecting"
+msgstr "Conectar"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+#, fuzzy
+#| msgid "Connect"
+msgid "Disconnected"
+msgstr "Conectar"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+#, fuzzy
+#| msgid "Offline"
+msgid "Online"
+msgstr "Desconectado"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr ""
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr ""
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -244,6 +285,12 @@ msgstr "Conexão VPN %1"
 msgid "Network"
 msgstr "Rede"
 
+#: src/indicator/sections/ethernet-section.cpp:114
+#, fuzzy
+#| msgid "Cellular settings…"
+msgid "Ethernet settings…"
+msgstr "Configurações do celular…"
+
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
 msgstr "Configurações de VPN…"
@@ -257,6 +304,7 @@ msgid "Cellular settings…"
 msgstr "Configurações do celular…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
 msgid "Sorry, incorrect %{1} PIN."
 msgstr "Desculpe, PIN %{1} incorreto."
 
@@ -266,6 +314,7 @@ msgid "This will be your last attempt."
 msgstr "Esta será a sua última tentativa."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
 msgstr ""
@@ -273,6 +322,7 @@ msgstr ""
 "PUK para desbloqueá-lo."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
 msgid "Sorry, your %{1} is now blocked."
 msgstr "Desculpe, seu %{1} agora está bloqueado."
 
@@ -321,6 +371,7 @@ msgid "Sorry, incorrect PUK"
 msgstr "Desculpe, PUK incorreto"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
 msgid "Enter %{1} PIN"
 msgstr "Digite o PIN %{1}"
 
@@ -329,6 +380,7 @@ msgid "Enter PUK code"
 msgstr "Informe o código PUK"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
 msgid "Enter PUK code for %{1}"
 msgstr "Informe o código PUK para %{1}"
 
@@ -340,10 +392,12 @@ msgstr[0] "1 tentativa restante"
 msgstr[1] "%d tentativas restantes"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
 msgid "Enter new %{1} PIN"
 msgstr "Informe o novo PIN para %{1}"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
 msgid "Confirm new %{1} PIN"
 msgstr "Confirme o novo PIN para %{1}"
 
