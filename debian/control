@@ -79,8 +79,8 @@ Section: libs
 Depends: ${misc:Depends},
          ${shlibs:Depends},
 Recommends: lomiri-indicator-network (>= ${source:Version}),
-Breaks: liblomiri-connectivity-qt1 (<< 1.2.0~),
-Replaces: liblomiri-connectivity-qt1 (<< 1.2.0~),
+Breaks: liblomiri-connectivity-qt1 (<< 1.99.0~),
+Replaces: liblomiri-connectivity-qt1 (<< 1.99.0~),
 Description: Lomiri Connectivity Qt 5 API
  Lomiri Connectivity API - Qt 5 bindings
  .

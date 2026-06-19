@@ -1,6 +1,277 @@
+2026-06-19 Mike Gabriel
+
+        * Release 1.99.0 (HEAD -> main, tag: 1.99.0)
+
+2026-06-19 Hosted Weblate
+
+        * Update translation files (44343599)
+
+2026-06-16 Serhii Horichenko
+
+        * Translated using Weblate (Czech) (d3520e0e)
+        * Translated using Weblate (Ukrainian) (9631a308)
+
+2026-06-18 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (728e9529)
+
+2026-06-19 Mike Gabriel
+
+        * po/: Update translation template and POFILE.in (850cef18)
+
+2026-06-08 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/muhammad/ofono-to-nm' into 'main' (61efbd74)
+
+2026-06-01 Muhammad Asif
+
+        * nmofono: drop initialData (73e44eaf)
+
+2026-04-17 Muhammad
+
+        * wwan/sim: do not default to mobile data turned on (6330cba4)
+        * wwan/sim-manager: save settings as we get signals (aba5f53b)
+        * wwan/sim: use ActiveConnectionManager for controlling connection
+          (2694804b)
+
+2026-03-04 Muhammad
+
+        * wwan/sim: Enable oFono's ConnMan if not enabled already (82d99fd3)
+
+2026-03-03 Muhammad
+
+        * wwan/sim: control mobile data exclusively (711d78b8)
+
+2026-02-16 Muhammad Asif
+
+        * wwan/sim: Match oFono modems with NetworkManager devices (ff919d0b)
+
+2026-02-15 Muhammad Asif
+
+        * wwan/modem: Use the Sim object for mobile data state (8b42d204)
+        * wwan/sim: receive state notifications from modem device (2c2bbae6)
+
+2026-02-12 Muhammad Asif
+
+        * wwan/sim: only disable the connection we activated (afbf7c23)
+
+2026-02-10 Muhammad Asif
+
+        * nmofono/wwan: enable mobile data with NetworkManager (0e1ba527)
+
+2026-06-04 Jiri Grönroos
+
+        * Translated using Weblate (Finnish) (8acd2672)
+
+2026-06-01 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (18bab718)
+
+2026-05-29 Daniel Frost
+
+        * Translated using Weblate (German) (c2e53e26)
+
+2026-05-28 Walter Garcia-Fontes
+
+        * Translated using Weblate (Catalan) (386aafaf)
+
+2026-05-28 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (0cbee4b4)
+
+2026-05-27 libermax
+
+        * Translated using Weblate (French) (5949dbbe)
+
+2026-05-27 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (abea9b30)
+
+2026-05-27 Adam Havelka
+
+        * Translated using Weblate (Czech) (986f02f9)
+
+2026-05-27 Hosted Weblate
+
+        * Update translation files (f05f70f1)
+
+2026-05-27 Ratchanan Srirattanamet
+
+        * po:/ update .pot file (9b0fb2a5)
+
+2026-05-11 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (59acf779)
+
+2026-05-11 Walter Garcia-Fontes
+
+        * Translated using Weblate (Catalan) (e5283b47)
+
+2026-05-04 Alyaksandr Koshal
+
+        * Translated using Weblate (Belarusian) (a5742397)
+
+2026-04-27 libermax
+
+        * Translated using Weblate (French) (9ca747a8)
+
+2026-04-15 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (38ebdbe8)
+
+2026-04-17 Mike Gabriel
+
+        * Merge branch 'personal/jbicha/debian-sync-20260414' into 'main'
+          (395758b6)
+
+2026-04-14 Jeremy Bícha
+
+        * debian: Sync with Debian (f3947e7c)
+          Fixes: #116
+
+2026-04-11 Mike Gabriel
+
+        * Merge branch 'mariogrip-main-patch-8558' into 'main' (fed20822)
+
+2026-04-11 Marius Gripsgard
+
+        * src: util is required for BUILD_LIBCONNECTIVITY_ONLY (d224cead)
+
+2026-04-07 Andi Chandler
+
+        * Translated using Weblate (English (United Kingdom)) (d9f87e70)
+
+2026-03-25 Marius Gripsgard
+
+        * Merge branch 'personal/muhammad/ethernet-fixes' into 'main'
+          (22e7c5fd)
+
+2026-03-25 Muhammad
+
+        * ethernet: do not display disabled devices in indicator (6f473b1a)
+
+2026-03-24 Muhammad
+
+        * manager-impl: only consider ethernet devices managed by NM
+          (cb43e847)
+
+2026-03-20 ButterflyOfFire
+
+        * Translated using Weblate (Kabyle) (67a18c6b)
+
+2026-03-16 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (143e652d)
+
+2026-03-13 Mike Gabriel
+
+        * Merge branch 'personal/sunweaver/desktop' into 'main' (1d92a31f)
+
+2026-03-12 Muhammad
+
+        * indicator/factory: check for URfkill availability (b37d7caf)
+
+2026-02-25 Muhammad
+
+        * nm-device-statistics-monitor: fix data usage indication (587d772e)
+
+2026-02-23 Muhammad Asif
+
+        * wifi-section: don't display the section if there isn't a WiFi NIC
+          (53a79cb0)
+        * nmofono/manager: properly store NM devices with their paths
+          (736fa194)
+        * tests/data/networkmanager.py: reimplement missing mocks (74418cec)
+
+2024-09-02 Mike Gabriel
+
+        * data/tests/networkmanager.py: After renewing networkmanager.py
+          dbusmock template, bring back support for testing network
+          data usage indication. (ccf620f9)
+        * tests/data/networkmanager.py: Bump to networkmanager.py dbusmock
+          template from python-dbusmock 0.32.1. (83c65be5)
+
+2024-03-01 Marius Gripsgard
+
+        * tests: Use renamed entities (5583863b)
+
+2016-12-14 Pete Woods
+
+        * Export the correct menu contents for the settings menu (3149b0fa)
+
+2016-12-23 Pete Woods
+
+        * Use plain NetworkManager radio control on desktop, URFKill on
+          phablet (dde0bb2d)
+
+2016-12-14 Pete Woods
+
+        * Use high-level C++ ActiveConnectionManager class for activating and
+          deactivating connections (6696010d)
+
+2016-11-11 Pete Woods
+
+        * Add main exception handler to avoid crashes during startup (LP:
+          #1629703) (448b460b)
+        * Fix memory corruption inside unix signal handler (LP: #1632275)
+          (c3f5537f)
+
+2016-12-05 Bileto Bot
+
+        * Add ethernet support to indicator (and NM dbus template).
+          Switch to common active connection interface throughout
+          the codebase.;  Re-enable tests on all arches except
+          powerpc, ppc64el, s390x.;  Fix Wi-Fi widget visibility.
+          (ce85771e)
+
+2016-11-09 Pete Woods
+
+        * Try again to make the tests more reliable (LP: #1632275) (30810f11)
+
+2016-10-31 Antti Kaijanmäki
+
+        * Show network data usage indication. (432c7d12)
+
+2026-03-11 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (52f383f1)
+        * Translated using Weblate (Hindi) (b71bc8e4)
+
+2026-03-02 Andi Chandler
+
+        * Translated using Weblate (English (United Kingdom)) (fc087448)
+
+2026-03-07 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (38f5277d)
+
+2026-02-23 தமிழ்நேரம்
+
+        * Translated using Weblate (Tamil) (0c4fbef5)
+
+2026-02-26 Steve
+
+        * Translated using Weblate (French (Switzerland)) (de86af60)
+
+2026-02-28 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (36f509d9)
+
+2026-02-20 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (9ea4b245)
+
+2026-02-19 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (d29f4a3e)
+
+2026-02-03 Midrielen
+
+        * Translated using Weblate (Finnish) (30730ab5)
+
 2026-02-01 Mike Gabriel
 
-        * Release 1.2.0 (HEAD -> main, tag: 1.2.0)
+        * Release 1.2.0 (5c72fe38) (tag: 1.2.0)
 
 2026-01-31 Daniel Wiik
 
