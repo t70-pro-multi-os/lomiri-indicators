@@ -1,6 +1,81 @@
+2026-06-19 Mike Gabriel
+
+        * Release 26.6.19 (HEAD -> main, tag: 26.6.19)
+
+2026-05-08 Walter Garcia-Fontes
+
+        * Translated using Weblate (Catalan) (a8e3c2c)
+
+2026-04-19 Kevin
+
+        * Translated using Weblate (Spanish) (b357940)
+
+2026-04-17 Mike Gabriel
+
+        * Merge branch 'personal/jbicha/debian-sync-20260414' into 'main'
+          (bfb2444)
+
+2026-04-14 Jeremy Bícha
+
+        * debian: Sync with Debian (55bf0e5)
+          Fixes: #5
+
+2026-03-16 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (9b452cd)
+
+2026-02-26 Steve
+
+        * Translated using Weblate (French (Switzerland)) (02355cf)
+
+2026-03-02 Andi Chandler
+
+        * Translated using Weblate (English (United Kingdom)) (2e9d783)
+
+2026-02-20 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (1eac36a)
+
+2026-01-29 mahmucan nahmudo
+
+        * Translated using Weblate (Turkish) (7ae39f2)
+
+2026-01-25 BoneNI
+
+        * Translated using Weblate (Lao) (5cb4225)
+
+2026-01-10 BoneNI
+
+        * Translated using Weblate (Lao) (ec77aae)
+
+2025-12-21 Vini Moraes
+
+        * Translated using Weblate (Portuguese (Brazil)) (2b92784)
+
+2025-12-19 Temuri Doghonadze
+
+        * Translated using Weblate (Georgian) (1c8caa4)
+
+2025-11-13 Priit Jõerüüt
+
+        * Translated using Weblate (Finnish) (183e0b7)
+
+2025-11-10 Wenwen Luo
+
+        * Translated using Weblate (Chinese (Simplified) (zh_LATN@pinyin))
+          (37006b1)
+
+2025-10-30 Omer I.S.
+
+        * Translated using Weblate (Hebrew) (27ea88f)
+
+2025-10-05 Joana R
+
+        * Translated using Weblate (Basque) (6f90590)
+
 2025-10-02 Mike Gabriel
 
-        * Release 25.10.2 (HEAD -> main, tag: 25.10.2)
+        * Release 25.10.2 (0c87975) (tag: 25.10.2)
 
 2025-10-01 Ratchanan Srirattanamet
 
