@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-06-08 07:02+0000\n"
+"PO-Revision-Date: 2026-06-26 09:01+0000\n"
 "Last-Translator: Ida Brenna <ida@larald.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-indicator-network/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.6\n"
+"X-Generator: Weblate 2026.7.dev0\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -66,45 +66,37 @@ msgid "Hotspot"
 msgstr "Delt trådløst"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:39
-#, fuzzy
-#| msgid "Connect"
 msgid "Connected"
-msgstr "Koble til"
+msgstr "Tilkoblet"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:40
-#, fuzzy
-#| msgid "Connect"
 msgid "Connecting"
-msgstr "Koble til"
+msgstr "Kobler til"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:41
 msgid "Disabled"
-msgstr ""
+msgstr "Deaktivert"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:42
-#, fuzzy
-#| msgid "Connect"
 msgid "Disconnected"
-msgstr "Koble til"
+msgstr "Frakoblet"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:43
-#, fuzzy
-#| msgid "Offline"
 msgid "Online"
-msgstr "Frakoblet"
+msgstr "Koblet til nett"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:44
 msgid "Failed"
-msgstr ""
+msgstr "Feilet"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:56
 #, qt-format
 msgid "Ethernet (%1)"
-msgstr ""
+msgstr "Eternett (%1)"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:60
 msgid "Ethernet"
-msgstr ""
+msgstr "Eternett"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -286,10 +278,8 @@ msgid "Network"
 msgstr "Nettverk"
 
 #: src/indicator/sections/ethernet-section.cpp:114
-#, fuzzy
-#| msgid "Cellular settings…"
 msgid "Ethernet settings…"
-msgstr "Mobilnett-innstillinger …"
+msgstr "Eternettinnstillinger …"
 
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
