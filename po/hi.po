@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-07-04 19:01+0000\n"
+"PO-Revision-Date: 2026-08-14 12:52+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/hi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.7.1.dev0\n"
+"X-Generator: Weblate 2026.9.dev0\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
 msgid "Networking Status"
@@ -213,7 +213,7 @@ msgstr "साझा कनेक्शन सेवा विफल हो ग�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:90
 msgid "Necessary firmware for the device may be missing"
-msgstr "डिवाइस के लिए आवश्यक फर्मवेयर अनुपस्थित हो सकता है।"
+msgstr "डिवाइस के लिए आवश्यक फर्मवेयर अनुपस्थित है"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:92
 msgid "The device was removed"
@@ -291,7 +291,7 @@ msgstr "वाईपीएन सेटिंग्स…"
 
 #: src/indicator/sections/wifi-section.cpp:63
 msgid "Wi-Fi settings…"
-msgstr "वाई-फाई सेटिंग्स.."
+msgstr "वाई-फाई सेटिंग्स…"
 
 #: src/indicator/sections/wwan-section.cpp:104
 msgid "Cellular settings…"
@@ -809,7 +809,7 @@ msgstr "कुंजी पासवर्ड:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr "स्थैतिक कुंजी"
+msgstr "स्थैतिक कुंजी:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
