@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-06-18 22:09+0000\n"
-"Last-Translator: Serhii Horichenko <serhii@horichenko.com>\n"
+"PO-Revision-Date: 2026-08-21 09:42+0000\n"
+"Last-Translator: Milan Korecky <milan.korecky@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/cs/>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2026.9.dev0\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -66,45 +66,37 @@ msgid "Hotspot"
 msgstr "Hotspot"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:39
-#, fuzzy
-#| msgid "Connect"
 msgid "Connected"
-msgstr "Připojit"
+msgstr "Připojeno"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:40
-#, fuzzy
-#| msgid "Connect"
 msgid "Connecting"
-msgstr "Připojit"
+msgstr "Připojování"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:41
 msgid "Disabled"
-msgstr ""
+msgstr "Zakázané"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:42
-#, fuzzy
-#| msgid "Connect"
 msgid "Disconnected"
-msgstr "Připojit"
+msgstr "Odpojeno"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:43
-#, fuzzy
-#| msgid "Offline"
 msgid "Online"
-msgstr "Nepřipojeno"
+msgstr "Připojen"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:44
 msgid "Failed"
-msgstr ""
+msgstr "Neúspešný"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:56
 #, qt-format
 msgid "Ethernet (%1)"
-msgstr ""
+msgstr "Ethernet (%1)"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:60
 msgid "Ethernet"
-msgstr ""
+msgstr "Ethernet"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -287,10 +279,8 @@ msgid "Network"
 msgstr "Síť"
 
 #: src/indicator/sections/ethernet-section.cpp:114
-#, fuzzy
-#| msgid "Cellular settings…"
 msgid "Ethernet settings…"
-msgstr "Nastavení pro mobilní síť…"
+msgstr "Nastavení sítě Ethernet…"
 
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
