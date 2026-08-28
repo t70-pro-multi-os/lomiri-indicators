@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2025-06-20 15:43+0000\n"
-"Last-Translator: Øjvind Fritjof Arnfred <fritjof@mencagli-arnfred.dk>\n"
+"PO-Revision-Date: 2026-08-28 22:11+0000\n"
+"Last-Translator: Lars Christensen <lars910@murena.io>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/da/>\n"
 "Language: da\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 2026.9.dev0\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -48,7 +48,7 @@ msgstr "Forbind"
 
 #: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "Annullér"
+msgstr "Annuller"
 
 #: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
@@ -67,10 +67,8 @@ msgid "Hotspot"
 msgstr "Adgangspunkt"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:39
-#, fuzzy
-#| msgid "Connect"
 msgid "Connected"
-msgstr "Forbind"
+msgstr "Tilsluttet"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:40
 #, fuzzy
@@ -83,10 +81,8 @@ msgid "Disabled"
 msgstr ""
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:42
-#, fuzzy
-#| msgid "Connect"
 msgid "Disconnected"
-msgstr "Forbind"
+msgstr "Afbrudt"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:43
 #, fuzzy
@@ -667,7 +663,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
