@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-22 19:43+0000\n"
-"PO-Revision-Date: 2026-09-06 12:15+0000\n"
+"PO-Revision-Date: 2026-09-12 03:38+0000\n"
 "Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-location/ta/>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.1.dev0\n"
+"X-Generator: Weblate 2026.10.dev0\n"
 
 #: src/phone.cc:114 src/phone.cc:117
 msgid "Location"
-msgstr "அமைவிடம்"
+msgstr "இருப்பிடம்"
 
 #: src/phone.cc:304
 msgid "Location detection"
