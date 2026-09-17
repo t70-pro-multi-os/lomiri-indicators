@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-09-15 09:55+0000\n"
+"PO-Revision-Date: 2026-09-18 00:47+0000\n"
 "Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/ta/>\n"
@@ -121,7 +121,7 @@ msgstr "பதிவு செய்யப்படவில்லை"
 #: src/indicator/menuitems/wwan-link-item.cpp:126
 #: src/indicator/nmofono/hotspot-manager.cpp:116
 msgid "Unknown"
-msgstr "தெரியவில்லை"
+msgstr "அறியாதவை"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:132
 msgid "Denied"
