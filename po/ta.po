@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-22 19:43+0000\n"
-"PO-Revision-Date: 2026-09-12 03:38+0000\n"
+"PO-Revision-Date: 2026-09-21 16:25+0000\n"
 "Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-location/ta/>\n"
@@ -25,7 +25,7 @@ msgstr "இருப்பிடம்"
 
 #: src/phone.cc:304
 msgid "Location detection"
-msgstr "இருப்பிட கண்டறிதல்"
+msgstr "இருப்பிடம் கண்டறிதல்"
 
 #: src/phone.cc:309
 msgid "Location settings…"
