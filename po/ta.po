@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-09-18 00:47+0000\n"
+"PO-Revision-Date: 2026-09-18 10:12+0000\n"
 "Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/ta/>\n"
@@ -47,7 +47,7 @@ msgstr "இணைக்கவும்"
 
 #: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "தவிர்க்க"
+msgstr "தவிர்"
 
 #: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
@@ -573,7 +573,7 @@ msgstr "மறைக்குறியீடு:"
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr "இயல்புநிலை"
+msgstr "இயல்பு"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
