@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-09-18 10:12+0000\n"
+"PO-Revision-Date: 2026-09-21 16:24+0000\n"
 "Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/ta/>\n"
@@ -27,19 +27,19 @@ msgstr "வலையமைப்பு நிலை"
 #: src/agent/SecretRequest.cpp:61
 #, qt-format
 msgid "Connect to “%1”"
-msgstr "“%1” ற்கு இணைக்க"
+msgstr "“%1” உடன்இணை"
 
 #: src/agent/SecretRequest.cpp:66
 msgid "WPA"
-msgstr "WPA பாதுகாக்கபட்ட அறுகலை"
+msgstr "அ.பா.அ (அருகலை பாதுகாக்கபட்ட அணுகல்)"
 
 #: src/agent/SecretRequest.cpp:68
 msgid "WEP"
-msgstr "WEP பாதுகாக்கபட்ட அறுகலை"
+msgstr "க.ச.த (WEP)(பாதுகாப்பான அருகலை)"
 
 #: src/agent/SecretRequest.cpp:70
 msgid "WPA3"
-msgstr "வைபிஏ3"
+msgstr "அ.பா.அ 3 (அருகலை பாதுகாக்கபட்ட அணுகல்)"
 
 #: src/agent/SecretRequest.cpp:76
 msgid "Connect"
@@ -47,7 +47,7 @@ msgstr "இணைக்கவும்"
 
 #: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "தவிர்"
+msgstr "தவிர்க்க"
 
 #: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
@@ -83,7 +83,7 @@ msgstr "துண்டிக்கப்பட்டது"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:43
 msgid "Online"
-msgstr "இணையவழி"
+msgstr "நிகழ்நிலை"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:44
 msgid "Failed"
@@ -92,23 +92,23 @@ msgstr "தவறியது"
 #: src/indicator/menuitems/ethernet-link-item.cpp:56
 #, qt-format
 msgid "Ethernet (%1)"
-msgstr "ஈதர்நெட்%1"
+msgstr "இணையவலை%1"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:60
 msgid "Ethernet"
-msgstr "ஈதர்நெட்"
+msgstr "இணையவலை"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
-msgstr "மற்ற இணைப்புக்கள்…"
+msgstr "மற்ற வலையமைப்பு…"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:90
 msgid "No SIM"
-msgstr "செறிவட்டை காணப்படவில்லை"
+msgstr "செறிவட்டை இல்லை"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:98
 msgid "SIM Error"
-msgstr "செறிவட்டையில் பிழை"
+msgstr "செறிவட்டை பிழை"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:107
 msgid "SIM Locked"
@@ -116,12 +116,12 @@ msgstr "செறிவட்டை பூட்டப்பட்டுள்�
 
 #: src/indicator/menuitems/wwan-link-item.cpp:121
 msgid "Unregistered"
-msgstr "பதிவு செய்யப்படவில்லை"
+msgstr "பதிவு செய்யாதது"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:126
 #: src/indicator/nmofono/hotspot-manager.cpp:116
 msgid "Unknown"
-msgstr "அறியாதவை"
+msgstr "அறியாதது"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:132
 msgid "Denied"
@@ -129,11 +129,11 @@ msgstr "மறுக்கப்பட்டது"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:138
 msgid "Searching"
-msgstr "தேடப்படுகிறது"
+msgstr "தேடுகிறது"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:151
 msgid "No Signal"
-msgstr "சமிக்கை கிடைக்கவில்லை"
+msgstr "அறிகுறி இல்லை"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:170
 #: src/indicator/menuitems/wwan-link-item.cpp:178
@@ -142,7 +142,7 @@ msgstr "அகல்நிலை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:56
 msgid "Unknown error"
-msgstr "தெறியாத பிழை"
+msgstr "அறியாத பிழை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:58
 msgid "No reason given"
@@ -150,29 +150,29 @@ msgstr "எந்தக் காரணமும் கொடுக்கப�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:60
 msgid "Device is now managed"
-msgstr "சாதனம் இப்பொழுது நிர்வகிக்கப்படுகிறது"
+msgstr "சாதனம் இப்பொழுது மேலாண்மை செய்யப்படுகிறது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:62
 msgid "Device is now unmanaged"
-msgstr "சாதனம் இப்பொழுது நிர்வகிக்கப்படவில்லை"
+msgstr "சாதனம் இப்பொழுது மேலாண்மை செய்யப்படவில்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:64
 msgid "The device could not be readied for configuration"
-msgstr "சாதனத்தை உள்ளமைப்புக்கு ஆயத்தமாக்க இயலவில்லை"
+msgstr "சாதனத்தை கட்டமைப்புக்கு ஆயத்தம் செய்ய இயலவில்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:66
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr ""
-"IP உள்ளமைவை சேமித்துவைக்க இயலவில்லை (முகவரி இல்லை, நேரம் கடந்துவிட்டநிலை போன்றவையால்)"
+"இ.நெ(IP) கட்டமைப்பு முன்பதிவு செய்ய இயலவில்லை (முகவரி இல்லை, நேரம் காலாவதி,மற்றும் பல,)"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:68
 msgid "The IP configuration is no longer valid"
-msgstr "IP உள்ளமைவு ஏற்கத்தக்கதாக இல்லை"
+msgstr "இ.நெ( IP) கட்டமைப்பு இனிமேல் செல்லாது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:70
 msgid "Your authentication details were incorrect"
-msgstr "உங்களை உறுதிப்படுத்த அளித்த விவரங்கள் தவறானவை"
+msgstr "உங்கள் உறுதிப்படுத்தல் விவரங்கள் எல்லாம் தவறானது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:72
 msgid "802.1X supplicant disconnected"
@@ -180,11 +180,11 @@ msgstr "801.1X விண்ணப்பதாரர் துண்டிக்�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:74
 msgid "802.1X supplicant configuration failed"
-msgstr "802.1X விண்ணப்பதாரரின் உள்ளமைவு தோழ்வியுற்றது"
+msgstr "802.1X விண்ணப்பதாரர் கட்டமைப்பு தோல்வியுற்றது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:76
 msgid "802.1X supplicant failed"
-msgstr "802.1X விண்ணப்பதாரர் தோழ்வியடைந்தார்"
+msgstr "802.1X விண்ணப்பதாரர் தோல்வியுற்றார்"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:78
 msgid "802.1X supplicant took too long to authenticate"
@@ -192,27 +192,27 @@ msgstr "802.1X விண்ணப்பதாரரை உறுதிப்ப�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:80
 msgid "DHCP client failed to start"
-msgstr "DCHP சேவைபயனர் தொடங்குவதற்கு தோழ்வியடைந்தது"
+msgstr "இ.வி.க.நெ(DHCP) வாடிக்கையாளர் துவங்குவதில் தோல்வியுற்றார்"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:82
 msgid "DHCP client error"
-msgstr "DHCP சேவைபயனரின் பிழை"
+msgstr "இ.வி.க.நெ( DHCP)வாடிக்கையாளர் பிழை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:84
 msgid "DHCP client failed"
-msgstr "DHCP சேவைபயனர் தோழ்வியடைந்தது"
+msgstr "இவிகநெ(DHCP)வாடிக்கையாளர் தோல்வியுற்றார்"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:86
 msgid "Shared connection service failed to start"
-msgstr "பகிரிணைப்புச் சேவை தொடங்கத் தோழ்வியுற்றது"
+msgstr "பகிரப்பட்ட இணைப்புச் சேவை துவங்குவதில் தோல்வியுற்றது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:88
 msgid "Shared connection service failed"
-msgstr "பகிரிணைப்புச் சேவை தோழ்வியுற்றது"
+msgstr "பகிரப்பட்ட இணைப்புச் சேவை தோல்வியுற்றது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:90
 msgid "Necessary firmware for the device may be missing"
-msgstr "சாதனத்திற்கு தேவையான ஃபார்ம்வேர் காணாமல் போகலாம்"
+msgstr "சாதனத்திற்கு தேவையான நிலைமென்பொருள் காணவில்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:92
 msgid "The device was removed"
@@ -220,69 +220,69 @@ msgstr "சாதனம் அகற்றப்பட்டது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:94
 msgid "NetworkManager went to sleep"
-msgstr "பிணையம் மேலாளர் தூங்கச் சென்றார்"
+msgstr "பிணையமேலாளர் தூங்கச் சென்றார்"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:96
 msgid "The device's active connection disappeared"
-msgstr "சாதனத்தின் செயலில் உள்ள இணைப்பு காணாமல் போனது"
+msgstr "சாதனத்தின் செயல்படும் இணைப்பு மறைந்துவிட்டது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:98
 msgid "Device disconnected by user or client"
-msgstr "பயனர் அல்லது வாங்கி மூலம் சாதனம் துண்டிக்கப்பட்டது"
+msgstr "பயனர் அல்லது வாடிக்கையாளரால் சாதனம் துண்டிக்கப்பட்டது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:100
 msgid "The device's existing connection was assumed"
-msgstr "சாதனத்தின் தற்போதைய இணைப்பு கருதப்பட்டது"
+msgstr "சாதனத்தின் இப்போதுள்ள இணைப்பு,அனுமானிக்கப்பட்டது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:102
 msgid "The supplicant is now available"
-msgstr "விண்ணப்பதாரர் இப்போது இருக்கிறார்"
+msgstr "விண்ணப்பதாரர் இப்போது கிடைக்கிறார்"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:104
 msgid "The modem could not be found"
-msgstr "மோடத்தைக் கண்டுபிடிக்க முடியவில்லை"
+msgstr "இணக்கியை கண்டுபிடிக்க இயலவில்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:106
 msgid "The Bluetooth connection failed or timed out"
-msgstr "ஊடலை இணைப்பு தோல்வியடைந்தது அல்லது நேரம் முடிந்தது"
+msgstr "நீலப்பல் இணைப்பு தோல்வியுற்றது அல்லது காலாவதியானது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:108
 msgid "A dependency of the connection failed"
-msgstr "இணைப்பின் சார்பு தோல்வியடைந்தது"
+msgstr "இணைப்பின் ஒரு சார்பு தோல்வியுற்றது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:110
 msgid "ModemManager is unavailable"
-msgstr "ModemManager கிடைக்கவில்லை"
+msgstr "இணக்கிமேலாளர் கிடைக்கவில்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:112
 msgid "The Wi-Fi network could not be found"
-msgstr "வைஃபை நெட்வொர்க்கைக் கண்டறிய முடியவில்லை"
+msgstr "அருகலை பிணையம் கண்டறிய இயலவில்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:114
 msgid "A secondary connection of the base connection failed"
-msgstr "அடிப்படை இணைப்பின் இரண்டாம் நிலை இணைப்பு தோல்வியடைந்தது"
+msgstr "அடிப்படை இணைப்பின் இடைநிலை இணைப்பு தோல்வியுற்றது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:671
 msgid "Failed to enable hotspot"
-msgstr "ஆட்ச்பாட்டை இயக்குவதில் தோல்வி"
+msgstr "பகிரலை செயலாக்கம் தோல்வியுற்றது"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
 msgid "VPN connection %1"
-msgstr "மெய்நிகர் தனியார் பிணைய இணைப்பு %1"
+msgstr "மெதபி(மெய்நிகர் தனியார் பிணையம்)இணைப்பு %1"
 
 #. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
 #: src/indicator/root-state.cpp:352
 msgid "Network"
-msgstr "இணைப்பு"
+msgstr "பிணையம்"
 
 #: src/indicator/sections/ethernet-section.cpp:114
 msgid "Ethernet settings…"
-msgstr "ஈதர்நெட் அமைப்புக்கள்…"
+msgstr "இணையவலை அமைப்புக்கள்…"
 
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
-msgstr "மெய்நிகர் தனியார் பிணையத்தின் அமைப்புக்கள்…"
+msgstr "மெதபி(மெய்நிகர் தனியார் பிணையம்) அமைப்புக்கள்…"
 
 #: src/indicator/sections/wifi-section.cpp:63
 msgid "Wi-Fi settings…"
@@ -290,107 +290,113 @@ msgstr "அருகலை அமைப்புக்கள்…"
 
 #: src/indicator/sections/wwan-section.cpp:104
 msgid "Cellular settings…"
-msgstr "நகர்ப்பேசியின் அமைப்புக்கள்…"
+msgstr "அலைபேசிஅமைப்புக்கள்…"
 
 #: src/indicator/sim-unlock-dialog.cpp:144
 #, c++-format
 msgid "Sorry, incorrect %{1} PIN."
-msgstr "மன்னிக்கவும், தவறான %{1} குறியீட்டு எண்."
+msgstr "மன்னிக்கவும்,தவறான %{1} தஅஎ."
 
 #: src/indicator/sim-unlock-dialog.cpp:149
 #: src/indicator/sim-unlock-dialog.cpp:178
 msgid "This will be your last attempt."
-msgstr "இதுவே உங்களின் இறுதி முயற்சிக்கான வாய்ப்பு."
+msgstr "இதுவே உங்களின் இறுதி எத்தனிப்பு."
 
 #: src/indicator/sim-unlock-dialog.cpp:151
 #, c++-format
 msgid ""
 "If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
-msgstr "தவறான %{1} குறியீட்டு எண் உள்ளிடப்பட்டால், நீங்கள் PUK குறியீடை உள்ளிட நேரிடும்."
+msgstr ""
+"%{1} த.அ.எ தவறாக உள்ளிடப்பட்டால், உங்களின் த.பூ.சா(PUK) குறியீடு(தனிப்பட்ட பூட்டுதிறக்கும் "
+"சாவி)உங்களுக்கு பூட்டைதிறக்க தேவைப்படும்."
 
 #: src/indicator/sim-unlock-dialog.cpp:161
 #, c++-format
 msgid "Sorry, your %{1} is now blocked."
-msgstr "மன்னிக்கவும், தங்களின் %{1} தடைசெய்யப்பட்டுவிட்டது."
+msgstr "மன்னிக்கவும், தங்களின் %{1} இப்பொழுது முடக்கப்பட்டது."
 
 #: src/indicator/sim-unlock-dialog.cpp:166
 msgid "Please enter your PUK code to unblock SIM card."
-msgstr "செறிவட்டையின் தடையை நீக்க PUK குறியீடை உள்ளிடவும்."
+msgstr "தயவுசெய்து செறிவட்டை முடக்கம் நீக்க த.பூ.சா(PUK) குறியீடை உள்ளிடவும்."
 
 #: src/indicator/sim-unlock-dialog.cpp:168
 msgid "You may need to contact your network provider for PUK code."
-msgstr "PUK குறியீடைப்பெற, தங்களின் நகர்பேசி இணைப்பு வழங்குனரை தொடர்பு கொள்ளவும்."
+msgstr ""
+"த.பூ.சா (PUK )குறியீடைப்பெற, தங்களின் அலைபேசி இணைப்பு வழங்குனரை தொடர்பு கொள்ளவும்."
 
 #: src/indicator/sim-unlock-dialog.cpp:176
 #: src/indicator/sim-unlock-dialog.cpp:190
 msgid "Sorry, incorrect PUK."
-msgstr "மன்னிக்கவும், தவறான PUK குறியீடு."
+msgstr "மன்னிக்கவும், தவறான த.பூ.சா(PUK) குறியீடு."
 
 #: src/indicator/sim-unlock-dialog.cpp:180
 msgid ""
 "If PUK code is entered incorrectly, your SIM card will be blocked and needs "
 "replacement."
-msgstr "தவறான PUK குறியீட்டு எண் உள்ளிடப்பட்டால், தங்களின் செறிவட்டையை மாற்றப்பட நேரிடும்."
+msgstr ""
+"தவறான த.பூ.சா (PUK) குறியீடு உள்ளிடப்பட்டால், தங்களின் செறிவட்டை முடக்கப்படும் மற்றும் மாற்று "
+"தேவைப்படும்."
 
 #: src/indicator/sim-unlock-dialog.cpp:182
 msgid "Please contact your network provider."
-msgstr "தங்களின் நகர்பேசி இணைப்பு வழங்குனரைத் தொடர்புகொள்ளவும்."
+msgstr "த்யவு செய்து தங்களின் இணைப்பு வழங்குனரைத் தொடர்புகொள்ளவும்."
 
 #: src/indicator/sim-unlock-dialog.cpp:192
 msgid "Your SIM card is now permanently blocked and needs replacement."
-msgstr "தங்களின் செறிவட்டை நிறந்தரமாக தடுக்கப்பட்டுவிட்டது. செறிவட்டை மாற்றப்பட வேண்டும்."
+msgstr ""
+"தங்களின் செறிவட்டை இப்பொழுது நிரந்தரமாக முடக்கப்பட்டது மற்றும் மாற்று தேவை."
 
 #: src/indicator/sim-unlock-dialog.cpp:194
 msgid "Please contact your service provider."
-msgstr "தங்களின் சேவை வழங்குனரை தொடர்பு கொள்ளவும்."
+msgstr "தயவுசெய்து தங்களின் சேவை வழங்குனரை தொடர்பு கொள்ளவும்."
 
 #: src/indicator/sim-unlock-dialog.cpp:218
 msgid "Sorry, incorrect PIN"
-msgstr "மன்னிக்கவும், தவறான குறியீட்டு எண்"
+msgstr "மன்னிக்கவும், தவறான த,அ.எ குறியீடு"
 
 #: src/indicator/sim-unlock-dialog.cpp:230
 msgid "Sorry, incorrect PUK"
-msgstr "மன்னிக்கவும், தவறான PUK"
+msgstr "மன்னிக்கவும், தவறான த.பூ.சா (PUK)"
 
 #: src/indicator/sim-unlock-dialog.cpp:292
 #, c++-format
 msgid "Enter %{1} PIN"
-msgstr "%{1} குறியீட்டு எண்ணை உள்ளிடவும்"
+msgstr "%{1} த.அ,எ வை உள்ளிடவும்"
 
 #: src/indicator/sim-unlock-dialog.cpp:300
 msgid "Enter PUK code"
-msgstr "PUK குறியீட்டு எண்ணை உள்ளிடவும்"
+msgstr "த.பூ.சா(PUK) குறியீடு உள்ளிடவும்"
 
 #: src/indicator/sim-unlock-dialog.cpp:304
 #, c++-format
 msgid "Enter PUK code for %{1}"
-msgstr "%{1} ற்கான PUK குறியீட்டு எண்ணை உள்ளிடவும்"
+msgstr "%{1} ற்கான த.பூ.சா(PUK) குறியீடு உள்ளிடவும்"
 
 #: src/indicator/sim-unlock-dialog.cpp:315
 #, c-format
 msgid "1 attempt remaining"
 msgid_plural "%d attempts remaining"
-msgstr[0] "1 வாய்பு மீதமுள்ளது"
-msgstr[1] "%d வாய்புகள் மீதமுள்ளது"
+msgstr[0] "1 எத்தனம் மீதம்"
+msgstr[1] "%d எத்தனங்கள் மீதமுள்ளது"
 
 #: src/indicator/sim-unlock-dialog.cpp:326
 #, c++-format
 msgid "Enter new %{1} PIN"
-msgstr "புதிய %{1} குறியீட்டு எண்ணை உள்ளிடவும்"
+msgstr "புதிய %{1} த.அ.எ குறியீடு உள்ளிடவும்"
 
 #: src/indicator/sim-unlock-dialog.cpp:334
 #, c++-format
 msgid "Confirm new %{1} PIN"
-msgstr "புதிய %{1} குறியீட்டு எண்ணை உறுதிப்படுத்துக"
+msgstr "புதிய %{1} த.அ.எ குறியீடு உறுதிப்படுத்தவும்"
 
 #: src/indicator/sim-unlock-dialog.cpp:373
 msgid "PIN codes did not match."
-msgstr "குறியீட்டு எண் உள்ளீடுகள் வேறுபடுகின்றன."
+msgstr "த.அ.எ குறியீடுகள் பொருந்தவில்லை."
 
 #: src/indicator/vpn-status-notifier.cpp:48
 #, qt-format
 msgid "The VPN connection '%1' failed."
-msgstr "'%1' மெய்நிகர் பிணைய இணைப்பானது தோல்வியுற்றது."
+msgstr "'%1' மெ.த.பி (மெய்நிகர் தனிப்பட்ட பிணைய இணைப்பு) தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:50
 #, qt-format
@@ -398,14 +404,14 @@ msgid ""
 "The VPN connection '%1' failed because the network connection was "
 "interrupted."
 msgstr ""
-"இணைப்பில் ஏற்பட்ட தடங்கள்களால், '%1' மெய்நிகர் தனியார் பிணைய இணைப்பானது தோல்வியுற்றது."
+"பிணைய இணைப்பில் ஏற்பட்ட இடையூறுகளால்,'%1' மெ.த.பி இணைப்பானது தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:51
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service stopped unexpectedly."
 msgstr ""
-"மெய்நிகர் தனியார் பிணையச் சேவை எதிர்பாரமல் நிறுத்தப்பட்தால், '%1' இணைப்பு தோல்வியுற்றது."
+"மெ.த.பி சேவை எதிர்பாரமல் நிறுத்தப்பட்தால், '%1'மெ.த.பி இணைப்பு தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:52
 #, qt-format
@@ -413,45 +419,41 @@ msgid ""
 "The VPN connection '%1' failed because the VPN service returned invalid "
 "configuration."
 msgstr ""
-"மெய்நிகர் தனியார் பிணையச் சேவை தவறான அமைப்புகளைத் தந்ததால், '%1' இணைப்பு தோல்வியுற்றது."
+"மெ.த.பி சேவை தவறான கட்டமைப்பு வழங்கியதால் , '%1' மெ.த.பி இணைப்பு தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:53
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the connection attempt timed out."
-msgstr ""
-"எதிர்பார்த்த நேரத்தில் இணைப்பு ஏற்படாததால் '%1' மெய்நிகர் தனியார் பிணைய இணைப்பு "
-"தோல்வியுற்றது."
+msgstr "இணைப்பு எத்தனிப்பு காலாவதி ஆனதால் '%1' மெ.த.பி இணைப்பு தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:54
 #, qt-format
 msgid ""
 "The VPN connection '%1' failed because the VPN service did not start in time."
 msgstr ""
-"மெய்நிகர் தனியார் பிணையச் சேவை சரியான நேரத்தில் துவங்காததால் '%1' இணைப்பு "
-"தோல்வியுற்றது."
+"மெ.த.பி சேவைஉரிய நேரத்தில் துவங்காததால் '%1' மெ.த.பி இணைப்பு தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:55
 #, qt-format
 msgid "The VPN connection '%1' failed because the VPN service failed to start."
 msgstr ""
-"மெய்நிகர் தனியார் பிணையச் சேவையின் துவக்கம் தோல்வியுற்றதால், '%1' இணைப்பு தோல்வியுற்றது."
+"மெ.த.பி சேவை துவக்கம் தோல்வியுற்றதால், '%1' மெ.த.பி இணைப்பு தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:56
 #, qt-format
 msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
 msgstr ""
-"ஏற்றக்கக்கூடிய மறைக்குறியீடுகள் எதுவும் இல்லாததால் '%1' மெய்நிகர் தனியார் பிணைய இணைப்பு "
-"தோல்வியுற்றது."
+"இங்கு செல்லத்தக்க மெ.த,பி கமுக்கங்கள் இல்லாததால் %1'மெ.த.பி இணைப்பு தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:57
 #, qt-format
 msgid "The VPN connection '%1' failed because of invalid VPN secrets."
-msgstr "தவறான மறைக்குறியீடுகளால் '%1' மெய்நிகர் தனியார் பிணைய இணைப்பு தோல்வியுற்றது."
+msgstr "செல்லாத மெ.த,பி கமுக்கங்களால் %1' மெ.த,பி இணைப்பு தோல்வியுற்றது."
 
 #: src/indicator/vpn-status-notifier.cpp:68
 msgid "VPN Connection Failed"
-msgstr "மெய்நிகர் தனியார் பிணைய இணைப்பு தோல்வியுற்றது"
+msgstr "மெ.த,பி இணைப்பு தோல்வியுற்றது"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
@@ -466,11 +468,11 @@ msgstr "மேம்பட்ட"
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr "VPN வளங்களுக்கான இணைப்பை மட்டுமே பயன்படுத்தவும்"
+msgstr "மெ.த,பி வளங்களுக்கு மட்டுமே இணைப்பை பயன்படுத்தவும்"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr "தனிப்பயன் நுழைவாயில் போர்ட்டைப் பயன்படுத்தவும்:"
+msgstr "தனிப்பயன் நுழைவாயில் துறை பயன்படுத்தவும்:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
@@ -482,7 +484,7 @@ msgstr "LZO தரவு சுருக்கத்தைப் பயன்ப
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
 msgid "Use a TCP connection"
-msgstr "TCP இணைப்பைப் பயன்படுத்தவும்"
+msgstr "ப.க.நெ (பரிமாற்ற கட்டுப்பாட்டு நெறிமுறை)(TCP) இணைப்பைப் பயன்படுத்தவும்"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
@@ -490,11 +492,11 @@ msgstr "தனிப்பயன் மெய்நிகர் சாதன வ
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr "இன்னும்"
+msgstr "தொட்டி"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr "தட்டவும்"
+msgstr "ஒட்டுக்கேள்"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
@@ -506,28 +508,32 @@ msgstr "மற்றும் பெயர்:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr "தனிப்பயன் சுரங்கப்பாதை MTU ஐப் பயன்படுத்தவும்:"
+msgstr ""
+"தனிப்பயன் சுரங்கம் மே.ப.அ(மேலதிக பரிமாற்ற அலகு)(MTU) ஐப் பயன்படுத்தவும்:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr "தனிப்பயன் யுடிபி துண்டு அளவைப் பயன்படுத்தவும்:"
+msgstr ""
+"தனிப்பயன் ப.த.நெ (பயனர் தரவுச்செய்தி நெறிமுறை)(UDP)துண்டு அளவைப் பயன்படுத்தவும்:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
-msgstr "சுரங்கப்பாதை TCP MSS ஐ கட்டுப்படுத்துங்கள்"
+msgstr ""
+"சுரங்கம் ப.க.நெ மே.பி.அ(பரிமாற்ற கட்டுப்பாட்டுநெறிமுறை மேலதிக பிரிவு அளவு) (TCP MSS) "
+"ஐ கட்டுப்படுத்து"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
-msgstr "தொலைநிலை ஓச்ட்களை சீரற்றதாக்குங்கள்"
+msgstr "தொலைவு விருந்தோம்பிகளை சமவாய்ப்பு உள்ளோர் ஆக்குங்கள்"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr "ப்ராக்சிகள்"
+msgstr "பதிலிகள்"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr "பதிலாள் வகை:"
+msgstr "பதிலி வகை:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
@@ -539,7 +545,7 @@ msgstr "Http"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
 msgid "SOCKS"
-msgstr "சாக்ச்"
+msgstr "காலுறை"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
 msgid "Server address:"
@@ -547,19 +553,19 @@ msgstr "சேவையக முகவரி:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr "இணைப்புவாய்:"
+msgstr "துறை:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
-msgstr "காலவரையின்றி மீண்டும் முயற்சிக்கவும்:"
+msgstr "காலவரையின்றி மீண்டும் முயற்சிசெய்:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
 msgid "Proxy username:"
-msgstr "பதிலாள் பயனர்பெயர்:"
+msgstr "பதிலி பயனர்பெயர்:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
 msgid "Proxy password:"
-msgstr "பதிலாள் கடவுச்சொல்:"
+msgstr "பதிலி கடவுச்சொல்:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
@@ -573,11 +579,13 @@ msgstr "மறைக்குறியீடு:"
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr "இயல்பு"
+msgstr "இயல்புநிலை"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
-msgstr "டெச்-சிபிசி"
+msgstr ""
+"த.ம.த-ம.தொ.தொ (தரவு மறையாக்கம் தரம்-மறையீட்டுத் தொகுதி தொடரமைப்பு)(Data Encryption "
+"Standard-Cipher Block Chaining)"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
 msgid "RC2-CBC"
@@ -641,11 +649,11 @@ msgstr "AES-256-CBC-HMAC-SHA1"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
 msgid "Use cipher key size:"
-msgstr "சைபர் விசை அளவைப் பயன்படுத்தவும்:"
+msgstr "சைபர் சாவி அளவைப் பயன்படுத்தவும்:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr "HMAC அங்கீகாரம்:"
+msgstr "கேசெஉகு (HMAC) உறுதிப்படுத்தல்:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
@@ -695,11 +703,11 @@ msgstr "பொருள் போட்டி:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr "சக சான்றிதழை சரிபார்க்கவும்:"
+msgstr "சகதோழரின் சான்றிதழ் சரிபார்க்கவும்:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr "சக சான்றிதழின் TLS பாதுகாப்பம்சத்தின் வகை:"
+msgstr "சகதோழர் சான்றிதழ் போஅபா ( TLS) வகை:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
@@ -707,11 +715,11 @@ msgstr "சேவையகம்"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr "பயனாளர்"
+msgstr "வாடிக்கையாளர்"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr "கூடுதல் TLS பாதுகாப்பம்சத்தை உபயோகிக்கவும்:"
+msgstr "கூடுதல் போஅபா (TLS) உறுதிப்படுத்தல் பயன்படுத்தவும்:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
@@ -720,7 +728,7 @@ msgstr "முக்கிய கோப்பு:"
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr "விசையின் திசை:"
+msgstr "முக்கிய திசை:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
@@ -742,7 +750,7 @@ msgstr "ஐடி:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:77
 msgid "Authentication"
-msgstr "உறுதிப்பாடு"
+msgstr "உறுதிப்படுத்தல்"
 
 #: src/vpn-editor/Openvpn/Editor.qml:86
 msgid "Remote:"
@@ -750,7 +758,7 @@ msgstr "தொலைநிலை:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr "சான்றிதழ்கள் ('TLS' பாதுகாப்பம்சம்)"
+msgstr "சான்றிதழ்கள் (போஅபா)(TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
@@ -758,11 +766,11 @@ msgstr "கடவுச்சொல்"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr "சான்றிதழ்கள் இணைந்த கடவுச்சொற்கள் (TLS பாதுகாப்பம்சம்)"
+msgstr "கடவுச்சொல் உடன் சான்றிதழ்கள் (போஅபா) (TLS)"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr "நிலை விசை"
+msgstr "நிலைமாறா சாவி"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
@@ -785,7 +793,7 @@ msgstr "கடவுச்சொல்:"
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr "சான்றளிப்பு ஆணையின் சான்று:"
+msgstr "சான்றளிப்பு ஆணையர் சான்று:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
@@ -793,27 +801,27 @@ msgstr "பயனர் சான்றிதழ்:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr "தனிப்பட்ட விசை:"
+msgstr "தனிப்பட்ட சாவி:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr "விசை கடவுச்சொல்:"
+msgstr "முக்கிய கடவுச்சொல்:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr "நிலை விசை:"
+msgstr "நிலைமாறா சாவி:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
-msgstr "தொலைநிலை இணையநெறிமுறை முகவரி:"
+msgstr "தொலைநிலை இநெ ( IP):"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr "அக இணையநெறிமுறை முகவரி:"
+msgstr "உள்ளகம் இநெ( IP):"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
-msgstr "அங்கீகார முறைகள்"
+msgstr "உறுதிப்படுத்தல் முறைகள்"
 
 #: src/vpn-editor/Pptp/Advanced.qml:55
 msgid "PAP"
@@ -837,35 +845,35 @@ msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr "இடத்திற்கு-இடம் குறியாக்கத்தை உபயோகிக்கவும்"
+msgstr "புள்ளியிலிருந்து புள்ளிக்கு குறியாக்கத்தை பயன்படுத்தவும்"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
-msgstr "அனைத்தும் கிடைக்கின்றன (இயல்புநிலை)"
+msgstr "அனைத்தும் கிடைக்கின்றன (இயல்பு)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr "128-பிட் (மிகவும் பாதுகாப்பானது)"
+msgstr "128-இ இ(bit)(மிகவும் பாதுகாப்பானது)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr "40-பிட் (பாதுகாப்பு குறைவானது)"
+msgstr "40-இ இ (bit) (குறைந்த பாதுகாப்பு)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
-msgstr "நிலைசார் குறியாக்கத்தை அனுமதிக்கவும்"
+msgstr "நிலைசார் குறியாக்கம் அனுமதி"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
-msgstr "சுருக்க"
+msgstr "சுருக்கம்"
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr "BSD தரவுச் சுருக்கத்தை அனுமதிக்கவும்"
+msgstr "பெ.மெ.வி (BSD) தரவுச் சுருக்கத்தை அனுமதி"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr "Deflate தரவு சுருக்கத்தை அனுமதிக்கவும்"
+msgstr "வெளியேற்றிச் சுருக்கு(Deflate) தரவு சுருக்கத்தை அனுமதி"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
@@ -877,7 +885,7 @@ msgstr "எதிரொலி"
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr "PPP எதிரொலி தரவுக்கட்டுகளை அனுப்பவும்"
+msgstr "பு.பு.நெ(PPP) எதிரொலி பொட்டலங்களை அனுப்பவும்"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
@@ -893,7 +901,7 @@ msgstr "பயனர் பெயர்:"
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr "NT களம்:"
+msgstr "உஇ(உரை இல்லை)(NT) களம்:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
@@ -902,7 +910,7 @@ msgstr "எடிட்டிங்: %1"
 
 #: src/vpn-editor/VpnList.qml:26
 msgid "VPN configurations"
-msgstr "VPN உள்ளமைவுகள்"
+msgstr "மெ.த.பி கட்டமைப்புகள்"
 
 #: src/vpn-editor/VpnList.qml:40
 msgid "OpenVPN"
@@ -914,8 +922,8 @@ msgstr "பிபிடிபி"
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr "உள்ளமைப்பை அகற்றவும்"
+msgstr "கட்டமைப்பை அகற்றவும்"
 
 #: src/vpn-editor/VpnList.qml:100
 msgid "No VPN connections"
-msgstr "VPN இணைப்புகள் இல்லை"
+msgstr "மெ.த.பி இணைப்புகள் இல்லை"
