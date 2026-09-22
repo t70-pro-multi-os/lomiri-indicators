@@ -23,6 +23,7 @@
 #include <nmofono/wifi/network-manager-wifi-toggle.h>
 
 #include <NetworkManagerInterface.h>
+#include <PropertiesInterface.h>
 
 using namespace std;
 
@@ -40,6 +41,8 @@ public:
 
     shared_ptr<OrgFreedesktopNetworkManagerInterface> m_networkManager;
 
+    shared_ptr<OrgFreedesktopDBusPropertiesInterface> m_networkManagerProperties;
+
     bool m_enabled = false;
 
     Private(NetworkManagerWifiToggle& parent) :
@@ -49,7 +52,7 @@ public:
 
 public Q_SLOTS:
     void
-    networkManagerPropertiesChanged(const QVariantMap &properties)
+    networkManagerPropertiesChanged(const QString &, const QVariantMap &properties, const QStringList &)
     {
         auto it = properties.constFind("WirelessEnabled");
         if (it != properties.constEnd())
@@ -66,8 +69,9 @@ NetworkManagerWifiToggle::NetworkManagerWifiToggle(const QDBusConnection& system
         d(new Private(*this))
 {
     d->m_networkManager = make_shared<OrgFreedesktopNetworkManagerInterface>(NM_DBUS_SERVICE, NM_DBUS_PATH, systemConnection);
-    d->networkManagerPropertiesChanged({{"WirelessEnabled", d->m_networkManager->wirelessEnabled()}});
-    connect(d->m_networkManager.get(), &OrgFreedesktopNetworkManagerInterface::PropertiesChanged, d.get(), &Private::networkManagerPropertiesChanged);
+    d->m_networkManagerProperties = make_shared<OrgFreedesktopDBusPropertiesInterface>(NM_DBUS_SERVICE, NM_DBUS_PATH, systemConnection);
+    d->networkManagerPropertiesChanged({}, {{"WirelessEnabled", d->m_networkManager->wirelessEnabled()}}, {});
+    connect(d->m_networkManagerProperties.get(), &OrgFreedesktopDBusPropertiesInterface::PropertiesChanged, d.get(), &Private::networkManagerPropertiesChanged);
 }
 
 NetworkManagerWifiToggle::~NetworkManagerWifiToggle()
