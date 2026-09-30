@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-09-22 20:13+0000\n"
+"PO-Revision-Date: 2026-09-30 16:51+0000\n"
 "Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/ta/>\n"
@@ -47,7 +47,7 @@ msgstr "இணைக்கவும்"
 
 #: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "தவிர்க்க"
+msgstr "நீக்கு"
 
 #: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
@@ -121,7 +121,7 @@ msgstr "பதிவு செய்யாதது"
 #: src/indicator/menuitems/wwan-link-item.cpp:126
 #: src/indicator/nmofono/hotspot-manager.cpp:116
 msgid "Unknown"
-msgstr "தெரியாதவை"
+msgstr "தெரியவில்லை"
 
 #: src/indicator/menuitems/wwan-link-item.cpp:132
 msgid "Denied"
@@ -142,7 +142,7 @@ msgstr "அகல்நிலை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:56
 msgid "Unknown error"
-msgstr "அறியாத பிழை"
+msgstr "தெரியாத பிழை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:58
 msgid "No reason given"
@@ -150,29 +150,30 @@ msgstr "எந்தக் காரணமும் கொடுக்கப�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:60
 msgid "Device is now managed"
-msgstr "சாதனம் இப்பொழுது மேலாண்மை செய்யப்படுகிறது"
+msgstr "சாதனம் இப்பொழுது நிர்வகிக்கப்படுகிறது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:62
 msgid "Device is now unmanaged"
-msgstr "சாதனம் இப்பொழுது மேலாண்மை செய்யப்படவில்லை"
+msgstr "சாதனம் இப்பொழுது நிர்வகிக்கப்படவில்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:64
 msgid "The device could not be readied for configuration"
-msgstr "சாதனத்தை கட்டமைப்புக்கு ஆயத்தம் செய்ய இயலவில்லை"
+msgstr "சாதனத்தை கட்டமைப்புக்கு ஆயத்தமாக்க இயலவில்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:66
 msgid ""
 "IP configuration could not be reserved (no available address, timeout, etc.)"
 msgstr ""
-"இ.நெ(IP) கட்டமைப்பு முன்பதிவு செய்ய இயலவில்லை (முகவரி இல்லை, நேரம் காலாவதி,மற்றும் பல,)"
+"இ.நெ(IP )கட்டமைவை சேமித்துவைக்க இயலவில்லை (முகவரி இல்லை, நேரம் கடந்துவிட்டநிலை "
+"போன்றவையால்)"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:68
 msgid "The IP configuration is no longer valid"
-msgstr "இ.நெ( IP) கட்டமைப்பு இனிமேல் செல்லாது"
+msgstr "இ.நெ(IP)கட்டமைவு ஏற்கத்தக்கதாக இல்லை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:70
 msgid "Your authentication details were incorrect"
-msgstr "உங்கள் உறுதிப்படுத்தல் விவரங்கள் எல்லாம் தவறானது"
+msgstr "உங்களை உறுதிப்படுத்த அளித்த விவரங்கள் தவறானவை"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:72
 msgid "802.1X supplicant disconnected"
@@ -180,7 +181,7 @@ msgstr "801.1X விண்ணப்பதாரர் துண்டிக்�
 
 #: src/indicator/nmofono/hotspot-manager.cpp:74
 msgid "802.1X supplicant configuration failed"
-msgstr "802.1X விண்ணப்பதாரர் கட்டமைப்பு தோல்வியுற்றது"
+msgstr "802.1X விண்ணப்பதாரரின் கட்டமைவு தோல்வியுற்றது"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:76
 msgid "802.1X supplicant failed"
@@ -579,7 +580,7 @@ msgstr "மறைக்குறியீடு:"
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr "இயல்புநிலை"
+msgstr "இயல்பு"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
@@ -893,7 +894,7 @@ msgstr "நுழைவாயில்:"
 
 #: src/vpn-editor/Pptp/Editor.qml:57
 msgid "Optional"
-msgstr "விரும்பினால்"
+msgstr "விருப்பஉரிமை"
 
 #: src/vpn-editor/Pptp/Editor.qml:66
 msgid "User name:"
