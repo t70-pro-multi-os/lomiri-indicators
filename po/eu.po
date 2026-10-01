@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-09-30 16:51+0000\n"
+"PO-Revision-Date: 2026-10-02 22:01+0000\n"
 "Last-Translator: aimar orbe <aimar.orbe@ehu.eus>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/eu/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.10\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -465,7 +465,7 @@ msgstr "VPN konexioak huts egin du"
 
 #: src/vpn-editor/DialogFile/DialogFile.qml:164
 msgid "Accept"
-msgstr ""
+msgstr "Onartu"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
@@ -559,7 +559,7 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
-msgstr ""
+msgstr "Ataka:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
@@ -580,12 +580,12 @@ msgstr "Segurtasuna"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
 msgid "Cipher:"
-msgstr ""
+msgstr "Zifratua:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
 msgid "Default"
-msgstr ""
+msgstr "Lehenetsia"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
@@ -657,13 +657,13 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
 msgid "HMAC authentication:"
-msgstr ""
+msgstr "HMAC autentifikazioa:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:86
 #: src/vpn-editor/Openvpn/StaticKey.qml:37
 msgid "None"
-msgstr ""
+msgstr "Bat ere ez"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
 msgid "RSA MD-4"
@@ -707,23 +707,23 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:50
 msgid "Verify peer certificate:"
-msgstr ""
+msgstr "Pareen arteko ziurtagiria egiaztatu:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:57
 msgid "Peer certificate TLS type:"
-msgstr ""
+msgstr "Pareen arteko TLS ziurtagiri mota:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:59
 msgid "Server"
-msgstr ""
+msgstr "Zerbitzaria"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:60
 msgid "Client"
-msgstr ""
+msgstr "Bezeroa"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:68
 msgid "Use additional TLS authentication:"
-msgstr ""
+msgstr "Erabili TLS autentifikazio gehigarria:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:75
 msgid "Key file:"
@@ -732,7 +732,7 @@ msgstr ""
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:84
 #: src/vpn-editor/Openvpn/StaticKey.qml:35
 msgid "Key direction:"
-msgstr ""
+msgstr "Norabide nagusia:"
 
 #: src/vpn-editor/Openvpn/AdvancedTls.qml:87
 #: src/vpn-editor/Openvpn/StaticKey.qml:38
@@ -762,23 +762,23 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/Editor.qml:91
 msgid "Certificates (TLS)"
-msgstr ""
+msgstr "(TLS) Ziurtagiriak"
 
 #: src/vpn-editor/Openvpn/Editor.qml:92
 msgid "Password"
-msgstr ""
+msgstr "Pasahitza"
 
 #: src/vpn-editor/Openvpn/Editor.qml:93
 msgid "Password with certificates (TLS)"
-msgstr ""
+msgstr "(TLS) ziurtagiridun pasahitza"
 
 #: src/vpn-editor/Openvpn/Editor.qml:94
 msgid "Static key"
-msgstr ""
+msgstr "Gako estatikoa"
 
 #: src/vpn-editor/Openvpn/Editor.qml:98
 msgid "Type:"
-msgstr ""
+msgstr "Mota:"
 
 #: src/vpn-editor/Openvpn/Editor.qml:125
 msgid "TLS"
@@ -797,7 +797,7 @@ msgstr "Pasahitza:"
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
 msgid "CA certificate:"
-msgstr ""
+msgstr "CA ziurtagiria:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
 msgid "User certificate:"
@@ -805,23 +805,23 @@ msgstr ""
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
 msgid "Private key:"
-msgstr ""
+msgstr "Gako pribatua:"
 
 #: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
 msgid "Key password:"
-msgstr ""
+msgstr "Gako-pasahitza:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:31
 msgid "Static key:"
-msgstr ""
+msgstr "Gako estatikoa:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:52
 msgid "Remote IP:"
-msgstr ""
+msgstr "Urruneko IPa:"
 
 #: src/vpn-editor/Openvpn/StaticKey.qml:62
 msgid "Local IP:"
-msgstr ""
+msgstr "IP lokala:"
 
 #: src/vpn-editor/Pptp/Advanced.qml:47
 msgid "Authentication methods"
@@ -849,7 +849,7 @@ msgstr "EAP"
 
 #: src/vpn-editor/Pptp/Advanced.qml:105
 msgid "Use Point-to-Point encryption"
-msgstr ""
+msgstr "Puntutik punturako enkriptatzea erabili"
 
 #: src/vpn-editor/Pptp/Advanced.qml:110
 msgid "All available (default)"
@@ -857,15 +857,15 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:111
 msgid "128-bit (most secure)"
-msgstr ""
+msgstr "128 bit (seguruena)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:112
 msgid "40-bit (less secure)"
-msgstr ""
+msgstr "40 bit (ez hain segurua)"
 
 #: src/vpn-editor/Pptp/Advanced.qml:125
 msgid "Allow stateful encryption"
-msgstr ""
+msgstr "Baimendu egoera-enkriptatzea"
 
 #: src/vpn-editor/Pptp/Advanced.qml:128
 msgid "Compression"
@@ -873,11 +873,11 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:136
 msgid "Allow BSD data compression"
-msgstr ""
+msgstr "Baimendu BSD datuen konpresioa"
 
 #: src/vpn-editor/Pptp/Advanced.qml:145
 msgid "Allow Deflate data compression"
-msgstr ""
+msgstr "Onartu Deflate datu-konpresioa"
 
 #: src/vpn-editor/Pptp/Advanced.qml:154
 msgid "Use TCP header compression"
@@ -889,7 +889,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Advanced.qml:165
 msgid "Send PPP echo packets"
-msgstr ""
+msgstr "PPP echo-paketeak bidali"
 
 #: src/vpn-editor/Pptp/Editor.qml:54
 msgid "Gateway:"
@@ -905,7 +905,7 @@ msgstr ""
 
 #: src/vpn-editor/Pptp/Editor.qml:86
 msgid "NT Domain:"
-msgstr ""
+msgstr "NT Domeinua:"
 
 #: src/vpn-editor/VpnEditor.qml:25
 #, qt-format
@@ -928,7 +928,7 @@ msgstr ""
 
 #: src/vpn-editor/VpnList.qml:86
 msgid "Delete configuration"
-msgstr ""
+msgstr "Konfigurazioa ezabatu"
 
 #: src/vpn-editor/VpnList.qml:100
 #, fuzzy
