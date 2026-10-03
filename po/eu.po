@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-10-02 22:01+0000\n"
+"PO-Revision-Date: 2026-10-03 14:26+0000\n"
 "Last-Translator: aimar orbe <aimar.orbe@ehu.eus>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/eu/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10\n"
+"X-Generator: Weblate 2026.10.1.dev0\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -39,7 +39,7 @@ msgstr "WEP"
 
 #: src/agent/SecretRequest.cpp:70
 msgid "WPA3"
-msgstr ""
+msgstr "WPA3"
 
 #: src/agent/SecretRequest.cpp:76
 msgid "Connect"
@@ -66,45 +66,37 @@ msgid "Hotspot"
 msgstr "Wifigunea"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:39
-#, fuzzy
-#| msgid "Connect"
 msgid "Connected"
-msgstr "Konektatu"
+msgstr "Konektatuta"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:40
-#, fuzzy
-#| msgid "Connect"
 msgid "Connecting"
-msgstr "Konektatu"
+msgstr "Konektatzen"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:41
 msgid "Disabled"
 msgstr "Desgaitua"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:42
-#, fuzzy
-#| msgid "Connect"
 msgid "Disconnected"
-msgstr "Konektatu"
+msgstr "Deskonektatuta"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:43
-#, fuzzy
-#| msgid "Offline"
 msgid "Online"
-msgstr "Lineaz kanpo"
+msgstr "Online"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:44
 msgid "Failed"
-msgstr ""
+msgstr "Huts egin du"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:56
 #, qt-format
 msgid "Ethernet (%1)"
-msgstr ""
+msgstr "Ethernet (%1)"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:60
 msgid "Ethernet"
-msgstr ""
+msgstr "Ethernet"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -273,7 +265,7 @@ msgstr "Oinarrizko konexioaren bigarren mailako konexio batek huts egin du"
 
 #: src/indicator/nmofono/hotspot-manager.cpp:671
 msgid "Failed to enable hotspot"
-msgstr ""
+msgstr "Hotspot-a aktibatzean huts egin du"
 
 #: src/indicator/nmofono/vpn/vpn-manager.cpp:87
 #, qt-format
@@ -471,91 +463,89 @@ msgstr "Onartu"
 #: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
 #: src/vpn-editor/Pptp/Editor.qml:92
 msgid "Advanced"
-msgstr ""
+msgstr "Aurreratua"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
 #: src/vpn-editor/Pptp/Advanced.qml:44
 msgid "Only use connection for VPN resources"
-msgstr ""
+msgstr "Konexioa VPN baliabideetarako soilik erabili"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
 msgid "Use custom gateway port:"
-msgstr ""
+msgstr "Atebide-ataka pertsonalizatua erabili:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
 msgid "Use renegotiation interval:"
-msgstr ""
+msgstr "Berriro negoziatzeko tartea erabili:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
 msgid "Use LZO data compression"
-msgstr ""
+msgstr "LZO datu-konpresioa erabili"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
-#, fuzzy
-#| msgid "VPN connection %1"
 msgid "Use a TCP connection"
-msgstr "%1 VPN konexioa"
+msgstr "TCP konexioa erabili"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
 msgid "Use custom virtual device type:"
-msgstr ""
+msgstr "Gailu birtual pertsonalizatua erabili:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
 msgid "TUN"
-msgstr ""
+msgstr "TUN"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
 msgid "TAP"
-msgstr ""
+msgstr "TAP"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
 msgid "(automatic)"
-msgstr ""
+msgstr "(automatikoa)"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
 msgid "and name:"
-msgstr ""
+msgstr "eta izena:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
 msgid "Use custom tunnel MTU:"
-msgstr ""
+msgstr "MTU tunel pertsonalizatua erabili:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
 msgid "Use custom UDP fragment size:"
-msgstr ""
+msgstr "UDP zatiaren tamaina pertsonalizatua erabili:"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
 msgid "Restrict tunnel TCP MSS"
-msgstr ""
+msgstr "TCP MSS tunel mugatua"
 
 #: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
 msgid "Randomize remote hosts"
-msgstr ""
+msgstr "Urruneko ostalariak aleatorizatu"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
 #: src/vpn-editor/Openvpn/Editor.qml:132
 msgid "Proxies"
-msgstr ""
+msgstr "Proxiak"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
 msgid "Proxy type:"
-msgstr ""
+msgstr "Proxy mota:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
 msgid "Not required"
-msgstr ""
+msgstr "Ez da beharrezkoa"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
 msgid "HTTP"
-msgstr ""
+msgstr "HTTP"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
 msgid "SOCKS"
-msgstr ""
+msgstr "SOCKS"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
 msgid "Server address:"
-msgstr ""
+msgstr "Zerbitzariaren helbidea:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
 msgid "Port:"
@@ -563,15 +553,15 @@ msgstr "Ataka:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
 msgid "Retry indefinitely:"
-msgstr ""
+msgstr "Etengabe berriro saiatu:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
 msgid "Proxy username:"
-msgstr ""
+msgstr "Proxy erabiltzaile izena:"
 
 #: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
 msgid "Proxy password:"
-msgstr ""
+msgstr "Proxy pasahitza:"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
 #: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
@@ -589,11 +579,11 @@ msgstr "Lehenetsia"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
 msgid "DES-CBC"
-msgstr ""
+msgstr "DES-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
 msgid "RC2-CBC"
-msgstr ""
+msgstr "RC2-CBC"
 
 #: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
 msgid "DES-EDE-CBC"
