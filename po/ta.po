@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-09-30 16:51+0000\n"
-"Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
+"PO-Revision-Date: 2026-10-12 20:09+0000\n"
+"Last-Translator: Alagirisamy Rengaraj "
+"<ahalyachinnasamy1967@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/ta/>\n"
 "Language: ta\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.11.dev0\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -47,7 +48,7 @@ msgstr "இணைக்கவும்"
 
 #: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "நீக்கு"
+msgstr "தவிர்க்க"
 
 #: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
