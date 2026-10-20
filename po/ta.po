@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-10-19 21:26+0000\n"
+"PO-Revision-Date: 2026-10-22 21:52+0000\n"
 "Last-Translator: Alagirisamy Rengaraj "
 "<ahalyachinnasamy1967@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -48,7 +48,7 @@ msgstr "இணைக்கவும்"
 
 #: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
 msgid "Cancel"
-msgstr "நீக்கு"
+msgstr "தவிர்க்கவும்"
 
 #: src/indicator/factory.cpp:210
 msgid "Wi-Fi"
