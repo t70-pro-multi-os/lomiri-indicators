@@ -1048,12 +1048,14 @@ ManagerImpl::setMtkWifiEnabled(bool enabled)
     QFile wmtWifi_file("/dev/wmtWifi");
     if (wmtWifi_file.exists())
     {
-        if (wmtWifi_file.open(QIODevice::WriteOnly)) {
+        if (wmtWifi_file.open(QIODevice::WriteOnly | QIODevice::Unbuffered)) {
             // Configure new adapter enabled state
             const char newAdapterEnabledState = (enabled ? '1' : '0');
             qDebug() << "setMtkWifiEnabled() -> Opened the wmtWifi device for writing, configuring new state =" << newAdapterEnabledState;
             if (!wmtWifi_file.putChar(newAdapterEnabledState))
                 qWarning() << "setMtkWifiEnabled() -> An error occurred while changing the wmtWifi adapter enabled state!";
+            if (enabled && !wmtWifi_file.putChar('S'))
+                qWarning() << "setMtkWifiEnabled() -> An error occurred while changing the wmtWifi adapter mode!";
             wmtWifi_file.close();
         } else
             qWarning() << "setMtkWifiEnabled() -> Couldn't open /dev/wmtWifi for writing! (insufficient permissions?)";

@@ -112,6 +112,7 @@ public Q_SLOTS:
         }
 
         m_menu->clear();
+        m_settingsMenu->clear();
 
         const char* user = g_get_user_name();
         if (!user || std::string(user) != "lightdm") {
