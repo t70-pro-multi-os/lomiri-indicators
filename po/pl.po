@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2023-05-03 07:31+0000\n"
-"Last-Translator: Eryk Michalak <gnu.ewm@protonmail.com>\n"
+"PO-Revision-Date: 2026-11-09 20:56+0000\n"
+"Last-Translator: Grzegorz Szymaszek <gs@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
-"|| n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.18-dev\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -40,7 +40,7 @@ msgstr "WEP"
 
 #: src/agent/SecretRequest.cpp:70
 msgid "WPA3"
-msgstr ""
+msgstr "WPA3"
 
 #: src/agent/SecretRequest.cpp:76
 msgid "Connect"
@@ -67,45 +67,37 @@ msgid "Hotspot"
 msgstr "Hotspot"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:39
-#, fuzzy
-#| msgid "Connect"
 msgid "Connected"
-msgstr "Połącz"
+msgstr "Połączono"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:40
-#, fuzzy
-#| msgid "Connect"
 msgid "Connecting"
-msgstr "Połącz"
+msgstr "Łączenie"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:41
 msgid "Disabled"
-msgstr ""
+msgstr "Wyłączono"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:42
-#, fuzzy
-#| msgid "Connect"
 msgid "Disconnected"
-msgstr "Połącz"
+msgstr "Rozłączono"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:43
-#, fuzzy
-#| msgid "Offline"
 msgid "Online"
-msgstr "Rozłączony"
+msgstr "Online"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:44
 msgid "Failed"
-msgstr ""
+msgstr "Niepowodzenie"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:56
 #, qt-format
 msgid "Ethernet (%1)"
-msgstr ""
+msgstr "Ethernet (%1)"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:60
 msgid "Ethernet"
-msgstr ""
+msgstr "Ethernet"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -287,10 +279,8 @@ msgid "Network"
 msgstr "Sieć"
 
 #: src/indicator/sections/ethernet-section.cpp:114
-#, fuzzy
-#| msgid "Cellular settings…"
 msgid "Ethernet settings…"
-msgstr "Ustawienia komórkowe…"
+msgstr "Ustawienia Ethernetu…"
 
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
