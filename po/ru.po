@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: lomiri-indicator-network\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-19 00:08+0200\n"
-"PO-Revision-Date: 2026-08-22 15:24+0000\n"
-"Last-Translator: \"Roker2 (Dmitry Minko)\" <dimaminko2000@gmail.com>\n"
+"PO-Revision-Date: 2026-11-14 08:13+0000\n"
+"Last-Translator: Nikolai Sinyov "
+"<sprainbrains@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "indicator-network/ru/>\n"
 "Language: ru\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
 
 #: doc/qt/qml/examples/example_networking_status.qml:46
@@ -67,45 +68,37 @@ msgid "Hotspot"
 msgstr "Точка доступа"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:39
-#, fuzzy
-#| msgid "Connect"
 msgid "Connected"
-msgstr "Подключиться"
+msgstr "Подключён"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:40
-#, fuzzy
-#| msgid "Connect"
 msgid "Connecting"
-msgstr "Подключиться"
+msgstr "Подключение"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:41
 msgid "Disabled"
 msgstr "Отключено"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:42
-#, fuzzy
-#| msgid "Connect"
 msgid "Disconnected"
-msgstr "Подключиться"
+msgstr "Отключён"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:43
-#, fuzzy
-#| msgid "Offline"
 msgid "Online"
-msgstr "Не в сети"
+msgstr "В сети"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:44
 msgid "Failed"
-msgstr ""
+msgstr "Неудачно"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:56
 #, qt-format
 msgid "Ethernet (%1)"
-msgstr ""
+msgstr "Ethernet (%1)"
 
 #: src/indicator/menuitems/ethernet-link-item.cpp:60
 msgid "Ethernet"
-msgstr ""
+msgstr "Ethernet"
 
 #: src/indicator/menuitems/wifi-link-item.cpp:109
 msgid "Other network…"
@@ -287,10 +280,8 @@ msgid "Network"
 msgstr "Сеть"
 
 #: src/indicator/sections/ethernet-section.cpp:114
-#, fuzzy
-#| msgid "Cellular settings…"
 msgid "Ethernet settings…"
-msgstr "Настройки сотовой сети…"
+msgstr "Настройки Ethernet…"
 
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
@@ -793,12 +784,12 @@ msgstr "TLS"
 #: src/vpn-editor/Openvpn/Password.qml:32
 #: src/vpn-editor/Openvpn/PasswordTls.qml:32
 msgid "Username:"
-msgstr "Имя пользователя:"
+msgstr "Имя пользователя"
 
 #: src/vpn-editor/Openvpn/Password.qml:42
 #: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
 msgid "Password:"
-msgstr "Пароль:"
+msgstr "Пароль"
 
 #: src/vpn-editor/Openvpn/Password.qml:51
 #: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
