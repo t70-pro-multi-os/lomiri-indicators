@@ -30,7 +30,9 @@ QString Icons::strengthIcon(int8_t strength)
         return "gsm-3g-high";
     else if (strength >= 16)
         return "gsm-3g-medium";
-    else if (strength >= 6)
+    else if (strength >= 1)
+        /* registered with any signal is at least one bar; only a true 0
+         * (handled by callers as no-service) falls through to none */
         return "gsm-3g-low";
     else
         return "gsm-3g-none";
