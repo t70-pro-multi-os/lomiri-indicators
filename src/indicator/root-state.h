@@ -42,6 +42,11 @@ public:
     Q_PROPERTY(Variant state READ state NOTIFY stateUpdated)
     const Variant& state() const;
 
+public Q_SLOTS:
+    // A VPN, WireGuard tunnel or Tailscale is connected: the panel shows a
+    // lock beside the network icons, as Android shows its VPN key.
+    void setVpnActive(bool active);
+
 Q_SIGNALS:
     void stateUpdated(const Variant& state);
 };

@@ -43,6 +43,7 @@ set(NETWORK_SERVICE_SOURCES
     nmofono/vpn/pptp-connection.cpp
     nmofono/vpn/vpn-connection.cpp
     nmofono/vpn/vpn-manager.cpp
+    nmofono/vpn/wireguard-manager.cpp
 
     factory.cpp
     indicator-menu.cpp
@@ -57,6 +58,8 @@ set(NETWORK_SERVICE_SOURCES
     sections/wifi-section.cpp
     sections/vpn-section.cpp
     sections/wwan-section.cpp
+    tailscale/tailscale.cpp
+    tailscale/tailscale-parse.cpp
 
     connectivity-service/connectivity-service.cpp
     connectivity-service/dbus-openvpn-connection.cpp
@@ -72,6 +75,7 @@ set(NETWORK_SERVICE_SOURCES
     menuitems/switch-item.cpp
     menuitems/text-item.cpp
     menuitems/vpn-item.cpp
+    menuitems/wireguard-item.cpp
     menuitems/wifi-link-item.cpp
     menuitems/wwan-link-item.cpp
     menuitems/modem-info-item.cpp

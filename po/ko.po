@@ -284,10 +284,8 @@ msgid "Network"
 msgstr "네트워크"
 
 #: src/indicator/sections/ethernet-section.cpp:114
-#, fuzzy
-#| msgid "Cellular settings…"
 msgid "Ethernet settings…"
-msgstr "셀룰러 네트워크 설정"
+msgstr "이더넷 설정"
 
 #: src/indicator/sections/vpn-section.cpp:146
 msgid "VPN settings…"
@@ -929,3 +927,86 @@ msgstr ""
 #| msgid "VPN connection %1"
 msgid "No VPN connections"
 msgstr "가상 사설망 연결 %1"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "VPN"
+msgstr "VPN"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Tailscale (not running)"
+msgstr "Tailscale (서비스 꺼짐)"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Tailscale (needs login)"
+msgstr "Tailscale (로그인 필요)"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Tailscale (waiting for approval)"
+msgstr "Tailscale (승인 대기 중)"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Tailscale (connecting…)"
+msgstr "Tailscale (연결 중…)"
+
+#: src/indicator/sections/vpn-section.cpp
+#, qt-format
+msgid "Copy this device's address (%1)"
+msgstr "이 기기 주소 복사 (%1)"
+
+#: src/indicator/sections/vpn-section.cpp
+#, qt-format
+msgid "This device's address: %1"
+msgstr "이 기기 주소: %1"
+
+#: src/indicator/sections/vpn-section.cpp
+#, qt-format
+msgid "Mullvad: %1"
+msgstr "Mullvad: %1"
+
+#: src/indicator/sections/vpn-section.cpp
+#, qt-format
+msgid "%1 (offline)"
+msgstr "%1 (오프라인)"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Automatic (recommended)"
+msgstr "자동 (추천)"
+
+#: src/indicator/sections/vpn-section.cpp
+#, qt-format
+msgid "Automatic: %1"
+msgstr "자동: %1"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "No exit node"
+msgstr "사용 안 함"
+
+#: src/indicator/sections/vpn-section.cpp
+#, qt-format
+msgid "Tailscale could not make the change: %1"
+msgstr "Tailscale 설정을 바꾸지 못했습니다: %1"
+
+#: src/indicator/sections/vpn-section.cpp
+#, qt-format
+msgid "The WireGuard connection '%1' could not be turned on."
+msgstr "WireGuard 연결 '%1'을(를) 켜지 못했습니다."
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Use Tailscale subnets"
+msgstr "Tailscale 서브넷 사용"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Use Tailscale DNS"
+msgstr "Tailscale DNS 사용"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Exit node"
+msgstr "출구 노드"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "Allow local network access"
+msgstr "로컬 네트워크 접근 허용"
+
+#: src/indicator/sections/vpn-section.cpp
+msgid "More exit nodes…"
+msgstr "다른 출구 노드…"

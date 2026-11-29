@@ -21,6 +21,11 @@
 #include <menuitems/switch-item.h>
 #include <menuitems/section.h>
 #include <nmofono/vpn/vpn-manager.h>
+#include <nmofono/vpn/wireguard-manager.h>
+#include <notify-cpp/notification-manager.h>
+#include <tailscale/tailscale.h>
+
+#include <functional>
 
 #include <lomiri/util/DefinesPtrs.h>
 
@@ -32,9 +37,23 @@ class VpnSection : public Section
 public:
     LOMIRI_DEFINES_PTRS(VpnSection);
 
-    explicit VpnSection(nmofono::vpn::VpnManager::SPtr vpnManager);
+    /**
+     * NetworkManager's VPN and WireGuard profiles with a switch each,
+     * Tailscale's switch and quick settings (this device's address, its
+     * subnets and DNS, the exit node), and the way to System Settings.
+     */
+    VpnSection(nmofono::vpn::VpnManager::SPtr vpnManager,
+               nmofono::vpn::WireguardManager::SPtr wireguardManager,
+               Tailscale::SPtr tailscale,
+               notify::NotificationManager::SPtr notificationManager);
     virtual ~VpnSection() = default;
 
     virtual ActionGroup::Ptr actionGroup();
     virtual MenuModel::Ptr menuModel();
+
+    // A VPN, WireGuard tunnel or Tailscale is connected.
+    bool active() const;
+
+    // Called with active() now and whenever it changes.
+    void setActiveCallback(std::function<void(bool)> callback);
 };

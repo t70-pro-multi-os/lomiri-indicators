@@ -37,6 +37,10 @@ struct Factory::Private
 
     nmofono::vpn::VpnManager::SPtr m_vpnManager;
 
+    nmofono::vpn::WireguardManager::SPtr m_wireguardManager;
+
+    Tailscale::SPtr m_tailscale;
+
     nmofono::connection::ActiveConnectionManager::SPtr m_activeConnectionManager;
 
     SessionBus::Ptr m_sessionBus;
@@ -130,6 +134,25 @@ struct Factory::Private
         }
         return m_vpnManager;
     }
+
+    shared_ptr<nmofono::vpn::WireguardManager> singletonWireguardManager()
+    {
+        if (!m_wireguardManager)
+        {
+            m_wireguardManager = make_shared<nmofono::vpn::WireguardManager>(
+                    singletonActiveConnectionManager(), QDBusConnection::systemBus());
+        }
+        return m_wireguardManager;
+    }
+
+    Tailscale::SPtr singletonTailscale()
+    {
+        if (!m_tailscale)
+        {
+            m_tailscale = make_shared<Tailscale>();
+        }
+        return m_tailscale;
+    }
 };
 
 Factory::Factory() :
@@ -185,7 +208,10 @@ unique_ptr<WwanSection> Factory::newWwanSection(SwitchItem::Ptr mobileDataSwitch
 
 unique_ptr<VpnSection> Factory::newVpnSection()
 {
-    return make_unique<VpnSection>(d->singletonVpnManager());
+    return make_unique<VpnSection>(d->singletonVpnManager(),
+                                   d->singletonWireguardManager(),
+                                   d->singletonTailscale(),
+                                   d->singletonNotificationManager());
 }
 
 unique_ptr<WifiSection> Factory::newWiFiSection(SwitchItem::Ptr wifiSwitch)

@@ -27,7 +27,13 @@
 #include <NetworkManagerSettingsConnectionInterface.h>
 #include <NetworkManagerSettingsInterface.h>
 
+#include <QDBusInterface>
+#include <QDBusReply>
 #include <QDebug>
+#include <QDir>
+#include <QElapsedTimer>
+#include <QFile>
+#include <QTest>
 
 #include <gio-helpers/util.h>
 
@@ -55,6 +61,8 @@ void IndicatorNetworkTestBase::SetUp()
 {
     qputenv("INDICATOR_NETWORK_SETTINGS_PATH", temporaryDir.path().toUtf8().constData());
     qputenv("INDICATOR_NETWORK_UNDER_TESTING", "1");
+    // No Tailscale unless a test fakes one: not the build machine's.
+    qputenv("INDICATOR_NETWORK_TAILSCALE_CLI", "");
     qputenv("GSETTINGS_SCHEMA_DIR", INDICATOR_NETWORK_TESTING_GSETTINGS_SCHEMA_DIR);
     qputenv("INDICATOR_NETWORK_TESTING_GSETTINGS_INI", INDICATOR_NETWORK_TESTING_GSETTINGS_INI);
 
@@ -122,10 +130,23 @@ void IndicatorNetworkTestBase::SetUp()
                         "/com/lomiri/URLDispatcher",
                         "com.lomiri.URLDispatcher",
                         QDBusConnection::SessionBus);
+    // Lomiri's lock screen state, for the indicators.
+    dbusMock.registerCustomMock(
+                        "com.lomiri.LomiriGreeter",
+                        "/com/lomiri/LomiriGreeter",
+                        "com.lomiri.LomiriGreeter",
+                        QDBusConnection::SessionBus);
 
     dbusTestRunner.startServices();
 
     setupDBusMocks();
+
+    dbusMock.mockInterface(
+                        "com.lomiri.LomiriGreeter",
+                        "/com/lomiri/LomiriGreeter",
+                        "com.lomiri.LomiriGreeter",
+                        QDBusConnection::SessionBus).AddProperty(
+                        "com.lomiri.LomiriGreeter", "IsActive", QDBusVariant(false)).waitForFinished();
 
     // Set up a basic URL dispatcher mock
     auto& urlDispatcher = dbusMock.mockInterface(
@@ -813,6 +834,144 @@ QString IndicatorNetworkTestBase::createVpnConnection(const QString& id,
     return path.path();
 }
 
+QString IndicatorNetworkTestBase::createWireguardConnection(const QString& id)
+{
+    OrgFreedesktopNetworkManagerSettingsInterface settingsInterface(
+            NM_DBUS_SERVICE, NM_DBUS_PATH_SETTINGS,
+            dbusTestRunner.systemConnection());
+
+    QVariantDictMap connection;
+    connection["connection"] = QVariantMap {
+        {"timestamp", 1441979296},
+        {"type", "wireguard"},
+        {"id", id},
+        {"interface-name", id},
+        {"uuid", QUuid::createUuid().toString().mid(1,36)}
+    };
+    connection["wireguard"] = QVariantMap {
+        {"listen-port", 51820}
+    };
+    connection["ipv4"] = QVariantMap {
+        {"addresses", QStringList()},
+        {"method", "manual"}
+    };
+    auto reply = settingsInterface.AddConnection(connection);
+    reply.waitForFinished();
+    if (reply.isError())
+    {
+        EXPECT_FALSE(reply.isError()) << reply.error().message().toStdString();
+    }
+    QDBusObjectPath path(reply);
+    return path.path();
+}
+
+void IndicatorNetworkTestBase::fakeTailscale(const QString& statusJson, const QString& prefsJson)
+{
+    QDir dir(temporaryDir.path());
+    auto write = [&dir](const QString& name, const QString& text) {
+        QFile file(dir.filePath(name));
+        ASSERT_TRUE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+        file.write(text.toUtf8());
+    };
+    write("status.json", statusJson);
+    write("prefs.json", prefsJson);
+    write("tailscale.log", "");
+    write("tailscale",
+          "#!/bin/sh\n"
+          "dir=$(dirname \"$0\")\n"
+          "echo \"$*\" >> \"$dir/tailscale.log\"\n"
+          "case \"$1 $2\" in\n"
+          "  \"status --json\") cat \"$dir/status.json\" ;;\n"
+          "  \"debug prefs\") cat \"$dir/prefs.json\" ;;\n"
+          // Open until the indicator goes, as the real watcher is.
+          "  \"debug watch-ipn\") read line ;;\n"
+          // As tailscaled refuses a user who is not its operator.
+          "  \"set \"*|\"up \"*|\"down \"*)\n"
+          "    if [ -e \"$dir/operator-required\" ] && [ ! -e \"$dir/operator\" ]; then\n"
+          "      echo 'Access denied: prefs write access denied' >&2\n"
+          "      echo \"Use 'sudo tailscale $1' or 'tailscale up --operator=$USER' to not require root.\" >&2\n"
+          "      exit 1\n"
+          "    fi ;;\n"
+          "esac\n"
+          "exit 0\n");
+    QFile::setPermissions(dir.filePath("tailscale"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    qputenv("INDICATOR_NETWORK_TAILSCALE_CLI", dir.filePath("tailscale").toUtf8());
+}
+
+void IndicatorNetworkTestBase::setGreeterActive(bool active)
+{
+    QDBusInterface properties("com.lomiri.LomiriGreeter", "/com/lomiri/LomiriGreeter",
+                              "org.freedesktop.DBus.Properties", dbusTestRunner.sessionConnection());
+    QDBusReply<void> reply = properties.call("Set", "com.lomiri.LomiriGreeter", "IsActive",
+                                             QVariant::fromValue(QDBusVariant(active)));
+    EXPECT_TRUE(reply.isValid()) << reply.error().message().toStdString();
+}
+
+void IndicatorNetworkTestBase::fakeTailscaleOperator()
+{
+    QDir dir(temporaryDir.path());
+    {
+        QFile required(dir.filePath("operator-required"));
+        ASSERT_TRUE(required.open(QIODevice::WriteOnly));
+    }
+    dir.mkpath("bin");
+    QFile file(dir.filePath("bin/pkexec"));
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    file.write(QString("#!/bin/sh\necho \"$*\" >> \"%1\"\ntouch \"%2\"\n")
+               .arg(dir.filePath("pkexec.log"), dir.filePath("operator")).toUtf8());
+    file.close();
+    QFile::setPermissions(file.fileName(), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    qputenv("PATH", (dir.filePath("bin") + ":" + qgetenv("PATH")).toUtf8());
+}
+
+QString IndicatorNetworkTestBase::pkexecLog()
+{
+    QFile file(QDir(temporaryDir.path()).filePath("pkexec.log"));
+    file.open(QIODevice::ReadOnly);
+    return QString::fromUtf8(file.readAll());
+}
+
+QString IndicatorNetworkTestBase::tailscaleLog()
+{
+    QFile file(QDir(temporaryDir.path()).filePath("tailscale.log"));
+    file.open(QIODevice::ReadOnly);
+    return QString::fromUtf8(file.readAll());
+}
+
+bool IndicatorNetworkTestBase::waitForTailscaleCommand(const QString& line, int timeoutMs)
+{
+    QElapsedTimer timer;
+    timer.start();
+    while (timer.elapsed() < timeoutMs)
+    {
+        if (tailscaleLog().split('\n').contains(line))
+        {
+            return true;
+        }
+        QTest::qWait(100);
+    }
+    return false;
+}
+
+void IndicatorNetworkTestBase::fakeWlCopy()
+{
+    QDir dir(temporaryDir.path());
+    dir.mkpath("bin");
+    QFile file(dir.filePath("bin/wl-copy"));
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    file.write(QString("#!/bin/sh\necho \"$*\" >> \"%1\"\n").arg(dir.filePath("wl-copy.log")).toUtf8());
+    file.close();
+    QFile::setPermissions(file.fileName(), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    qputenv("PATH", (dir.filePath("bin") + ":" + qgetenv("PATH")).toUtf8());
+}
+
+QString IndicatorNetworkTestBase::wlCopyLog()
+{
+    QFile file(QDir(temporaryDir.path()).filePath("wl-copy.log"));
+    file.open(QIODevice::ReadOnly);
+    return QString::fromUtf8(file.readAll());
+}
+
 QString IndicatorNetworkTestBase::importVpnConnection()
 {
     nmofono::connection::ActiveConnectionManager::SPtr actConnManager =
@@ -879,6 +1038,18 @@ mh::MenuItemMatcher IndicatorNetworkTestBase::vpnSettings()
     return mh::MenuItemMatcher()
         .label("VPN settings…")
         .action("indicator.vpn.settings");
+}
+
+mh::MenuItemMatcher IndicatorNetworkTestBase::sectionHeader(const string& label)
+{
+    return mh::MenuItemMatcher()
+        .label(label)
+        .string_attribute("x-ayatana-type", "org.ayatana.indicator.section");
+}
+
+mh::MenuItemMatcher IndicatorNetworkTestBase::vpnHeader()
+{
+    return sectionHeader("VPN");
 }
 
 // This function exists because GLib might do it's own mangling of icon list

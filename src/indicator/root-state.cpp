@@ -50,6 +50,8 @@ public:
 
     int m_activeModem = -1;
 
+    bool m_vpnActive = false;
+
     Private(RootState& parent, nmofono::Manager::Ptr manager);
 
     Variant createIcon(const string& name);
@@ -343,6 +345,12 @@ RootState::Private::updateRootState()
         }
     }
 
+    // Suru has no network-vpn icon; its lock is what VPNs show elsewhere.
+    if (m_vpnActive && m_manager->status() == Manager::NetworkingStatus::online)
+    {
+        icons.push_back("lock");
+    }
+
     if (!m_label.empty())
     {
         state["label"] = TypedVariant<string>(m_label);
@@ -389,6 +397,17 @@ const Variant &
 RootState::state() const
 {
     return d->m_state;
+}
+
+void
+RootState::setVpnActive(bool active)
+{
+    if (d->m_vpnActive == active)
+    {
+        return;
+    }
+    d->m_vpnActive = active;
+    d->updateRootState();
 }
 
 #include "root-state.moc"

@@ -21,6 +21,8 @@
 #include <QDebug>
 #include <QTestEventLoop>
 #include <QSignalSpy>
+#include <QElapsedTimer>
+#include <QTest>
 
 using namespace std;
 using namespace testing;
@@ -31,6 +33,21 @@ namespace
 
 class TestIndicatorVpn: public IndicatorNetworkTestBasePhone
 {
+protected:
+    // What the menu around the VPN section looks like on the phone profile,
+    // which Lomiri uses on phones and tablets.
+    static mh::MenuItemMatcher phoneMenu(const mh::MenuItemMatcher& vpnSection)
+    {
+        return mh::MenuItemMatcher()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .submenu()
+            .item(flightModeSwitch())
+            .item(mh::MenuItemMatcher())
+            .item(wifiEnableSwitch())
+            .item(mh::MenuItemMatcher())
+            .item(wifiSettings())
+            .item(vpnSection);
+    }
 };
 
 TEST_F(TestIndicatorVpn, ReadStateAtStartup)
@@ -60,6 +77,7 @@ TEST_F(TestIndicatorVpn, ReadStateAtStartup)
             .item(wifiSettings())
             .item(mh::MenuItemMatcher()
                 .section()
+                .item(vpnHeader())
                 .item(vpnConnection("apple"))
                 .item(vpnConnection("banana", ConnectionStatus::connected))
                 .item(vpnConnection("coconut"))
@@ -91,6 +109,7 @@ TEST_F(TestIndicatorVpn, FollowStateChanges)
             .item(wifiSettings())
             .item(mh::MenuItemMatcher()
                 .section()
+                .item(vpnHeader())
                 .item(vpnConnection("apple"))
                 .item(vpnConnection("banana"))
                 .item(vpnSettings())
@@ -114,6 +133,7 @@ TEST_F(TestIndicatorVpn, FollowStateChanges)
             .item(wifiSettings())
             .item(mh::MenuItemMatcher()
                 .section()
+                .item(vpnHeader())
                 .item(vpnConnection("apple", ConnectionStatus::connected))
                 .item(vpnConnection("banana"))
                 .item(vpnConnection("coconut"))
@@ -147,6 +167,7 @@ TEST_F(TestIndicatorVpn, ActivatesConnection)
             .item(wifiSettings())
             .item(mh::MenuItemMatcher()
                 .section()
+                .item(vpnHeader())
                 .item(vpnConnection("apple")
                     .activate()
                 )
@@ -154,22 +175,28 @@ TEST_F(TestIndicatorVpn, ActivatesConnection)
             )
         ).match());
 
-    // We care only about the first method called. The rest could come from NM mock calling
-    // its own methods to make the state consistent.
-    if (networkManagerMockInterfaceSpy.isEmpty())
-        networkManagerMockInterfaceSpy.wait();
-    EXPECT_EQ(qVariantToString(
-        QVariantList()
-            << QVariant("ActivateConnection")
-            << QVariant(
-                QVariantList()
-                    << QVariant::fromValue(QDBusObjectPath(appleConnection))
-                    << QVariant::fromValue(QDBusObjectPath("/"))
-                    << QVariant::fromValue(QDBusObjectPath("/"))
-               )
-        ),
-        qVariantToString(networkManagerMockInterfaceSpy.first())
-    );
+    // The call by its name: the mock also sees the indicator's own calls
+    // (GetDevices), before or after it, and the NM mock calling its own
+    // methods to make the state consistent.
+    QElapsedTimer timer;
+    timer.start();
+    QVariantList call;
+    while (call.isEmpty() && timer.elapsed() < 10000)
+    {
+        try
+        {
+            call = getMethodCall(networkManagerMockInterfaceSpy, "ActivateConnection");
+        }
+        catch (const domain_error&)
+        {
+            networkManagerMockInterfaceSpy.wait(500);
+        }
+    }
+    EXPECT_EQ(qVariantToString(QVariant(QVariantList()
+            << QVariant::fromValue(QDBusObjectPath(appleConnection))
+            << QVariant::fromValue(QDBusObjectPath("/"))
+            << QVariant::fromValue(QDBusObjectPath("/")))),
+              qVariantToString(QVariant(call)));
 }
 
 TEST_F(TestIndicatorVpn, DeactivatesConnection)
@@ -200,6 +227,7 @@ TEST_F(TestIndicatorVpn, DeactivatesConnection)
             .item(wifiSettings())
             .item(mh::MenuItemMatcher()
                 .section()
+                .item(vpnHeader())
                 .item(vpnConnection("apple", ConnectionStatus::connected)
                     .activate()
                 )
@@ -207,20 +235,26 @@ TEST_F(TestIndicatorVpn, DeactivatesConnection)
             )
         ).match());
 
-    // We care only about the first method called. The rest could come from NM mock calling
-    // its own methods to make the state consistent.
-    if (networkManagerMockInterfaceSpy.isEmpty())
-        networkManagerMockInterfaceSpy.wait();
-    EXPECT_EQ(qVariantToString(
-        QVariantList()
-            << QVariant("DeactivateConnection")
-            << QVariant(
-                QVariantList()
-                    << QVariant::fromValue(QDBusObjectPath(activeConnection))
-               )
-        ),
-        qVariantToString(networkManagerMockInterfaceSpy.first())
-    );
+    // The call by its name: the mock also sees the indicator's own calls
+    // (GetDevices), before or after it, and the NM mock calling its own
+    // methods to make the state consistent.
+    QElapsedTimer timer;
+    timer.start();
+    QVariantList call;
+    while (call.isEmpty() && timer.elapsed() < 10000)
+    {
+        try
+        {
+            call = getMethodCall(networkManagerMockInterfaceSpy, "DeactivateConnection");
+        }
+        catch (const domain_error&)
+        {
+            networkManagerMockInterfaceSpy.wait(500);
+        }
+    }
+    EXPECT_EQ(qVariantToString(QVariant(QVariantList()
+            << QVariant::fromValue(QDBusObjectPath(activeConnection)))),
+              qVariantToString(QVariant(call)));
 }
 
 TEST_F(TestIndicatorVpn, importConnection)
@@ -245,10 +279,513 @@ TEST_F(TestIndicatorVpn, importConnection)
             .item(wifiSettings())
             .item(mh::MenuItemMatcher()
                 .section()
+                .item(vpnHeader())
                 .item(vpnConnection("sample.ovpn"))
                 .item(vpnSettings())
             )
         ).match());
+}
+
+static mh::MenuItemMatcher switchItem(const string& label, bool toggled)
+{
+    return mh::MenuItemMatcher::checkbox()
+        .label(label)
+        .string_attribute("x-ayatana-type", "org.ayatana.indicator.switch")
+        .toggled(toggled);
+}
+
+static mh::MenuItemMatcher radioItem(const string& label, bool toggled)
+{
+    return mh::MenuItemMatcher::radio()
+        .label(label)
+        .action("indicator.vpn.tailscale-exit-node")
+        .toggled(toggled);
+}
+
+static shared_ptr<GVariant> stringParameter(const string& value)
+{
+    return shared_ptr<GVariant>(g_variant_ref_sink(g_variant_new_string(value.c_str())), &mh::gvariant_deleter);
+}
+
+// A tailnet: this device, an exit node of the user's, one offline, a
+// Mullvad exit node and a device that is not one.
+static QString tailnetStatus(const QString& state = "Running", const QString& exitNode = "")
+{
+    return QString(R"({
+  "Version": "1.90.4-t1234abcd",
+  "BackendState": "%1",
+  "Self": {"ID": "nSELF", "HostName": "t70", "DNSName": "t70.tail1234.ts.net.",
+           "TailscaleIPs": ["100.64.0.1", "fd7a:115c:a1e0::1"], "Online": true},
+  "Peer": {
+    "nodekey:1": {"ID": "nNAS", "HostName": "nas", "DNSName": "nas.tail1234.ts.net.",
+                  "TailscaleIPs": ["100.64.0.2"], "Online": true, "ExitNodeOption": true,
+                  "ExitNode": %2},
+    "nodekey:2": {"ID": "nOLD", "HostName": "old-pc", "DNSName": "old-pc.tail1234.ts.net.",
+                  "TailscaleIPs": ["100.64.0.3"], "Online": false, "ExitNodeOption": true},
+    "nodekey:3": {"ID": "nMUL", "HostName": "jp-tyo-wg-001.mullvad.ts.net",
+                  "DNSName": "jp-tyo-wg-001.mullvad.ts.net.", "TailscaleIPs": ["100.64.0.4"],
+                  "Online": true, "ExitNodeOption": true, "ExitNode": %3,
+                  "Location": {"Country": "Japan", "CountryCode": "JP", "City": "Tokyo", "CityCode": "TYO"}},
+    "nodekey:4": {"ID": "nPHONE", "HostName": "phone", "DNSName": "phone.tail1234.ts.net.",
+                  "TailscaleIPs": ["100.64.0.5"], "Online": true}
+  }
+})").arg(state, exitNode == "nNAS" ? "true" : "false", exitNode == "nMUL" ? "true" : "false");
+}
+
+static QString tailnetPrefs(const QString& exitNode = "", bool routeAll = true)
+{
+    return QString(R"({"WantRunning": true, "RouteAll": %1, "CorpDNS": false,
+                       "ExitNodeID": "%2", "ExitNodeAllowLANAccess": false})")
+        .arg(routeAll ? "true" : "false", exitNode);
+}
+
+TEST_F(TestIndicatorVpn, NoVpnStillOffersSettings)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnSettings())
+        )).match());
+}
+
+TEST_F(TestIndicatorVpn, WireguardReadStateAtStartup)
+{
+    auto appleConnection = createVpnConnection("apple");
+    auto wgConnection = createWireguardConnection("wg-home");
+    auto officeConnection = createWireguardConnection("office");
+
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    auto activeConnection = createActiveConnection("0", device, wgConnection, "/");
+
+    ASSERT_NO_THROW(startIndicator());
+
+    // NetworkManager's VPN and WireGuard profiles together, by name.
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnHeader())
+            .item(vpnConnection("apple"))
+            .item(vpnConnection("office"))
+            .item(vpnConnection("wg-home", ConnectionStatus::connected))
+            .item(vpnSettings())
+        )).match());
+
+    // Gone from NetworkManager, gone from the menu.
+    deleteSettings(officeConnection);
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnHeader())
+            .item(vpnConnection("apple"))
+            .item(vpnConnection("wg-home", ConnectionStatus::connected))
+            .item(vpnSettings())
+        )).match());
+}
+
+TEST_F(TestIndicatorVpn, WireguardActivatesConnection)
+{
+    auto wgConnection = createWireguardConnection("wg-home");
+
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+
+    ASSERT_NO_THROW(startIndicator());
+
+    QSignalSpy networkManagerMockInterfaceSpy(&networkManagerMockInterface(),
+                                   SIGNAL(MethodCalled(const QString &, const QVariantList &)));
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .item(vpnHeader())
+            .item(vpnConnection("wg-home").activate())
+            .item(vpnSettings())
+        )).match());
+
+    QElapsedTimer timer;
+    timer.start();
+    QVariantList call;
+    while (call.isEmpty() && timer.elapsed() < 10000)
+    {
+        try
+        {
+            call = getMethodCall(networkManagerMockInterfaceSpy, "ActivateConnection");
+        }
+        catch (const domain_error&)
+        {
+            networkManagerMockInterfaceSpy.wait(500);
+        }
+    }
+    EXPECT_EQ(qVariantToString(QVariant(QVariantList()
+            << QVariant::fromValue(QDBusObjectPath(wgConnection))
+            << QVariant::fromValue(QDBusObjectPath("/"))
+            << QVariant::fromValue(QDBusObjectPath("/")))),
+              qVariantToString(QVariant(call)));
+}
+
+TEST_F(TestIndicatorVpn, WireguardDeactivatesConnection)
+{
+    auto wgConnection = createWireguardConnection("wg-home");
+
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    auto activeConnection = createActiveConnection("0", device, wgConnection, "/");
+
+    ASSERT_NO_THROW(startIndicator());
+
+    QSignalSpy networkManagerMockInterfaceSpy(&networkManagerMockInterface(),
+                                   SIGNAL(MethodCalled(const QString &, const QVariantList &)));
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .item(vpnHeader())
+            .item(vpnConnection("wg-home", ConnectionStatus::connected).activate())
+            .item(vpnSettings())
+        )).match());
+
+    QElapsedTimer timer;
+    timer.start();
+    QVariantList call;
+    while (call.isEmpty() && timer.elapsed() < 10000)
+    {
+        try
+        {
+            call = getMethodCall(networkManagerMockInterfaceSpy, "DeactivateConnection");
+        }
+        catch (const domain_error&)
+        {
+            networkManagerMockInterfaceSpy.wait(500);
+        }
+    }
+    EXPECT_EQ(qVariantToString(QVariant(QVariantList()
+            << QVariant::fromValue(QDBusObjectPath(activeConnection)))),
+              qVariantToString(QVariant(call)));
+}
+
+TEST_F(TestIndicatorVpn, VpnActiveShowsLockInPanel)
+{
+    auto wgConnection = createWireguardConnection("wg-home");
+
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(mh::MenuItemMatcher()
+            .state_icons({"gsm-3g-full"})
+        ).match());
+
+    // A lock beside the network icons while a tunnel is up.
+    auto activeConnection = createActiveConnection("0", device, wgConnection, "/");
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(mh::MenuItemMatcher()
+            .state_icons({"gsm-3g-full", "lock"})
+        ).match());
+
+    removeActiveConnection(device, activeConnection);
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(mh::MenuItemMatcher()
+            .state_icons({"gsm-3g-full"})
+        ).match());
+}
+
+TEST_F(TestIndicatorVpn, TailscaleQuickSettings)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+    fakeWlCopy();
+
+    ASSERT_NO_THROW(startIndicator());
+
+    // Tailscale on, this device's address, subnets and DNS, and the exit
+    // nodes: none in use, automatic, the tailnet's own (Mullvad's are in
+    // System Settings).
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true).action("indicator.vpn.tailscale"))
+            .item(mh::MenuItemMatcher()
+                .label("Copy this device's address (100.64.0.1)")
+                .action("indicator.vpn.tailscale-copy-address"))
+            .item(switchItem("Use Tailscale subnets", true))
+            .item(switchItem("Use Tailscale DNS", false))
+            .item(sectionHeader("Exit node"))
+            .item(radioItem("No exit node", true))
+            .item(radioItem("Automatic (recommended)", false))
+            .item(radioItem("nas", false))
+            .item(radioItem("old-pc (offline)", false))
+            .item(mh::MenuItemMatcher()
+                .label("More exit nodes…")
+                .action("indicator.vpn.tailscale-exit-node-settings"))
+            .item(vpnSettings())
+        )).match());
+}
+
+TEST_F(TestIndicatorVpn, TailscaleCopiesAddress)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+    fakeWlCopy();
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(mh::MenuItemMatcher()
+                .action("indicator.vpn.tailscale-copy-address")
+                .activate())
+        )).match());
+
+    QElapsedTimer timer;
+    timer.start();
+    while (wlCopyLog().isEmpty() && timer.elapsed() < 10000)
+    {
+        QTest::qWait(100);
+    }
+    EXPECT_EQ("100.64.0.1\n", wlCopyLog().toStdString());
+}
+
+TEST_F(TestIndicatorVpn, TailscaleChoosesExitNode)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(mh::MenuItemMatcher()
+                .label("This device's address: 100.64.0.1"))
+            .item(switchItem("Use Tailscale subnets", true))
+            .item(switchItem("Use Tailscale DNS", false))
+            .item(sectionHeader("Exit node"))
+            .item(radioItem("No exit node", true))
+            .item(radioItem("Automatic (recommended)", false))
+            .item(radioItem("nas", false).activate(stringParameter("nNAS")))
+        )).match());
+
+    // By its Tailscale address, as `tailscale set --exit-node` takes it.
+    EXPECT_TRUE(waitForTailscaleCommand("set --exit-node=100.64.0.2")) << tailscaleLog().toStdString();
+}
+
+TEST_F(TestIndicatorVpn, TailscaleExitNodeInUse)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus("Running", "nMUL"), tailnetPrefs("nMUL"));
+
+    ASSERT_NO_THROW(startIndicator());
+
+    // A Mullvad exit node in use is listed, with local network access.
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(mh::MenuItemMatcher()
+                .label("This device's address: 100.64.0.1"))
+            .item(switchItem("Use Tailscale subnets", true))
+            .item(switchItem("Use Tailscale DNS", false))
+            .item(sectionHeader("Exit node"))
+            .item(radioItem("No exit node", false))
+            .item(radioItem("Automatic (recommended)", false))
+            .item(radioItem("Mullvad: Tokyo, Japan", true))
+            .item(radioItem("nas", false))
+            .item(radioItem("old-pc (offline)", false))
+            .item(switchItem("Allow local network access", false).activate())
+            .item(mh::MenuItemMatcher()
+                .label("More exit nodes…"))
+            .item(vpnSettings())
+        )).match());
+
+    EXPECT_TRUE(waitForTailscaleCommand("set --exit-node-allow-lan-access=true")) << tailscaleLog().toStdString();
+}
+
+TEST_F(TestIndicatorVpn, TailscaleSubnetsOff)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(mh::MenuItemMatcher())
+            .item(switchItem("Use Tailscale subnets", true).activate())
+        )).match());
+
+    EXPECT_TRUE(waitForTailscaleCommand("set --accept-routes=false")) << tailscaleLog().toStdString();
+}
+
+TEST_F(TestIndicatorVpn, TailscaleBecomesOperator)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+    fakeTailscaleOperator();
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(mh::MenuItemMatcher())
+            .item(switchItem("Use Tailscale subnets", true))
+            .item(switchItem("Use Tailscale DNS", false).activate())
+        )).match());
+
+    // Refused, then System Settings' helper through pkexec, then again.
+    EXPECT_TRUE(waitForTailscaleCommand("set --accept-dns=true")) << tailscaleLog().toStdString();
+    QElapsedTimer timer;
+    timer.start();
+    while (tailscaleLog().count("set --accept-dns=true") < 2 && timer.elapsed() < 10000)
+    {
+        QTest::qWait(100);
+    }
+    EXPECT_EQ(2, tailscaleLog().count("set --accept-dns=true")) << tailscaleLog().toStdString();
+    EXPECT_EQ("/usr/libexec/lomiri-system-settings/tailscale-set-operator\n", pkexecLog().toStdString());
+}
+
+TEST_F(TestIndicatorVpn, TailscaleLockScreenHidesDetails)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+    setGreeterActive(true);
+
+    ASSERT_NO_THROW(startIndicator());
+
+    // Locked: the switch, as the VPN switches, but not this device's
+    // address or the tailnet's device names.
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(vpnSettings())
+        )).match());
+
+    setGreeterActive(false);
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(mh::MenuItemMatcher()
+                .label("This device's address: 100.64.0.1"))
+        )).match());
+}
+
+TEST_F(TestIndicatorVpn, TailscaleTurnsOff)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true).activate())
+        )).match());
+
+    EXPECT_TRUE(waitForTailscaleCommand("down")) << tailscaleLog().toStdString();
+}
+
+TEST_F(TestIndicatorVpn, TailscaleStoppedTurnsOn)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus("Stopped"), tailnetPrefs());
+
+    ASSERT_NO_THROW(startIndicator());
+
+    // Stopped: the switch alone.
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", false).activate())
+            .item(vpnSettings())
+        )).match());
+
+    EXPECT_TRUE(waitForTailscaleCommand("up")) << tailscaleLog().toStdString();
+}
+
+TEST_F(TestIndicatorVpn, TailscaleLoggedOut)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus("NeedsLogin"), tailnetPrefs());
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale (needs login)", false).enabled(true))
+            .item(vpnSettings())
+        )).match());
+}
+
+TEST_F(TestIndicatorVpn, TailscaleDaemonNotRunning)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    // What the CLI prints without tailscaled is not JSON.
+    fakeTailscale("failed to connect to local tailscaled; it doesn't appear to be running", "");
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::all)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale (not running)", false).enabled(false))
+            .item(vpnSettings())
+        )).match());
 }
 
 } // namespace

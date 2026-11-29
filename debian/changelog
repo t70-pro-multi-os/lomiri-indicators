@@ -1,3 +1,34 @@
+lomiri-indicator-network (1.99.0+0~20261116045831.268+ubports26.04.1~1.gbp713676+t70pro1) unstable; urgency=medium
+
+  * VPN section: quick VPN settings in the network indicator, as Android's
+    and GNOME's quick settings and the Tailscale and WireGuard apps have
+    them. A "VPN" heading; a switch for every NetworkManager VPN and, new,
+    every WireGuard profile (connection type "wireguard", which VpnManager
+    and the connectivity service never saw); Tailscale's switch, this
+    device's Tailscale address to copy (wl-copy), "use Tailscale subnets"
+    and "use Tailscale DNS", and the exit node (none, automatic, the
+    tailnet's own nodes, the one in use, the rest in System Settings) with
+    local network access. Tailscale goes through its CLI as System
+    Settings' Tailscale page does, with the same pkexec helper
+    (tailscale-set-operator) when the user is not yet tailscaled's
+    operator, and follows tailscaled's IPN bus (tailscale debug watch-ipn)
+    rather than polling. "VPN settings…" is always there, to set the first
+    VPN up too. Logged out, the Tailscale switch opens System Settings.
+    On the lock screen (Lomiri's greeter) Tailscale keeps its switch, as
+    the VPNs do, but not this device's address, the exit nodes (the
+    tailnet's device names) or its settings.
+  * Recommends wl-clipboard (the address to copy), suggests tailscale.
+  * The panel shows a lock beside the network icons while a VPN, WireGuard
+    tunnel or Tailscale is connected, as Android shows its VPN key.
+  * Korean for the new strings, and for "Ethernet settings…" (its entry was
+    a fuzzy copy of "Cellular settings…", so it showed in English).
+  * Tests for all of it (NetworkManager mock, a fake tailscale CLI, wl-copy
+    and pkexec); the VPN activation tests find NetworkManager's call by
+    name, as the indicator's own GetDevices now and then came first (before
+    this change too).
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 23:27:30 +0900
+
 lomiri-indicator-network (1.99.0) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-indicator-network. See

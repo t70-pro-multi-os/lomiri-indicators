@@ -214,6 +214,33 @@ protected:
 
     QString importVpnConnection();
 
+    // A NetworkManager WireGuard profile (connection type "wireguard").
+    QString createWireguardConnection(const QString& id);
+
+    // A fake tailscale CLI in the temporary directory, for the indicator to
+    // run (INDICATOR_NETWORK_TAILSCALE_CLI): it answers `status --json` and
+    // `debug prefs` with the given JSON, holds `debug watch-ipn` open, and
+    // logs every command line to tailscaleLog(). Call before startIndicator().
+    void fakeTailscale(const QString& statusJson, const QString& prefsJson);
+
+    // Lomiri's lock screen up or not (com.lomiri.LomiriGreeter IsActive).
+    void setGreeterActive(bool active);
+
+    // Changes refused until the fake pkexec has run (tailscaled's operator).
+    void fakeTailscaleOperator();
+
+    QString pkexecLog();
+
+    QString tailscaleLog();
+
+    // Waits for a line in the fake CLI's log.
+    bool waitForTailscaleCommand(const QString& line, int timeoutMs = 10000);
+
+    // A fake wl-copy first in PATH, logging what it was given.
+    void fakeWlCopy();
+
+    QString wlCopyLog();
+
     void deleteSettings(const QString& path);
 
     connectivityqt::Connectivity::UPtr newConnectivity();
@@ -252,6 +279,10 @@ protected:
     static lomiri::gmenuharness::MenuItemMatcher ethernetSettings();
 
     static lomiri::gmenuharness::MenuItemMatcher vpnSettings();
+
+    static lomiri::gmenuharness::MenuItemMatcher vpnHeader();
+
+    static lomiri::gmenuharness::MenuItemMatcher sectionHeader(const std::string& label);
 
     static std::vector<std::string> getThemedIcon(const std::string& name);
 

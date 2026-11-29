@@ -160,6 +160,10 @@ MenuBuilder::MenuBuilder(nmofono::Manager::Ptr manager, Factory& factory) :
     d->m_ethernetSection = factory.newEthernetSection();
     d->m_wifiSection = factory.newWiFiSection(d->m_wifiSwitch);
     d->m_vpnSection = factory.newVpnSection();
+    auto rootState = d->m_rootState;
+    d->m_vpnSection->setActiveCallback([rootState](bool active) {
+        rootState->setVpnActive(active);
+    });
 
     d->m_desktopMenu->addSection(d->m_quickAccessSection);
     d->m_desktopGreeterMenu->addSection(d->m_quickAccessSection);
