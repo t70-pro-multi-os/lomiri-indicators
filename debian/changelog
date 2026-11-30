@@ -1,3 +1,33 @@
+lomiri-indicator-network (1.99.0+0~20261116045831.268+ubports26.04.1~1.gbp713676+t70pro2) unstable; urgency=medium
+
+  * Tailscale: no more process storm. On the tablet (RC8, the tailscale
+    snap) the indicator ran `tailscale status --json` and `tailscale debug
+    prefs` about 150 times a minute, each through snap-confine. The cause:
+    `tailscale debug watch-ipn` quit at once, printing an error; that output
+    counted as an IPN bus event, which reset the restart backoff to 2 s and
+    asked for a refresh, and the exit asked for another: every 2 s a
+    watch-ipn, two status and two prefs runs. The new tests reproduce it on
+    the old code (21 processes in a simulated 6 s).
+  * Tailscale is now read from tailscaled's local API over its own socket
+    (the snap's /var/snap/tailscale/common/socket/tailscaled.sock, or
+    /run/tailscale/tailscaled.sock): /localapi/v0/status and prefs, and the
+    IPN bus (/localapi/v0/watch-ipn-bus, no private keys, netmap updates
+    rate-limited). Reading spawns no process. Only state, prefs, netmap
+    and error notifications refresh; refreshes are debounced, one at a
+    time, and at least 3 s apart; an IPN bus that closes is opened again 5,
+    10, 20, 40 s later, then once a minute. Without the socket the CLI is
+    read once a minute (status and prefs: two processes). Changes still go
+    through the CLI, with System Settings' operator helper, as before.
+  * Tests: processes over a simulated minute with a CLI whose watch-ipn
+    quits at once (at most one poll), the local API (no process idle, a
+    burst of netmap updates makes one refresh, health news none, a prefs
+    change shows), an IPN bus that keeps closing (backs off), and the
+    indicator's match rules on both buses staying constant through
+    Tailscale refreshes, VPN and WireGuard profiles coming and going, a
+    tunnel up and down and the lock screen.
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 13:53:22 +0900
+
 lomiri-indicator-network (1.99.0+0~20261116045831.268+ubports26.04.1~1.gbp713676+t70pro1) unstable; urgency=medium
 
   * VPN section: quick VPN settings in the network indicator, as Android's

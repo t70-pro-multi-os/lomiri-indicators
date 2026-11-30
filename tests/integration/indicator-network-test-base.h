@@ -35,6 +35,10 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 
+#include <QLocalServer>
+#include <QLocalSocket>
+#include <QMap>
+#include <QPointer>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -76,6 +80,44 @@ inline void PrintTo(const QList<QDBusObjectPath>& list, std::ostream* os) {
 
     *os << "QList<QDBusObjectPath>(" << output.toStdString() << ")";
 }
+
+/**
+ * A fake tailscaled local API on a Unix socket: GET /localapi/v0/status and
+ * /localapi/v0/prefs answer with the given JSON, /localapi/v0/watch-ipn-bus
+ * stays open for notify(); every request is counted by its path.
+ */
+class FakeTailscaled
+{
+public:
+    explicit FakeTailscaled(const QString& path);
+
+    ~FakeTailscaled();
+
+    // A notification on every open IPN bus connection.
+    void notify(const QByteArray& json);
+
+    int requests(const QString& path) const;
+
+    int watching() const;
+
+    QString path;
+
+    QByteArray status;
+
+    QByteArray prefs;
+
+    // The IPN bus closes as soon as it opens.
+    bool closeWatch = false;
+
+private:
+    void serve(QLocalSocket* socket);
+
+    QLocalServer m_server;
+
+    QMap<QString, int> m_requests;
+
+    QList<QPointer<QLocalSocket>> m_watchers;
+};
 
 class IndicatorNetworkTestBase: public testing::Test
 {
@@ -219,9 +261,24 @@ protected:
 
     // A fake tailscale CLI in the temporary directory, for the indicator to
     // run (INDICATOR_NETWORK_TAILSCALE_CLI): it answers `status --json` and
-    // `debug prefs` with the given JSON, holds `debug watch-ipn` open, and
-    // logs every command line to tailscaleLog(). Call before startIndicator().
+    // `debug prefs` with the given JSON, quits `debug watch-ipn` at once,
+    // and logs every command line to tailscaleLog(). Call before
+    // startIndicator().
     void fakeTailscale(const QString& statusJson, const QString& prefsJson);
+
+    // tailscaled's socket for the indicator (INDICATOR_NETWORK_TAILSCALE_SOCKET);
+    // call before startIndicator().
+    std::shared_ptr<FakeTailscaled> fakeTailscaled(const QString& statusJson, const QString& prefsJson);
+
+    // Every interval of the indicator's Tailscale divided by this, so that a
+    // minute passes in a fraction of one (INDICATOR_NETWORK_TAILSCALE_TIMESCALE).
+    void setTailscaleTimeScale(int scale);
+
+    // The tailscale CLI's command lines so far.
+    int tailscaleCommandCount();
+
+    // The indicator's match rules on the session and the system bus.
+    int indicatorMatchRules();
 
     // Lomiri's lock screen up or not (com.lomiri.LomiriGreeter IsActive).
     void setGreeterActive(bool active);

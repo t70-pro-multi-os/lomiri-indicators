@@ -19,6 +19,9 @@
 #include <tailscale/tailscale-parse.h>
 #include <lomiri/util/DefinesPtrs.h>
 
+#include <QByteArray>
+#include <QElapsedTimer>
+#include <QLocalSocket>
 #include <QObject>
 #include <QProcess>
 #include <QString>
@@ -28,15 +31,27 @@
 #include <functional>
 
 /**
- * Tailscale for the network indicator's quick settings, through the
- * tailscale CLI as lomiri-system-settings' Tailscale page drives it
- * (plugins/network-common/tailscale.cpp): the CLI runs as the user, and a
- * change tailscaled refuses because the user is not its operator yet runs
- * the same pkexec helper, tailscale-set-operator, then once more.
+ * Tailscale for the network indicator's quick settings.
  *
- * It follows tailscaled's IPN bus (`tailscale debug watch-ipn`) and reads
- * `tailscale status --json` and `tailscale debug prefs` again when the bus
- * says something changed, so the menu needs no polling.
+ * It reads tailscaled's state from its local API, over the daemon's own
+ * socket (the snap's or the package's): GET /localapi/v0/status and
+ * /localapi/v0/prefs, which `tailscale status --json` and `tailscale debug
+ * prefs` print, and it follows the IPN bus (/localapi/v0/watch-ipn-bus) to
+ * read them again when the state, the prefs or the netmap change. Reading
+ * spawns no process: the tailscale snap's CLI goes through snap-confine
+ * each time it runs.
+ *
+ * Without the socket it falls back to the CLI, once a minute.
+ *
+ * Changes go through the tailscale CLI as lomiri-system-settings' Tailscale
+ * page drives it (plugins/network-common/tailscale.cpp): the CLI runs as
+ * the user, and a change tailscaled refuses because the user is not its
+ * operator yet runs the same pkexec helper, tailscale-set-operator, then
+ * once more.
+ *
+ * Refreshes are debounced, at most one is in flight, and they are spaced
+ * out: idle, Tailscale costs no process at all with the socket and two a
+ * minute without it.
  */
 class Tailscale: public QObject
 {
@@ -52,7 +67,7 @@ public:
 
     ~Tailscale();
 
-    // The CLI is installed.
+    // The CLI or the daemon's socket is there.
     bool installed() const;
 
     // tailscaled answered: state() is one of its backend states.
@@ -81,6 +96,7 @@ public:
     bool canPickExitNode() const;
 
 public Q_SLOTS:
+    // Read the state again soon: debounced, spaced out, one at a time.
     void refresh();
 
     void setRunning(bool running);
@@ -102,7 +118,14 @@ Q_SIGNALS:
 protected:
     typedef std::function<void(int code, const QString& output)> Callback;
 
+    typedef std::function<void(int status, const QByteArray& body)> HttpCallback;
+
     void findCli();
+
+    void findSocket();
+
+    // Milliseconds, divided by the tests' time scale.
+    int ms(int milliseconds) const;
 
     void run(const QStringList& args, bool mutating, Callback callback, bool mayBecomeOperator = true);
 
@@ -115,9 +138,28 @@ protected:
 
     void addBusy(int delta);
 
+    // Ask for a refresh; urgent ones (after a change) are not spaced out.
+    void scheduleRefresh(bool urgent);
+
+    void startRefresh();
+
+    void refreshDone(const TailscaleParse::Status& status, const TailscaleParse::Prefs& prefs);
+
+    void localGet(const QString& path, HttpCallback callback);
+
     void startWatching();
 
+    void watchReadyRead();
+
+    void watchStopped();
+
+    void poll();
+
     QString m_cli;
+
+    QString m_socketPath;
+
+    int m_timeScale = 1;
 
     TailscaleParse::Status m_status;
 
@@ -125,15 +167,24 @@ protected:
 
     int m_busy = 0;
 
-    int m_refreshing = 0;
+    // A refresh is in flight; another was asked for meanwhile.
+    bool m_refreshing = false;
+    bool m_refreshPending = false;
+    bool m_refreshUrgent = false;
 
-    bool m_refreshAgain = false;
+    // When the last refresh started, to space them out.
+    QElapsedTimer m_lastRefresh;
 
-    QProcess* m_watcher = nullptr;
+    QTimer m_refreshTimer;
 
-    QTimer m_watchRestart;
-
-    QTimer m_refreshSoon;
-
+    // The IPN bus.
+    QLocalSocket* m_watch = nullptr;
+    QByteArray m_watchBuffer;
+    bool m_watchHeaders = false;
+    QElapsedTimer m_watchUp;
     int m_watchBackoff = 0;
+    QTimer m_watchRetry;
+
+    // Without the socket: the CLI, now and then.
+    QTimer m_pollTimer;
 };

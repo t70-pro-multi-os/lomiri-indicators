@@ -27,7 +27,9 @@
 #include <NetworkManagerSettingsConnectionInterface.h>
 #include <NetworkManagerSettingsInterface.h>
 
+#include <QDBusArgument>
 #include <QDBusInterface>
+#include <QDBusMessage>
 #include <QDBusReply>
 #include <QDebug>
 #include <QDir>
@@ -63,6 +65,8 @@ void IndicatorNetworkTestBase::SetUp()
     qputenv("INDICATOR_NETWORK_UNDER_TESTING", "1");
     // No Tailscale unless a test fakes one: not the build machine's.
     qputenv("INDICATOR_NETWORK_TAILSCALE_CLI", "");
+    qputenv("INDICATOR_NETWORK_TAILSCALE_SOCKET", "");
+    qunsetenv("INDICATOR_NETWORK_TAILSCALE_TIMESCALE");
     qputenv("GSETTINGS_SCHEMA_DIR", INDICATOR_NETWORK_TESTING_GSETTINGS_SCHEMA_DIR);
     qputenv("INDICATOR_NETWORK_TESTING_GSETTINGS_INI", INDICATOR_NETWORK_TESTING_GSETTINGS_INI);
 
@@ -883,8 +887,9 @@ void IndicatorNetworkTestBase::fakeTailscale(const QString& statusJson, const QS
           "case \"$1 $2\" in\n"
           "  \"status --json\") cat \"$dir/status.json\" ;;\n"
           "  \"debug prefs\") cat \"$dir/prefs.json\" ;;\n"
-          // Open until the indicator goes, as the real watcher is.
-          "  \"debug watch-ipn\") read line ;;\n"
+          // As the snap's CLI did on the tablet: out at once. The indicator
+          // must not lean on it.
+          "  \"debug watch-ipn\") echo 'watch-ipn: not available' >&2; exit 1 ;;\n"
           // As tailscaled refuses a user who is not its operator.
           "  \"set \"*|\"up \"*|\"down \"*)\n"
           "    if [ -e \"$dir/operator-required\" ] && [ ! -e \"$dir/operator\" ]; then\n"
@@ -896,6 +901,145 @@ void IndicatorNetworkTestBase::fakeTailscale(const QString& statusJson, const QS
           "exit 0\n");
     QFile::setPermissions(dir.filePath("tailscale"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
     qputenv("INDICATOR_NETWORK_TAILSCALE_CLI", dir.filePath("tailscale").toUtf8());
+}
+
+FakeTailscaled::FakeTailscaled(const QString& path_) :
+    path(path_)
+{
+    QLocalServer::removeServer(path);
+    m_server.setSocketOptions(QLocalServer::WorldAccessOption);
+    EXPECT_TRUE(m_server.listen(path)) << m_server.errorString().toStdString();
+    QObject::connect(&m_server, &QLocalServer::newConnection, [this]() {
+        while (auto socket = m_server.nextPendingConnection())
+        {
+            auto request = std::make_shared<QByteArray>();
+            QObject::connect(socket, &QLocalSocket::readyRead, socket, [this, socket, request]() {
+                if (request->contains("\r\n\r\n"))
+                {
+                    socket->readAll();
+                    return;
+                }
+                *request += socket->readAll();
+                if (!request->contains("\r\n\r\n"))
+                {
+                    return;
+                }
+                const QList<QByteArray> line = request->left(request->indexOf("\r\n")).split(' ');
+                const QString target = QString::fromUtf8(line.value(1));
+                const QString route = target.section('?', 0, 0);
+                m_requests[route]++;
+                if (route == "/localapi/v0/watch-ipn-bus")
+                {
+                    socket->write("HTTP/1.0 200 OK\r\nContent-Type: application/json\r\n\r\n");
+                    socket->flush();
+                    if (closeWatch)
+                    {
+                        socket->disconnectFromServer();
+                        return;
+                    }
+                    m_watchers << socket;
+                    return;
+                }
+                QByteArray body = route == "/localapi/v0/status" ? status
+                                : route == "/localapi/v0/prefs" ? prefs : QByteArray("not found\n");
+                const QByteArray code = (route == "/localapi/v0/status" || route == "/localapi/v0/prefs") ? "200 OK" : "404 Not Found";
+                socket->write("HTTP/1.0 " + code + "\r\nContent-Type: application/json\r\n\r\n" + body);
+                socket->flush();
+                socket->disconnectFromServer();
+            });
+            QObject::connect(socket, &QLocalSocket::disconnected, socket, &QObject::deleteLater);
+        }
+    });
+}
+
+FakeTailscaled::~FakeTailscaled()
+{
+    m_server.close();
+    QLocalServer::removeServer(path);
+}
+
+void FakeTailscaled::notify(const QByteArray& json)
+{
+    for (const auto& watcher : m_watchers)
+    {
+        if (watcher && watcher->state() == QLocalSocket::ConnectedState)
+        {
+            watcher->write(json + "\n");
+            watcher->flush();
+        }
+    }
+}
+
+int FakeTailscaled::requests(const QString& route) const
+{
+    return m_requests.value(route);
+}
+
+int FakeTailscaled::watching() const
+{
+    int n = 0;
+    for (const auto& watcher : m_watchers)
+    {
+        n += watcher && watcher->state() == QLocalSocket::ConnectedState;
+    }
+    return n;
+}
+
+std::shared_ptr<FakeTailscaled> IndicatorNetworkTestBase::fakeTailscaled(const QString& statusJson, const QString& prefsJson)
+{
+    auto daemon = std::make_shared<FakeTailscaled>(QDir(temporaryDir.path()).filePath("tailscaled.sock"));
+    daemon->status = statusJson.toUtf8();
+    daemon->prefs = prefsJson.toUtf8();
+    qputenv("INDICATOR_NETWORK_TAILSCALE_SOCKET", daemon->path.toUtf8());
+    return daemon;
+}
+
+void IndicatorNetworkTestBase::setTailscaleTimeScale(int scale)
+{
+    qputenv("INDICATOR_NETWORK_TAILSCALE_TIMESCALE", QByteArray::number(scale));
+}
+
+int IndicatorNetworkTestBase::tailscaleCommandCount()
+{
+    return tailscaleLog().split('\n', Qt::SkipEmptyParts).size();
+}
+
+int IndicatorNetworkTestBase::indicatorMatchRules()
+{
+    auto process = indicator.dynamicCast<QtDBusTest::QProcessDBusService>();
+    EXPECT_FALSE(process.isNull());
+    if (process.isNull())
+    {
+        return -1;
+    }
+    const uint pid = uint(process->pid());
+    int rules = 0;
+    for (auto bus : {dbusTestRunner.sessionConnection(), dbusTestRunner.systemConnection()})
+    {
+        QDBusInterface stats("org.freedesktop.DBus", "/org/freedesktop/DBus",
+                             "org.freedesktop.DBus.Debug.Stats", bus);
+        QDBusInterface dbus("org.freedesktop.DBus", "/org/freedesktop/DBus",
+                            "org.freedesktop.DBus", bus);
+        QDBusMessage reply = stats.call("GetAllMatchRules");
+        EXPECT_EQ(QDBusMessage::ReplyMessage, reply.type()) << reply.errorMessage().toStdString();
+        if (reply.type() != QDBusMessage::ReplyMessage)
+        {
+            return -1;
+        }
+        // a{sas}
+        const QDBusArgument arg = reply.arguments().value(0).value<QDBusArgument>();
+        QMap<QString, QStringList> all;
+        arg >> all;
+        for (auto it = all.constBegin(); it != all.constEnd(); ++it)
+        {
+            QDBusReply<uint> owner = dbus.call("GetConnectionUnixProcessID", it.key());
+            if (owner.isValid() && owner.value() == pid)
+            {
+                rules += it.value().size();
+            }
+        }
+    }
+    return rules;
 }
 
 void IndicatorNetworkTestBase::setGreeterActive(bool active)

@@ -43,6 +43,7 @@ target_link_libraries(
     integration-tests
     Qt5::Core
     Qt5::DBus
+    Qt5::Network
     Qt5::Test
 )
 

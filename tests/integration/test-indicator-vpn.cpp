@@ -788,4 +788,188 @@ TEST_F(TestIndicatorVpn, TailscaleDaemonNotRunning)
         )).match());
 }
 
+TEST_F(TestIndicatorVpn, TailscaleCliFallbackSpawnsFewProcesses)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    // No socket, and a CLI whose `debug watch-ipn` quits at once, as the
+    // snap's did on the tablet (150 status and prefs runs a minute).
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+    setTailscaleTimeScale(10);
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+        )).match());
+
+    // A simulated minute, idle: one poll, status and prefs.
+    QTest::qWait(500);
+    const int before = tailscaleCommandCount();
+    QTest::qWait(6000);
+    const int spawned = tailscaleCommandCount() - before;
+    EXPECT_GE(spawned, 2) << tailscaleLog().toStdString();
+    EXPECT_LE(spawned, 4) << tailscaleLog().toStdString();
+    EXPECT_FALSE(tailscaleLog().contains("watch-ipn")) << tailscaleLog().toStdString();
+}
+
+TEST_F(TestIndicatorVpn, TailscaleLocalApiSpawnsNoProcess)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+    auto daemon = fakeTailscaled(tailnetStatus(), tailnetPrefs());
+    setTailscaleTimeScale(10);
+
+    ASSERT_NO_THROW(startIndicator());
+
+    // Read from tailscaled's socket, not the CLI.
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(mh::MenuItemMatcher()
+                .label("This device's address: 100.64.0.1"))
+            .item(switchItem("Use Tailscale subnets", true))
+        )).match());
+
+    QElapsedTimer timer;
+    timer.start();
+    while (daemon->watching() < 1 && timer.elapsed() < 5000)
+    {
+        QTest::qWait(50);
+    }
+    EXPECT_EQ(1, daemon->watching());
+
+    // A simulated minute, idle: no process, no request.
+    const int statusBefore = daemon->requests("/localapi/v0/status");
+    QTest::qWait(6000);
+    EXPECT_EQ(0, tailscaleCommandCount()) << tailscaleLog().toStdString();
+    EXPECT_EQ(statusBefore, daemon->requests("/localapi/v0/status"));
+
+    // A burst of netmap updates makes one refresh.
+    const int burstBefore = daemon->requests("/localapi/v0/status");
+    for (int i = 0; i < 20; i++)
+    {
+        daemon->notify(R"({"NetMap":{"Domain":"tail1234.ts.net"}})");
+    }
+    QTest::qWait(1500);
+    const int burst = daemon->requests("/localapi/v0/status") - burstBefore;
+    EXPECT_GE(burst, 1);
+    EXPECT_LE(burst, 2);
+
+    // Health news is no reason to read the state again.
+    const int healthBefore = daemon->requests("/localapi/v0/status");
+    for (int i = 0; i < 5; i++)
+    {
+        daemon->notify(R"({"Health":{"Warnings":{}}})");
+    }
+    QTest::qWait(1500);
+    EXPECT_EQ(healthBefore, daemon->requests("/localapi/v0/status"));
+
+    // A change of prefs shows.
+    daemon->prefs = tailnetPrefs("", false).toUtf8();
+    daemon->notify(R"({"Prefs":{"RouteAll":false}})");
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+            .item(mh::MenuItemMatcher())
+            .item(switchItem("Use Tailscale subnets", false))
+        )).match());
+    EXPECT_EQ(0, tailscaleCommandCount()) << tailscaleLog().toStdString();
+}
+
+TEST_F(TestIndicatorVpn, TailscaleIpnBusClosingBacksOff)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+    auto daemon = fakeTailscaled(tailnetStatus(), tailnetPrefs());
+    daemon->closeWatch = true;
+    setTailscaleTimeScale(10);
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(switchItem("Tailscale", true))
+        )).match());
+
+    // A simulated minute of an IPN bus that closes straight away: 5, 10,
+    // 20, 40 s apart, then a minute; no process.
+    const int watchBefore = daemon->requests("/localapi/v0/watch-ipn-bus");
+    const int statusBefore = daemon->requests("/localapi/v0/status");
+    QTest::qWait(6000);
+    const int watches = daemon->requests("/localapi/v0/watch-ipn-bus") - watchBefore;
+    const int reads = daemon->requests("/localapi/v0/status") - statusBefore;
+    EXPECT_LE(watches, 5);
+    EXPECT_LE(reads, watches + 1);
+    EXPECT_EQ(0, tailscaleCommandCount()) << tailscaleLog().toStdString();
+}
+
+TEST_F(TestIndicatorVpn, MatchRulesStayConstant)
+{
+    setGlobalConnectedState(NM_STATE_CONNECTED_GLOBAL);
+    auto device = createWiFiDevice(NM_DEVICE_STATE_ACTIVATED);
+    auto appleConnection = createVpnConnection("apple");
+    auto wgConnection = createWireguardConnection("wg-home");
+    fakeTailscale(tailnetStatus(), tailnetPrefs());
+    auto daemon = fakeTailscaled(tailnetStatus(), tailnetPrefs());
+    setTailscaleTimeScale(10);
+
+    ASSERT_NO_THROW(startIndicator());
+
+    EXPECT_MATCHRESULT(mh::MenuMatcher(phoneParameters())
+        .item(phoneMenu(mh::MenuItemMatcher()
+            .section()
+            .mode(mh::MenuItemMatcher::Mode::starts_with)
+            .item(vpnHeader())
+            .item(vpnConnection("apple"))
+            .item(vpnConnection("wg-home"))
+            .item(switchItem("Tailscale", true))
+        )).match());
+    QTest::qWait(1000);
+
+    const int before = indicatorMatchRules();
+    EXPECT_GT(before, 0);
+
+    // Tailscale refreshes, profiles coming and going, a tunnel up and
+    // down, the lock screen.
+    for (int i = 0; i < 10; i++)
+    {
+        daemon->notify(R"({"NetMap":{"Domain":"tail1234.ts.net"}})");
+        QTest::qWait(400);
+    }
+    for (int i = 0; i < 5; i++)
+    {
+        auto wg = createWireguardConnection(QString("wg-%1").arg(i));
+        auto vpn = createVpnConnection(QString("vpn-%1").arg(i));
+        QTest::qWait(200);
+        deleteSettings(wg);
+        deleteSettings(vpn);
+        QTest::qWait(200);
+    }
+    auto active = createActiveConnection("0", device, wgConnection, "/");
+    QTest::qWait(300);
+    removeActiveConnection(device, active);
+    setGreeterActive(true);
+    QTest::qWait(300);
+    setGreeterActive(false);
+    QTest::qWait(1000);
+
+    EXPECT_EQ(before, indicatorMatchRules());
+}
+
 } // namespace

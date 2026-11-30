@@ -3,6 +3,8 @@ pkg_check_modules(
     QOFONO REQUIRED
     qofono-qt5
 )
+# Tailscale: tailscaled's local API over its Unix socket (QLocalSocket).
+find_package(Qt5Network REQUIRED)
 include_directories(${QOFONO_INCLUDE_DIRS})
 
 # list these here to have them visible in Qt Creator
@@ -167,6 +169,7 @@ target_link_libraries(
     ${QOFONO_LDFLAGS}
     Qt5::Core
     Qt5::DBus
+    Qt5::Network
 )
 
 ###########################
