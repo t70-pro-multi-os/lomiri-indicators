@@ -1,0 +1,29 @@
+Overview of changes in lomiri-indicator-location 26.6.19
+
+  - Translation updates (thanks to all contributors on
+    hosted.weblate.org).
+
+Overview of changes in lomiri-indicator-location 25.10.2
+
+  - CMakeLists.txt: Support building with CMake 4.
+  - Fix desktop profiles.
+  - Translation updates (thanks to all contributors on
+    hosted.weblate.org).
+
+Overview of changes in lomiri-indicator-location 25.4.22
+
+  - CMakeLists.txt: Use system-provided gtest.
+  - data/CMakeLists.txt: Install indicator file to Ayatana System
+    Indicators' namespace.
+  - CMakeLists.txt: No special treatment for Debian (and derivatives)
+    regarding CMAKE_INSTALL_LIBEXECDIR.
+  - Translation updates (thanks to all contributors on
+    hosted.weblate.org).
+
+Overview of changes in lomiri-indicator-location 25.2.7
+
+  * Rename for indicator-location to lomiri-indicator-location.
+  * Update location-service DBus name: com.ubuntu.location.Service was renamed
+    to com.lomiri.location.Service
+  * Migrate from ubuntu-app-launch to lomiri-app-lauch.
+  * Translation updates.

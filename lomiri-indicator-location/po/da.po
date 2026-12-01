@@ -1,0 +1,41 @@
+# Danish translation for indicator-location
+# Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
+# This file is distributed under the same license as the indicator-location package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: indicator-location\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-12-22 19:43+0000\n"
+"PO-Revision-Date: 2018-09-15 17:44+0000\n"
+"Last-Translator: Tom Rausner <tomrausner@gmail.com>\n"
+"Language-Team: Danish <https://translate.ubports.com/projects/ubports/"
+"indicator-location/da/>\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2.20\n"
+"X-Launchpad-Export-Date: 2014-10-15 20:19+0000\n"
+
+#: src/phone.cc:114 src/phone.cc:117
+msgid "Location"
+msgstr "Sted"
+
+#: src/phone.cc:304
+msgid "Location detection"
+msgstr "Positionsbestemmelse"
+
+#: src/phone.cc:309
+#, fuzzy
+#| msgid "Location detection"
+msgid "Location settings…"
+msgstr "Positionsbestemmelse"
+
+#~ msgid "View HERE terms and conditions"
+#~ msgstr "Se HERE's betingelser og krav"
+
+#~ msgid "GPS"
+#~ msgstr "GPS"

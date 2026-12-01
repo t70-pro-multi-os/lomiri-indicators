@@ -1,0 +1,21 @@
+[Indicator Service]
+Name=lomiri-indicator-location
+ObjectPath=/com/lomiri/indicator/location
+Position=80
+
+[phone]
+ObjectPath=/com/lomiri/indicator/location/phone
+Position=60
+
+[phone_greeter]
+ObjectPath=/com/lomiri/indicator/location/phone
+Position=60
+
+[desktop]
+ObjectPath=/com/lomiri/indicator/location/phone
+Position=60
+
+[desktop_greeter]
+ObjectPath=/com/lomiri/indicator/location/phone
+Position=60
+

@@ -1,0 +1,42 @@
+
+Test-case indicator-location/unity7-items-check
+<dl>
+	<dt>Log in to a Unity 7 user session</dt>
+	<dt>Go to the panel and click on the Location indicator</dt>
+		<dd>Ensure there are items in the menu</dd>
+</dl>
+
+Test-case indicator-location/unity7-greeter-items-check
+<dl>
+	<dt>Start a system and wait for the greeter or logout of the current user session</dt>
+	<dt>Go to the panel and click on the Location indicator</dt>
+		<dd>Ensure there are items in the menu</dd>
+</dl>
+
+Test-case indicator-location/unity8-items-check
+<dl>
+	<dt>Login to a user session running Unity 8</dt>
+	<dt>Pull down the top panel until it sticks open</dt>
+	<dt>Navigate through the tabs until "Location" is shown</dt>
+		<dd>Location is at the top of the menu</dd>
+		<dd>The menu is populated with items</dd>
+</dl>
+
+Test-case indicator-location/phone-visibility
+<dl>
+	<dt>If the location indicator is visible, disable both location and GPS from its menu</dt>
+		<dd>The Location indicator should disappear from the panel</dd>
+	<dt>In lomiri-system-settings's Battery sheet, enable the GPS setting</dt>
+		<dd>The Location indicator should be visible in the panel</dd>
+	<dt>In the location indicator, disable both Location and GPS settings</dt>
+		<dd>The Location indicator should disappear from the panel</dd>
+	<dt>In lomiri-system-settings's Battery sheet, re-enable the GPS setting.
+	    (NB: bug #1336715 causes lomiri-system-settings's toggles
+	    to fall out-of-sync with indicator toggles. In the interim
+	    until that is fixed, you may have to tap the uss controls
+	    multiple times to activate them, and they may not correctly
+	    match the indicator's state.)</dt>
+		<dd>The Location indicator should appear in the panel</dd>
+</dl>
+
+

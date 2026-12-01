@@ -1,0 +1,63 @@
+project (lomiri-indicator-location)
+cmake_minimum_required (VERSION 3.10)
+
+list (APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
+
+##
+##  GNU standard paths
+##
+include (GNUInstallDirs)
+
+set (PROJECT_VERSION "16.10.0")
+set (PACKAGE ${CMAKE_PROJECT_NAME})
+set (GETTEXT_PACKAGE lomiri-indicator-location)
+add_definitions (
+    -DGETTEXT_PACKAGE="${GETTEXT_PACKAGE}"
+    -DGNOMELOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}"
+)
+
+set (SERVICE_LIB ${PACKAGE})
+set (SERVICE_EXEC "${PACKAGE}-service")
+
+option (enable_tests "Build the package's automatic tests." ON)
+option (enable_lcov "Generate lcov code coverage reports." ON)
+
+set (CMAKE_CXX_STANDARD 14)
+
+set (CMAKE_INSTALL_PKGLIBEXECDIR "${CMAKE_INSTALL_LIBEXECDIR}/${CMAKE_PROJECT_NAME}")
+set (CMAKE_INSTALL_FULL_PKGLIBEXECDIR "${CMAKE_INSTALL_FULL_LIBEXECDIR}/${CMAKE_PROJECT_NAME}")
+
+##
+##  Check for prerequisites
+##
+
+find_package (PkgConfig REQUIRED)
+
+include (FindPkgConfig)
+pkg_check_modules (SERVICE_DEPS REQUIRED
+                   lomiri-app-launch-0
+                   lomiri-url-dispatcher
+                   gio-unix-2.0>=2.36
+                   glib-2.0>=2.36
+                   properties-cpp>=0.0.1)
+include_directories (SYSTEM ${SERVICE_DEPS_INCLUDE_DIRS})
+
+set (CMAKE_INCLUDE_CURRENT_DIR ON)
+set (CC_WARNING_ARGS " -Wall -Wextra -Wno-missing-field-initializers")
+
+# testing & coverage
+if (${enable_tests})
+  find_package (GTest REQUIRED)
+  enable_testing ()
+  if (${enable_lcov})
+    include(GCov)
+  endif ()
+endif ()
+
+add_subdirectory (src)
+add_subdirectory (data)
+add_subdirectory (po)
+
+if (${enable_tests})
+  add_subdirectory (tests)
+endif ()

@@ -1,0 +1,498 @@
+lomiri-indicator-location (26.6.19+0~20261114081812.49+ubports26.04.1~1.gbp060da7+t70pro1) unstable; urgency=medium
+
+  * The location mode in the menu, as Android's: "High accuracy" (GPS and
+    network location), "Battery saving" (network location, GPS off) and
+    "GPS only" (Android's "Device only", the Location page's "Using GPS
+    only"), radio items of a new location-mode action that sets the
+    location service's DoesSatelliteBasedPositioning and
+    DoesReportCellAndWifiIds (the switch the network location provider
+    follows). Greyed out while location detection is off. The
+    gps-detection-enabled action is unchanged, still not in the menu.
+  * The GPS choice lasts: lomiri-location-service starts with GPS on each
+    time, so the indicator keeps the last GPS state the service reported
+    (~/.config/lomiri-indicator-location/location.conf) and sets it again
+    when the service appears with the other one.
+  * Location detection, the modes and "Location settings…" are now three
+    sections of the menu, with separators between them.
+  * Korean: the modes, and "Location settings…", whose entry was a fuzzy
+    copy of "Location detection" (so it showed in English).
+  * Tests: the mode items, their state for each GPS and network location
+    state, choosing each mode (and setting the state over the bus), the
+    items greyed out while location detection is off or the service is
+    gone; the controller against a stand-in location service on a test bus:
+    network location both ways, a GPS choice set again after the service
+    restarts (from the indicator or another client), nothing set when
+    nothing was chosen or only the indicator restarted.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 16:36:50 +0900
+
+lomiri-indicator-location (26.6.19) unstable; urgency=medium
+
+  * Upstream-provided Debian package for lomiri-indicator-location. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Fri, 19 Jun 2026 11:17:22 +0200
+
+lomiri-indicator-location (25.10.2) unstable; urgency=medium
+
+  * Upstream-provided Debian package for lomiri-indicator-location. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Thu, 02 Oct 2025 10:34:18 +0200
+
+lomiri-indicator-location (25.4.22) unstable; urgency=medium
+
+  * Upstream-provided Debian package for lomiri-indicator-location. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Tue, 22 Apr 2025 10:22:31 +0200
+
+lomiri-indicator-location (25.2.7) unstable; urgency=medium
+
+  [ Marius Gripsgard ]
+  * Rename to lomiri-indicator-location
+
+  [ UBports developers ]
+  * Upstream-provided Debian package for lomiri-indicator-location. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Fri, 07 Feb 2025 17:09:55 +0100
+
+indicator-location (20.04.0) UNRELEASED; urgency=medium
+
+  * Port to lomiri-url-dispatcher
+  * Adapt to location-service DBus renaming
+
+ -- Guido Berhoerster <guido+ubports@berhoerster.name>  Wed, 03 Aug 2022 08:55:38 +0200
+
+indicator-location (13.10.1+ubports3) focal; urgency=medium
+
+  * Rename com.canonical.indicator.location to com.lomiri.indicator.location
+
+ -- Guido Berhoerster <guido+gitlab.com@berhoerster.name>  Fri, 14 Jan 2022 13:47:54 +0100
+
+indicator-location (13.10.1+ubports2) focal; urgency=medium
+
+  * Port to focal
+  * Switch to source format 3.0
+  * Update dependencies
+  * Update to dh version 12
+  * Improve description
+  * Update homepage, VCS URLs
+
+ -- Guido Berhoerster <guido+gitlab.com@berhoerster.name>  Fri, 14 Jan 2022 10:55:23 +0100
+
+indicator-location (13.10.1+ubports1) xenial; urgency=medium
+
+  * Update Jenkinsfile
+
+ -- Dan Chapman <dan@ubports.com>  Thu, 11 Jan 2018 11:23:04 +0000
+
+indicator-location (13.10.1+ubports) vivid; urgency=medium
+
+  * Imported to UBports
+
+ -- UBports auto importer <infra@ubports.com>  Sun, 23 Jul 2017 17:38:07 +0200
+
+indicator-location (13.10.0+17.04.20161021-0ubuntu1) zesty; urgency=medium
+
+  [ Ted Gould ]
+  * Adding a systemd user session unit file
+
+ -- Martin Pitt <martin.pitt@ubuntu.com>  Fri, 21 Oct 2016 10:16:06 +0000
+
+indicator-location (13.10.0+16.10.20160613-0ubuntu1) yakkety; urgency=medium
+
+  [ Marcus Tomlinson ]
+  * Give indicator feedback when location-service is being used by
+    apps/scopes (LP: #1407921)
+
+ -- marcus.tomlinson@canonical.com <marcus.tomlinson@canonical.com>  Mon, 13 Jun 2016 05:24:53 +0000
+
+indicator-location (13.10.0+16.04.20160218-0ubuntu1) xenial; urgency=medium
+
+  * Remove the "View HERE terms and conditions" menuitem (LP: #1507793,
+    #1535353)
+  * Style guide code cleanup. No functional changes.
+  * Use core::Property<X> fields to notify the indicator when location
+    settings change
+  * When 'Location settings…' is clicked, invoke the uri
+    'settings:///location' (LP: #1533835)
+
+ -- Charles Kerr <charles.kerr@canonical.com>  Thu, 18 Feb 2016 17:05:40 +0000
+
+indicator-location (13.10.0+16.04.20151127-0ubuntu1) xenial; urgency=medium
+
+  [ xavigarcia ]
+  * Updated layout removing the GPS item and adding Location Settings
+
+  [ CI Train Bot ]
+  * New rebuild forced.
+
+ -- Xavi Garcia <xavi.garcia.mena@canonical.com>  Fri, 27 Nov 2015 11:08:47 +0000
+
+indicator-location (13.10.0+15.10.20150727-0ubuntu1) wily; urgency=medium
+
+  [ CI Train Bot ]
+  * New rebuild forced.
+
+  [ Charles Kerr ]
+  * drop build-dependency on g++-4.9 (LP: #1452324)
+
+ -- CI Train Bot <ci-train-bot@canonical.com>  Mon, 27 Jul 2015 18:06:47 +0000
+
+indicator-location (13.10.0+15.04.20150417-0ubuntu1) vivid; urgency=medium
+
+  [ CI Train Bot ]
+  * New rebuild forced.
+
+  [ Charles Kerr ]
+  * Create a dbus proxy that talks to location-service to get/set the
+    two location-service-enabled and gps-enabled boolean properties.
+
+ -- CI Train Bot <ci-train-bot@canonical.com>  Fri, 17 Apr 2015 17:36:29 +0000
+
+indicator-location (13.10.0+14.10.20141007-0ubuntu1) utopic; urgency=low
+
+  [ Charles Kerr ]
+  * Show the indicator in the panel only if either Location Services or
+    GPS is enabled. (LP: #1377275)
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Tue, 07 Oct 2014 19:43:29 +0000
+
+indicator-location (13.10.0+14.10.20141006-0ubuntu1) utopic; urgency=low
+
+  [ Charles Kerr ]
+  * Move the position of this indicator on the panel. (LP: #1377294)
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Mon, 06 Oct 2014 17:33:36 +0000
+
+indicator-location (13.10.0+14.10.20140902.7-0ubuntu1) utopic; urgency=low
+
+  [ Pete Woods ]
+  * Add here licence action (new dependency on libUAL)
+
+  [ CI bot ]
+  * Resync trunk
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Tue, 02 Sep 2014 23:24:25 +0000
+
+indicator-location (13.10.0+14.10.20140820-0ubuntu1) utopic; urgency=low
+
+  [ Martin Pitt ]
+  * Mark for using language packs.
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Wed, 20 Aug 2014 14:04:28 +0000
+
+indicator-location (13.10.0+14.10.20140814-0ubuntu1) utopic; urgency=low
+
+  [ Charles Kerr ]
+  * Re-use the same Translations.cmake file across indicators (LP:
+    #1354058)
+
+  [ CI bot ]
+  * Resync trunk
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Thu, 14 Aug 2014 14:57:11 +0000
+
+indicator-location (13.10.0+14.10.20140808-0ubuntu1) utopic; urgency=low
+
+  [ Charles Kerr ]
+  * Fix bug that let controller-ualc's state get out of sync with the
+    platform-api's ualc state. (LP: #1348334)
+
+  [ CI bot ]
+  * Resync trunk
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 08 Aug 2014 02:03:44 +0000
+
+indicator-location (13.10.0+14.10.20140718-0ubuntu1) utopic; urgency=low
+
+  [ Charles Kerr ]
+  * make the gcc version explicit in debian/control and debian/rules.
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 18 Jul 2014 12:35:39 +0000
+
+indicator-location (13.10.0+14.10.20140612-0ubuntu1) utopic; urgency=low
+
+  [ Ubuntu daily release ]
+  * New rebuild forced
+
+  [ Ricardo Mendoza ]
+  * Rebuild for Platform API V2
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Thu, 12 Jun 2014 10:43:43 +0000
+
+indicator-location (13.10.0+14.10.20140527.1-0ubuntu1) utopic; urgency=low
+
+  [ Charles Kerr ]
+  * Syncs indicator-location to the changed platform location service's
+    API (LP: #1248973)
+  * Add initial .pot file and update-pot.sh script
+
+  [ Ted Gould ]
+  * Synchronize process management across indicators
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Tue, 27 May 2014 15:42:19 +0000
+
+indicator-location (13.10.0+14.10.20140521-0ubuntu1) utopic; urgency=low
+
+  [ Charles Kerr ]
+  * Install translations into the correct directories. (LP: #1318980)
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Wed, 21 May 2014 15:27:34 +0000
+
+indicator-location (13.10.0+14.04.20140207-0ubuntu1) trusty; urgency=low
+
+  [ Ted Gould ]
+  * Adding acceptance tests and merge review policies.
+  * Making the build a split build
+
+  [ CI bot ]
+  * Adding acceptance tests and merge review policies
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 07 Feb 2014 16:34:55 +0000
+
+indicator-location (13.10.0+14.04.20140124-0ubuntu1) trusty; urgency=low
+
+  [ Nick Dedekind ]
+  * Fixed position as per design spec (lp#1262611)
+    https://wiki.ubuntu.com/StatusBar. (LP: #1262611)
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 65
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 24 Jan 2014 12:46:56 +0000
+
+indicator-location (13.10.0+14.04.20131125-0ubuntu1) trusty; urgency=low
+
+  [ Charles Kerr ]
+  * A bit of fine tuning suggested by michi.
+  * fix a minor memory leak that was caused by treating the variant
+    returned by g_icon_serialize() as floating.
+
+  [ Ted Gould ]
+  * Adding a phone_greeter profile.
+  * No description needed. (LP: #1185565)
+
+  [ Nick Dedekind ]
+  * Location & GPS menu items should be switches. (LP: #1245711)
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 57
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Mon, 25 Nov 2013 03:55:05 +0000
+
+indicator-location (13.10.0+13.10.20131011-0ubuntu1) saucy; urgency=low
+
+  [ Charles Kerr ]
+  * Since the "Location Settings" panel is disabled in system-settings
+    for 13.10, hide the indicator's menuitem that activates that panel.
+    (LP: #1234975)
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 51
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 11 Oct 2013 04:26:58 +0000
+
+indicator-location (13.10.0+13.10.20131004-0ubuntu1) saucy; urgency=low
+
+  [ Charles Kerr ]
+  * One-liner to set GETTEXT_PACKAGE explicitly because dh_translations
+    can't handle ${CMAKE_PROJECT_NAME}. (LP: #1233679)
+  * Update settings URL to settings:///system. (LP: #1231444)
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 49
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 04 Oct 2013 02:28:39 +0000
+
+indicator-location (13.10.0+13.10.20130918-0ubuntu1) saucy; urgency=low
+
+  [ Ted Gould ]
+  * Moving indicator to be on the right of bluetooth. (LP: #1226033)
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 46
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Wed, 18 Sep 2013 06:23:42 +0000
+
+indicator-location (13.10.0+13.10.20130913-0ubuntu1) saucy; urgency=low
+
+  [ Ted Gould ]
+  * Add a title to the root action state. (LP: #1223635)
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 44
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 13 Sep 2013 15:15:27 +0000
+
+indicator-location (13.10.0+13.10.20130830.2-0ubuntu1) saucy; urgency=low
+
+  [ Charles Kerr ]
+  * ubuntu's location API's got the FTBFS resolved, so let's use it as
+    the backend. This commit changes which controller instance we pass
+    to the service. Before it was a MockController; now it's an
+    UbuntuAppLocController.
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 42
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 30 Aug 2013 10:07:47 +0000
+
+indicator-location (13.10.0+13.10.20130827.3-0ubuntu1) saucy; urgency=low
+
+  [ Charles Kerr ]
+  [ Charles Kerr]
+  * Implement the phone's location indicator
+  * Switch build system from autotools to cmake
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 40
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Tue, 27 Aug 2013 14:09:18 +0000
+
+indicator-location (0.0.4+13.10.20130719-0ubuntu1) saucy; urgency=low
+
+  [ Ken VanDine ]
+  * Packaging prep for daily release 
+
+  [ Ted Gould ]
+  * Some icons for the indicator
+  * Basic build system
+  * Adding a basic build... software stuff
+  * Installing our icons
+  * Adding in GeoClue handling
+  * Adding the indicator to translations
+  * Distributing the icons
+  * Setting up a function to handle the change in accuracy
+  * Fleshing out the status changes
+  * Build us an indicator
+  * 0.0.1
+  * Putting the icons into a directory for this project
+  * Adding an autostart directory, if you have it installed, you get it
+    on your menubar
+  * 0.0.2
+  * Making the question mark slightly smaller
+  * Add a menu item to launch a map
+  * Switching to a path
+  * 0.0.3
+  * Make the informational item insensitive
+  * Adding an item to debug GeoClue
+  * Adding in the details item
+  * Adding the various detail items
+  * Adding some items for the address
+  * Adding in address details
+  * Adding ellipsis
+  * Hide entries by default
+  * Adding a timezone
+  * Switch to nicer UTF8 spaces
+  * We don't really care if the provider changes, just if the address
+    does
+  * Adding in a position listener
+  * Catch NULL strings and count them as NULL values
+  * Check to see if the values are perfectly zero. Chances are, if they
+    are, something is screwed up.
+  * 0.0.4
+  * Inline packaging
+  * Fixing Packaging for Jenkins.
+
+  [ Didier Roche ]
+  * small simplification of debian/rules.
+
+  [ Allan LeSage ]
+  * Small correction to our coverage reporting. I tested to verify that
+    we produce .gcno files, as described here:
+    http://qualityhour.wordpress.com/2012/01/29/test-coverage-tutorial-
+    for-cc-autotools-projects/ . Now we just have to add a lotta tests
+    :) .
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 38
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 19 Jul 2013 13:10:54 +0000
+
+indicator-location (0.0.4-0ubuntu1~ppa4) quantal; urgency=low
+
+  * debian/control: libappindicator doesn't properly dep on GTK3
+    so we need to.
+
+ -- Ted Gould <ted@ubuntu.com>  Thu, 11 Oct 2012 16:42:24 -0500
+
+indicator-location (0.0.4-0ubuntu1~ppa3) quantal; urgency=low
+
+  * debian/control: Switching to libappindicator3 instead of GTK2
+
+ -- Ted Gould <ted@ubuntu.com>  Thu, 11 Oct 2012 14:09:24 -0500
+
+indicator-location (0.0.4-0ubuntu1~ppa2) quantal; urgency=low
+
+  * debian/control: Adding build dep on dh-autoreconf
+
+ -- Ted Gould <ted@ubuntu.com>  Thu, 11 Oct 2012 13:55:16 -0500
+
+indicator-location (0.0.4-0ubuntu1~ppa1) quantal; urgency=low
+
+  * New upstream release.
+    * Finally pushing somewhere
+
+ -- Ted Gould <ted@ubuntu.com>  Thu, 11 Oct 2012 13:04:49 -0500
+
+indicator-location (0.0.3-0ubuntu1~ppa6) quantal; urgency=low
+
+  * Merge upstream
+    * Clean up some known bad data
+
+ -- Ted Gould <ted@ubuntu.com>  Fri, 28 Sep 2012 21:35:54 -0500
+
+indicator-location (0.0.3-0ubuntu1~ppa5) quantal; urgency=low
+
+  * Merge upstream
+    * Adding in a position listener as well
+
+ -- Ted Gould <ted@ubuntu.com>  Wed, 12 Sep 2012 22:39:51 -0500
+
+indicator-location (0.0.3-0ubuntu1~ppa4) quantal; urgency=low
+
+  * Merge upstream
+    * Don't care about provider changing
+
+ -- Ted Gould <ted@ubuntu.com>  Wed, 12 Sep 2012 16:55:32 -0500
+
+indicator-location (0.0.3-0ubuntu1~ppa3) quantal; urgency=low
+
+  * Merge upstream
+    * Text fixes
+    * Remove messed up separators
+
+ -- Ted Gould <ted@ubuntu.com>  Tue, 07 Aug 2012 17:00:54 -0500
+
+indicator-location (0.0.3-0ubuntu1~ppa2) quantal; urgency=low
+
+  * Merge upstream
+    * Adding in details items
+
+ -- Ted Gould <ted@ubuntu.com>  Thu, 02 Aug 2012 16:45:15 +0100
+
+indicator-location (0.0.3-0ubuntu1~ppa1) quantal; urgency=low
+
+  * New upstream release.
+    * Better question mark
+    * Open Maps menu item
+  * debian/control: Recommending Maps and Ubuntu GeoIP
+
+ -- Ted Gould <ted@ubuntu.com>  Thu, 02 Aug 2012 15:14:42 +0100
+
+indicator-location (0.0.2-0ubuntu1~ppa1) quantal; urgency=low
+
+  * New upstream release.
+    * Move icons into own directory
+    * Add an autostart file
+
+ -- Ted Gould <ted@ubuntu.com>  Thu, 02 Aug 2012 14:46:55 +0100
+
+indicator-location (0.0.1-0ubuntu1~ppa1) quantal; urgency=low
+
+  * New upstream release.
+
+ -- Ted Gould <ted@ubuntu.com>  Thu, 02 Aug 2012 14:45:38 +0100

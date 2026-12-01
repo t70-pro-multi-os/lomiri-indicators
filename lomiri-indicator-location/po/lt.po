@@ -1,0 +1,43 @@
+# Lithuanian translation for indicator-location
+# Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
+# This file is distributed under the same license as the indicator-location package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: indicator-location\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-12-22 19:43+0000\n"
+"PO-Revision-Date: 2019-09-06 19:50+0000\n"
+"Last-Translator: Moo <moose@mail.ru>\n"
+"Language-Team: Lithuanian <https://translate.ubports.com/projects/ubports/"
+"indicator-location/lt/>\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > "
+"19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? "
+"1 : 2);\n"
+"X-Generator: Weblate 3.6.1\n"
+"X-Launchpad-Export-Date: 2014-10-15 20:19+0000\n"
+
+#: src/phone.cc:114 src/phone.cc:117
+msgid "Location"
+msgstr "Vieta"
+
+#: src/phone.cc:304
+msgid "Location detection"
+msgstr "Buvimo vietos aptikimas"
+
+#: src/phone.cc:309
+#, fuzzy
+#| msgid "Location detection"
+msgid "Location settings…"
+msgstr "Buvimo vietos aptikimas"
+
+#~ msgid "View HERE terms and conditions"
+#~ msgstr "Rodyti HERE nuostatas ir sąlygas"
+
+#~ msgid "GPS"
+#~ msgstr "GPS"

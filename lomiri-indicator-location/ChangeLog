@@ -1,0 +1,1821 @@
+2026-06-19 Mike Gabriel
+
+        * Release 26.6.19 (HEAD -> main, tag: 26.6.19)
+
+2026-05-08 Walter Garcia-Fontes
+
+        * Translated using Weblate (Catalan) (a8e3c2c)
+
+2026-04-19 Kevin
+
+        * Translated using Weblate (Spanish) (b357940)
+
+2026-04-17 Mike Gabriel
+
+        * Merge branch 'personal/jbicha/debian-sync-20260414' into 'main'
+          (bfb2444)
+
+2026-04-14 Jeremy Bícha
+
+        * debian: Sync with Debian (55bf0e5)
+          Fixes: #5
+
+2026-03-16 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (9b452cd)
+
+2026-02-26 Steve
+
+        * Translated using Weblate (French (Switzerland)) (02355cf)
+
+2026-03-02 Andi Chandler
+
+        * Translated using Weblate (English (United Kingdom)) (2e9d783)
+
+2026-02-20 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (1eac36a)
+
+2026-01-29 mahmucan nahmudo
+
+        * Translated using Weblate (Turkish) (7ae39f2)
+
+2026-01-25 BoneNI
+
+        * Translated using Weblate (Lao) (5cb4225)
+
+2026-01-10 BoneNI
+
+        * Translated using Weblate (Lao) (ec77aae)
+
+2025-12-21 Vini Moraes
+
+        * Translated using Weblate (Portuguese (Brazil)) (2b92784)
+
+2025-12-19 Temuri Doghonadze
+
+        * Translated using Weblate (Georgian) (1c8caa4)
+
+2025-11-13 Priit Jõerüüt
+
+        * Translated using Weblate (Finnish) (183e0b7)
+
+2025-11-10 Wenwen Luo
+
+        * Translated using Weblate (Chinese (Simplified) (zh_LATN@pinyin))
+          (37006b1)
+
+2025-10-30 Omer I.S.
+
+        * Translated using Weblate (Hebrew) (27ea88f)
+
+2025-10-05 Joana R
+
+        * Translated using Weblate (Basque) (6f90590)
+
+2025-10-02 Mike Gabriel
+
+        * Release 25.10.2 (0c87975) (tag: 25.10.2)
+
+2025-10-01 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/cmake-4' into 'main' (3873777)
+
+2025-09-30 Mike Gabriel
+
+        * CMakeLists.txt: Support building with CMake 4. (4e50515)
+
+2025-09-02 Milo Ivir
+
+        * Translated using Weblate (Croatian) (3a97fbd)
+
+2025-08-31 Niko
+
+        * Translated using Weblate (Serbian) (6736959)
+
+2025-08-11 Bảo Nam (Namm)
+
+        * Translated using Weblate (Vietnamese) (091734e)
+
+2025-07-18 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (ccf16f2)
+
+2025-06-30 Eryk Michalak
+
+        * Translated using Weblate (Polish) (da26111)
+
+2025-06-27 தமிழ்நேரம்
+
+        * Translated using Weblate (Tamil) (d01a55f)
+
+2025-06-23 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (9bd0299)
+
+2025-06-17 Serhii Horichenko
+
+        * Translated using Weblate (Ukrainian) (0f63f8a)
+
+2025-06-07 Ratchanan Srirattanamet
+
+        * Merge branch 'pr/destop-profiles' into 'main' (71f8128)
+
+2025-06-02 Robert Tari
+
+        * Fix desktop profiles (3ce84be)
+
+2025-05-18 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (0d8d538)
+
+2025-05-12 Jozef Mlich
+
+        * Translated using Weblate (Czech) (37cef06)
+
+2025-05-05 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (c96f365)
+
+2025-04-22 Mike Gabriel
+
+        * Release 25.4.22 (0ad1910) (tag: 25.4.22)
+
+2025-04-19 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (8e1b6b3)
+
+2025-04-16 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (8d7d72c)
+
+2025-04-16 Cédric CHEDALEUX
+
+        * Translated using Weblate (French) (0765121)
+
+2025-04-16 Mike Gabriel
+
+        * Translated using Weblate (German) (b75296b)
+
+2025-04-16 Hosted Weblate
+
+        * Update translation files (9a578c8)
+
+2025-02-28 Mike Gabriel
+
+        * Merge branch 'fix/systemGtest' into 'main' (01f5fcb)
+
+2025-02-19 OPNA2608
+
+        * CMakeLists.txt: Use system-provided gtest (5f65a98)
+
+2025-02-08 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/ayatana-system-indicator' into
+          'main' (04b2093)
+
+2025-02-07 Mike Gabriel
+
+        * data/CMakeLists.txt: Install indicator file to Ayatana System
+          Indicators' namespace. (1addd53)
+
+2025-02-08 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/debian-libexecdir' into 'main'
+          (696f0f3)
+
+2025-02-07 Mike Gabriel
+
+        * CMakeLists.txt: No special treatment for Debian (and derivatives)
+          regarding CMAKE_INSTALL_LIBEXECDIR. (3ec9d6e)
+        * Release 25.2.7 (f7e5c64) (tag: 25.2.7)
+
+2025-02-03 Milo Ivir
+
+        * Translated using Weblate (Croatian) (381a918)
+
+2025-01-12 தமிழ்நேரம்
+
+        * Translated using Weblate (Tamil) (028324a)
+
+2024-12-27 Hosted Weblate
+
+        * Update translation files (7ad1631)
+
+2024-12-23 Mike Gabriel
+
+        * Merge branch 'mariogrip-main-patch-e328' into 'main' (6788527)
+
+2024-12-22 Marius Gripsgard
+
+        * treewide: Rename to lomiri-indicator-location (cf77b63)
+        * Merge branch 'personal/sunweaver/lomiri-indicators-target' into
+          'main' (efea7b1)
+
+2024-05-21 Mike Gabriel
+
+        * debian/control: Don't require ayatana-indicator-common anymore (for
+          ayatana-indicators.target). (5cafef5)
+        * data/indicator-location.service.in: Become part of
+          lomiri-indicators.target. (2db3977)
+
+2024-12-16 Distant Prince
+
+        * Translated using Weblate (English (Canada)) (7e98eae)
+
+2024-12-15 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/mariogrip/fixnoble' into 'main' (e71098a)
+
+2024-12-14 Marius Gripsgard
+
+        * debian: Drop with translations (1e2c540)
+
+2024-12-13 Marius Gripsgard
+
+        * Drop dh-translations (9bbafd5)
+        * Build with C++14 and fix missing include (bc7db03)
+
+2023-12-27 Weblate
+
+        * Added translation using Weblate (Chinese (Simplified)
+          (zh_LATN@pinyin)) (f0525a9)
+        * Added translation using Weblate (Tamil (Sri Lanka)) (40cf90c)
+        * Added translation using Weblate (German (Walser)) (c9a3a76)
+        * Added translation using Weblate (Meadow Mari) (ce52d66)
+        * Added translation using Weblate (Crimean Tatar) (b6160b8)
+        * Added translation using Weblate (Chuvash) (d825a44)
+        * Added translation using Weblate (Silesian) (cd881d0)
+        * Added translation using Weblate (Latin) (5973804)
+        * Added translation using Weblate (Venetian) (55b7088)
+        * Added translation using Weblate (Ossetian) (c9f82e3)
+        * Added translation using Weblate (Sami (Northern)) (99836e5)
+        * Added translation using Weblate (Greenlandic) (6a12857)
+        * Added translation using Weblate (Assamese) (9f7a6c7)
+        * Added translation using Weblate (Haitian) (1799657)
+        * Added translation using Weblate (Cornish) (82baffc)
+        * Added translation using Weblate (Frisian) (8346b64)
+        * Added translation using Weblate (Kashubian) (b65b51e)
+        * Added translation using Weblate (Aragonese) (8a30fac)
+        * Added translation using Weblate (Tibetan) (37b6b10)
+        * Added translation using Weblate (Filipino) (ef714b4)
+        * Added translation using Weblate (Tigrinya) (3a8e721)
+        * Added translation using Weblate (Tatar) (2a1c636)
+
+2023-12-26 Weblate
+
+        * Added translation using Weblate (Italian (it_CARES)) (f86dcea)
+
+2023-10-17 Weblate
+
+        * Added translation using Weblate (Xhosa) (4868699)
+        * Added translation using Weblate (Manx) (e38eeb2)
+        * Added translation using Weblate (Corsican) (933e11a)
+        * Added translation using Weblate (Chechen) (a08df74)
+        * Added translation using Weblate (Wolof) (513e965)
+        * Added translation using Weblate (Uzbek) (03850e1)
+        * Added translation using Weblate (Kyrgyz) (c3e96e3)
+        * Added translation using Weblate (Kurdish) (aab5c22)
+        * Added translation using Weblate (Sotho (Southern)) (e070a8c)
+        * Added translation using Weblate (Kannada) (c804413)
+        * Added translation using Weblate (Kazakh) (18f7657)
+        * Added translation using Weblate (Faroese) (fa31d15)
+        * Added translation using Weblate (Norwegian Nynorsk) (b976d14)
+        * Added translation using Weblate (Interlingua) (4cfcdf9)
+        * Added translation using Weblate (Swahili) (5c8e274)
+        * Added translation using Weblate (Marathi) (1a52a4f)
+        * Added translation using Weblate (Vietnamese) (6d65579)
+        * Added translation using Weblate (Odia) (4a1e50d)
+        * Added translation using Weblate (Bengali) (9154d7d)
+        * Added translation using Weblate (Estonian) (c1ab86f)
+        * Added translation using Weblate (Irish) (5f6e14f)
+
+2023-10-11 phlostically
+
+        * Translated using Weblate (Esperanto) (9283094)
+
+2023-04-28 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (6223902)
+
+2023-04-12 Temuri Doghonadze
+
+        * Translated using Weblate (Georgian) (a3de005)
+        * Translated using Weblate (Georgian) (0c383f1)
+
+2023-02-16 phlostically
+
+        * Translated using Weblate (Esperanto) (9a20e02)
+
+2023-01-30 Mike Gabriel
+
+        * Merge branch 'personal/gberh/systemd-target' into 'main' (18d9b4b)
+
+2023-01-30 Guido Berhoerster
+
+        * Use ayatana-indicators.target instead of the indicators-pre.target
+          (455f457)
+
+2023-01-05 Mike Gabriel
+
+        * po/: Rename Chinese translation files to <country>_<region>.po
+          pattern. (af19f82)
+        * Revert "Deleted translation using Weblate (Chinese (Traditional,
+          Hong Kong))" (41976b2)
+        * Revert "Added translation using Weblate (Chinese (Traditional, Hong
+          Kong))" (f39ef92)
+
+2023-01-04 Weblate
+
+        * Added translation using Weblate (Chinese (Traditional, Hong Kong))
+          (f5f0ae3)
+
+2023-01-04 Mike Gabriel
+
+        * Deleted translation using Weblate (Chinese (Traditional, Hong
+          Kong)) (64771ca)
+
+2023-01-04 Weblate
+
+        * Added translation using Weblate (Pampanga) (104269e)
+        * Added translation using Weblate (Chinese (Min Nan)) (fb3bf40)
+        * Added translation using Weblate (Kurdish (Southern)) (cdb4799)
+        * Added translation using Weblate (French (Switzerland)) (5011fad)
+        * Added translation using Weblate (Kurdish (Northern)) (782365d)
+        * Added translation using Weblate (Shan) (4580f53)
+        * Added translation using Weblate (Bemba) (b735137)
+        * Added translation using Weblate (Oromo) (ea79944)
+        * Added translation using Weblate (Afar) (559ee67)
+        * Added translation using Weblate (Dhivehi) (ad44f93)
+        * Added translation using Weblate (Kabyle) (4186e7b)
+        * Added translation using Weblate (Nyanja) (f7ed35d)
+        * Added translation using Weblate (French (Canada)) (d0c92de)
+        * Added translation using Weblate (Franco-Provençal) (d92f513)
+        * Added translation using Weblate (English (Canada)) (791804e)
+        * Added translation using Weblate (Sindhi) (ce82609)
+        * Added translation using Weblate (Burmese) (7140885)
+        * Added translation using Weblate (Lojban) (690c8fc)
+        * Added translation using Weblate (Albanian) (1652058)
+        * Added translation using Weblate (Georgian) (d551eca)
+        * Added translation using Weblate (Maori) (f8f92f2)
+        * Added translation using Weblate (Malayalam) (ec5b7d3)
+        * Added translation using Weblate (Friulian) (7b6d833)
+        * Added translation using Weblate (Malagasy) (bb0dfae)
+        * Added translation using Weblate (Hindi) (0904d7d)
+        * Added translation using Weblate (Croatian) (29cdcf3)
+        * Added translation using Weblate (Pashto) (7c318f7)
+        * Added translation using Weblate (Welsh) (06af0fc)
+        * Added translation using Weblate (Bulgarian) (e2f67aa)
+        * Added translation using Weblate (Esperanto) (11b3b1e)
+        * Added translation using Weblate (Tamil) (2deddc6)
+        * Added translation using Weblate (Tajik) (792e91f)
+        * Added translation using Weblate (Thai) (06b2748)
+        * Added translation using Weblate (Turkmen) (64c1cc0)
+        * Added translation using Weblate (Lao) (fdfdb12)
+        * Added translation using Weblate (Lingala) (7d3c104)
+        * Added translation using Weblate (Luxembourgish) (bb7f3ce)
+        * Added translation using Weblate (Scots) (4fcd573)
+        * Added translation using Weblate (Gujarati) (85c5633)
+
+2023-01-03 Muhammad
+
+        * Translated using Weblate (Urdu) (1d5fe35)
+
+2023-01-03 Weblate
+
+        * Added translation using Weblate (Urdu) (a59bbf2)
+        * Added translation using Weblate (Tetum) (222af08)
+        * Added translation using Weblate (Ido) (403c430)
+
+2023-01-03 Hosted Weblate
+
+        * Update translation files (aac059e)
+
+2022-11-22 Mike Gabriel
+
+        * Merge branch 'rename-types' into 'main' (6931854)
+
+2022-11-21 Guido Berhoerster
+
+        * Rename indicator widget types (8cd5dd0)
+
+2022-11-18 Mike Gabriel
+
+        * Merge branch 'rename-menu-attrs' into 'main' (4ea63ff)
+
+2022-11-18 Guido Berhoerster
+
+        * Rename menu attributes to ayatana (d4afc40)
+
+2022-08-12 Ratchanan Srirattanamet
+
+        * Merge branch 'upstart-removal' into 'main' (e067648)
+
+2022-08-12 Guido Berhoerster
+
+        * Fix typo and update homepage, VCS URLs (4f1e912)
+
+2022-08-11 Guido Berhoerster
+
+        * Remove upstart files (ee71b5c)
+
+2022-08-05 Ratchanan Srirattanamet
+
+        * Merge branch 'focal-changes' into 'main' (8822a5c)
+
+2022-08-03 Guido Berhoerster
+
+        * Add changelog entry (d21fa0a)
+
+2022-08-02 Guido Berhoerster
+
+        * Update location-service DBus name (303859b)
+
+2022-04-06 Ratchanan Srirattanamet
+
+        * Merge branch 'fix-session-startup' into 'main' (9e68c14)
+
+2022-03-24 Guido Berhoerster
+
+        * Start indicator as part of the session (39cc3fd)
+
+2022-03-29 Ratchanan Srirattanamet
+
+        * Merge branch 'pr/migrate-to-lomiri-url-dispatcher' into 'main'
+          (f8d2ea0)
+
+2022-03-23 Robert Tari
+
+        * tests/gtest-dbus-indicator-fixture.h: Fix function cast (e138c1b)
+        * Drop code autoformatting (671dde1)
+        * INSTALL: Bring text up to date (4d9e19e)
+        * debian/control: Fix build dependencies (8208c8d)
+        * Migrate to lomiri-url-dispatcher (9a33dc3)
+
+2022-01-14 Guido Berhoerster
+
+        * Rename com.canonical.indicator.location to
+          com.lomiri.indicator.location (af0f007)
+        * Update installation instructions and testing manual (9c56a62)
+        * Fix incorrect argument being passed to timeout callback (904f177)
+        * Port to focal (f3185fe)
+        * Migrate from ubuntu-app-launch to lomiri-app-lauch (2198ca0)
+
+2021-03-21 Florian Leeber
+
+        * Merge pull request #18 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (53e8e28)
+
+2021-03-16 Weblate
+
+        * Manual repair (b881818)
+
+2021-03-11 Jan Christian Sherdahl
+
+        * Translated by Jan Christian Sherdahl <jan@sherdahl.no> using
+          Weblate (Norwegian Bokmål) - 100.0% (4 of 4 strings)
+          (c519323)
+
+2021-03-06 TigranKhachatryan0
+
+        * Translated by TigranKhachatryan0 <tigrank2008@gmail.com> using
+          Weblate (Armenian) - 100.0% (4 of 4 strings) (bf21290)
+        * Added translation using Weblate (Armenian) (2bb4fdf)
+
+2021-03-02 helabasa
+
+        * Translated by helabasa <R45XvezA@pm.me> using Weblate (Sinhala) -
+          25.0% (1 of 4 strings) (da06a61)
+        * Added translation using Weblate (Sinhala) (eb02fe6)
+
+2021-02-01 Rodney
+
+        * Merge pull request #17 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (835d3b3)
+
+2021-02-01 Weblate
+
+        * Translated by imrufbd <imrufbd@gmail.com> using Weblate (Bengali
+          (Bangladesh)) - 100.0% (4 of 4 strings) (d12d2bd)
+
+2021-01-30 Weblate
+
+        * Translated by imrufbd <imrufbd@gmail.com> using Weblate (Bengali
+          (Bangladesh)) - 100.0% (4 of 4 strings) (67735a8)
+
+2020-12-16 Rodney
+
+        * Merge pull request #16 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (c279632)
+
+2020-12-08 Weblate
+
+        * Translated by abidin <abidin24@tutanota.com> using Weblate (Arabic)
+          - 100.0% (4 of 4 strings) (897d1db)
+
+2020-11-23 Rodney
+
+        * Merge pull request #15 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (641aaa4)
+
+2020-11-20 Weblate
+
+        * Translated by abidin <abidin24@tutanota.com> using Weblate (Arabic)
+          - 75.0% (3 of 4 strings) (7e67767)
+
+2020-11-12 Rodney
+
+        * Merge pull request #14 from ubports/Flohack74-patch-1 (bc750eb)
+
+2020-11-12 Florian Leeber
+
+        * Update Jenkinsfile (075227f)
+
+2020-10-07 ubports-weblate
+
+        * Translations update from Weblate (#13) (764e6fc)
+
+2020-07-22 Weblate
+
+        * Translated by Anne Onyme <anneonyme017@netcourrier.com> using
+          Weblate (French) - 100.0% (4 of 4 strings) (fddde43)
+
+2020-07-15 Florian Leeber
+
+        * Merge pull request #12 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (be7d312)
+
+2020-07-07 Max Libre
+
+        * Translated using Weblate (French) (c5e3c87)
+
+2020-05-22 demode-root
+
+        * Translated using Weblate (Czech) (4d46ade)
+
+2020-05-18 Pavel Borecki
+
+        * Translated using Weblate (Czech) (d44aa28)
+
+2020-03-09 Dalton Durst
+
+        * Merge pull request #11 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (94dc964)
+
+2020-03-04 Weblate
+
+        * Merge branch 'origin/xenial' into Weblate. (cee22b5)
+
+2020-03-03 Dalton Durst
+
+        * Merge pull request #10 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (92c3860)
+
+2020-03-02 Pavel Borecki
+
+        * Translated using Weblate (Czech) (3042718)
+
+2020-02-29 Pavel Borecki
+
+        * Translated using Weblate (Czech) (9732f31)
+
+2020-02-16 dano6
+
+        * Translated using Weblate (Slovak) (7a01307)
+        * Added translation using Weblate (Slovak) (69c784f)
+
+2020-02-14 Florian Leeber
+
+        * Merge pull request #8 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (5079bff)
+
+2020-01-19 Weblate
+
+        * Merge branch 'origin/xenial' into Weblate. (1c63856)
+
+2020-01-13 Florian Leeber
+
+        * Merge pull request #9 from ubports/fix-locale-generation (8200b4e)
+
+2019-11-15 Bjarne Roß
+
+        * Part II (f9c7789)
+
+2019-11-14 Florian Leeber
+
+        * Update for locale generation (60c68f4)
+
+2019-10-28 enolp
+
+        * Translated using Weblate (Asturian) (22ab4cb)
+
+2019-10-06 Anne Onyme
+
+        * Translated using Weblate (French) (2088854)
+
+2019-09-15 Florian Leeber
+
+        * Merge pull request #7 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (9a9fad2)
+
+2019-09-05 Moo
+
+        * Translated using Weblate (Lithuanian) (ffe135b)
+
+2019-08-04 Joan CiberSheep
+
+        * Translated using Weblate (Catalan) (8bc7be7)
+
+2019-07-31 Moo
+
+        * Translated using Weblate (Lithuanian) (4b62d57)
+
+2019-06-02 Ari Börde Kröyer
+
+        * Translated using Weblate (Norwegian Bokmål) (672f552)
+
+2019-05-27 Florian Leeber
+
+        * Merge pull request #6 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (8e27f44)
+
+2019-05-08 louies0623
+
+        * Translated using Weblate (Chinese (Hong Kong)) (52588fb)
+
+2019-05-08 Florian Leeber
+
+        * Merge pull request #5 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (61debb2)
+
+2019-05-04 Weblate
+
+        * Update translation files (ed134ca)
+
+2019-04-25 Florian Leeber
+
+        * Merge pull request #4 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (985bb97)
+
+2019-04-25 Anne Onyme
+
+        * Translated using Weblate (French) (e4a0977)
+
+2019-02-12 Dalton Durst
+
+        * Merge pull request #3 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (b911d1d)
+
+2018-12-18 Louies
+
+        * Added translation using Weblate (English (United States)) (ff6e0bc)
+
+2018-12-17 xqqy
+
+        * Translated using Weblate (Chinese (Simplified)) (4ee4033)
+
+2018-11-22 Louies
+
+        * Translated using Weblate (Chinese (Hong Kong)) (c705789)
+        * Added translation using Weblate (Chinese (Hong Kong)) (44e83d5)
+
+2018-10-24 Florian Leeber
+
+        * Merge pull request #2 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (3c975f8)
+
+2018-10-23 Louies
+
+        * Translated using Weblate (漢語（正體字）) (52aff71)
+
+2018-10-17 M.Sugahara
+
+        * Translated using Weblate (Japanese) (927196d)
+
+2018-10-14 Florian Leeber
+
+        * Merge pull request #1 from
+          ubports-weblate/weblate-ubports-indicator-location
+          (e5603f9)
+
+2018-10-05 Milan Korecký
+
+        * Translated using Weblate (Czech) (9ac7f68)
+
+2018-09-30 Adrià
+
+        * Translated using Weblate (Sardinian) (eaf3766)
+        * Added translation using Weblate (Sardinian) (f2ce081)
+
+2018-09-15 Tom Rausner
+
+        * Translated using Weblate (Danish) (07a2f6a)
+
+2018-08-21 Ari Börde Kröyer
+
+        * Translated using Weblate (Norwegian Bokmål) (09dd00c)
+
+2018-08-31 Simone
+
+        * Translated using Weblate (Italian) (7622318)
+
+2018-08-19 Anne Onyme
+
+        * Translated using Weblate (French) (685b753)
+
+2018-08-19 Daniel Frańczak
+
+        * Translated using Weblate (Polish) (5693502)
+
+2018-08-19 Anne Onyme
+
+        * Translated using Weblate (French) (7112791)
+        * Translated using Weblate (French) (75db71f)
+        * Translated using Weblate (French) (0af4462)
+        * Translated using Weblate (French) (cb73b07)
+        * Translated using Weblate (French) (7a41e8e)
+
+2018-01-11 Dan Chapman
+
+        * Update Jenkinsfile (d67eb47)
+
+2017-07-23 Marius Gripsgard
+
+        * Update changelog (becce87)
+        * Imported to UBports (7654086)
+
+2016-10-21 Bileto Bot
+
+        * Releasing 13.10.0+17.04.20161021-0ubuntu1 (90c6dcf)
+
+2016-10-21 Ted Gould
+
+        * Adding a systemd user session unit file (abed655)
+
+2016-07-20 Ted Gould
+
+        * Adding a restart rule (869627b)
+
+2016-07-19 Ted Gould
+
+        * Adding a systemd user session unit file (cbe29f3)
+
+2016-06-13 Bileto Bot
+
+        * Releasing 13.10.0+16.10.20160613-0ubuntu1 (366b9b7)
+
+2016-06-13 Marcus Tomlinson
+
+        * Give indicator feedback when location-service is being used by
+          apps/scopes (LP: #1407921) (18113a5)
+
+2016-06-08 Marcus Tomlinson
+
+        * Removed debug (c6a4730)
+
+2016-06-07 Marcus Tomlinson
+
+        * Removed commented out stuff (3c4d004)
+
+2016-05-31 Marcus Tomlinson
+
+        * undo last change (190a661)
+        * Set state on enable (7305d67)
+        * some debug (b9da51e)
+        * Fix string formatting (149c25c)
+        * Fix string comparison (afcb63d)
+        * Check state  == "active" (927d1d2)
+        * Use location-disabled icon as well (2ec1477)
+
+2016-05-30 Marcus Tomlinson
+
+        * New icon designs (fd2776e)
+
+2016-05-24 Marcus Tomlinson
+
+        * New icon names (1d53e7c)
+        * Added location_service_active() (8d72090)
+
+2016-02-18 CI Train Bot
+
+        * Releasing 13.10.0+16.04.20160218-0ubuntu1 (67dcb5a)
+
+2016-02-18 Charles Kerr
+
+        * When 'Location settings…' is clicked, invoke the uri
+          'settings:///location'
+          Fixes: #1533835 Approved by: PS
+          Jenkins bot, Xavi Garcia (a7d7395)
+        * Style guide code cleanup. No functional changes. Approved by: PS
+          Jenkins bot, Xavi Garcia (8791ee8)
+        * Use core::Property<X> fields to notify the indicator when location
+          settings change Approved by: PS Jenkins bot, Xavi Garcia
+          (21fc7d1)
+        * Remove the "View HERE terms and conditions" menuitem
+          Fixes:
+          #1507793, #1535353 Approved by: PS Jenkins bot, Xavi
+          Garcia, Matthew Paul Thomas (a0f836f)
+
+2016-02-03 Charles Kerr
+
+        * when 'Location settings…' is clicked, invoke the uri
+          'settings:///location' (753c49e)
+
+2016-01-22 Charles Kerr
+
+        * typo fix in debian/control (d8f380c)
+        * specify build-dependency's clang-format version (e9f512c)
+        * update copyright notices (a973c11)
+        * and, finally, run the code through the formatter to follow company
+          style guide (8c0d609)
+        * in tools/format-test.sh, echo the failure diff so
+          Testing/Temporary/LastTest.log will pick it up (8620fd1)
+        * use '=default' for empty Controller ctor/dtor functions (744a63f)
+        * as discussed in Austin, use 'pragma once' instead of 'ifndef define
+          endif' as include guard (439d773)
+        * write a formatting test that fails if the repo's code doesn't
+          follow the style guide (c9a3bdf)
+        * reuse unity-scopes-api code formatting rules (e17e25f)
+
+2016-01-21 Charles Kerr
+
+        * revert the 'pragma once' r153; it belongs in the style MP (d808996)
+        * remove temporary g_message() tracers (9b85cf4)
+        * fix cppcheck warning about non-explicit ctor that takes a single
+          argument (0125495)
+        * fix various clang++ warnings, eg old style casts, variables used
+          when marked unused, overridden functions without the
+          override keyword, etc. (3a3f584)
+        * move controller-mock from src/ to tests/ (47894a2)
+        * sync tests to Controller's property changes (626638a)
+        * sync Phone to Controller's property changes (480fcae)
+        * for observer, replace the Listener interface idiom with
+          core::Property<> (bcde3fb)
+        * use 'pragma once' instead of 'ifndef define endif' (e122a68)
+        * search for properties-cpp in pkg-config (15fa159)
+        * Remove the 'View HERE terms and conditions' menuitem (1663dbb)
+
+2015-11-27 CI Train Bot
+
+        * Releasing 13.10.0+16.04.20151127-0ubuntu1 (05c316c)
+
+2015-11-27 Xavi Garcia Mena
+
+        * Xenial merge
+          Fixes: #1351299 Approved by: Xavi Garcia (6a67542)
+        * Avoid disabling GPS when turning off location to keep settings when
+          turning location on again (ca96b55)
+
+2015-11-23 Xavi Garcia Mena
+
+        * Updated changelog (1d3775e)
+        * Fixes issue when HERE is activated/disabled (f2eb654)
+
+2015-11-20 Xavi Garcia Mena
+
+        * Disable root icon only when disabling location (ef8510c)
+        * Disable GPS when Location is turned off (5f0163e)
+
+2015-11-05 Xavi Garcia Mena
+
+        * Bug 1496061. Removed GPS entry and added Location settings
+          (54e8c72)
+
+2015-07-27 CI Train Bot
+
+        * Releasing 13.10.0+15.10.20150727-0ubuntu1 (607b352)
+
+2015-07-27 Charles Kerr
+
+        * drop build-dependency on g++-4.9
+          Fixes: #1452324 Approved by: Pete
+          Woods, PS Jenkins bot, Rodney Dawes (462e480)
+
+2015-07-15 Charles Kerr
+
+        * fix cmake 3.1 warning for CMP0053 wrt @VAR@ substitution (a926b5d)
+        * drop build-dependency on g++-4.9 (2b6df03)
+
+2015-04-17 CI Train Bot
+
+        * Releasing 13.10.0+15.04.20150417-0ubuntu1 (7d7b397)
+
+2015-04-17 Charles Kerr
+
+        * Create a dbus proxy that talks to location-service to get/set the
+          two location-service-enabled and gps-enabled boolean
+          properties. Approved by: Antti Kaijanmäki, PS Jenkins bot
+          (f959c5a)
+        * in LocationServiceController, delete the copy ctor and assignment
+          operator (01756c4)
+        * in LocationServiceController, remove an unnecessary temporary
+          (6407c30)
+        * fix a couple of bugs in the new proxy code (99e431d)
+
+2015-04-15 Charles Kerr
+
+        * in LocationServiceController, remove m_owner field because we don't
+          need it (19225fa)
+        * rename UbuntuAppLocationController as LocationServiceController to
+          reflect that it's talking directly to location-service
+          rather than going through platform-api (92b13d8)
+        * in controller-ualc, make the async error checking more consistent
+          (543aab4)
+        * copyediting (59ed876)
+        * copyediting (5958679)
+        * on top of not supporting introspection, LocationService doesn't
+          even implement org.freedesktop.dbus.properties.GetAll()
+          correctly, so even a DBusProxy can't work with it.
+          Manually write a proxy using only Get, Set, and
+          PropertiesChanged (8f369c6)
+        * grumble, can't use a GDBusProxy either. (0539f67)
+        * try talking to location-service directly (3f57f4a)
+        * add tests that menuitem sensitivity and indicator visibility track
+          Controller's is_valid property (713bd9e)
+        * don't show the indicator until we get a pong from ualc (a456457)
+        * in Controller, add a comment explaining the is_valid property
+          (c83487c)
+        * remove tracer g_message (2e7d858)
+        * query the backend periodically iff the first query attempt fails.
+          (35cbcc9)
+
+2015-04-14 Charles Kerr
+
+        * don't set the controller's 'valid' property to true until we're
+          able to successfully query it (c8cc964)
+
+2014-10-22 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (7c6287e)
+
+2014-10-21 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (3ab0b52)
+
+2014-10-20 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (d0edac4)
+
+2014-10-17 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (b1e0655)
+
+2014-10-16 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (64c577d)
+
+2014-10-15 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (0e098de)
+
+2014-10-07 CI bot
+
+        * Releasing 13.10.0+14.10.20141007-0ubuntu1 (69f5d6d)
+
+2014-10-07 Charles Kerr
+
+        * Show the indicator in the panel only if either Location Services or
+          GPS is enabled.
+          Fixes: 1377275 Approved by: Ted Gould, PS
+          Jenkins bot (41787db)
+
+2014-10-06 CI bot
+
+        * Releasing 13.10.0+14.10.20141006-0ubuntu1 (8da7a9b)
+
+2014-10-06 Charles Kerr
+
+        * Move the position of this indicator on the panel.
+          Fixes: 1377294
+          Approved by: Ted Gould, PS Jenkins bot (677148f)
+        * only rearrange the indicator position on the phone (30a848a)
+        * move indicator as per the 'Indicator RTM Usability Fixes' document
+          (c2e447c)
+
+2014-10-03 Charles Kerr
+
+        * add manual test indicator-location/phone-visibility (ac31fa0)
+        * in tests/phone-test.cc, add unit tests for phone profile visibility
+          behavior (3229821)
+        * in phone-test.cc, fix typo (5571e0b)
+        * change indicator to be visible in phone's panel only if GPS or
+          Location is enabled (9548eeb)
+        * add initial code for testing the phone header's state (a732e98)
+
+2014-10-01 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (295147a)
+
+2014-09-29 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (a966f30)
+
+2014-09-24 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (230d9c0)
+
+2014-09-23 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (3941720)
+
+2014-09-22 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (7c12a75)
+
+2014-09-16 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (a949fac)
+
+2014-09-13 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (0bfe640)
+
+2014-09-11 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (0f85d69)
+
+2014-09-10 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (0d722d0)
+
+2014-09-09 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (429e1c0)
+
+2014-09-08 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (4c88603)
+
+2014-09-07 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (405c912)
+
+2014-09-06 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (3d1e36a)
+
+2014-09-05 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (e718841)
+        * Launchpad automatic translations update. (aec754d)
+
+2014-09-04 Loïc Minier
+
+        * Manually merge lp:~pete-woods/indicator-location/here-licence and
+          sync with CI Train generated PPA upload. (fef14b2)
+
+2014-09-03 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (a53052c)
+
+2014-09-02 Pete Woods
+
+        * Update line numbers (06599e9)
+        * Didn't null-terminate the list (0408a6a)
+        * Don't hang onto a reference to a temporary (6839876)
+        * Line numbers changed again (066d44d)
+        * Use GObjectDeleter (4a4ac54)
+        * Rebuild the submenu when the license accept state changes (608a0b0)
+        * Null pointer paranoia (eb247a4)
+        * Respond to charles' review comments (d25bd41)
+        * Minimise diff (8c49d69)
+        * Unncessary import (34d768e)
+        * Check the correct path (fbca7cc)
+        * Use libUAL to launch the web browser (477e6a4)
+        * Add license controller and associated listeners (3341a6d)
+        * Build a URI from the provided path (e2ef5f2)
+
+2014-09-01 Pete Woods
+
+        * This might actually work now.. (e928635)
+        * It's a tuple of variants (82f423e)
+        * This returns variants (9f63a8c)
+        * Whoops! (73a56e6)
+        * Update translations file (76f7005)
+        * Add licence action (ae336e4)
+
+2014-08-31 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (667ee0f)
+
+2014-08-30 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (29c6ab9)
+
+2014-08-22 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (325192c)
+
+2014-08-22 CI bot
+
+        * Resync trunk (f1cfd85)
+
+2014-08-21 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (8ab30b2)
+
+2014-08-20 CI bot
+
+        * Releasing 13.10.0+14.10.20140820-0ubuntu1 (aa12c90)
+
+2014-08-20 Martin Pitt
+
+        * Mark for using language packs. Approved by: Sebastien Bacher
+          (747a733)
+
+2014-08-20 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (bc2a56f)
+
+2014-08-19 Martin Pitt
+
+        * fix Vcs-Bzr: (cf16087)
+        * mark for using language packs (9f220a6)
+
+2014-08-15 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (62a06aa)
+
+2014-08-14 CI bot
+
+        * Releasing 13.10.0+14.10.20140814-0ubuntu1 (ed2935b)
+
+2014-08-14 Charles Kerr
+
+        * Re-use the same Translations.cmake file across indicators
+          Fixes:
+          1354058 Approved by: Ted Gould, PS Jenkins bot (9132a19)
+
+2014-08-13 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (f726a51)
+
+2014-08-12 CI bot
+
+        * Resync trunk (be42207)
+
+2014-08-09 Charles Kerr
+
+        * update indicator-location.pot (6f75ff7)
+        * sync the shared Translations.cmake file to pick up recent bugfixes.
+          (3c2ef19)
+
+2014-08-08 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (d71b547)
+
+2014-08-08 CI bot
+
+        * Releasing 13.10.0+14.10.20140808-0ubuntu1 (42826a3)
+
+2014-08-08 Charles Kerr
+
+        * Fix bug that let controller-ualc's state get out of sync with the
+          platform-api's ualc state.
+          Fixes: 1348334 Approved by: PS
+          Jenkins bot (0598e5d)
+
+2014-08-07 Charles Kerr
+
+        * when we get a state change notification from ualc, get the
+          up-to-date status by calling
+          ua_location_service_controller_query_status() (d7196a2)
+
+2014-08-07 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (ff6f5d0)
+
+2014-08-06 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (787a30b)
+
+2014-07-31 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (23c3754)
+
+2014-07-27 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (2ee3a5f)
+
+2014-07-26 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (a08a1f7)
+
+2014-07-24 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (ec906cb)
+
+2014-07-23 CI bot
+
+        * Resync trunk (c1f66e3)
+
+2014-07-22 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (bc0cc34)
+
+2014-07-21 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (840acc0)
+
+2014-07-20 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (466952f)
+
+2014-07-19 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (d489c6d)
+
+2014-07-18 CI bot
+
+        * Releasing 13.10.0+14.10.20140718-0ubuntu1 (62937fe)
+
+2014-07-18 Charles Kerr
+
+        * make the gcc version explicit in debian/control and debian/rules.
+          Approved by: PS Jenkins bot (92af05b)
+
+2014-07-18 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (e78ea03)
+
+2014-07-17 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (88b2c62)
+
+2014-07-16 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (d10cce7)
+
+2014-07-10 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (c58b87f)
+
+2014-06-25 Charles Kerr
+
+        * make g++ version explicit for ABI safety. See
+          <https://wiki.ubuntu.com/cpp-11> (3c24f58)
+
+2014-06-17 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (3b1c2bf)
+
+2014-06-12 CI bot
+
+        * Releasing 13.10.0+14.10.20140612-0ubuntu1 (1ea847d)
+
+2014-06-12 Ricardo Mendoza
+
+        * Rebuild for Platform API V2 (6da1395)
+
+2014-06-09 Ricardo Mendoza
+
+        * Merge trunk (bf83b09)
+
+2014-06-08 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (cf9e89a)
+
+2014-06-01 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (16d7e21)
+
+2014-05-29 Ricardo Mendoza
+
+        * Migrate to Platform API v2 (fc109fd)
+
+2014-05-28 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (606e6eb)
+
+2014-05-27 CI bot
+
+        * Releasing 13.10.0+14.10.20140527.1-0ubuntu1 (a9154b5)
+
+2014-05-27 Ted Gould
+
+        * Synchronize process management across indicators (352a35e)
+
+2014-05-27 Charles Kerr
+
+        * Add initial .pot file and update-pot.sh script (e73d5d1)
+        * Syncs indicator-location to the changed platform location service's
+          API
+          Fixes: 1248973 (1af1249)
+        * fix copy-paste bug introduced by copying cmake files from
+          indicator-datetime (4f6f5ce)
+
+2014-05-27 Ted Gould
+
+        * Undoing accidental change (e4f2c34)
+
+2014-05-27 Charles Kerr
+
+        * add auto-generated potfile (76d76e3)
+        * add update-pot.sh, taken from unity8/po/update-unity-pot and
+          modified for non-qt. (18d143e)
+
+2014-05-27 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (f977a3c)
+
+2014-05-22 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (fc2f0f6)
+
+2014-05-21 CI bot
+
+        * Releasing 13.10.0+14.10.20140521-0ubuntu1 (05b9116)
+
+2014-05-21 Charles Kerr
+
+        * Install translations into the correct directories.
+          Fixes: 1318980
+          (64fdd14)
+        * fix .mo file install path by syncing Translations.cmake from the
+          copy in indicator-datetime. (7c7fc68)
+
+2014-05-10 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (918de7a)
+
+2014-03-14 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (341b927)
+
+2014-03-02 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (beb1c7b)
+
+2014-02-26 Ted Gould
+
+        * Update for gnome-fallback (36b352c)
+
+2014-02-25 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (0845f70)
+
+2014-02-19 Ted Gould
+
+        * Adding in the upstart override (1c7289a)
+        * Switch around where we're showing (89dfabf)
+        * Update Upstart job config (7e7984b)
+
+2014-02-15 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (b7d6133)
+
+2014-02-07 CI bot
+
+        * Releasing 13.10.0+14.04.20140207-0ubuntu1 (46e4de9)
+
+2014-02-07 Ted Gould
+
+        * Making the build a split build (bee70b2)
+
+2014-02-07 CI bot
+
+        * Adding acceptance tests and merge review policies (b77ba85)
+
+2014-02-06 Ted Gould
+
+        * Making the build a split build (648a963)
+
+2014-02-01 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (b6e3d2a)
+
+2014-01-31 Ted Gould
+
+        * Adding acceptance tests and merge review policies. (6313056)
+        * Adding merge review policy (6aa02bb)
+        * Adding basic acceptance tests (1a1e33e)
+
+2014-01-28 Charles Kerr
+
+        * remove a dead store assignment in controller-ualc's constructor
+          (85a3b07)
+
+2014-01-26 Charles Kerr
+
+        * add unit tests to confirm that Controller notifies with the correct
+          status when the ualc's status changes. (d282898)
+        * add unit tests to confirm that our mock ualc works, and that the
+          production Controller keeps in sync with it (5bfbae6)
+        * add a mock implementation of the platform location API for our unit
+          tests (2e6a5cf)
+        * prepare for adding unit tests for ualc: fix unnecessary g_warning()
+          console message in our test harness (fe05de3)
+        * copyediting: more understandable variable name (1cbbca2)
+        * consistency in UbuntuAppLocController::set_state() (7fb71f1)
+        * minor copyediting: use consistent terminology 'status' instead of
+          'state' (4971b4a)
+        * failing to get a ualc in the UbuntuAppLocController constructor
+          should be impossible, so instead of just safeguarding by
+          doing a nullptr test before using, use g_return_if_fail()
+          so a console message will get logged too. (71d8567)
+        * since we're caching the ualc status now, let's use that cached
+          value in is_gps_enabled() and
+          is_location_service_enabled() instead of requerying for
+          information we already have. (82ebbaf)
+        * in the UbuntuAppLocController, bootstrap our initial state from the
+          UALocationServiceController (395c412)
+        * change internals to reflect the API tweaks to
+          ubuntu/application/location/controller (8a79c61)
+        * explicitly test the return value of
+          ua_location_service_controller_query_status against
+          U_STATUS_SUCCESS (424e181)
+
+2014-01-24 Automatic PS uploader
+
+        * Releasing 13.10.0+14.04.20140124-0ubuntu1 (revision 65 from
+          lp:indicator-location). (a3504c3)
+        * Releasing 13.10.0+14.04.20140124-0ubuntu1, based on r65 (2de7fee)
+
+2014-01-23 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (cba6fa5)
+
+2014-01-22 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (f3a53ee)
+
+2014-01-20 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (178fa9a)
+
+2014-01-19 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (34fee87)
+
+2014-01-18 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (bf0ea26)
+
+2014-01-17 Launchpad Translations on behalf of indicator-applet-developers
+
+        * Launchpad automatic translations update. (2a84b35)
+
+2013-12-20 Nick Dedekind
+
+        * Fixed position as per design spec (lp#1262611) (de1dd14)
+        * Updated position in accordance with design (e3a3d3a)
+
+2013-11-25 Automatic PS uploader
+
+        * Releasing 13.10.0+14.04.20131125-0ubuntu1 (revision 57 from
+          lp:indicator-location). (316a2cd)
+        * Releasing 13.10.0+14.04.20131125-0ubuntu1, based on r57 (9aa8e70)
+
+2013-11-08 Charles Kerr
+
+        * fix a minor memory leak that was caused by treating the variant
+          returned by g_icon_serialize() as floating. (aaac3e9)
+        * fix a minor memory leak that was caused by treating the variant
+          returned by g_icon_serialize() as floating. (2248c89)
+
+2013-11-04 Charles Kerr
+
+        * A bit of fine tuning suggested by michi. (58318f1)
+
+2013-10-31 Charles Kerr
+
+        * when passing shared pointers as arguments, use a const ref to avoid
+          overhead of creating a temporary (f828a74)
+
+2013-10-31 Ted Gould
+
+        * No description needed.
+          Fixes:
+          https://bugs.launchpad.net/bugs/1185565. (25bc992)
+
+2013-10-29 Ted Gould
+
+        * XDG Autostart File (fb03bcc)
+        * Grab trunk (3c94ed7)
+
+2013-10-29 Nick Dedekind
+
+        * Location & GPS menu items should be switches.
+          Fixes:
+          https://bugs.launchpad.net/bugs/1245711. (4723a93)
+
+2013-10-28 Nick Dedekind
+
+        * Merged with trunk (aed29bd)
+        * Use switch for location/gps enabling. (bfb82ab)
+
+2013-10-28 Ted Gould
+
+        * Adding a phone_greeter profile. (d83ceaf)
+        * Adding a phone_greeter profile (a8e07bc)
+
+2013-10-11 Automatic PS uploader
+
+        * Releasing 13.10.0+13.10.20131011-0ubuntu1 (revision 51 from
+          lp:indicator-location). (78fc684)
+        * Releasing 13.10.0+13.10.20131011-0ubuntu1, based on r51 (30a5bc5)
+
+2013-10-08 Charles Kerr
+
+        * Since the "Location Settings" panel is disabled in system-settings
+          for 13.10, hide the indicator's menuitem that activates
+          that panel.
+          Fixes:
+          https://bugs.launchpad.net/bugs/1234975. (1be70d0)
+        * remove the 'Locations Settings…' detector from the unit tests, too
+          (4f99a34)
+        * hide the 'Locations Settings…' menuitem for 13.10 becaue there
+          aren't any. (f4349ff)
+
+2013-10-04 Automatic PS uploader
+
+        * Releasing 13.10.0+13.10.20131004-0ubuntu1 (revision 49 from
+          lp:indicator-location). (9856fa0)
+        * Releasing 13.10.0+13.10.20131004-0ubuntu1, based on r49 (90dfb72)
+
+2013-10-03 Charles Kerr
+
+        * Update settings URL to settings:///system.
+          Fixes:
+          https://bugs.launchpad.net/bugs/1231444. (4478477)
+        * Update settings URL to settings:///system (b2f0116)
+
+2013-10-02 Charles Kerr
+
+        * One-liner to set GETTEXT_PACKAGE explicitly because dh_translations
+          can't handle ${CMAKE_PROJECT_NAME}.
+          Fixes:
+          https://bugs.launchpad.net/bugs/1233679. (c2cd743)
+
+2013-10-01 Charles Kerr
+
+        * Work around dh_translations not understanding CMake variable
+          substitution (ea9b918)
+
+2013-09-18 Automatic PS uploader
+
+        * Releasing 13.10.0+13.10.20130918-0ubuntu1 (revision 46 from
+          lp:indicator-location). (4983bfd)
+        * Releasing 13.10.0+13.10.20130918-0ubuntu1, based on r46 (ad8105b)
+
+2013-09-17 Ted Gould
+
+        * Moving indicator to be on the right of bluetooth.
+          Fixes:
+          https://bugs.launchpad.net/bugs/1226033. (7ef15d1)
+
+2013-09-16 Ted Gould
+
+        * Moving indicator to be on the right of bluetooth (e3c033b)
+
+2013-09-13 Automatic PS uploader
+
+        * Releasing 13.10.0+13.10.20130913-0ubuntu1 (revision 44 from
+          lp:indicator-location). (083a62e)
+        * Releasing 13.10.0+13.10.20130913-0ubuntu1, based on r44 (035e503)
+
+2013-09-11 Ted Gould
+
+        * Add a title to the root action state.
+          Fixes:
+          https://bugs.launchpad.net/bugs/1223635. (e738fa6)
+
+2013-09-10 Ted Gould
+
+        * Add a title to the root action state (0be42a3)
+
+2013-08-30 Automatic PS uploader
+
+        * Releasing 13.10.0+13.10.20130830.2-0ubuntu1 (revision 42 from
+          lp:indicator-location). (782727b)
+        * Releasing 13.10.0+13.10.20130830.2-0ubuntu1, based on r42 (dea9418)
+
+2013-08-29 Charles Kerr
+
+        * ubuntu's location API's got the FTBFS resolved, so let's use it as
+          the backend. (d744347)
+        * add libplatform-api1-dev to the build dependencies list (f5dee83)
+        * use nullptr in controller-ualc (04956e0)
+        * use the Ubuntu Location API as a backend (292c2fb)
+
+2013-08-27 Ted Gould
+
+        * Some fixes (23ec242)
+        * Adding in an upstart job (628f723)
+
+2013-08-27 Automatic PS uploader
+
+        * Releasing 13.10.0+13.10.20130827.3-0ubuntu1 (revision 40 from
+          lp:indicator-location). (5c9cd7e)
+        * Releasing 13.10.0+13.10.20130827.3-0ubuntu1, based on r40 (c890589)
+
+2013-08-26 Charles Kerr
+
+        * This implements the frontend of the location indicator. (e94589e)
+        * use url-dispatcher-1 for launching the settings paneL (9bf21fa)
+        * change version in debian/changelog to 13.10.0-0ubuntu1 (afb78e7)
+        * set version number to 13.10.0 in CMakeLists.txt and in
+          debian/changelog (c991e95)
+        * copy gettext i18n cmake rules from lp:indicator-session (0cdb2df)
+        * remove icons. (2e761fa)
+        * mark the accessible string Loation translatable (3ec5e78)
+        * update po/POTFILES.in (b74eaf8)
+        * after installing icons, don't update the icon cache -- that's
+          handled by the dpkg hook because it needs to be refreshed
+          upon package install, not source install. (1df2232)
+        * remove data/indicator-location.desktop (4e461b6)
+        * fix copy/paste error introduced when copying 'rules' from
+          indicator-session. (f566ee1)
+        * add python and dh-translations to debian/control (69d1af4)
+        * remove autoreconf from rules since we've gone from autotools ->
+          cmake. Copy the rules from indicator-session (6c07715)
+        * add missing header files (de6d1eb)
+        * temporarily remove the ubuntu-platform-api from debian/control. Our
+          hooks for that code is stubbed out right now anyway
+          pending the location service API landing there. (bda9943)
+
+2013-08-25 Charles Kerr
+
+        * use 'nullptr' where appropriate (e124a13)
+        * remove a couple of g_message()s that shouldn't've been committed
+          (e010bfc)
+        * add tests to confirm that the platform service's state and the
+          action states stay synced (2db2373)
+        * add initial framework for test coverage (36dfa4b)
+        * add a controller interface s.t. we can mock w/o
+          UbuntuApplicationLocation (6e8c7a3)
+
+2013-08-22 Charles Kerr
+
+        * use std::unique_ptr or std::shared_ptr when holding GObjects
+          (22b72f9)
+        * Use the ubuntu-application-location API. This is not tested because
+          the draft API isn't linkable yet. (a864b6d)
+
+2013-08-21 Charles Kerr
+
+        * basic implementation of the phone menu. (c9c91fb)
+
+2013-08-19 Charles Kerr
+
+        * since we're going to use location-service instead of QtLocation,
+          remove Qt dependencies (270321c)
+
+2013-08-11 Charles Kerr
+
+        * finish proof-of-concept for using QtLocation. We won't be able to
+          use this in this pass because the only reverse geocode
+          plugin is nokia's. Given more time it would be great to
+          write a plugin to use, for example, geonames. (2dff1e8)
+        * use the qt5_use_modules() cmake command to automatically handle moc
+          (5d36ecb)
+        * sync debian/control: add cmake, qt5core, qt5location; remove
+          dh-autoreconf, libappindicator, libgeoclue, libgtk
+          (eca35ad)
+        * add in skeleton code to get the dbusconnection and own the busname
+          (5a189ae)
+        * add compiler warnings, gettext boilerplate (1d527e3)
+        * replace automake with cmake (0851b4c)
+
+2013-07-19 Automatic PS uploader
+
+        * Releasing 0.0.4+13.10.20130719-0ubuntu1 (revision 38 from
+          lp:indicator-location). (2cca5de)
+        * Releasing 0.0.4+13.10.20130719-0ubuntu1, based on r38 (67429e8)
+
+2013-07-19 Didier Roche
+
+        * small simplification of debian/rules. (4f2db80)
+        * small simplification of debian/rules (8283db5)
+
+2013-06-26 Ken VanDine
+
+        * Packaging prep for daily release . (331c659)
+        * added back the call to autogen.sh (9ed9a53)
+        * Packaging prep for daily release (6ea2ac1)
+
+2013-06-22 Allan LeSage
+
+        * Small correction to our coverage reporting.  I tested to verify
+          that we produce .gcno files, as described here:
+          http://qualityhour.wordpress.com/2012/01/29/test-coverage-tutorial-for-cc-autotools-projects/
+          .  Now we just have to add a lotta tests :) . (afa7786)
+
+2013-06-22 Ted Gould
+
+        * Fixing Packaging for Jenkins. (3ea865b)
+
+2013-06-21 Ted Gould
+
+        * Adding in autoreconf (bfebd57)
+        * Inline packaging (c765a88)
+        * Ugh, so stupid (99e494d)
+        * Fixing up the autogen.sh (f9b9a40)
+        * Autoreconf me baby! (55fea7b)
+        * DH 9 Upgrade (ea3d01f)
+        * Grabbing some base packaging. (5828d4a)
+
+2013-04-26 Allan LeSage
+
+        * Correct coverage reporting. (177a58b)
+
+2012-10-11 Ted Gould
+
+        * releasing version 0.0.4-0ubuntu1~ppa4 (bb70b5b)
+        * debian/control: libappindicator doesn't properly dep on GTK3 so we
+          need to. (1a45b46)
+        * releasing version 0.0.4-0ubuntu1~ppa3 (5ad54ef)
+        * debian/control: Switching to libappindicator3 instead of GTK2
+          (9db1c42)
+        * releasing version 0.0.4-0ubuntu1~ppa2 (cab2693)
+        * debian/control: Adding build dep on dh-autoreconf (110bf59)
+        * releasing version 0.0.4-0ubuntu1~ppa1 (a8443c6)
+        * New upstream release.   * Finally pushing somewhere (cbb44fb)
+        * Import upstream version 0.0.4 (5f6c67c)
+        * 0.0.4 (e803c94)
+
+2012-09-28 Ted Gould
+
+        * releasing version 0.0.3-0ubuntu1~ppa6 (99448eb)
+        * Merge upstream   * Clean up some known bad data (e63c68b)
+        * Check to see if the values are perfectly zero.  Chances are, if
+          they are, something is screwed up. (a4ba5b7)
+        * Catch NULL strings and count them as NULL values (d3dc2a0)
+
+2012-09-12 Ted Gould
+
+        * releasing version 0.0.3-0ubuntu1~ppa5 (0aae52b)
+        * Merge upstream   * Adding in a position listener as well
+          (0815ede)
+        * Adding in a position listener (474b9ea)
+        * releasing version 0.0.3-0ubuntu1~ppa4 (43adcdb)
+        * Merge upstream   * Don't care about provider changing (67b6693)
+        * We don't really care if the provider changes, just if the address
+          does (dd5fbc1)
+
+2012-08-07 Ted Gould
+
+        * releasing version 0.0.3-0ubuntu1~ppa3 (6bd2ace)
+        * Merge upstream   * Text fixes   * Remove messed up separators
+          (66a839f)
+        * Switch to nicer UTF8 spaces (4d3cda2)
+        * Adding a timezone (57f42f6)
+        * Hide entries by default (fc09fc3)
+
+2012-08-02 Ted Gould
+
+        * Adding ellipsis (25baf78)
+        * releasing version 0.0.3-0ubuntu1~ppa2 (a322c8b)
+        * Merge upstream   * Adding in details items (e5cb1c8)
+        * Adding in address details (bfdd29f)
+        * Adding some items for the address (70a4135)
+        * Adding the various detail items (0d3613c)
+        * Adding in the details item (9a2b16b)
+        * Adding an item to debug GeoClue (91ca6cd)
+        * Make the informational item insensitive (5d69289)
+        * releasing version 0.0.3-0ubuntu1~ppa1 (83aa62f)
+        * debian/control: Recommending Maps and Ubuntu GeoIP (c4811c2)
+        * New upstream release.   * Better question mark   * Open Maps menu
+          item (c953b82)
+        * Import upstream version 0.0.3 (b401d07)
+        * 0.0.3 (f23c526)
+        * Switching to a path (c24b26c)
+        * Add a menu item to launch a map (66a0b87)
+        * Making the question mark slightly smaller (7c4a655)
+        * releasing version 0.0.2-0ubuntu1~ppa1 (6719fae)
+        * New upstream release.   * Move icons into own directory   * Add
+          an autostart file (c5e57da)
+        * Import upstream version 0.0.2 (ea84a8b)
+        * releasing version 0.0.1-0ubuntu1~ppa1 (177591f)
+        * 0.0.2 (1d48cae)
+        * Adding an autostart directory, if you have it installed, you get it
+          on your menubar (742cea6)
+        * Putting the icons into a directory for this project (5e4b508)
+        * 0.0.1 (42371fe)
+        * Import upstream version 0.0.1 (d33baae)
+        * Basic packaging (5e8d71b)
+        * 0.0.1 (d3892a0)
+        * Build us an indicator (3333ffb)
+        * Fleshing out the status changes (0d8ecaa)
+        * Setting up a function to handle the change in accuracy (bd7d402)
+        * Distributing the icons (f64e9f6)
+        * Adding the indicator to translations (92245cf)
+        * Adding in GeoClue handling (9764679)
+        * Installing our icons (65947bc)
+        * Adding a basic build... software stuff (e96fe26)
+        * Basic build system (625541d)
+        * Some icons for the indicator (4e38d37)
