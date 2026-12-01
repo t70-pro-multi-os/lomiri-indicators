@@ -1,3 +1,12 @@
+lomiri-indicator-network (1.99.0+0~20261116045831.268+ubports26.04.1~1.gbp713676+t70pro3) unstable; urgency=medium
+
+  * Mobile data: with one card in a dual-slot device, that card is chosen
+    for mobile data. Each modem has a SIM object whether a card is in its
+    slot or not, so two were always counted and none was chosen; Settings
+    > Cellular then had no SIM for mobile data.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 10:18:53 +0900
+
 lomiri-indicator-network (1.99.0+0~20261116045831.268+ubports26.04.1~1.gbp713676+t70pro2) unstable; urgency=medium
 
   * Tailscale: no more process storm. On the tablet (RC8, the tailscale

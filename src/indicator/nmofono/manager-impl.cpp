@@ -124,10 +124,13 @@ public Q_SLOTS:
             return;
         }
 
+        // Each modem has a SIM object whether a card is in its slot or not
+        // (they are matched by oFono path), so count the present ones: a
+        // dual-slot device with one card has to pick that card.
         int presentSimCount = 0;
         for (auto modem : m_modems)
         {
-            if (modem->sim())
+            if (modem->sim() && modem->sim()->present())
             {
                 presentSimCount++;
             }
@@ -137,7 +140,7 @@ public Q_SLOTS:
         {
             for (auto modem : m_modems)
             {
-                if (modem->sim())
+                if (modem->sim() && modem->sim()->present())
                 {
                     setSimForMobileData(modem->sim());
                     break;
