@@ -1,0 +1,54 @@
+Description: Volume keys move one of Android's 15 volume steps
+ A volume key press moved the active stream 2 %, 50 presses from silence to
+ full. Android's keys move a stream one of its volume steps, 15 for
+ MediaTek's media, ringer and alarm streams, which its gain table
+ (PlaybackVolDigi, 16 levels) maps to the device's gains, and the droid sink
+ (pulseaudio-modules-droid, T70 Pro patch) plays a role's volume as that
+ slider position: a key press now lands on the next of those steps. The call
+ volume keeps the HAL's own steps (0001).
+Author: t70 port <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-28
+---
+diff --git a/src/service.vala b/src/service.vala
+index 3ad765f..c7b6528 100644
+--- a/src/service.vala
++++ b/src/service.vala
+@@ -217,7 +217,19 @@ public class IndicatorSound.Service: Object {
+     private IndicatorSound.InfoNotification _info_notification = new IndicatorSound.InfoNotification();
+     private AccountsServiceAccess _accounts_service_access;
+ 
+-    const double volume_step_percentage = 0.02;
++    /* Android's volume keys move a stream one of its volume steps, 15 for
++     * MediaTek's media, ringer and alarm streams, which its gain table
++     * (PlaybackVolDigi, 16 levels) maps to the device's gains; the droid sink
++     * plays a role's volume as that slider position. A key press lands on
++     * the next of those steps. */
++    const int android_volume_steps = 15;
++
++    private double next_volume_step (double volume, int direction) {
++        double position = volume * android_volume_steps;
++        double step = direction > 0 ? Math.floor (position + 0.001) + direction
++                                    : Math.ceil (position - 0.001) + direction;
++        return step / android_volume_steps;
++    }
+     const double fallback_phone_volume_step_percentage = 1.0 / 6;
+ 
+     /* Voice call volume is applied by telephony hardware in a small number of
+@@ -240,11 +252,11 @@ public class IndicatorSound.Service: Object {
+                 ? VolumeWarning.Key.VOLUME_UP
+                 : VolumeWarning.Key.VOLUME_DOWN);
+         } else {
+-            double step = volume_control.active_stream == VolumeControl.Stream.PHONE
+-                ? phone_volume_step_percentage ()
+-                : volume_step_percentage;
+-            double delta = step * direction;
+-            double v = volume_control.volume.volume + delta;
++            double v;
++            if (volume_control.active_stream == VolumeControl.Stream.PHONE)
++                v = volume_control.volume.volume + phone_volume_step_percentage () * direction;
++            else
++                v = next_volume_step (volume_control.volume.volume, direction);
+ 
+             if (v > 0.0 && volume_control.mute == true)
+             {

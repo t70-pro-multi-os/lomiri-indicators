@@ -1,0 +1,125 @@
+From dfa321ddbb600831f0e324b3bf4f216375c37e43 Mon Sep 17 00:00:00 2001
+From: azkali <a.ffcc7@gmail.com>
+Date: Fri, 14 Aug 2026 08:11:11 +0000
+Subject: [PATCH] src: use hardware-sized volume steps for the voice call
+ stream
+
+Voice call volume is applied by telephony hardware in a small number of
+coarse gain steps (Android's ro.config.vc_call_vol_steps; 5 by AOSP
+default, commonly 7 on MTK), so the regular 2% step rarely crosses a
+step boundary and volume keys appear to do nothing during calls.
+
+pulseaudio-modules-droid now advertises the hardware's level count on
+the droid sink as "droid.voice_call_volume_steps". Read it from the
+default sink and scroll the phone stream in 1/(N-1) steps -- the
+worst-case spacing between N gain level boundaries -- so a single key
+press always crosses one. When the property is absent (older
+pulseaudio-modules-droid, non-droid devices), fall back to 1/6, which
+suits the coarsest known hardware (7 levels, verified on
+volla-mimameid).
+---
+ src/service.vala              | 17 ++++++++++++++++-
+ src/volume-control-pulse.vala | 23 +++++++++++++++++++++++
+ src/volume-control.vala       |  3 +++
+ 3 files changed, 42 insertions(+), 1 deletion(-)
+
+diff --git a/src/service.vala b/src/service.vala
+index fdc27fd..33980f6 100644
+--- a/src/service.vala
++++ b/src/service.vala
+@@ -214,6 +214,18 @@ public class IndicatorSound.Service: Object {
+     private AccountsServiceAccess _accounts_service_access;
+ 
+     const double volume_step_percentage = 0.02;
++    const double fallback_phone_volume_step_percentage = 1.0 / 6;
++
++    /* Voice call volume is applied by telephony hardware in a small number of
++     * coarse gain levels, so a volume step needs to be large enough to always
++     * cross a level boundary. With N levels the worst-case boundary spacing
++     * is 1/(N-1), hence that step; when the level count is not advertised,
++     * fall back to a step suiting the coarsest known hardware (7 levels). */
++    private double phone_volume_step_percentage () {
++        var steps = volume_control.phone_volume_steps;
++        return steps > 1 ? 1.0 / (steps - 1)
++                         : fallback_phone_volume_step_percentage;
++    }
+ 
+     private void activate_scroll_action (SimpleAction action, Variant? param) {
+         int direction = param.get_int32(); // positive for up, negative for down
+@@ -224,7 +236,10 @@ public class IndicatorSound.Service: Object {
+                 ? VolumeWarning.Key.VOLUME_UP
+                 : VolumeWarning.Key.VOLUME_DOWN);
+         } else {
+-            double delta = volume_step_percentage * direction;
++            double step = volume_control.active_stream == VolumeControl.Stream.PHONE
++                ? phone_volume_step_percentage ()
++                : volume_step_percentage;
++            double delta = step * direction;
+             double v = volume_control.volume.volume + delta;
+ 
+             if (v > 0.0 && volume_control.mute == true)
+diff --git a/src/volume-control-pulse.vala b/src/volume-control-pulse.vala
+index 460b098..8e95469 100644
+--- a/src/volume-control-pulse.vala
++++ b/src/volume-control-pulse.vala
+@@ -57,6 +57,7 @@ public class VolumeControlPulse : VolumeControl
+     private AccountsServiceAccess _accounts_service_access;
+     private bool _external_mic_detected = false;
+     private bool _source_sink_mic_activated = false;
++    private uint _phone_volume_steps = 0;
+ 
+     /** true when a microphone is active **/
+     public override bool active_mic { get; set; default = false; }
+@@ -237,6 +238,20 @@ public class VolumeControlPulse : VolumeControl
+         if (is_playing != playing)
+             is_playing = playing;
+ 
++        /* Advertised by pulseaudio-modules-droid on devices whose telephony
++         * hardware applies voice call volume in discrete gain levels. */
++        uint steps = 0;
++        unowned string steps_str = i.proplist.gets ("droid.voice_call_volume_steps");
++        if (steps_str != null) {
++            var parsed = int.parse (steps_str);
++            if (parsed > 0)
++                steps = (uint)parsed;
++        }
++        if (_phone_volume_steps != steps) {
++            _phone_volume_steps = steps;
++            this.notify_property ("phone-volume-steps");
++        }
++
+         var oldval = _active_output;
+         var newval = calculate_active_output(i);
+ 
+@@ -596,6 +611,14 @@ public class VolumeControlPulse : VolumeControl
+         }
+     }
+ 
++    public override uint phone_volume_steps
++    {
++        get
++        {
++            return this._phone_volume_steps;
++        }
++    }
++
+     public override VolumeControl.ActiveOutput active_output()
+     {
+         return _active_output;
+diff --git a/src/volume-control.vala b/src/volume-control.vala
+index a8ba3c7..048db60 100644
+--- a/src/volume-control.vala
++++ b/src/volume-control.vala
+@@ -62,6 +62,9 @@ public abstract class VolumeControl : Object
+ 	public bool ready { get; protected set; default = false; }
+ 	public virtual bool active_mic { get { return false; } set { } }
+ 	public virtual bool mute { get { return false; } }
++	/* Number of discrete voice call volume levels the audio hardware
++	 * supports, as advertised by the sound server; 0 if unknown. */
++	public virtual uint phone_volume_steps { get { return 0; } }
+ 	public bool is_playing { get; protected set; default = false; }
+ 	private Volume _volume;
+ 	private double _pre_clamp_volume;
+-- 
+2.54.0
+

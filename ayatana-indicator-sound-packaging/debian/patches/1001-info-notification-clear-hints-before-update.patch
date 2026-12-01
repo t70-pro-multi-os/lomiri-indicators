@@ -1,0 +1,31 @@
+From dadce1077df90e23a68f778e8e5946cb7347f1f9 Mon Sep 17 00:00:00 2001
+From: Marius Gripsgard <marius@ubports.com>
+Date: Sun, 25 Oct 2026 00:44:05 +0200
+Subject: [PATCH] info-notification: clear hints before updating the
+ notification
+
+libnotify >= 0.8.4 passes the icon set by notify_notification_update()
+as the image-path hint. Calling clear_hints() afterwards dropped it, so
+the volume notification was shown without an icon.
+---
+ src/info-notification.vala | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/info-notification.vala b/src/info-notification.vala
+index 867d197..3c6bf66 100755
+--- a/src/info-notification.vala
++++ b/src/info-notification.vala
+@@ -84,8 +84,9 @@ public class IndicatorSound.InfoNotification: Notification
+             }
+         }
+ 
+-        n.update (_("Volume"), volume_label, icon);
++        /* clear_hints() must come first: libnotify >= 0.8.4 passes the icon as the image-path hint */
+         n.clear_hints();
++        n.update (_("Volume"), volume_label, icon);
+         n.set_hint ("x-lomiri-non-shaped-icon", "true");
+         n.set_hint ("x-lomiri-private-synchronous", "true");
+         n.set_hint ("x-lomiri-value-bar-tint", is_high_volume ? "true" : "false");
+-- 
+2.43.0
+

@@ -1,0 +1,404 @@
+Description: Output choice in the sound menu
+ Android's volume panel lets the user pick where the sound goes (the device's
+ speaker, wired or USB headphones, a Bluetooth device); the sound menu only
+ showed which output was in use. This adds a section of radio items right
+ after the volume slider of the phone and desktop menus, one for each output
+ that can be played to now: a sink, or each port of a sink. On the droid HAL's
+ sink only the ports it reports as connected count (it lists every device of
+ the audio policy configuration), not the parking port or the combined ones
+ for ringtones. Choosing one makes its sink the default, which the streams
+ not moved by hand follow, and its port the active one. The indicator now
+ also follows default sink changes (server events) for its icon.
+ .
+ libpulse.vapi's pa_sink_port_info has no 'available' field, so a small
+ header reads it.
+Author: t70 port <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-28
+---
+diff --git a/src/service.vala b/src/service.vala
+index 33980f6..3ad765f 100644
+--- a/src/service.vala
++++ b/src/service.vala
+@@ -97,6 +97,7 @@ public class IndicatorSound.Service: Object {
+         this.actions.add_action (this.create_mic_volume_action ());
+         this.actions.add_action (this.create_high_volume_action ());
+         this.actions.add_action (this.create_volume_sync_action ());
++        this.actions.add_action (this.create_output_action ());
+ 
+         this.menus = new HashTable<string, SoundMenu> (str_hash, str_equal);
+         this.menus.insert ("desktop_greeter", new SoundMenu (null, SoundMenu.DisplayFlags.SHOW_MUTE | SoundMenu.DisplayFlags.HIDE_PLAYERS | SoundMenu.DisplayFlags.GREETER_PLAYERS));
+@@ -116,6 +117,9 @@ public class IndicatorSound.Service: Object {
+             this.volume_control.active_output_changed.connect (menu.update_volume_slider);
+         });
+ 
++        this.volume_control.outputs_changed.connect (this.update_output_menus);
++        this.update_output_menus ();
++
+         this.menus.@foreach ( (profile, menu) => {
+             menu.last_player_updated.connect ((player_id) => {
+                 this._accounts_service_access.last_running_player = player_id;
+@@ -382,6 +386,38 @@ public class IndicatorSound.Service: Object {
+     }
+ 
+     SimpleAction mute_action;
++    /* The output in use, as the target of the menu's output radio items;
++     * activating one sends the sound there. Handlers are methods, not
++     * closures over the action, which would keep the service alive from
++     * the volume control's signal. */
++    SimpleAction output_action;
++
++    Action create_output_action () {
++        this.output_action = new SimpleAction.stateful ("output", VariantType.STRING,
++                                                        new Variant.string (this.volume_control.active_output_id ()));
++        this.output_action.activate.connect (this.activate_output);
++        this.volume_control.outputs_changed.connect (this.update_output_action);
++        return this.output_action;
++    }
++
++    void update_output_menus () {
++        var outputs = this.volume_control.outputs ();
++        foreach (var profile in new string[] { "phone", "desktop" }) {
++            var menu = this.menus.lookup (profile);
++            if (menu != null)
++                menu.update_outputs (outputs);
++        }
++    }
++
++    void activate_output (SimpleAction action, Variant? param) {
++        if (param != null)
++            this.volume_control.select_output (param.get_string ());
++    }
++
++    void update_output_action () {
++        this.output_action.set_state (new Variant.string (this.volume_control.active_output_id ()));
++    }
++
+     Action create_mute_action () {
+ 
+         if (AyatanaCommon.utils_is_lomiri())
+diff --git a/src/sink-port-available.h b/src/sink-port-available.h
+new file mode 100644
+index 0000000..dee4b88
+--- /dev/null
++++ b/src/sink-port-available.h
+@@ -0,0 +1,21 @@
++/*
++ * Copyright 2026 Teclast T70 Pro port
++ *
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; version 3.
++ */
++
++#ifndef SINK_PORT_AVAILABLE_H
++#define SINK_PORT_AVAILABLE_H
++
++#include <pulse/introspect.h>
++
++/* libpulse.vapi's pa_sink_port_info stops at priority; the availability
++ * (pa_port_available_t, PulseAudio 2.0) comes after it. */
++static inline int indicator_sound_sink_port_available (const void *port)
++{
++    return ((const pa_sink_port_info *) port)->available;
++}
++
++#endif
+diff --git a/src/sound-menu.vala b/src/sound-menu.vala
+index 574e849..49bc263 100644
+--- a/src/sound-menu.vala
++++ b/src/sound-menu.vala
+@@ -294,9 +294,56 @@ public class SoundMenu: Object
+         }
+     }
+ 
++    /* The output choice, a section of radio items right after the volume
++     * section while there is at least one output. */
++    public void update_outputs (VolumeControl.Output[] outputs) {
++        var signature = new StringBuilder ();
++        foreach (var output in outputs) {
++            signature.append (output.id);
++            signature.append_c ('\n');
++            signature.append (output.label);
++            signature.append_c ('\n');
++        }
++        if (signature.str == this.output_signature)
++            return;
++        this.output_signature = signature.str;
++
++        if (outputs.length == 0) {
++            if (this.output_section != null) {
++                int index = find_section (this.output_section);
++                if (index != -1)
++                    this.menu.remove (index);
++                this.output_section = null;
++            }
++            return;
++        }
++
++        if (this.output_section == null) {
++            this.output_section = new Menu ();
++            this.menu.insert_section (find_section (this.volume_section) + 1, null, this.output_section);
++        }
++        this.output_section.remove_all ();
++        foreach (var output in outputs) {
++            var item = new MenuItem (output.label, null);
++            item.set_action_and_target_value ("indicator.output", new Variant.string (output.id));
++            this.output_section.append_item (item);
++        }
++    }
++
++    int find_section (Menu section) {
++        int n = this.menu.get_n_items ();
++        for (int i = 0; i < n; i++) {
++            if (this.menu.get_item_link (i, Menu.LINK_SECTION) == section)
++                return i;
++        }
++        return -1;
++    }
++
+     public Menu root;
+     public Menu menu;
+     Menu volume_section;
++    Menu? output_section = null;
++    string output_signature = "";
+     bool mic_volume_shown;
+     bool settings_shown = false;
+     bool high_volume_warning_shown = false;
+diff --git a/src/volume-control-pulse.vala b/src/volume-control-pulse.vala
+index 8e95469..31c0e19 100644
+--- a/src/volume-control-pulse.vala
++++ b/src/volume-control-pulse.vala
+@@ -23,6 +23,9 @@ using PulseAudio;
+ using Notify;
+ using Gee;
+ 
++[CCode (cname = "indicator_sound_sink_port_available", cheader_filename = "sink-port-available.h")]
++extern int sink_port_available (void *port);
++
+ public class VolumeControlPulse : VolumeControl
+ {
+     private unowned PulseAudio.GLibMainLoop loop = null;
+@@ -57,6 +60,13 @@ public class VolumeControlPulse : VolumeControl
+     private AccountsServiceAccess _accounts_service_access;
+     private bool _external_mic_detected = false;
+     private bool _source_sink_mic_activated = false;
++    private VolumeControl.Output[] _outputs = {};
++    private string _active_output_id = "";
++    private VolumeControl.Output[] _scan_outputs = {};
++    private string _scan_active_output_id = "";
++    private string _scan_default_sink = "";
++    private bool _scanning_outputs = false;
++    private bool _rescan_outputs = false;
+     private uint _phone_volume_steps = 0;
+ 
+     /** true when a microphone is active **/
+@@ -176,6 +186,13 @@ public class VolumeControlPulse : VolumeControl
+         {
+             case Context.SubscriptionEventType.SINK:
+                 update_sink ();
++                update_outputs ();
++                break;
++
++            case Context.SubscriptionEventType.SERVER:
++                /* The default sink changed. */
++                update_sink ();
++                update_outputs ();
+                 break;
+ 
+             case Context.SubscriptionEventType.SINK_INPUT:
+@@ -506,15 +523,20 @@ public class VolumeControlPulse : VolumeControl
+                     c.subscribe (PulseAudio.Context.SubscriptionMask.SINK |
+                             PulseAudio.Context.SubscriptionMask.SINK_INPUT |
+                             PulseAudio.Context.SubscriptionMask.SOURCE |
+-                            PulseAudio.Context.SubscriptionMask.SOURCE_OUTPUT);
++                            PulseAudio.Context.SubscriptionMask.SOURCE_OUTPUT |
++                            PulseAudio.Context.SubscriptionMask.SERVER);
+                 } else {
+                     c.subscribe (PulseAudio.Context.SubscriptionMask.SINK |
+                             PulseAudio.Context.SubscriptionMask.SOURCE |
+-                            PulseAudio.Context.SubscriptionMask.SOURCE_OUTPUT);
++                            PulseAudio.Context.SubscriptionMask.SOURCE_OUTPUT |
++                            PulseAudio.Context.SubscriptionMask.SERVER);
+                 }
+                 c.set_subscribe_callback (context_events_cb);
+                 update_sink ();
+                 update_source ();
++                _scanning_outputs = false;
++                _rescan_outputs = false;
++                update_outputs ();
+                 this.ready = true; // true because we're connected to the pulse server
+                 break;
+ 
+@@ -624,6 +646,146 @@ public class VolumeControlPulse : VolumeControl
+         return _active_output;
+     }
+ 
++    /* Outputs: each sink, or each port of a sink that can be played to now,
++     * as the output choice of Android's volume panel. Choosing one makes its
++     * sink the default (the streams that were not moved by hand follow it)
++     * and, for a port, makes that port the sink's active one. */
++    public override VolumeControl.Output[] outputs ()
++    {
++        return _outputs;
++    }
++
++    public override string active_output_id ()
++    {
++        return _active_output_id;
++    }
++
++    public override void select_output (string id)
++    {
++        if (context == null || context.get_state () != Context.State.READY)
++            return;
++
++        var parts = id.split ("\t", 2);
++        if (parts.length == 2)
++            context.set_sink_port_by_name (parts[0], parts[1], null);
++        context.set_default_sink (parts[0], null);
++    }
++
++    private void update_outputs ()
++    {
++        if (context == null || context.get_state () != Context.State.READY)
++            return;
++        if (_scanning_outputs) {
++            _rescan_outputs = true;
++            return;
++        }
++        _scanning_outputs = true;
++        context.get_server_info (outputs_server_info_cb);
++    }
++
++    private void outputs_server_info_cb (Context c, ServerInfo? i)
++    {
++        if (i == null) {
++            _scanning_outputs = false;
++            return;
++        }
++        _scan_outputs = {};
++        _scan_active_output_id = "";
++        _scan_default_sink = i.default_sink_name ?? "";
++        c.get_sink_info_list (outputs_sink_info_cb);
++    }
++
++    private void outputs_sink_info_cb (Context c, SinkInfo? sink, int eol)
++    {
++        if (eol != 0) {
++            _scanning_outputs = false;
++            if (eol > 0)
++                publish_outputs ();
++            if (_rescan_outputs) {
++                _rescan_outputs = false;
++                update_outputs ();
++            }
++            return;
++        }
++        if (sink != null)
++            add_sink_outputs (sink);
++    }
++
++    private static string port_label (SinkPortInfo *port, bool droid)
++    {
++        unowned string name = port->name;
++
++        if (droid) {
++            if (name.contains ("usb"))
++                return name.contains ("headset") ? _("Usb headphones") : _("Usb speaker");
++            if (name.contains ("headset") || name.contains ("headphone"))
++                return _("Headphones");
++            if (name.contains ("speaker"))
++                return _("Speakers");
++        }
++        return port->description ?? name;
++    }
++
++    private void add_sink_outputs (SinkInfo sink)
++    {
++        unowned string? device_class = sink.proplist.gets ("device.class");
++        if (device_class == "abstract" || device_class == "filter" || device_class == "monitor")
++            return;
++
++        /* The droid HAL's sink lists every device of the audio policy
++         * configuration as a port; only the ones it reports as connected
++         * (speaker, wired, USB) are outputs, not Bluetooth SCO, FM or docks,
++         * nor the parking port or the combined ones for ringtones. */
++        bool droid = sink.driver != null && sink.driver.contains ("droid");
++        bool is_default = (sink.name == _scan_default_sink);
++        unowned string? active_port = (sink.active_port != null) ? sink.active_port->name : null;
++        VolumeControl.Output[] ports = {};
++        string[] port_names = {};
++
++        for (uint32 n = 0; n < sink.n_ports; n++) {
++            SinkPortInfo *port = sink.ports[n];
++            int available = sink_port_available (port);
++
++            if (available == PortAvailable.NO || port->name.contains ("parking") || port->name.contains ("+"))
++                continue;
++            if (droid && available != PortAvailable.YES)
++                continue;
++            ports += new VolumeControl.Output (sink.name + "\t" + port->name, port_label (port, droid));
++            port_names += port->name;
++        }
++
++        if (!droid && ports.length <= 1) {
++            /* One output for the whole sink, named after the device. */
++            var output = new VolumeControl.Output (ports.length == 1 ? ports[0].id : sink.name,
++                                                   sink.description ?? sink.name);
++            _scan_outputs += output;
++            if (is_default)
++                _scan_active_output_id = output.id;
++            return;
++        }
++
++        for (int n = 0; n < ports.length; n++) {
++            _scan_outputs += ports[n];
++            if (is_default && port_names[n] == active_port)
++                _scan_active_output_id = ports[n].id;
++        }
++    }
++
++    private void publish_outputs ()
++    {
++        bool changed = (_scan_outputs.length != _outputs.length) || (_scan_active_output_id != _active_output_id);
++
++        for (int n = 0; !changed && n < _scan_outputs.length; n++)
++            changed = (_scan_outputs[n].id != _outputs[n].id) || (_scan_outputs[n].label != _outputs[n].label);
++
++        _outputs = (owned) _scan_outputs;
++        _scan_outputs = {};
++        _active_output_id = _scan_active_output_id;
++
++        if (changed)
++            this.outputs_changed ();
++    }
++
+     /* Volume operations */
+     public static PulseAudio.Volume double_to_volume (double vol)
+     {
+diff --git a/src/volume-control.vala b/src/volume-control.vala
+index 048db60..c308cd6 100644
+--- a/src/volume-control.vala
++++ b/src/volume-control.vala
+@@ -87,4 +87,20 @@ public abstract class VolumeControl : Object
+ 
+ 	public abstract VolumeControl.ActiveOutput active_output();
+ 	public signal void active_output_changed (VolumeControl.ActiveOutput active_output);
++
++	/* A place the sound can be sent to: a sink, or one port of a sink. */
++	public class Output : Object {
++		public string id { get; construct; }
++		public string label { get; construct; }
++
++		public Output (string id, string label) {
++			Object (id: id, label: label);
++		}
++	}
++
++	/* The outputs that can be chosen now, the one in use and choosing one. */
++	public virtual Output[] outputs () { return {}; }
++	public virtual string active_output_id () { return ""; }
++	public virtual void select_output (string id) { }
++	public signal void outputs_changed ();
+ }

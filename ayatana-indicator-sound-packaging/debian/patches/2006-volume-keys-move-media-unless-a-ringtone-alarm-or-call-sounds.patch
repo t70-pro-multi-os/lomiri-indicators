@@ -1,0 +1,266 @@
+Description: volume keys move media unless a ringtone, alarm or call sounds
+ Ubuntu Touch's volume keys moved the alert role's volume (ringtone and
+ notifications) whenever no stream of the four roles was playing, so the
+ side keys changed the ringtone on a tablet that rarely rings. Android
+ (9 and later on phones, always on tablets) moves media then, and the
+ ringtone and notifications' volume only while one of them sounds, the
+ alarm's while an alarm sounds and the call's during a call. With no
+ stream of the four roles active the keys, the menu's volume slider and
+ the volume read back now use the multimedia role's entry; the active
+ stream maps alert, alarm and phone to their own and anything else to
+ media.
+ .
+ The volume OSD (Lomiri shows only its body above the bar) names the
+ stream the keys moved, then where it plays: "Media (Speakers)",
+ "Ringtone and notifications (Headphones)", "Calls", "Alarms", with the
+ sound menu's translated names for them.
+Author: lexia lim <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-30
+---
+Index: src/po/ko.po
+===================================================================
+--- src.orig/po/ko.po
++++ src/po/ko.po
+@@ -326,18 +326,18 @@ msgstr "취소"
+ msgid "Apps"
+ msgstr "앱"
+ 
+-#: src/sound-menu.vala
++#: src/sound-menu.vala src/volume-control.vala
+ msgid "Media"
+ msgstr "미디어"
+ 
+-#: src/sound-menu.vala
++#: src/sound-menu.vala src/volume-control.vala
+ msgid "Calls"
+ msgstr "통화"
+ 
+-#: src/sound-menu.vala
++#: src/sound-menu.vala src/volume-control.vala
+ msgid "Ringtone and notifications"
+ msgstr "벨소리 및 알림"
+ 
+-#: src/sound-menu.vala
++#: src/sound-menu.vala src/volume-control.vala
+ msgid "Alarms"
+ msgstr "알람"
+Index: src/src/info-notification.vala
+===================================================================
+--- src.orig/src/info-notification.vala
++++ src/src/info-notification.vala
+@@ -40,12 +40,16 @@ public class IndicatorSound.InfoNotifica
+     }
+ 
+ 
+-    public void show (VolumeControl.ActiveOutput active_output,
++    public void show (VolumeControl.Stream stream,
++                      VolumeControl.ActiveOutput active_output,
+                       double volume,
+                       bool is_high_volume) {
+ 
+-        /* Determine Label */
+-        string volume_label = get_notification_label (active_output);
++        /* Determine Label: the stream the keys moved, and where it plays */
++        string volume_label = VolumeControl.stream_label (stream);
++        unowned string output_label = get_notification_label (active_output);
++        if (output_label != "")
++            volume_label = "%s (%s)".printf (volume_label, output_label);
+ 
+         /* Choose an icon */
+         unowned string icon = get_volume_notification_icon (active_output, volume, is_high_volume);
+Index: src/src/service.vala
+===================================================================
+--- src.orig/src/service.vala
++++ src/src/service.vala
+@@ -370,7 +370,8 @@ public class IndicatorSound.Service: Obj
+ 
+     private void update_notification () {
+         if (!_volume_warning.active && !block_info_notifications) {
+-            _info_notification.show(this.volume_control.active_output(),
++            _info_notification.show(this.volume_control.active_stream,
++                        this.volume_control.active_output(),
+                         get_volume_percent(),
+                                     _volume_warning.high_volume);
+         }
+Index: src/src/volume-control-pulse.vala
+===================================================================
+--- src.orig/src/volume-control-pulse.vala
++++ src/src/volume-control-pulse.vala
+@@ -396,7 +396,9 @@ public class VolumeControlPulse : Volume
+         }
+ 
+         if (message.get_message_type () == DBusMessageType.SIGNAL) {
+-            string active_role_objp = _objp_role_alert;
++            /* With no stream of the four roles sounding the keys move media's
++             * entry, as on Android. */
++            string active_role_objp = _objp_role_multimedia;
+             if (_active_sink_input != -1)
+                 active_role_objp = _sink_input_hash.get (_active_sink_input);
+ 
+@@ -436,23 +438,16 @@ public class VolumeControlPulse : Volume
+ 
+     private VolumeControl.Stream calculate_active_stream()
+     {
+-        if (_active_sink_input != -1) {
+-            var path = _sink_input_hash[_active_sink_input];
+-            if (path == _objp_role_multimedia)
+-                return Stream.MULTIMEDIA;
+-            if (path == _objp_role_alarm)
+-                return Stream.ALARM;
+-            if (path == _objp_role_phone)
+-                return Stream.PHONE;
+-        }
+-
+-        return VolumeControl.Stream.ALERT;
++        string? role = null;
++        if (_active_sink_input != -1)
++            role = role_of_entry (_sink_input_hash[_active_sink_input]);
++        return VolumeControl.stream_for_role (role);
+     }
+ 
+     private async void update_active_sink_input (int32 index)
+     {
+         if ((index == -1) || (index != _active_sink_input && index in _sink_input_list)) {
+-            string sink_input_objp = _objp_role_alert;
++            string sink_input_objp = _objp_role_multimedia;
+             if (index != -1)
+                 sink_input_objp = _sink_input_hash.get (index);
+             _active_sink_input = index;
+@@ -1415,7 +1410,7 @@ public class VolumeControlPulse : Volume
+ 
+     private async void set_volume_active_role ()
+     {
+-        string active_role_objp = _objp_role_alert;
++        string active_role_objp = _objp_role_multimedia;
+ 
+         if (_active_sink_input != -1 && _active_sink_input in _sink_input_list)
+             active_role_objp = _sink_input_hash.get (_active_sink_input);
+Index: src/src/volume-control.vala
+===================================================================
+--- src.orig/src/volume-control.vala
++++ src/src/volume-control.vala
+@@ -58,7 +58,36 @@ public abstract class VolumeControl : Ob
+ 		_options = options;
+ 	}
+ 
+-	public Stream active_stream { get; protected set; default = Stream.ALERT; }
++	/* Media until a stream of another kind sounds (see stream_for_role). */
++	public Stream active_stream { get; protected set; default = Stream.MULTIMEDIA; }
++
++	/* The stream the volume keys move while a stream of this role is the
++	 * active one, and with none (null): as on Android (9 and later; tablets
++	 * always), media unless a ringtone or notification (Ubuntu Touch's alert
++	 * role), an alarm or a call is sounding. */
++	public static Stream stream_for_role (string? role) {
++		if (role == "alert")
++			return Stream.ALERT;
++		if (role == "alarm")
++			return Stream.ALARM;
++		if (role == "phone")
++			return Stream.PHONE;
++		return Stream.MULTIMEDIA;
++	}
++
++	/* What the volume OSD calls a stream: the sound menu's names for them. */
++	public static unowned string stream_label (Stream stream) {
++		switch (stream) {
++			case Stream.ALERT:
++				return _("Ringtone and notifications");
++			case Stream.ALARM:
++				return _("Alarms");
++			case Stream.PHONE:
++				return _("Calls");
++			default:
++				return _("Media");
++		}
++	}
+ 	public bool ready { get; protected set; default = false; }
+ 	public virtual bool active_mic { get { return false; } set { } }
+ 	public virtual bool mute { get { return false; } }
+Index: src/tests/notifications-test.cc
+===================================================================
+--- src.orig/tests/notifications-test.cc
++++ src/tests/notifications-test.cc
+@@ -285,6 +285,53 @@ TEST_F(NotificationsTest, VolumeChanges)
+     ASSERT_EQ(0, notev.size());
+ }
+ 
++TEST_F(NotificationsTest, OSDNamesTheStream) {
++    auto options = optionsMock();
++    auto volumeControl = volumeControlMock(options);
++    auto volumeWarning = volumeWarningMock(options);
++    auto accountsService = std::make_shared<AccountsServiceAccess>();
++    // cppcheck-suppress unreadVariable
++    auto soundService = standardService(volumeControl, playerListMock(), options, volumeWarning, accountsService);
++
++    /* With nothing sounding the keys move media */
++    EXPECT_EQ(VOLUME_CONTROL_STREAM_MULTIMEDIA, volume_control_get_active_stream (volumeControl.get()));
++    notifications->clearNotifications();
++    setMockVolume(volumeControl, 0.50);
++    loop(50);
++    auto notev = notifications->getNotifications();
++    ASSERT_EQ(1, notev.size());
++    EXPECT_EQ("Volume", notev[0].summary);
++    EXPECT_EQ("Media (Speakers)", notev[0].body);
++
++    const std::pair<VolumeControlStream, std::string> streams[] = {
++        { VOLUME_CONTROL_STREAM_ALERT, "Ringtone and notifications (Speakers)" },
++        { VOLUME_CONTROL_STREAM_PHONE, "Calls (Speakers)" },
++        { VOLUME_CONTROL_STREAM_ALARM, "Alarms (Speakers)" },
++    };
++    double v = 0.50;
++    for (const auto& s : streams) {
++        volume_control_mock_mock_set_active_stream (VOLUME_CONTROL_MOCK (volumeControl.get()), s.first);
++        notifications->clearNotifications();
++        v += 0.05;
++        setMockVolume(volumeControl, v);
++        loop(50);
++        notev = notifications->getNotifications();
++        ASSERT_EQ(1, notev.size());
++        EXPECT_EQ(s.second, notev[0].body);
++    }
++
++    /* Where it plays follows the stream's name */
++    volume_control_mock_mock_set_active_stream (VOLUME_CONTROL_MOCK (volumeControl.get()), VOLUME_CONTROL_STREAM_MULTIMEDIA);
++    volume_control_mock_mock_set_active_output (VOLUME_CONTROL_MOCK (volumeControl.get()), VOLUME_CONTROL_ACTIVE_OUTPUT_HEADPHONES);
++    loop(50);
++    notifications->clearNotifications();
++    setMockVolume(volumeControl, 0.30);
++    loop(50);
++    notev = notifications->getNotifications();
++    ASSERT_EQ(1, notev.size());
++    EXPECT_EQ("Media (Headphones)", notev[0].body);
++}
++
+ TEST_F(NotificationsTest, DISABLED_StreamChanges) {
+     auto options = optionsMock();
+     auto volumeControl = volumeControlMock(options);
+Index: src/tests/volume-control-test.cc
+===================================================================
+--- src.orig/tests/volume-control-test.cc
++++ src/tests/volume-control-test.cc
+@@ -93,3 +93,23 @@ TEST_F(VolumeControlTest, DISABLED_Basic
+     g_clear_object(&options);
+     g_clear_pointer(&pgloop, pa_glib_mainloop_free);
+ }
++
++/* The volume keys move media unless a ringtone or notification, an alarm or
++ * a call is sounding, as on Android; with no stream sounding, media. */
++TEST(VolumeKeysStream, MediaUnlessRingingAlarmOrCall) {
++    EXPECT_EQ(VOLUME_CONTROL_STREAM_MULTIMEDIA, volume_control_stream_for_role (nullptr));
++    EXPECT_EQ(VOLUME_CONTROL_STREAM_MULTIMEDIA, volume_control_stream_for_role ("multimedia"));
++    EXPECT_EQ(VOLUME_CONTROL_STREAM_ALERT, volume_control_stream_for_role ("alert"));
++    EXPECT_EQ(VOLUME_CONTROL_STREAM_ALARM, volume_control_stream_for_role ("alarm"));
++    EXPECT_EQ(VOLUME_CONTROL_STREAM_PHONE, volume_control_stream_for_role ("phone"));
++    /* Roles outside the four follow media's keys, as their volumes do */
++    EXPECT_EQ(VOLUME_CONTROL_STREAM_MULTIMEDIA, volume_control_stream_for_role ("music"));
++    EXPECT_EQ(VOLUME_CONTROL_STREAM_MULTIMEDIA, volume_control_stream_for_role ("event"));
++}
++
++TEST(VolumeKeysStream, StreamNames) {
++    EXPECT_STREQ("Media", volume_control_stream_label (VOLUME_CONTROL_STREAM_MULTIMEDIA));
++    EXPECT_STREQ("Ringtone and notifications", volume_control_stream_label (VOLUME_CONTROL_STREAM_ALERT));
++    EXPECT_STREQ("Alarms", volume_control_stream_label (VOLUME_CONTROL_STREAM_ALARM));
++    EXPECT_STREQ("Calls", volume_control_stream_label (VOLUME_CONTROL_STREAM_PHONE));
++}

@@ -1,0 +1,535 @@
+Description: the apps playing, each with its own volume, in the sound menu
+ Below the volume slider and the output choice, the phone and desktop
+ sound menus list the apps playing now, as Settings > Sound does: for each
+ app a slider with its name and icon (from the desktop entry of its
+ AppArmor label, its application.id or its binary) setting the app's own
+ volume (app-volumes, a fraction of the volume of the kind of sound it
+ follows, patch 2003), and a switch muting its streams. The section
+ follows the sink inputs as they come and go; it leaves out the
+ indicator's own streams, calls, event sounds and streams no app owns.
+Author: lexia lim <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-29
+
+--- a/po/ko.po
++++ b/po/ko.po
+@@ -322,3 +322,6 @@ msgstr "확인"
+ #: src/warn-notification.vala:51
+ msgid "Cancel"
+ msgstr "취소"
++
++msgid "Apps"
++msgstr "앱"
+--- a/src/service.vala
++++ b/src/service.vala
+@@ -120,6 +120,10 @@ public class IndicatorSound.Service: Obj
+         this.volume_control.outputs_changed.connect (this.update_output_menus);
+         this.update_output_menus ();
+ 
++        this.volume_control.apps_changed.connect (this.update_app_menus);
++        this.volume_control.app_volumes_changed.connect (this.update_app_volume_states);
++        this.update_app_menus ();
++
+         this.menus.@foreach ( (profile, menu) => {
+             menu.last_player_updated.connect ((player_id) => {
+                 this._accounts_service_access.last_running_player = player_id;
+@@ -421,6 +425,82 @@ public class IndicatorSound.Service: Obj
+         }
+     }
+ 
++    /* The app section: an app-volume-N slider action and an app-mute-N
++     * switch action for each app playing, N kept for an app while it plays. */
++    Gee.HashMap<string, int> app_slots = new Gee.HashMap<string, int> ();
++
++    void update_app_menus () {
++        var apps = this.volume_control.apps ();
++        var keys = new Gee.HashSet<string> ();
++        foreach (var app in apps)
++            keys.add (app.key);
++        foreach (var key in app_slots.keys.to_array ()) {
++            if (!(key in keys)) {
++                int n = app_slots[key];
++                this.actions.remove_action ("app-volume-%d".printf (n));
++                this.actions.remove_action ("app-mute-%d".printf (n));
++                app_slots.unset (key);
++            }
++        }
++        int[] slots = new int[apps.length];
++        for (int i = 0; i < apps.length; i++) {
++            var app = apps[i];
++            if (!app_slots.has_key (app.key)) {
++                int n = 0;
++                while (n in app_slots.values)
++                    n++;
++                app_slots[app.key] = n;
++                add_app_actions (n, app.key);
++            }
++            slots[i] = app_slots[app.key];
++            var mute = this.actions.lookup_action ("app-mute-%d".printf (slots[i])) as SimpleAction;
++            if (mute != null)
++                mute.set_state (new Variant.boolean (app.muted));
++        }
++        foreach (var profile in new string[] { "phone", "desktop" }) {
++            var menu = this.menus.lookup (profile);
++            if (menu != null)
++                menu.update_apps (apps, slots);
++        }
++    }
++
++    void add_app_actions (int n, string key) {
++        var volume = new SimpleAction.stateful ("app-volume-%d".printf (n), null,
++                                                new Variant.double (this.volume_control.app_volume (key)));
++        volume.change_state.connect ((action, val) => {
++            double v = val.get_double ().clamp (0.0, 1.0);
++            action.set_state (new Variant.double (v));
++            this.volume_control.set_app_volume (key, v);
++        });
++        this.actions.add_action (volume);
++
++        SimpleAction mute;
++        if (AyatanaCommon.utils_is_lomiri ()) {
++            mute = new SimpleAction.stateful ("app-mute-%d".printf (n), null, new Variant.boolean (false));
++            mute.activate.connect ((action, param) => {
++                action.change_state (new Variant.boolean (!action.get_state ().get_boolean ()));
++            });
++        } else {
++            mute = new SimpleAction.stateful ("app-mute-%d".printf (n), VariantType.BOOLEAN, new Variant.boolean (false));
++            mute.activate.connect ((action, param) => {
++                action.change_state (param);
++            });
++        }
++        mute.change_state.connect ((action, val) => {
++            action.set_state (val);
++            this.volume_control.set_app_mute (key, val.get_boolean ());
++        });
++        this.actions.add_action (mute);
++    }
++
++    void update_app_volume_states () {
++        foreach (var entry in app_slots.entries) {
++            var action = this.actions.lookup_action ("app-volume-%d".printf (entry.value)) as SimpleAction;
++            if (action != null)
++                action.set_state (new Variant.double (this.volume_control.app_volume (entry.key)));
++        }
++    }
++
+     void activate_output (SimpleAction action, Variant? param) {
+         if (param != null)
+             this.volume_control.select_output (param.get_string ());
+--- a/src/sound-menu.vala
++++ b/src/sound-menu.vala
+@@ -330,6 +330,61 @@ public class SoundMenu: Object
+         }
+     }
+ 
++    /* The apps playing now, a section after the output choice (or after the
++     * volume section when there is none): for each app a slider of its own
++     * volume, with its name and icon, then a switch muting it. @slots are
++     * the numbers of their indicator.app-volume-N and app-mute-N actions. */
++    public void update_apps (VolumeControl.App[] apps, int[] slots) {
++        var signature = new StringBuilder ();
++        for (int i = 0; i < apps.length; i++)
++            signature.append ("%d\t%s\t%s\n".printf (slots[i], apps[i].key, apps[i].name));
++        if (signature.str == this.apps_signature)
++            return;
++        this.apps_signature = signature.str;
++
++        if (apps.length == 0) {
++            if (this.apps_section != null) {
++                int index = find_section (this.apps_section);
++                if (index != -1)
++                    this.menu.remove (index);
++                this.apps_section = null;
++            }
++            return;
++        }
++
++        if (this.apps_section == null) {
++            this.apps_section = new Menu ();
++            int after = this.output_section != null ? find_section (this.output_section)
++                                                    : find_section (this.volume_section);
++            this.menu.insert_section (after + 1, _("Apps"), this.apps_section);
++        }
++        this.apps_section.remove_all ();
++        for (int i = 0; i < apps.length; i++) {
++            var app = apps[i];
++            this.apps_section.append_item (create_app_slider_menu_item (app.name, "indicator.app-volume-%d".printf (slots[i]), app.icon));
++            if (AyatanaCommon.utils_is_lomiri ()) {
++                this.apps_section.append (_("Mute"), "indicator.app-mute-%d".printf (slots[i]));
++            } else {
++                var item = new MenuItem (_("Mute"), "indicator.app-mute-%d(true)".printf (slots[i]));
++                item.set_attribute ("x-ayatana-type", "s", "org.ayatana.indicator.switch");
++                this.apps_section.append_item (item);
++            }
++        }
++    }
++
++    MenuItem create_app_slider_menu_item (string label, string action, GLib.Icon icon) {
++        var slider = new MenuItem (label, action);
++        slider.set_attribute ("x-ayatana-type", "s", "org.ayatana.indicator.slider");
++        slider.set_attribute_value ("min-icon", icon.serialize ());
++        slider.set_attribute_value ("max-icon", new ThemedIcon.with_default_fallbacks ("audio-volume-high").serialize ());
++        slider.set_attribute ("min-value", "d", 0.0);
++        slider.set_attribute ("max-value", "d", 1.0);
++        slider.set_attribute ("step", "d", 0.01);
++        if (!AyatanaCommon.utils_is_lomiri ())
++            slider.set_attribute ("digits", "y", 2);
++        return slider;
++    }
++
+     int find_section (Menu section) {
+         int n = this.menu.get_n_items ();
+         for (int i = 0; i < n; i++) {
+@@ -344,6 +399,8 @@ public class SoundMenu: Object
+     Menu volume_section;
+     Menu? output_section = null;
+     string output_signature = "";
++    Menu? apps_section = null;
++    string apps_signature = "";
+     bool mic_volume_shown;
+     bool settings_shown = false;
+     bool high_volume_warning_shown = false;
+--- a/src/volume-control-pulse.vala
++++ b/src/volume-control-pulse.vala
+@@ -84,6 +84,21 @@ public class VolumeControlPulse : Volume
+     private HashMap<string, uint32> _role_volumes = new HashMap<string, uint32> ();
+     private GLib.Settings? _app_settings = null;
+ 
++    /* The apps playing now, for the sound menu's app section: every app's
++     * playing stream but this indicator's own, a call's, event sounds (a
++     * notification sound is over before the menu could show it) and a
++     * stream no app owns, by the key app-volumes keeps apps by. Settings >
++     * Sound lists the same apps the same way. */
++    private class AppStream : Object {
++        public string key = "";
++        public string name = "";
++        public GLib.Icon? icon = null;
++        public bool muted = false;
++    }
++    private HashMap<uint32, AppStream> _app_streams = new HashMap<uint32, AppStream> ();
++    private HashMap<string, AppStream> _app_descriptions = new HashMap<string, AppStream> ();
++    private string _apps_signature = "";
++
+     /** true when a microphone is active **/
+     public override bool active_mic { get; set; default = false; }
+ 
+@@ -118,6 +133,7 @@ public class VolumeControlPulse : Volume
+         if (schema != null && schema.has_key ("app-volumes")) {
+             _app_settings = new GLib.Settings ("org.ayatana.indicator.sound");
+             _app_settings.changed["app-volumes"].connect (() => {
++                app_volumes_changed ();
+                 if (_pulse_use_stream_restore) {
+                     sync_app_entries.begin ();
+                     follow_all ();
+@@ -234,6 +250,7 @@ public class VolumeControlPulse : Volume
+ 
+                     case Context.SubscriptionEventType.REMOVE:
+                         remove_sink_input_from_list (index);
++                        untrack_app_stream (index);
+                         break;
+                     default:
+                         debug ("Sink input event not known.");
+@@ -533,6 +550,7 @@ public class VolumeControlPulse : Volume
+         add_sink_input_into_list (i);
+         if (_pulse_use_stream_restore)
+             apply_follow_volume (c, i);
++        track_app_stream (c, i);
+     }
+ 
+     private string? role_of_entry (string? path)
+@@ -737,6 +755,197 @@ public class VolumeControlPulse : Volume
+             if (i.corked == 0)
+                 add_sink_input_into_list (i);
+         }
++        track_app_stream (c, i);
++    }
++
++    private void track_app_stream (Context c, SinkInputInfo i)
++    {
++        unowned string? role = i.proplist.gets (Proplist.PROP_MEDIA_ROLE);
++        bool own = i.client == c.get_index ();
++        bool anonymous = i.client == PulseAudio.INVALID_INDEX
++                         || (i.proplist.gets (Proplist.PROP_APPLICATION_NAME) == null
++                             && i.proplist.gets (Proplist.PROP_APPLICATION_PROCESS_ID) == null);
++        string? key = app_key_of (i.proplist);
++        if (own || anonymous || key == null || role == "phone"
++                || (role != null && role in _derived_alert_roles)
++                || i.corked != 0 || i.has_volume == 0 || i.volume_writable == 0) {
++            untrack_app_stream (i.index);
++            return;
++        }
++        var described = describe_app (i.proplist, key);
++        var stream = new AppStream ();
++        stream.key = key;
++        stream.name = described.name;
++        stream.icon = described.icon;
++        stream.muted = i.mute != 0;
++        _app_streams[i.index] = stream;
++        publish_apps ();
++    }
++
++    private void untrack_app_stream (uint32 index)
++    {
++        if (_app_streams.unset (index))
++            publish_apps ();
++    }
++
++    private void track_all_cb (Context c, SinkInputInfo? i, int eol)
++    {
++        if (i != null)
++            track_app_stream (c, i);
++    }
++
++    private void publish_apps ()
++    {
++        var signature = new StringBuilder ();
++        foreach (var app in apps ()) {
++            signature.append (app.key);
++            signature.append_c ('\t');
++            signature.append (app.name);
++            signature.append_c ('\t');
++            signature.append (app.muted ? "1" : "0");
++            signature.append_c ('\n');
++        }
++        if (signature.str == _apps_signature)
++            return;
++        _apps_signature = signature.str;
++        apps_changed ();
++    }
++
++    /* An app's name and icon: from the desktop entry of its confinement (a
++     * click app's AppArmor label is its application id, a snap's is
++     * snap.<snap>.<app>), else of its application.id, else of its binary;
++     * else what its streams say. */
++    private AppStream describe_app (Proplist p, string key)
++    {
++        unowned string? pid = p.gets (Proplist.PROP_APPLICATION_PROCESS_ID);
++        unowned string? id = p.gets (Proplist.PROP_APPLICATION_ID);
++        unowned string? binary = p.gets (Proplist.PROP_APPLICATION_PROCESS_BINARY);
++        unowned string? name = p.gets (Proplist.PROP_APPLICATION_NAME);
++        unowned string? icon_name = p.gets (Proplist.PROP_APPLICATION_ICON_NAME);
++        string cache_key = "%s|%s|%s|%s".printf (pid ?? "", id ?? "", binary ?? "", name ?? "");
++        if (_app_descriptions.has_key (cache_key))
++            return _app_descriptions[cache_key];
++
++        DesktopAppInfo? info = null;
++        if (pid != null)
++            info = desktop_for_process (pid);
++        if (info == null && id != null)
++            info = desktop_entry (id);
++        if (info == null && binary != null)
++            info = desktop_entry (Path.get_basename (binary));
++
++        var d = new AppStream ();
++        d.key = key;
++        if (info != null) {
++            d.name = info.get_name ();
++            d.icon = icon_of (info);
++        } else {
++            d.name = name ?? binary ?? key;
++            if (icon_name != null && icon_name != "")
++                d.icon = new ThemedIcon.with_default_fallbacks (icon_name);
++        }
++        if (d.icon == null)
++            d.icon = new ThemedIcon.with_default_fallbacks ("audio-speakers-symbolic");
++        if (_app_descriptions.size > 200)
++            _app_descriptions.clear ();
++        _app_descriptions[cache_key] = d;
++        return d;
++    }
++
++    private static DesktopAppInfo? desktop_entry (string id)
++    {
++        if (id == "" || "/" in id)
++            return null;
++        return new DesktopAppInfo (id + ".desktop");
++    }
++
++    private static DesktopAppInfo? desktop_for_process (string pid)
++    {
++        string label = "";
++        foreach (unowned string attr in new string[] { "/attr/apparmor/current", "/attr/current" }) {
++            try {
++                if (FileUtils.get_contents ("/proc/" + pid + attr, out label))
++                    break;
++            } catch (FileError e) {
++                label = "";
++            }
++        }
++        label = label.strip ();
++        int mode = label.index_of (" (");
++        if (mode > 0)
++            label = label.substring (0, mode);
++        if (label == "" || label == "unconfined")
++            return null;
++        if (label.has_prefix ("snap.")) {
++            var parts = label.split (".");
++            return parts.length >= 3 ? desktop_entry (parts[1] + "_" + parts[2]) : null;
++        }
++        if (label.split ("_").length == 3)
++            return desktop_entry (label);
++        return null;
++    }
++
++    /* A click app names its icon by a path relative to its package. */
++    private static GLib.Icon? icon_of (DesktopAppInfo info)
++    {
++        string? raw = info.get_string ("Icon");
++        if (raw != null && raw != "" && !Path.is_absolute (raw) && "/" in raw && info.get_filename () != null)
++            return new FileIcon (File.new_for_path (Path.build_filename (Path.get_dirname (info.get_filename ()), raw)));
++        return info.get_icon ();
++    }
++
++    public override VolumeControl.App[] apps ()
++    {
++        var first = new HashMap<string, AppStream> ();
++        var muted = new HashMap<string, bool> ();
++        foreach (var s in _app_streams.values) {
++            if (!first.has_key (s.key)) {
++                first[s.key] = s;
++                muted[s.key] = s.muted;
++            } else if (!s.muted) {
++                muted[s.key] = false;
++            }
++        }
++        var list = new Gee.ArrayList<VolumeControl.App> ();
++        foreach (var entry in first.entries)
++            list.add (new VolumeControl.App (entry.key, entry.value.name, entry.value.icon, muted[entry.key]));
++        list.sort ((a, b) => strcmp (a.name.collate_key (), b.name.collate_key ()));
++        return list.to_array ();
++    }
++
++    public override double app_volume (string key)
++    {
++        return app_factor (key);
++    }
++
++    /* As Settings > Sound keeps it: full volume is no volume of its own,
++     * the app follows its kind of sound. */
++    public override void set_app_volume (string key, double volume)
++    {
++        if (_app_settings == null || key == "")
++            return;
++        volume = volume.clamp (0.0, 1.0);
++        var builder = new VariantBuilder (new VariantType ("a{sd}"));
++        var iter = _app_settings.get_value ("app-volumes").iterator ();
++        string k;
++        double v;
++        while (iter.next ("{sd}", out k, out v)) {
++            if (k != key)
++                builder.add ("{sd}", k, v);
++        }
++        if (volume < 0.995)
++            builder.add ("{sd}", key, volume);
++        _app_settings.set_value ("app-volumes", builder.end ());
++    }
++
++    public override void set_app_mute (string key, bool mute)
++    {
++        if (context == null || context.get_state () != Context.State.READY)
++            return;
++        foreach (var entry in _app_streams.entries) {
++            if (entry.value.key == key)
++                context.set_sink_input_mute (entry.key, mute, null);
++        }
+     }
+ 
+     private void source_output_info_cb (Context c, SourceOutputInfo? i, int eol)
+@@ -768,6 +977,8 @@ public class VolumeControlPulse : Volume
+                             PulseAudio.Context.SubscriptionMask.SERVER);
+                 }
+                 c.set_subscribe_callback (context_events_cb);
++                if (_pulse_use_stream_restore)
++                    c.get_sink_input_info_list (track_all_cb);
+                 update_sink ();
+                 update_source ();
+                 _scanning_outputs = false;
+@@ -778,6 +989,8 @@ public class VolumeControlPulse : Volume
+ 
+             case Context.State.FAILED:
+             case Context.State.TERMINATED:
++                _app_streams.clear ();
++                publish_apps ();
+                 if (_reconnect_timer == 0)
+                     _reconnect_timer = Timeout.add_seconds (2, reconnect_timeout);
+                 break;
+--- a/src/volume-control.vala
++++ b/src/volume-control.vala
+@@ -103,4 +103,29 @@ public abstract class VolumeControl : Ob
+ 	public virtual string active_output_id () { return ""; }
+ 	public virtual void select_output (string id) { }
+ 	public signal void outputs_changed ();
++
++	/* An app playing sound now, as the sound menu lists it: the key its own
++	 * volume is kept by (app-volumes: its application.id, else its
++	 * application.name), its name and icon from its desktop entry, and
++	 * whether all its streams are muted. */
++	public class App : Object {
++		public string key { get; construct; }
++		public string name { get; construct; }
++		public GLib.Icon icon { get; construct; }
++		public bool muted { get; construct; }
++
++		public App (string key, string name, GLib.Icon icon, bool muted) {
++			Object (key: key, name: name, icon: icon, muted: muted);
++		}
++	}
++
++	public virtual App[] apps () { return {}; }
++	/* An app's own volume: the fraction of the volume its streams follow */
++	public virtual double app_volume (string key) { return 1.0; }
++	public virtual void set_app_volume (string key, double volume) { }
++	public virtual void set_app_mute (string key, bool mute) { }
++	/* The apps playing, or their names or mute, changed */
++	public signal void apps_changed ();
++	/* An app's own volume changed (here or in Settings > Sound) */
++	public signal void app_volumes_changed ();
+ }
+--- a/tests/sound-menu.cc
++++ b/tests/sound-menu.cc
+@@ -200,3 +200,45 @@ TEST_F(SoundMenuTest, AddRemovePlayerNoP
+ }
+ 
+ //
++
++TEST_F(SoundMenuTest, AppsSection) {
++    SoundMenu * menu = sound_menu_new (nullptr, SOUND_MENU_DISPLAY_FLAGS_NONE);
++    GMenuModel * mm = G_MENU_MODEL (menu->menu);
++    ASSERT_EQ(1, g_menu_model_get_n_items (mm));
++
++    GIcon * icon = g_themed_icon_new ("firefox");
++    VolumeControlApp * firefox = volume_control_app_new ("firefox_firefox", "Firefox", icon, FALSE);
++    VolumeControlApp * player = volume_control_app_new ("org.gnome.Rhythmbox3", "Rhythmbox", icon, TRUE);
++    VolumeControlApp * apps[] = { firefox, player };
++    gint slots[] = { 0, 3 };
++
++    /* After the volume section: a slider and a mute switch for each app */
++    sound_menu_update_apps (menu, apps, 2, slots, 2);
++    ASSERT_EQ(2, g_menu_model_get_n_items (mm));
++    GMenuModel * section = g_menu_model_get_item_link (mm, 1, G_MENU_LINK_SECTION);
++    ASSERT_NE(nullptr, section);
++    EXPECT_EQ(4, g_menu_model_get_n_items (section));
++    verify_item_attribute (section, 0, "label", g_variant_new_string ("Firefox"));
++    verify_item_attribute (section, 0, "action", g_variant_new_string ("indicator.app-volume-0"));
++    verify_item_attribute (section, 0, "x-ayatana-type", g_variant_new_string ("org.ayatana.indicator.slider"));
++    verify_item_attribute (section, 0, "min-value", g_variant_new_double (0.0));
++    verify_item_attribute (section, 0, "max-value", g_variant_new_double (1.0));
++    verify_item_attribute (section, 1, "action", g_variant_new_string ("indicator.app-mute-0"));
++    verify_item_attribute (section, 1, "x-ayatana-type", g_variant_new_string ("org.ayatana.indicator.switch"));
++    verify_item_attribute (section, 2, "label", g_variant_new_string ("Rhythmbox"));
++    verify_item_attribute (section, 2, "action", g_variant_new_string ("indicator.app-volume-3"));
++    g_object_unref (section);
++
++    /* The same apps again: the section is kept as it is */
++    sound_menu_update_apps (menu, apps, 2, slots, 2);
++    EXPECT_EQ(2, g_menu_model_get_n_items (mm));
++
++    /* No app playing: no section */
++    sound_menu_update_apps (menu, nullptr, 0, nullptr, 0);
++    EXPECT_EQ(1, g_menu_model_get_n_items (mm));
++
++    g_object_unref (firefox);
++    g_object_unref (player);
++    g_object_unref (icon);
++    g_object_unref (menu);
++}

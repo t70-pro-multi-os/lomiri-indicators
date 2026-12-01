@@ -1,0 +1,72 @@
+Source: ayatana-indicator-sound
+Standards-Version: 4.7.4
+Maintainer: UBports Developers <developers@ubports.com>
+Uploaders:
+ Mike Gabriel <sunweaver@debian.org>,
+ Debian UBports Team <team+ubports@tracker.debian.org>,
+Section: misc
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ cmake-extras,
+ dbus-daemon <!nocheck>,
+ dbus-test-runner <!nocheck>,
+ googletest <!nocheck>,
+ intltool,
+ libaccountsservice-dev,
+ libayatana-common-dev,
+ libdbustest1-dev <!nocheck>,
+ libgee-0.8-dev,
+ libglib2.0-dev,
+ libgmenuharness-dev <!nocheck>,
+ libgtest-dev <!nocheck>,
+ liblomiri-api-dev,
+ libnotify-dev,
+ libpulse-dev,
+ libpulse-mainloop-glib0,
+ libqtdbusmock1-dev <!nocheck>,
+ libqtdbustest1-dev <!nocheck>,
+ libxml2-dev,
+ lomiri-schemas,
+ lomiri-sounds,
+ pulseaudio,
+ python3-dbusmock <!nocheck>,
+ qtbase5-dev,
+ qtbase5-dev-tools,
+ qtdeclarative5-dev,
+ qtdeclarative5-dev-tools,
+ systemd-dev [linux-any],
+ valac,
+Vcs-Browser: https://gitlab.com/ubports/development/core/packaging/ayatana-indicators/ayatana-indicator-sound
+Vcs-Git: https://gitlab.com/ubports/development/core/packaging/ayatana-indicators/ayatana-indicator-sound.git
+Homepage: https://github.com/AyatanaIndicators/ayatana-indicator-sound
+
+Package: ayatana-indicator-sound
+Architecture: any
+Depends:
+ ayatana-indicator-common,
+ libglib2.0-bin,
+# in Debian pipewire-pulse is preferred over pulseaudio; Ubuntu Touch
+# hard-depends on pulseaudio and its module to utilize Android Audio HAL
+ pulseaudio | pipewire-pulse,
+ ${misc:Depends},
+ ${shlibs:Depends},
+Suggests:
+ accountsservice,
+ lomiri-greeter-session-broadcast,
+ unity-control-center | gnome-control-center | pavucontrol | mate-media | lomiri-system-settings,
+Breaks:
+ indicator-sound,
+Replaces:
+ indicator-sound,
+Description: Ayatana Indicator for managing system sound
+ This Ayatana Indicator is designed to be placed on the right side of a
+ panel and give the user easy control over the system's sound settings.
+ .
+ Ayatana Indicator Sound provides easy control of the PulseAudio sound
+ daemon, and integrates well with media players that support the Mpris
+ protocol.
+ .
+ Ayatana Indicators are only available on desktop environments that
+ provide a renderer for system indicators (such as MATE, Xfce, Lomiri,
+ etc.).
