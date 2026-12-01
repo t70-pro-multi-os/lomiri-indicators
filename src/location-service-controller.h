@@ -33,8 +33,10 @@ public:
     const core::Property<bool>& gps_enabled() const override;
     const core::Property<bool>& location_service_enabled() const override;
     const core::Property<bool>& location_service_active() const override;
+    const core::Property<bool>& network_location_enabled() const override;
     void set_gps_enabled(bool enabled) override;
     void set_location_service_enabled(bool enabled) override;
+    void set_network_location_enabled(bool enabled) override;
 
     LocationServiceController(const LocationServiceController&) = delete;
     LocationServiceController& operator=(const LocationServiceController&) = delete;

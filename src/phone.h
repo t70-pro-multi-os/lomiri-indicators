@@ -71,6 +71,12 @@ private:
     static void on_detection_gps_activated(GSimpleAction*, GVariant*, gpointer);
 
 private:
+    GVariant* action_state_for_mode();
+    GSimpleAction* create_mode_action();
+    void update_mode_action();
+    static void on_mode_activated(GSimpleAction*, GVariant*, gpointer);
+
+private:
     GSimpleAction* create_settings_action();
 
 private:

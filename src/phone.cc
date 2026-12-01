@@ -32,6 +32,14 @@
 #define LOCATION_ACTION_KEY "location-detection-enabled"
 #define GPS_ACTION_KEY "gps-detection-enabled"
 
+/* The location mode, as Android's: the menu's radio items are this
+ * action's targets, its state is the mode in use ("" for none of them:
+ * neither GPS nor network location). */
+#define MODE_ACTION_KEY "location-mode"
+#define MODE_HIGH_ACCURACY "high-accuracy"    // GPS and network location
+#define MODE_BATTERY_SAVING "battery-saving"  // network location, GPS off
+#define MODE_GPS_ONLY "gps-only"              // GPS, no network location
+
 Phone::Phone(const std::shared_ptr<Controller>& controller_, const std::shared_ptr<GSimpleActionGroup>& action_group_)
     : controller(controller_)
     , action_group(action_group_)
@@ -41,14 +49,22 @@ Phone::Phone(const std::shared_ptr<Controller>& controller_, const std::shared_p
     auto on_gps = [this](bool enabled)
     {
         update_gps_enabled_action();
+        update_mode_action();
         update_header();
     };
     controller_connections.push_back(controller->gps_enabled().changed().connect(on_gps));
 
+    auto on_net = [this](bool /*enabled*/)
+    {
+        update_mode_action();
+    };
+    controller_connections.push_back(controller->network_location_enabled().changed().connect(on_net));
+
     auto on_loc = [this](bool enabled)
     {
         update_detection_enabled_action();
-        update_header();
+        // the location mode can only be chosen while location detection is on
+        update_actions_enabled();
     };
     controller_connections.push_back(controller->location_service_enabled().changed().connect(on_loc));
 
@@ -65,8 +81,9 @@ Phone::Phone(const std::shared_ptr<Controller>& controller_, const std::shared_p
     controller_connections.push_back(controller->is_valid().changed().connect(on_valid));
 
     /* create the actions & add them to the group */
-    std::array<GSimpleAction*, 4> actions = {
-        create_root_action(), create_detection_enabled_action(), create_gps_enabled_action(), create_settings_action()};
+    std::array<GSimpleAction*, 5> actions = {create_root_action(), create_detection_enabled_action(),
+                                             create_gps_enabled_action(), create_mode_action(),
+                                             create_settings_action()};
     for (auto a : actions)
     {
         g_action_map_add_action(G_ACTION_MAP(action_group.get()), G_ACTION(a));
@@ -166,6 +183,10 @@ void Phone::update_actions_enabled()
         g_simple_action_set_enabled(G_SIMPLE_ACTION(g_action_map_lookup_action(map, key)), is_valid);
     }
 
+    // greyed out while location detection is off
+    g_simple_action_set_enabled(G_SIMPLE_ACTION(g_action_map_lookup_action(map, MODE_ACTION_KEY)),
+                                is_valid && controller->location_service_enabled().get());
+
     update_header();
 }
 
@@ -239,6 +260,98 @@ void Phone::update_gps_enabled_action()
 ****
 ***/
 
+GVariant* Phone::action_state_for_mode()
+{
+    const bool gps = controller->gps_enabled().get();
+    const bool network = controller->network_location_enabled().get();
+    const char* mode = "";
+
+    if (gps && network)
+    {
+        mode = MODE_HIGH_ACCURACY;
+    }
+    else if (network)
+    {
+        mode = MODE_BATTERY_SAVING;
+    }
+    else if (gps)
+    {
+        mode = MODE_GPS_ONLY;
+    }
+
+    return g_variant_new_string(mode);
+}
+
+void Phone::on_mode_activated(GSimpleAction* action G_GNUC_UNUSED, GVariant* parameter, gpointer gself)
+{
+    const auto& controller = static_cast<Phone*>(gself)->controller;
+    const char* mode = g_variant_get_string(parameter, nullptr);
+    bool gps, network;
+
+    if (!g_strcmp0(mode, MODE_HIGH_ACCURACY))
+    {
+        gps = network = true;
+    }
+    else if (!g_strcmp0(mode, MODE_BATTERY_SAVING))
+    {
+        gps = false;
+        network = true;
+    }
+    else if (!g_strcmp0(mode, MODE_GPS_ONLY))
+    {
+        gps = true;
+        network = false;
+    }
+    else
+    {
+        g_warning("Unknown location mode '%s'", mode);
+        return;
+    }
+
+    // The state follows the location service's answer. What the mode uses
+    // is turned on before what it does not is turned off, so that location
+    // is never left without a provider in between.
+    if (gps && !controller->gps_enabled().get())
+    {
+        controller->set_gps_enabled(true);
+    }
+    if (network && !controller->network_location_enabled().get())
+    {
+        controller->set_network_location_enabled(true);
+    }
+    if (!gps && controller->gps_enabled().get())
+    {
+        controller->set_gps_enabled(false);
+    }
+    if (!network && controller->network_location_enabled().get())
+    {
+        controller->set_network_location_enabled(false);
+    }
+}
+
+GSimpleAction* Phone::create_mode_action()
+{
+    GSimpleAction* action;
+
+    action = g_simple_action_new_stateful(MODE_ACTION_KEY, G_VARIANT_TYPE_STRING, action_state_for_mode());
+
+    g_signal_connect(action, "activate", G_CALLBACK(on_mode_activated), this);
+    // a state change asked over the bus goes to the location service too
+    g_signal_connect(action, "change-state", G_CALLBACK(on_mode_activated), this);
+
+    return action;
+}
+
+void Phone::update_mode_action()
+{
+    GAction* action = g_action_map_lookup_action(G_ACTION_MAP(action_group.get()), MODE_ACTION_KEY);
+    g_simple_action_set_state(G_SIMPLE_ACTION(action), action_state_for_mode());
+}
+
+/***
+****
+***/
+
 #define SETTINGS_ACTION_KEY "settings"
 
 namespace
@@ -301,16 +414,46 @@ void Phone::rebuild_submenu()
 {
     g_menu_remove_all(submenu.get());
 
+    GMenu* section = g_menu_new();
     GMenuItem* location = g_menu_item_new(_("Location detection"), "indicator." LOCATION_ACTION_KEY);
     g_menu_item_set_attribute(location, "x-ayatana-type", "s", "org.ayatana.indicator.switch");
-    g_menu_append_item(submenu.get(), location);
+    g_menu_append_item(section, location);
     g_object_unref(location);
+    g_menu_append_section(submenu.get(), nullptr, G_MENU_MODEL(section));
+    g_object_unref(section);
+
+    // the location mode: radio items, greyed out while location detection is off
+    struct
+    {
+        const char* label;
+        const char* mode;
+    } modes[] = {
+        /* TRANSLATORS: a location mode, as on Android: GPS and network location (nearby Wi-Fi access points and cell towers) */
+        {_("High accuracy"), MODE_HIGH_ACCURACY},
+        /* TRANSLATORS: a location mode, as on Android: network location (nearby Wi-Fi access points and cell towers), GPS off */
+        {_("Battery saving"), MODE_BATTERY_SAVING},
+        /* TRANSLATORS: a location mode, Android's "Device only": GPS, no network location */
+        {_("GPS only"), MODE_GPS_ONLY},
+    };
+    section = g_menu_new();
+    for (const auto& m : modes)
+    {
+        GMenuItem* item = g_menu_item_new(m.label, nullptr);
+        g_menu_item_set_action_and_target_value(item, "indicator." MODE_ACTION_KEY, g_variant_new_string(m.mode));
+        g_menu_append_item(section, item);
+        g_object_unref(item);
+    }
+    g_menu_append_section(submenu.get(), nullptr, G_MENU_MODEL(section));
+    g_object_unref(section);
 
     const gchar *sUserName = g_get_user_name ();
     gboolean bGreeter = g_str_equal (sUserName, "lightdm");
 
     if (!bGreeter)
     {
-        g_menu_append(submenu.get(), _("Location settings…"), "indicator." SETTINGS_ACTION_KEY "::location");
+        section = g_menu_new();
+        g_menu_append(section, _("Location settings…"), "indicator." SETTINGS_ACTION_KEY "::location");
+        g_menu_append_section(submenu.get(), nullptr, G_MENU_MODEL(section));
+        g_object_unref(section);
     }
 }

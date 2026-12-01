@@ -19,6 +19,8 @@
 
 #include <glib.h>
 
+#include <string>
+
 #include "location-service-controller.h"
 #include "utils.h"
 
@@ -62,6 +64,11 @@ public:
         return m_loc_active;
     }
 
+    const core::Property<bool>& network_location_enabled() const
+    {
+        return m_net_enabled;
+    }
+
     void set_gps_enabled(bool enabled)
     {
         set_bool_property(PROP_KEY_GPS_ENABLED, enabled);
@@ -70,6 +77,11 @@ public:
     void set_location_service_enabled(bool enabled)
     {
         set_bool_property(PROP_KEY_LOC_ENABLED, enabled);
+    }
+
+    void set_network_location_enabled(bool enabled)
+    {
+        set_bool_property(PROP_KEY_NET_ENABLED, enabled);
     }
 
 private:
@@ -143,7 +155,7 @@ private:
             const char* name;
             GAsyncReadyCallback callback;
         } props[] = {{PROP_KEY_LOC_ENABLED, on_loc_enabled_reply}, {PROP_KEY_GPS_ENABLED, on_gps_enabled_reply},
-                     {PROP_KEY_LOC_STATE, on_loc_state_reply}};
+                     {PROP_KEY_NET_ENABLED, on_net_enabled_reply}, {PROP_KEY_LOC_STATE, on_loc_state_reply}};
         for (const auto& prop : props)
         {
             g_dbus_connection_call(system_bus, BUS_NAME, OBJECT_PATH, PROP_IFACE_NAME, "Get",
@@ -198,7 +210,15 @@ private:
             }
             else if (!g_strcmp0(key, PROP_KEY_GPS_ENABLED))
             {
-                self->m_gps_enabled.set(g_variant_get_boolean(val));
+                const bool enabled = g_variant_get_boolean(val);
+                self->m_gps_enabled.set(enabled);
+                // a change, from this indicator or anywhere else: the
+                // state to choose again when the service starts over
+                save_gps_enabled(enabled);
+            }
+            else if (!g_strcmp0(key, PROP_KEY_NET_ENABLED))
+            {
+                self->m_net_enabled.set(g_variant_get_boolean(val));
             }
             else if (!g_strcmp0(key, PROP_KEY_LOC_STATE))
             {
@@ -299,7 +319,20 @@ private:
         g_debug("service gps reply: success %d value %d", int(success), int(value));
         if (success)
         {
-            static_cast<Impl*>(gself)->m_gps_enabled.set(value);
+            auto self = static_cast<Impl*>(gself);
+            self->m_gps_enabled.set(value);
+            self->restore_gps_enabled(value);
+        }
+    }
+
+    static void on_net_enabled_reply(GObject* source_object, GAsyncResult* res, gpointer gself)
+    {
+        bool success, value;
+        std::tie(success, value) = get_bool_reply_from_call(source_object, res);
+        g_debug("service network location reply: success %d value %d", int(success), int(value));
+        if (success)
+        {
+            static_cast<Impl*>(gself)->m_net_enabled.set(value);
         }
     }
 
@@ -312,6 +345,79 @@ private:
         if (success)
         {
             static_cast<Impl*>(gself)->m_loc_active.set(state_str == "active");
+        }
+    }
+
+    /***
+    ****  The GPS state the user chose
+    ****
+    ****  lomiri-location-service keeps its "report Wi-Fi and cell ids" and
+    ****  on/off states, but not the satellite based positioning one: each
+    ****  time it starts, GPS is on again, and a "Battery saving" choice
+    ****  would last only until the next boot. The indicator keeps the last
+    ****  GPS state the service reported changing (whoever changed it) and
+    ****  sets it again when the service appears with the other one.
+    ***/
+
+    static std::string gps_state_file()
+    {
+        gchar* path = g_build_filename(g_get_user_config_dir(), "lomiri-indicator-location", "location.conf", nullptr);
+        std::string ret{path};
+        g_free(path);
+        return ret;
+    }
+
+    static bool load_gps_enabled(bool& enabled)
+    {
+        bool found{false};
+        GKeyFile* key_file = g_key_file_new();
+        if (g_key_file_load_from_file(key_file, gps_state_file().c_str(), G_KEY_FILE_NONE, nullptr))
+        {
+            GError* error = nullptr;
+            const bool value = g_key_file_get_boolean(key_file, STATE_GROUP, STATE_KEY_GPS_ENABLED, &error);
+            if (error == nullptr)
+            {
+                enabled = value;
+                found = true;
+            }
+            g_clear_error(&error);
+        }
+        g_key_file_free(key_file);
+        return found;
+    }
+
+    static void save_gps_enabled(bool enabled)
+    {
+        bool saved;
+        if (load_gps_enabled(saved) && saved == enabled)
+        {
+            return;
+        }
+
+        const auto path = gps_state_file();
+        gchar* dir = g_path_get_dirname(path.c_str());
+        g_mkdir_with_parents(dir, 0700);
+        g_free(dir);
+
+        GKeyFile* key_file = g_key_file_new();
+        g_key_file_load_from_file(key_file, path.c_str(), G_KEY_FILE_KEEP_COMMENTS, nullptr);
+        g_key_file_set_boolean(key_file, STATE_GROUP, STATE_KEY_GPS_ENABLED, enabled);
+        GError* error = nullptr;
+        if (!g_key_file_save_to_file(key_file, path.c_str(), &error))
+        {
+            g_warning("Couldn't save the GPS state to %s: %s", path.c_str(), error->message);
+            g_clear_error(&error);
+        }
+        g_key_file_free(key_file);
+    }
+
+    void restore_gps_enabled(bool current)
+    {
+        bool saved;
+        if (load_gps_enabled(saved) && saved != current)
+        {
+            g_debug("setting GPS %s again, as last chosen", saved ? "on" : "off");
+            set_bool_property(PROP_KEY_GPS_ENABLED, saved);
         }
     }
 
@@ -368,11 +474,15 @@ private:
     static constexpr const char* PROP_IFACE_NAME{"org.freedesktop.DBus.Properties"};
     static constexpr const char* PROP_KEY_LOC_ENABLED{"IsOnline"};
     static constexpr const char* PROP_KEY_GPS_ENABLED{"DoesSatelliteBasedPositioning"};
+    static constexpr const char* PROP_KEY_NET_ENABLED{"DoesReportCellAndWifiIds"};
     static constexpr const char* PROP_KEY_LOC_STATE{"State"};
+    static constexpr const char* STATE_GROUP{"Location"};
+    static constexpr const char* STATE_KEY_GPS_ENABLED{"GPS"};
 
     core::Property<bool> m_gps_enabled{false};
     core::Property<bool> m_loc_enabled{false};
     core::Property<bool> m_loc_active{false};
+    core::Property<bool> m_net_enabled{false};
     core::Property<bool> m_is_valid{false};
 
     std::shared_ptr<GCancellable> m_cancellable{};
@@ -414,6 +524,11 @@ const core::Property<bool>& LocationServiceController::location_service_active()
     return impl->location_service_active();
 }
 
+const core::Property<bool>& LocationServiceController::network_location_enabled() const
+{
+    return impl->network_location_enabled();
+}
+
 void LocationServiceController::set_gps_enabled(bool enabled)
 {
     impl->set_gps_enabled(enabled);
@@ -422,4 +537,9 @@ void LocationServiceController::set_gps_enabled(bool enabled)
 void LocationServiceController::set_location_service_enabled(bool enabled)
 {
     impl->set_location_service_enabled(enabled);
+}
+
+void LocationServiceController::set_network_location_enabled(bool enabled)
+{
+    impl->set_network_location_enabled(enabled);
 }

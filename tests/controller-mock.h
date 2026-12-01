@@ -47,6 +47,10 @@ public:
     {
         return m_location_service_active;
     }
+    const core::Property<bool>& network_location_enabled() const override
+    {
+        return m_network_location_enabled;
+    }
 
     void set_gps_enabled(bool enabled) override
     {
@@ -56,10 +60,15 @@ public:
     {
         m_location_service_enabled = enabled;
     }
+    void set_network_location_enabled(bool enabled) override
+    {
+        m_network_location_enabled = enabled;
+    }
 
 private:
     core::Property<bool> m_is_valid{true};
     core::Property<bool> m_gps_enabled{false};
     core::Property<bool> m_location_service_enabled{false};
     core::Property<bool> m_location_service_active{false};
+    core::Property<bool> m_network_location_enabled{false};
 };

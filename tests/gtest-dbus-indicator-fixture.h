@@ -22,6 +22,9 @@
 #include "src/dbus-shared.h"
 #include "gtest-dbus-fixture.h"
 
+#include <string>
+#include <vector>
+
 class GTestDBusIndicatorFixture : public GTestDBusFixture
 {
     typedef GTestDBusFixture super;
@@ -252,6 +255,40 @@ protected:
         }
 
         return found;
+    }
+
+    // the string targets of the menu items with this action, in menu order
+    // (of the first menu or section that has any)
+    std::vector<std::string> action_menuitem_targets(const char* action_key)
+    {
+        std::vector<std::string> targets;
+
+        for (GSList* l = menu_references; targets.empty() && (l != nullptr); l = l->next)
+        {
+            GMenuModel* mm = G_MENU_MODEL(l->data);
+            const int n = g_menu_model_get_n_items(mm);
+
+            for (int i = 0; i < n; ++i)
+            {
+                char* action = nullptr;
+                if (!g_menu_model_get_item_attribute(mm, i, G_MENU_ATTRIBUTE_ACTION, "s", &action))
+                {
+                    continue;
+                }
+
+                char* target = nullptr;
+                if (!g_strcmp0(action, action_key) &&
+                    g_menu_model_get_item_attribute(mm, i, G_MENU_ATTRIBUTE_TARGET, "s", &target))
+                {
+                    targets.push_back(target);
+                }
+
+                g_free(target);
+                g_free(action);
+            }
+        }
+
+        return targets;
     }
 
     void check_header(const char* expected_label, const char* expected_icon, const char* expected_a11y)

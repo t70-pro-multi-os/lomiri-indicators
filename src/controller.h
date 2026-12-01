@@ -34,6 +34,12 @@ public:
     virtual const core::Property<bool>& location_service_enabled() const = 0;
     virtual const core::Property<bool>& location_service_active() const = 0;
 
+    /// True iff the location service also uses nearby Wi-Fi access points
+    /// and cell towers (its "report Wi-Fi and cell ids" state, which network
+    /// location providers follow)
+    virtual const core::Property<bool>& network_location_enabled() const = 0;
+
     virtual void set_gps_enabled(bool enabled) = 0;
     virtual void set_location_service_enabled(bool enabled) = 0;
+    virtual void set_network_location_enabled(bool enabled) = 0;
 };

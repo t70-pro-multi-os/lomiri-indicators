@@ -20,6 +20,16 @@ add_dependencies (${TEST_NAME} ${SERVICE_LIB})
 target_link_libraries (${TEST_NAME} ${SERVICE_LIB} GTest::gtest GTest::gtest_main ${SERVICE_DEPS_LIBRARIES})
 
 ###
+###  location-service-controller-test
+###
+
+set (TEST_NAME location-service-controller-test)
+add_executable (${TEST_NAME} ${TEST_NAME}.cc)
+add_test (${TEST_NAME} ${TEST_NAME})
+add_dependencies (${TEST_NAME} ${SERVICE_LIB})
+target_link_libraries (${TEST_NAME} ${SERVICE_LIB} GTest::gtest GTest::gtest_main ${SERVICE_DEPS_LIBRARIES})
+
+###
 ###  globals
 ###
 

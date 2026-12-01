@@ -92,6 +92,45 @@ protected:
         myConnections.clear();
         myController.reset();
     }
+
+    std::string mode_state()
+    {
+        auto v = g_action_group_get_action_state(G_ACTION_GROUP(action_group), "location-mode");
+        std::string mode = v != nullptr ? g_variant_get_string(v, nullptr) : "(no state)";
+        g_clear_pointer(&v, g_variant_unref);
+        return mode;
+    }
+
+    // the location mode's state, once it is expected (or after 5 s)
+    std::string wait_for_mode(const std::string& expected)
+    {
+        for (int i = 0; i < 100 && mode_state() != expected; ++i)
+        {
+            wait_msec(50);
+        }
+        return mode_state();
+    }
+
+    // until the mock controller's GPS and network location are these (or 5 s)
+    void wait_for_providers(bool gps, bool network)
+    {
+        for (int i = 0; i < 100 && (myController->gps_enabled().get() != gps ||
+                                    myController->network_location_enabled().get() != network);
+             ++i)
+        {
+            wait_msec(50);
+        }
+    }
+
+    void enable_location_detection()
+    {
+        myController->set_location_service_enabled(true);
+        if (!g_action_group_get_action_enabled(G_ACTION_GROUP(action_group), "location-mode"))
+        {
+            wait_for_action_enabled_change("location-mode");
+        }
+        ASSERT_TRUE(g_action_group_get_action_enabled(G_ACTION_GROUP(action_group), "location-mode"));
+    }
 };
 
 TEST_F(PhoneTest, ActionsExit)
@@ -100,6 +139,7 @@ TEST_F(PhoneTest, ActionsExit)
     ASSERT_TRUE(action_exists("location-detection-enabled"));
     ASSERT_TRUE(action_exists("phone-header"));
     ASSERT_TRUE(action_exists("settings"));
+    ASSERT_TRUE(action_exists("location-mode"));
 }
 
 TEST_F(PhoneTest, MenuitemsExist)
@@ -107,6 +147,10 @@ TEST_F(PhoneTest, MenuitemsExist)
     ASSERT_TRUE(action_menuitem_exists("indicator.location-detection-enabled"));
     ASSERT_FALSE(action_menuitem_exists("indicator.gps-detection-enabled"));
     ASSERT_TRUE(action_menuitem_exists("indicator.settings"));
+
+    // the location mode's radio items, as Android's
+    const std::vector<std::string> modes{"high-accuracy", "battery-saving", "gps-only"};
+    EXPECT_EQ(modes, action_menuitem_targets("indicator.location-mode"));
 }
 
 TEST_F(PhoneTest, IsValidEnabled)
@@ -361,4 +405,96 @@ TEST_F(PhoneTest, Header)
     g_clear_object(&action_group);
     g_clear_object(&dbus_menu_model);
     g_clear_object(&connection);
+}
+
+TEST_F(PhoneTest, PlatformChangesMode)
+{
+    // neither GPS nor network location: none of the modes
+    ASSERT_EQ("", mode_state());
+
+    struct
+    {
+        bool gps;
+        bool network;
+        const char* expected_mode;
+    } tests[] = {{true, true, "high-accuracy"},
+                 {false, true, "battery-saving"},
+                 {true, false, "gps-only"},
+                 {false, false, ""},
+                 {false, true, "battery-saving"},
+                 {true, true, "high-accuracy"}};
+    for (const auto& test : tests)
+    {
+        myController->set_gps_enabled(test.gps);
+        myController->set_network_location_enabled(test.network);
+        EXPECT_EQ(test.expected_mode, wait_for_mode(test.expected_mode));
+    }
+}
+
+TEST_F(PhoneTest, UserChoosesMode)
+{
+    enable_location_detection();
+    auto ag = G_ACTION_GROUP(action_group);
+
+    struct
+    {
+        const char* mode;
+        bool gps;
+        bool network;
+    } tests[] = {{"high-accuracy", true, true},
+                 {"battery-saving", false, true},
+                 {"gps-only", true, false},
+                 {"battery-saving", false, true},
+                 {"high-accuracy", true, true},
+                 {"gps-only", true, false}};
+    for (const auto& test : tests)
+    {
+        g_action_group_activate_action(ag, "location-mode", g_variant_new_string(test.mode));
+        wait_for_providers(test.gps, test.network);
+        EXPECT_EQ(test.gps, myController->gps_enabled().get()) << test.mode;
+        EXPECT_EQ(test.network, myController->network_location_enabled().get()) << test.mode;
+        EXPECT_EQ(test.mode, wait_for_mode(test.mode));
+        // location detection itself is left alone
+        EXPECT_TRUE(myController->location_service_enabled().get());
+    }
+
+    // a state change asked over the bus goes to the controller too
+    g_action_group_change_action_state(ag, "location-mode", g_variant_new_string("battery-saving"));
+    wait_for_providers(false, true);
+    EXPECT_FALSE(myController->gps_enabled().get());
+    EXPECT_TRUE(myController->network_location_enabled().get());
+    EXPECT_EQ("battery-saving", wait_for_mode("battery-saving"));
+}
+
+TEST_F(PhoneTest, ModeGreyedWhileLocationOff)
+{
+    auto ag = G_ACTION_GROUP(action_group);
+
+    // location detection is off: the modes are greyed out
+    ASSERT_FALSE(myController->location_service_enabled().get());
+    EXPECT_FALSE(g_action_group_get_action_enabled(ag, "location-mode"));
+
+    // and choosing one does nothing
+    g_action_group_activate_action(ag, "location-mode", g_variant_new_string("high-accuracy"));
+    wait_msec(200);
+    EXPECT_FALSE(myController->gps_enabled().get());
+    EXPECT_FALSE(myController->network_location_enabled().get());
+
+    // they follow location detection
+    for (int i = 0; i < 4; ++i)
+    {
+        const bool on = !myController->location_service_enabled().get();
+        myController->set_location_service_enabled(on);
+        wait_for_action_enabled_change("location-mode");
+        EXPECT_EQ(on, g_action_group_get_action_enabled(ag, "location-mode"));
+    }
+
+    // and the location service being there
+    enable_location_detection();
+    myController->is_valid().set(false);
+    wait_for_action_enabled_change("location-mode");
+    EXPECT_FALSE(g_action_group_get_action_enabled(ag, "location-mode"));
+    myController->is_valid().set(true);
+    wait_for_action_enabled_change("location-mode");
+    EXPECT_TRUE(g_action_group_get_action_enabled(ag, "location-mode"));
 }

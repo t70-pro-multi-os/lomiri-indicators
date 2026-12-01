@@ -1,3 +1,31 @@
+lomiri-indicator-location (26.6.19+0~20261114081812.49+ubports26.04.1~1.gbp060da7+t70pro1) unstable; urgency=medium
+
+  * The location mode in the menu, as Android's: "High accuracy" (GPS and
+    network location), "Battery saving" (network location, GPS off) and
+    "GPS only" (Android's "Device only", the Location page's "Using GPS
+    only"), radio items of a new location-mode action that sets the
+    location service's DoesSatelliteBasedPositioning and
+    DoesReportCellAndWifiIds (the switch the network location provider
+    follows). Greyed out while location detection is off. The
+    gps-detection-enabled action is unchanged, still not in the menu.
+  * The GPS choice lasts: lomiri-location-service starts with GPS on each
+    time, so the indicator keeps the last GPS state the service reported
+    (~/.config/lomiri-indicator-location/location.conf) and sets it again
+    when the service appears with the other one.
+  * Location detection, the modes and "Location settings…" are now three
+    sections of the menu, with separators between them.
+  * Korean: the modes, and "Location settings…", whose entry was a fuzzy
+    copy of "Location detection" (so it showed in English).
+  * Tests: the mode items, their state for each GPS and network location
+    state, choosing each mode (and setting the state over the bus), the
+    items greyed out while location detection is off or the service is
+    gone; the controller against a stand-in location service on a test bus:
+    network location both ways, a GPS choice set again after the service
+    restarts (from the indicator or another client), nothing set when
+    nothing was chosen or only the indicator restarted.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 16:36:50 +0900
+
 lomiri-indicator-location (26.6.19) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-indicator-location. See

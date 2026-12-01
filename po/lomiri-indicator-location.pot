@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-22 19:43+0000\n"
+"POT-Creation-Date: 2026-12-01 16:35+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,14 +17,29 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/phone.cc:114 src/phone.cc:117
+#: src/phone.cc:131 src/phone.cc:134
 msgid "Location"
 msgstr ""
 
-#: src/phone.cc:304
+#: src/phone.cc:418
 msgid "Location detection"
 msgstr ""
 
-#: src/phone.cc:309
+#. TRANSLATORS: a location mode, as on Android: GPS and network location (nearby Wi-Fi access points and cell towers)
+#: src/phone.cc:432
+msgid "High accuracy"
+msgstr ""
+
+#. TRANSLATORS: a location mode, as on Android: network location (nearby Wi-Fi access points and cell towers), GPS off
+#: src/phone.cc:434
+msgid "Battery saving"
+msgstr ""
+
+#. TRANSLATORS: a location mode, Android's "Device only": GPS, no network location
+#: src/phone.cc:436
+msgid "GPS only"
+msgstr ""
+
+#: src/phone.cc:455
 msgid "Location settings…"
 msgstr ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: indicator-location\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-22 19:43+0000\n"
+"POT-Creation-Date: 2026-12-01 16:35+0900\n"
 "PO-Revision-Date: 2014-07-15 17:13+0000\n"
 "Last-Translator: Bundo <bundo@bundo.biz>\n"
 "Language-Team: Korean <ko@li.org>\n"
@@ -18,19 +18,32 @@ msgstr ""
 "X-Launchpad-Export-Date: 2014-10-15 20:19+0000\n"
 "X-Generator: Launchpad (build 17196)\n"
 
-#: src/phone.cc:114 src/phone.cc:117
+#: src/phone.cc:131 src/phone.cc:134
 msgid "Location"
 msgstr "위치"
 
-#: src/phone.cc:304
+#: src/phone.cc:418
 msgid "Location detection"
 msgstr "위치 탐색"
 
-#: src/phone.cc:309
-#, fuzzy
-#| msgid "Location detection"
+#. TRANSLATORS: a location mode, as on Android: GPS and network location (nearby Wi-Fi access points and cell towers)
+#: src/phone.cc:432
+msgid "High accuracy"
+msgstr "높은 정확도"
+
+#. TRANSLATORS: a location mode, as on Android: network location (nearby Wi-Fi access points and cell towers), GPS off
+#: src/phone.cc:434
+msgid "Battery saving"
+msgstr "배터리 절약"
+
+#. TRANSLATORS: a location mode, Android's "Device only": GPS, no network location
+#: src/phone.cc:436
+msgid "GPS only"
+msgstr "GPS만 사용"
+
+#: src/phone.cc:455
 msgid "Location settings…"
-msgstr "위치 탐색"
+msgstr "위치 설정…"
 
 #~ msgid "View HERE terms and conditions"
 #~ msgstr "사용 약관 보기"
