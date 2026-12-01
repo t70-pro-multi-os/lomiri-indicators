@@ -1,0 +1,287 @@
+/*
+ * Copyright (C) 2016 Canonical Ltd.
+ *
+ * This program is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License version 3, as published
+ * by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranties of
+ * MERCHANTABILITY, SATISFACTORY QUALITY, or FITNESS FOR A PARTICULAR
+ * PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * Authors:
+ *     Antti Kaijanmäki <antti.kaijanmaki@canonical.com>
+ */
+
+#include <nmofono/wwan/sim-manager.h>
+
+#include <nmofono/wwan/qofono-sim-wrapper.h>
+
+#define slots
+#include <qofono-qt5/qofonomanager.h>
+#include <qofono-qt5/qofonomodem.h>
+#include <qofono-qt5/qofonosimmanager.h>
+#undef slots
+#include <ofono/dbus.h>
+
+using namespace std;
+
+namespace nmofono
+{
+namespace wwan
+{
+namespace
+{
+
+}
+
+class SimManager::Private : public QObject, public std::enable_shared_from_this<Private>
+{
+    Q_OBJECT
+
+public:
+
+    SimManager& p;
+
+    QMap<QString, Sim::Ptr> m_knownSims;
+
+    shared_ptr<QOfonoManager> m_ofono;
+    QMap<QString, shared_ptr<QOfonoModem>> m_ofonoModems;
+    QMap<QString, QOfonoSimWrapper::Ptr> m_wrappers;
+
+    ConnectivityServiceSettings::Ptr m_settings;
+
+    connection::ActiveConnectionManager::SPtr m_activeConnectionManager;
+
+    Private(SimManager& parent)
+        : p(parent)
+    {
+    }
+
+public Q_SLOTS:
+
+    void modemsChanged(const QStringList& value)
+    {
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
+        QSet<QString> modemPaths(value.toSet());
+        QSet<QString> currentModemPaths(m_ofonoModems.keys().toSet());
+#else
+        QSet<QString> modemPaths(QSet<QString>(value.begin(), value.end()));
+
+        auto currentModemPathsList = m_ofonoModems.keys();
+        QSet<QString> currentModemPaths(
+            QSet<QString>(currentModemPathsList.begin(), currentModemPathsList.end()));
+#endif
+
+        auto toRemove = currentModemPaths;
+        toRemove.subtract(modemPaths);
+
+        auto toAdd = modemPaths;
+        toAdd.subtract(currentModemPaths);
+
+        for (const auto& path : toRemove)
+        {
+            if (!m_ofonoModems.contains(path))
+            {
+                qWarning() << __PRETTY_FUNCTION__ << ": trying to remove unknown modem: " << path;
+                continue;
+            }
+            auto modem = m_ofonoModems.take(path);
+            if (m_wrappers.contains(path))
+            {
+                auto wrapper = m_wrappers[path];
+                if (m_knownSims.contains(wrapper->iccid()))
+                {
+                    auto sim = m_knownSims[wrapper->iccid()];
+                    sim->setOfonoSimManager(std::shared_ptr<QOfonoSimManager>());
+                }
+                m_wrappers.remove(path);
+            }
+        }
+
+        for (const auto& path : toAdd)
+        {
+            auto modem = make_shared<QOfonoModem>();
+            modem->setModemPath(path);
+
+            if (m_ofonoModems.contains(path))
+            {
+                qWarning() << __PRETTY_FUNCTION__ << ": trying to add already existing modem: " << path;
+                continue;
+            }
+            m_ofonoModems[path] = modem;
+
+            connect(modem.get(), &QOfonoModem::interfacesChanged, this, &Private::modemInterfacesChanged);
+            modem->interfacesChanged(modem->interfaces());
+        }
+    }
+
+    void modemInterfacesChanged() {
+        QOfonoModem *modem = qobject_cast<QOfonoModem*>(sender());
+        if (!modem)
+        {
+            Q_ASSERT(0);
+            return;
+        }
+
+#if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
+        QSet<QString> interfaces(modem->interfaces().toSet());
+#else
+        auto interfacesList = modem->interfaces();
+        QSet<QString> interfaces(
+            QSet<QString>(interfacesList.begin(), interfacesList.end()));
+#endif
+        if (interfaces.contains(OFONO_SIM_MANAGER_INTERFACE))
+        {
+            if (!m_wrappers.contains(modem->modemPath()))
+            {
+                auto simmgr = make_shared<QOfonoSimManager>();
+                simmgr->setModemPath(modem->modemPath());
+
+                auto wrapper = make_shared<wwan::QOfonoSimWrapper>(simmgr);
+
+                connect(wrapper.get(), &wwan::QOfonoSimWrapper::presentChanged, this, &Private::ofonoSimPresentChanged);
+                connect(wrapper.get(), &wwan::QOfonoSimWrapper::readyChanged, this, &Private::ofonoSimReady);
+
+                m_wrappers[modem->modemPath()] = wrapper;
+            }
+
+        } else {
+            if (m_wrappers.contains(modem->modemPath()))
+            {
+                auto wrapper = m_wrappers[modem->modemPath()];
+                if (m_knownSims.contains(wrapper->iccid()))
+                {
+                    auto sim = m_knownSims[wrapper->iccid()];
+                    sim->setOfonoSimManager(std::shared_ptr<QOfonoSimManager>());
+                }
+                m_wrappers.remove(modem->modemPath());
+            }
+        }
+    }
+
+    void ofonoSimPresentChanged(bool present)
+    {
+        auto wrapper = qobject_cast<QOfonoSimWrapper*>(sender());
+        if (!wrapper)
+        {
+            Q_ASSERT(0);
+            return;
+        }
+
+        if (!present)
+        {
+            if (m_knownSims.contains(wrapper->iccid()))
+            {
+                auto sim = m_knownSims[wrapper->iccid()];
+                sim->setOfonoSimManager(std::shared_ptr<QOfonoSimManager>());
+            }
+        }
+    }
+
+    void ofonoSimReady(bool value)
+    {
+        if (!value)
+        {
+            // handled in present changed
+            return;
+        }
+
+        auto wrapper = qobject_cast<wwan::QOfonoSimWrapper*>(sender());
+        if (!wrapper)
+        {
+            Q_ASSERT(0);
+            return;
+        }
+
+        bool found = false;
+        for (auto i : m_knownSims.values())
+        {
+            if (wrapper->iccid() == i->iccid())
+            {
+                found = true;
+                i->setOfonoSimManager(wrapper->ofonoSimManager());
+                break;
+            }
+        }
+        if (!found)
+        {
+            auto sim = Sim::fromQOfonoSimWrapper(wrapper, m_activeConnectionManager);
+            connect(sim.get(), &Sim::dataRoamingEnabledChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::imsiChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::mccChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::mncChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::primaryPhoneNumberChanged, this, &Private::simSaveSettings);
+            connect(sim.get(), &Sim::preferredLanguagesChanged, this, &Private::simSaveSettings);
+            m_settings->saveSimToSettings(sim);
+            m_knownSims[sim->iccid()] = sim;
+            m_settings->setKnownSims(m_knownSims.keys());
+            Q_EMIT p.simAdded(sim);
+        }
+    }
+
+    void simSaveSettings()
+    {
+        auto sim_raw = qobject_cast<Sim*>(sender());
+        if (!sim_raw)
+        {
+            Q_ASSERT(0);
+            return;
+        }
+        if (!m_knownSims.contains(sim_raw->iccid()))
+        {
+            Q_ASSERT(0);
+            return;
+        }
+        m_settings->saveSimToSettings(m_knownSims[sim_raw->iccid()]);
+    }
+
+};
+
+
+
+SimManager::SimManager(shared_ptr<QOfonoManager> ofono, ConnectivityServiceSettings::Ptr settings,
+                       connection::ActiveConnectionManager::SPtr activeConnectionManager)
+    : d{new Private(*this)}
+{
+    d->m_ofono = ofono;
+    d->m_settings = settings;
+    d->m_activeConnectionManager = activeConnectionManager;
+
+    QStringList iccids = d->m_settings->knownSims();
+    for(auto iccid : iccids) {
+        auto sim = d->m_settings->createSimFromSettings(iccid, activeConnectionManager);
+        connect(sim.get(), &Sim::dataRoamingEnabledChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::imsiChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::mccChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::mncChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::primaryPhoneNumberChanged, d.get(), &Private::simSaveSettings);
+        connect(sim.get(), &Sim::preferredLanguagesChanged, d.get(), &Private::simSaveSettings);
+        if (!sim)
+        {
+            continue;
+        }
+        d->m_knownSims[sim->iccid()] = sim;
+    }
+
+    connect(d->m_ofono.get(), &QOfonoManager::modemsChanged, d.get(), &Private::modemsChanged);
+    d->modemsChanged(d->m_ofono->modems());
+}
+
+SimManager::~SimManager()
+{}
+
+QList<Sim::Ptr>
+SimManager::knownSims() const
+{
+    return d->m_knownSims.values();
+}
+
+}
+}
+
+#include "sim-manager.moc"

@@ -1,0 +1,923 @@
+# Basque translation for lomiri-indicator-network
+# Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
+# This file is distributed under the same license as the lomiri-indicator-network package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-indicator-network\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
+"PO-Revision-Date: 2026-10-04 07:18+0000\n"
+"Last-Translator: aimar orbe <aimar.orbe@ehu.eus>\n"
+"Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/eu/>\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
+
+#: doc/qt/qml/examples/example_networking_status.qml:46
+msgid "Networking Status"
+msgstr "Sarearen Egoera"
+
+#: src/agent/SecretRequest.cpp:61
+#, qt-format
+msgid "Connect to “%1”"
+msgstr "Konektatu \"%1\"(e)ra"
+
+#: src/agent/SecretRequest.cpp:66
+msgid "WPA"
+msgstr "WPA"
+
+#: src/agent/SecretRequest.cpp:68
+msgid "WEP"
+msgstr "WEP"
+
+#: src/agent/SecretRequest.cpp:70
+msgid "WPA3"
+msgstr "WPA3"
+
+#: src/agent/SecretRequest.cpp:76
+msgid "Connect"
+msgstr "Konektatu"
+
+#: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
+msgid "Cancel"
+msgstr "Utzi"
+
+#: src/indicator/factory.cpp:210
+msgid "Wi-Fi"
+msgstr "Wifia"
+
+#: src/indicator/factory.cpp:221
+msgid "Flight Mode"
+msgstr "Hegaldi modua"
+
+#: src/indicator/factory.cpp:231
+msgid "Cellular data"
+msgstr "Mugikorreko datuak"
+
+#: src/indicator/factory.cpp:244
+msgid "Hotspot"
+msgstr "Wifigunea"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+msgid "Connected"
+msgstr "Konektatuta"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+msgid "Connecting"
+msgstr "Konektatzen"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr "Desgaitua"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+msgid "Disconnected"
+msgstr "Deskonektatuta"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+msgid "Online"
+msgstr "Online"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr "Huts egin du"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr "Ethernet (%1)"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: src/indicator/menuitems/wifi-link-item.cpp:109
+msgid "Other network…"
+msgstr "Beste sare bat…"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:90
+msgid "No SIM"
+msgstr "SIMik ez"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:98
+msgid "SIM Error"
+msgstr "SIM errorea"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:107
+msgid "SIM Locked"
+msgstr "SIMa blokeatuta"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:121
+msgid "Unregistered"
+msgstr "Erregistratu gabea"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:126
+#: src/indicator/nmofono/hotspot-manager.cpp:116
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:132
+msgid "Denied"
+msgstr "Ukatuta"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:138
+msgid "Searching"
+msgstr "Bilatzen"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:151
+msgid "No Signal"
+msgstr "Seinalerik ez"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:170
+#: src/indicator/menuitems/wwan-link-item.cpp:178
+msgid "Offline"
+msgstr "Lineaz kanpo"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:56
+msgid "Unknown error"
+msgstr "Errore ezezaguna"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:58
+msgid "No reason given"
+msgstr "Ez da arrazoirik eman"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:60
+msgid "Device is now managed"
+msgstr "Gailua orain kudeatuta dago"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:62
+msgid "Device is now unmanaged"
+msgstr "Gailua orain kudeatu gabe dago"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:64
+msgid "The device could not be readied for configuration"
+msgstr "Gailua ezin izan da konfiguraziorako prestatu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:66
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"IP konfigurazioa ezin izan da gorde (helbide, denbora-muga, etab. "
+"erabilgarririk ez)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:68
+msgid "The IP configuration is no longer valid"
+msgstr "IP konfigurazioa dagoeneko ez da baliozkoa"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:70
+msgid "Your authentication details were incorrect"
+msgstr "Zure autentifikazio-xehetasunak ez dira zuzenak"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:72
+msgid "802.1X supplicant disconnected"
+msgstr "802.1X eskatzailea deskonektatuta"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:74
+msgid "802.1X supplicant configuration failed"
+msgstr "802.1X eskatzailearen konfigurazioak huts egin du"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:76
+msgid "802.1X supplicant failed"
+msgstr "802.1X eskatzaileak huts egin du"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:78
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "802.1X eskatzaileak denbora gehiegi egin du autentifikatzeko"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:80
+msgid "DHCP client failed to start"
+msgstr "DHCP bezeroak huts egin du abiaraztean"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:82
+msgid "DHCP client error"
+msgstr "DHCP bezeroaren errorea"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:84
+msgid "DHCP client failed"
+msgstr "DHCP bezeroak huts egin du"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:86
+msgid "Shared connection service failed to start"
+msgstr "Partekatutako konexioaren zerbitzuak huts egin du abiatzean"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:88
+msgid "Shared connection service failed"
+msgstr "Partekatutako konexioaren zerbitzuak huts egin du"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:90
+msgid "Necessary firmware for the device may be missing"
+msgstr "Baliteke gailuarentzat beharrezko firmwarea faltatzea"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:92
+msgid "The device was removed"
+msgstr "Gailua kendu egin da"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:94
+msgid "NetworkManager went to sleep"
+msgstr "NetworkManager lo dago"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:96
+msgid "The device's active connection disappeared"
+msgstr "Gailuaren konexio aktiboa desagertu da"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:98
+msgid "Device disconnected by user or client"
+msgstr "Gailua erabiltzaileak edo bezeroak deskonektatu du"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:100
+msgid "The device's existing connection was assumed"
+msgstr "Existitzen den gailuaren konexioa hartu da"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:102
+msgid "The supplicant is now available"
+msgstr "Eskatzailea orain erabilgarri dago"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:104
+msgid "The modem could not be found"
+msgstr "Ezin izan da modema aurkitu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:106
+msgid "The Bluetooth connection failed or timed out"
+msgstr "Bluetooth-konexioak huts egin edo denbora-muga gainditu du"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:108
+msgid "A dependency of the connection failed"
+msgstr "Konexioaren mendekotasun batek huts egin du"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:110
+msgid "ModemManager is unavailable"
+msgstr "ModemManager ez dago erabilgarri"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:112
+msgid "The Wi-Fi network could not be found"
+msgstr "Ezin izan da wifi sarea aurkitu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:114
+msgid "A secondary connection of the base connection failed"
+msgstr "Oinarrizko konexioaren bigarren mailako konexio batek huts egin du"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:671
+msgid "Failed to enable hotspot"
+msgstr "Hotspot-a aktibatzean huts egin du"
+
+#: src/indicator/nmofono/vpn/vpn-manager.cpp:87
+#, qt-format
+msgid "VPN connection %1"
+msgstr "%1 VPN konexioa"
+
+#. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
+#: src/indicator/root-state.cpp:352
+msgid "Network"
+msgstr "Sarea"
+
+#: src/indicator/sections/ethernet-section.cpp:114
+msgid "Ethernet settings…"
+msgstr "Ethernet ezarpenak…"
+
+#: src/indicator/sections/vpn-section.cpp:146
+msgid "VPN settings…"
+msgstr "VPN ezarpenak…"
+
+#: src/indicator/sections/wifi-section.cpp:63
+msgid "Wi-Fi settings…"
+msgstr "Wifiaren ezarpenak…"
+
+#: src/indicator/sections/wwan-section.cpp:104
+msgid "Cellular settings…"
+msgstr "Datu mugikorren ezarpenak…"
+
+#: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
+msgid "Sorry, incorrect %{1} PIN."
+msgstr "Sentitzen dugu, %{1} PINa okerra da."
+
+#: src/indicator/sim-unlock-dialog.cpp:149
+#: src/indicator/sim-unlock-dialog.cpp:178
+msgid "This will be your last attempt."
+msgstr "Hau duzu azken saiakera."
+
+#: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
+msgid ""
+"If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
+msgstr "%{1} PINa oker sartuz gero, PUK kodea beharko da desblokeatzeko."
+
+#: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
+msgid "Sorry, your %{1} is now blocked."
+msgstr "Sentitzen dugu, zure %{1} orain blokeatuta dago."
+
+#: src/indicator/sim-unlock-dialog.cpp:166
+msgid "Please enter your PUK code to unblock SIM card."
+msgstr "Sartu zure PUK kodea SIM txartela desblokeatzeko."
+
+#: src/indicator/sim-unlock-dialog.cpp:168
+msgid "You may need to contact your network provider for PUK code."
+msgstr ""
+"Agian zure sare-hornitzailearekin harremanetan jarri beharko zara PUK kodea "
+"lortzeko."
+
+#: src/indicator/sim-unlock-dialog.cpp:176
+#: src/indicator/sim-unlock-dialog.cpp:190
+msgid "Sorry, incorrect PUK."
+msgstr "Sentitzen dugu, PUKa okerra da."
+
+#: src/indicator/sim-unlock-dialog.cpp:180
+msgid ""
+"If PUK code is entered incorrectly, your SIM card will be blocked and needs "
+"replacement."
+msgstr ""
+"PUK kodea oker sartuz gero, SIM txartela blokeatuko da eta ordeztu beharra "
+"izango duzu."
+
+#: src/indicator/sim-unlock-dialog.cpp:182
+msgid "Please contact your network provider."
+msgstr "Jarri zure sare-hornitzailearekin harremanetan."
+
+#: src/indicator/sim-unlock-dialog.cpp:192
+msgid "Your SIM card is now permanently blocked and needs replacement."
+msgstr ""
+"SIM txartela orain behin betiko blokeatuta dago, eta ordeztu beharra duzu."
+
+#: src/indicator/sim-unlock-dialog.cpp:194
+msgid "Please contact your service provider."
+msgstr "Jarri zure zerbitzu-hornitzailearekin harremanetan."
+
+#: src/indicator/sim-unlock-dialog.cpp:218
+msgid "Sorry, incorrect PIN"
+msgstr "Sentitzen dugu, PINa okerra da"
+
+#: src/indicator/sim-unlock-dialog.cpp:230
+msgid "Sorry, incorrect PUK"
+msgstr "Sentitzen dugu, PUKa okerra da"
+
+#: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
+msgid "Enter %{1} PIN"
+msgstr "Sartu %{1} PINa"
+
+#: src/indicator/sim-unlock-dialog.cpp:300
+msgid "Enter PUK code"
+msgstr "Sartu PUK kodea"
+
+#: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
+msgid "Enter PUK code for %{1}"
+msgstr "Sartu %{1}(r)entzako PUK kodea"
+
+#: src/indicator/sim-unlock-dialog.cpp:315
+#, c-format
+msgid "1 attempt remaining"
+msgid_plural "%d attempts remaining"
+msgstr[0] "Saiakera 1 gehiago duzu"
+msgstr[1] "%d saiakera gehiago dituzu"
+
+#: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
+msgid "Enter new %{1} PIN"
+msgstr "Sartu %{1} PIN berria"
+
+#: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
+msgid "Confirm new %{1} PIN"
+msgstr "Berretsi %{1} PIN berria"
+
+#: src/indicator/sim-unlock-dialog.cpp:373
+msgid "PIN codes did not match."
+msgstr "PIN kodeak ez datoz bat."
+
+#: src/indicator/vpn-status-notifier.cpp:48
+#, qt-format
+msgid "The VPN connection '%1' failed."
+msgstr "'%1' VPN konexioak huts egin du."
+
+#: src/indicator/vpn-status-notifier.cpp:50
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the network connection was "
+"interrupted."
+msgstr "'%1' VPN konexioak huts egin du sare-konexioa eten delako."
+
+#: src/indicator/vpn-status-notifier.cpp:51
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service stopped unexpectedly."
+msgstr ""
+"'%1' VPN konexioak huts egin du VPN zerbitzua ustekabean gelditu delako."
+
+#: src/indicator/vpn-status-notifier.cpp:52
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service returned invalid "
+"configuration."
+msgstr ""
+"'%1' VPN konexioak huts egin du VPN zerbitzuak konfigurazio baliogabea "
+"itzuli duelako."
+
+#: src/indicator/vpn-status-notifier.cpp:53
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the connection attempt timed out."
+msgstr ""
+"'%1' VPN konexioak huts egin du konexio-saiakera denboraz kanpo gelditu "
+"delako."
+
+#: src/indicator/vpn-status-notifier.cpp:54
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service did not start in time."
+msgstr "'%1' VPN konexioak huts egin du VPN zerbitzua ez delako garaiz hasi."
+
+#: src/indicator/vpn-status-notifier.cpp:55
+#, qt-format
+msgid "The VPN connection '%1' failed because the VPN service failed to start."
+msgstr ""
+"'%1' VPN konexioak huts egin du VPN zerbitzua hasteak huts egin duelako."
+
+#: src/indicator/vpn-status-notifier.cpp:56
+#, qt-format
+msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
+msgstr "'%1' VPN konexioak huts egin du ez zegoelako baliozko VPN sekreturik."
+
+#: src/indicator/vpn-status-notifier.cpp:57
+#, qt-format
+msgid "The VPN connection '%1' failed because of invalid VPN secrets."
+msgstr "'%1' VPN konexioak huts egin du VPN sekretu baliogabeengatik."
+
+#: src/indicator/vpn-status-notifier.cpp:68
+msgid "VPN Connection Failed"
+msgstr "VPN konexioak huts egin du"
+
+#: src/vpn-editor/DialogFile/DialogFile.qml:164
+msgid "Accept"
+msgstr "Onartu"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
+#: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
+#: src/vpn-editor/Pptp/Editor.qml:92
+msgid "Advanced"
+msgstr "Aurreratua"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
+#: src/vpn-editor/Pptp/Advanced.qml:44
+msgid "Only use connection for VPN resources"
+msgstr "Konexioa VPN baliabideetarako soilik erabili"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
+msgid "Use custom gateway port:"
+msgstr "Atebide-ataka pertsonalizatua erabili:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
+msgid "Use renegotiation interval:"
+msgstr "Berriro negoziatzeko tartea erabili:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
+msgid "Use LZO data compression"
+msgstr "LZO datu-konpresioa erabili"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
+msgid "Use a TCP connection"
+msgstr "TCP konexioa erabili"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
+msgid "Use custom virtual device type:"
+msgstr "Gailu birtual pertsonalizatua erabili:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
+msgid "TUN"
+msgstr "TUN"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
+msgid "TAP"
+msgstr "TAP"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
+msgid "(automatic)"
+msgstr "(automatikoa)"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
+msgid "and name:"
+msgstr "eta izena:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
+msgid "Use custom tunnel MTU:"
+msgstr "MTU tunel pertsonalizatua erabili:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
+msgid "Use custom UDP fragment size:"
+msgstr "UDP zatiaren tamaina pertsonalizatua erabili:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
+msgid "Restrict tunnel TCP MSS"
+msgstr "TCP MSS tunel mugatua"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
+msgid "Randomize remote hosts"
+msgstr "Urruneko ostalariak aleatorizatu"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
+#: src/vpn-editor/Openvpn/Editor.qml:132
+msgid "Proxies"
+msgstr "Proxiak"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
+msgid "Proxy type:"
+msgstr "Proxy mota:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
+msgid "Not required"
+msgstr "Ez da beharrezkoa"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
+msgid "HTTP"
+msgstr "HTTP"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
+msgid "SOCKS"
+msgstr "SOCKS"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
+msgid "Server address:"
+msgstr "Zerbitzariaren helbidea:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
+msgid "Port:"
+msgstr "Ataka:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
+msgid "Retry indefinitely:"
+msgstr "Etengabe berriro saiatu:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
+msgid "Proxy username:"
+msgstr "Proxy erabiltzaile izena:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
+msgid "Proxy password:"
+msgstr "Proxy pasahitza:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
+#: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
+msgid "Security"
+msgstr "Segurtasuna"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
+msgid "Cipher:"
+msgstr "Zifratua:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
+msgid "Default"
+msgstr "Lehenetsia"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
+msgid "DES-CBC"
+msgstr "DES-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
+msgid "RC2-CBC"
+msgstr "RC2-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
+msgid "DES-EDE-CBC"
+msgstr "DES-EDE-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
+msgid "DES-EDE3-CBC"
+msgstr "DES-EDE3-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:46
+msgid "DESX-CBC"
+msgstr "DESX-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:47
+msgid "RC2-40-CBC"
+msgstr "RC2-40-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:48
+msgid "CAST5-CBC"
+msgstr "CAST5-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:49
+msgid "AES-128-CBC"
+msgstr "AES-128-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:50
+msgid "AES-192-CBC"
+msgstr "AES-192-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:51
+msgid "AES-256-CBC"
+msgstr "AES-256-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:52
+msgid "CAMELLIA-128-CBC"
+msgstr "CAMELLIA-128-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:53
+msgid "CAMELLIA-192-CBC"
+msgstr "CAMELLIA-192-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:54
+msgid "CAMELLIA-256-CBC"
+msgstr "CAMELLIA-256-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:55
+msgid "SEED-CBC"
+msgstr "SEED-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:56
+msgid "AES-128-CBC-HMAC-SHA1"
+msgstr "AES-128-CBC-HMAC-SHA1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:57
+msgid "AES-256-CBC-HMAC-SHA1"
+msgstr "AES-256-CBC-HMAC-SHA1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
+msgid "Use cipher key size:"
+msgstr "Erabili zifratze-gakoaren tamaina:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
+msgid "HMAC authentication:"
+msgstr "HMAC autentifikazioa:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:86
+#: src/vpn-editor/Openvpn/StaticKey.qml:37
+msgid "None"
+msgstr "Bat ere ez"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
+msgid "RSA MD-4"
+msgstr "RSA MD-4"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:86
+msgid "MD-5"
+msgstr "MD-5"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:87
+msgid "SHA-1"
+msgstr "SHA-1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:88
+msgid "SHA-224"
+msgstr "SHA-224"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:89
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:90
+msgid "SHA-384"
+msgstr "SHA-384"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:91
+msgid "SHA-512"
+msgstr "SHA-512"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:92
+msgid "RIPEMD-160"
+msgstr "RIPEMD-160"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:25
+msgid "TLS authentication:"
+msgstr "TLS autentifikazioa:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:46
+msgid "Subject match:"
+msgstr "Antzeko gaia:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:50
+msgid "Verify peer certificate:"
+msgstr "Pareen arteko ziurtagiria egiaztatu:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:57
+msgid "Peer certificate TLS type:"
+msgstr "Pareen arteko TLS ziurtagiri mota:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:59
+msgid "Server"
+msgstr "Zerbitzaria"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:60
+msgid "Client"
+msgstr "Bezeroa"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:68
+msgid "Use additional TLS authentication:"
+msgstr "Erabili TLS autentifikazio gehigarria:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:75
+msgid "Key file:"
+msgstr "Gako fitxategia:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:84
+#: src/vpn-editor/Openvpn/StaticKey.qml:35
+msgid "Key direction:"
+msgstr "Norabide nagusia:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:87
+#: src/vpn-editor/Openvpn/StaticKey.qml:38
+msgid "0"
+msgstr "0"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:88
+#: src/vpn-editor/Openvpn/StaticKey.qml:39
+msgid "1"
+msgstr "1"
+
+#: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
+msgid "General"
+msgstr "Orokorra"
+
+#: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
+msgid "ID:"
+msgstr "ID:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:77
+msgid "Authentication"
+msgstr "Autentifikazioa"
+
+#: src/vpn-editor/Openvpn/Editor.qml:86
+msgid "Remote:"
+msgstr "Urrunekoa:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:91
+msgid "Certificates (TLS)"
+msgstr "(TLS) Ziurtagiriak"
+
+#: src/vpn-editor/Openvpn/Editor.qml:92
+msgid "Password"
+msgstr "Pasahitza"
+
+#: src/vpn-editor/Openvpn/Editor.qml:93
+msgid "Password with certificates (TLS)"
+msgstr "(TLS) ziurtagiridun pasahitza"
+
+#: src/vpn-editor/Openvpn/Editor.qml:94
+msgid "Static key"
+msgstr "Gako estatikoa"
+
+#: src/vpn-editor/Openvpn/Editor.qml:98
+msgid "Type:"
+msgstr "Mota:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:125
+msgid "TLS"
+msgstr "TLS"
+
+#: src/vpn-editor/Openvpn/Password.qml:32
+#: src/vpn-editor/Openvpn/PasswordTls.qml:32
+msgid "Username:"
+msgstr "Erabiltzaile-izena:"
+
+#: src/vpn-editor/Openvpn/Password.qml:42
+#: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
+msgid "Password:"
+msgstr "Pasahitza:"
+
+#: src/vpn-editor/Openvpn/Password.qml:51
+#: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
+msgid "CA certificate:"
+msgstr "CA ziurtagiria:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
+msgid "User certificate:"
+msgstr "Erabiltzaile-ziurtagiria:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
+msgid "Private key:"
+msgstr "Gako pribatua:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
+msgid "Key password:"
+msgstr "Gako-pasahitza:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:31
+msgid "Static key:"
+msgstr "Gako estatikoa:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:52
+msgid "Remote IP:"
+msgstr "Urruneko IPa:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:62
+msgid "Local IP:"
+msgstr "IP lokala:"
+
+#: src/vpn-editor/Pptp/Advanced.qml:47
+msgid "Authentication methods"
+msgstr "Autentifikazio metodoak"
+
+#: src/vpn-editor/Pptp/Advanced.qml:55
+msgid "PAP"
+msgstr "PAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:65
+msgid "CHAP"
+msgstr "CHAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:75
+msgid "MSCHAP"
+msgstr "MSCHAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:84
+msgid "MSCHAPv2"
+msgstr "MSCHAPv2"
+
+#: src/vpn-editor/Pptp/Advanced.qml:93
+msgid "EAP"
+msgstr "EAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:105
+msgid "Use Point-to-Point encryption"
+msgstr "Puntutik punturako enkriptatzea erabili"
+
+#: src/vpn-editor/Pptp/Advanced.qml:110
+msgid "All available (default)"
+msgstr "Dena eskuragarri (lehenetsia)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:111
+msgid "128-bit (most secure)"
+msgstr "128 bit (seguruena)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:112
+msgid "40-bit (less secure)"
+msgstr "40 bit (ez hain segurua)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:125
+msgid "Allow stateful encryption"
+msgstr "Baimendu egoera-enkriptatzea"
+
+#: src/vpn-editor/Pptp/Advanced.qml:128
+msgid "Compression"
+msgstr "Konpresioa"
+
+#: src/vpn-editor/Pptp/Advanced.qml:136
+msgid "Allow BSD data compression"
+msgstr "Baimendu BSD datuen konpresioa"
+
+#: src/vpn-editor/Pptp/Advanced.qml:145
+msgid "Allow Deflate data compression"
+msgstr "Onartu Deflate datu-konpresioa"
+
+#: src/vpn-editor/Pptp/Advanced.qml:154
+msgid "Use TCP header compression"
+msgstr "TCP goiburu-konpresioa erabili"
+
+#: src/vpn-editor/Pptp/Advanced.qml:157
+msgid "Echo"
+msgstr "Echo"
+
+#: src/vpn-editor/Pptp/Advanced.qml:165
+msgid "Send PPP echo packets"
+msgstr "PPP echo-paketeak bidali"
+
+#: src/vpn-editor/Pptp/Editor.qml:54
+msgid "Gateway:"
+msgstr "Atebidea:"
+
+#: src/vpn-editor/Pptp/Editor.qml:57
+msgid "Optional"
+msgstr "Aukerakoa"
+
+#: src/vpn-editor/Pptp/Editor.qml:66
+msgid "User name:"
+msgstr "Erabiltzaile izena:"
+
+#: src/vpn-editor/Pptp/Editor.qml:86
+msgid "NT Domain:"
+msgstr "NT Domeinua:"
+
+#: src/vpn-editor/VpnEditor.qml:25
+#, qt-format
+msgid "Editing: %1"
+msgstr "Editatzen: %1"
+
+#: src/vpn-editor/VpnList.qml:26
+msgid "VPN configurations"
+msgstr "VPN ezarpenak"
+
+#: src/vpn-editor/VpnList.qml:40
+msgid "OpenVPN"
+msgstr "OpenVPN"
+
+#: src/vpn-editor/VpnList.qml:45
+msgid "PPTP"
+msgstr "PPTP"
+
+#: src/vpn-editor/VpnList.qml:86
+msgid "Delete configuration"
+msgstr "Konfigurazioa ezabatu"
+
+#: src/vpn-editor/VpnList.qml:100
+msgid "No VPN connections"
+msgstr "Ez dago VPN konexiorik"

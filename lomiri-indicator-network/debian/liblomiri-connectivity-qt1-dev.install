@@ -1,0 +1,3 @@
+usr/include/connectivity-api/qt1
+usr/lib/*/liblomiri-connectivity-qt1.so
+usr/lib/*/pkgconfig/lomiri-connectivity-qt1.pc

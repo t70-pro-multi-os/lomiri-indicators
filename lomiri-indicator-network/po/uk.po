@@ -1,0 +1,934 @@
+# Ukrainian translation for lomiri-indicator-network
+# Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
+# This file is distributed under the same license as the lomiri-indicator-network package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-indicator-network\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
+"PO-Revision-Date: 2026-10-30 15:07+0000\n"
+"Last-Translator: Serhii H <serhii@horichenko.com>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.11.dev0\n"
+"X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
+
+#: doc/qt/qml/examples/example_networking_status.qml:46
+msgid "Networking Status"
+msgstr "Стан мережі"
+
+#: src/agent/SecretRequest.cpp:61
+#, qt-format
+msgid "Connect to “%1”"
+msgstr "З’єднатися з “%1”"
+
+#: src/agent/SecretRequest.cpp:66
+msgid "WPA"
+msgstr "WPA"
+
+#: src/agent/SecretRequest.cpp:68
+msgid "WEP"
+msgstr "WEP"
+
+#: src/agent/SecretRequest.cpp:70
+msgid "WPA3"
+msgstr "WPA3"
+
+#: src/agent/SecretRequest.cpp:76
+msgid "Connect"
+msgstr "З’єднатися"
+
+#: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: src/indicator/factory.cpp:210
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/indicator/factory.cpp:221
+msgid "Flight Mode"
+msgstr "Авіарежим"
+
+#: src/indicator/factory.cpp:231
+msgid "Cellular data"
+msgstr "Дані стільникового зв’язку"
+
+#: src/indicator/factory.cpp:244
+msgid "Hotspot"
+msgstr "Точка доступу"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+msgid "Connected"
+msgstr "З'єднано"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+msgid "Connecting"
+msgstr "З’єднуємося"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr "Вимкнено"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+msgid "Disconnected"
+msgstr "Роз’єднано"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+msgid "Online"
+msgstr "Онлайн"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr "Невдача"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr "Ethernet (%1)"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: src/indicator/menuitems/wifi-link-item.cpp:109
+msgid "Other network…"
+msgstr "Інша мережа…"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:90
+msgid "No SIM"
+msgstr "Немає SIM-карти"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:98
+msgid "SIM Error"
+msgstr "Помилка SIM-карти"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:107
+msgid "SIM Locked"
+msgstr "SIM-картку заблоковано"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:121
+msgid "Unregistered"
+msgstr "Незареєстрований"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:126
+#: src/indicator/nmofono/hotspot-manager.cpp:116
+msgid "Unknown"
+msgstr "Невідомо"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:132
+msgid "Denied"
+msgstr "Заборонено"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:138
+msgid "Searching"
+msgstr "Пошук"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:151
+msgid "No Signal"
+msgstr "Немає сигналу"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:170
+#: src/indicator/menuitems/wwan-link-item.cpp:178
+msgid "Offline"
+msgstr "Поза мережею"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:56
+msgid "Unknown error"
+msgstr "Невідома помилка"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:58
+msgid "No reason given"
+msgstr "Причину не вказано"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:60
+msgid "Device is now managed"
+msgstr "Пристрій обслуговується"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:62
+msgid "Device is now unmanaged"
+msgstr "Тепер пристрій є некерованим"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:64
+msgid "The device could not be readied for configuration"
+msgstr "Пристрій не може бути приготовано до налаштовування"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:66
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"Не вдалося зарезервувати налаштування IP (немає доступної адреси, часу "
+"очікування тощо)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:68
+msgid "The IP configuration is no longer valid"
+msgstr "Налаштування IP вже не є коректними"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:70
+msgid "Your authentication details were incorrect"
+msgstr "Вами вказано помилкові дані для розпізнавання"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:72
+msgid "802.1X supplicant disconnected"
+msgstr "Допоміжну програму 802.1X від’єднано"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:74
+msgid "802.1X supplicant configuration failed"
+msgstr "Спроба налаштувати допоміжну програму 802.1X завершилася невдало"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:76
+msgid "802.1X supplicant failed"
+msgstr "Помилка допоміжної програми 802.1X"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:78
+msgid "802.1X supplicant took too long to authenticate"
+msgstr ""
+"Розпізнавання за допомогою допоміжної програми 802.1X триває занадто довго"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:80
+msgid "DHCP client failed to start"
+msgstr "Не вдалося запустити клієнт DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:82
+msgid "DHCP client error"
+msgstr "помилка клієнту DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:84
+msgid "DHCP client failed"
+msgstr "Помилка клієнту DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:86
+msgid "Shared connection service failed to start"
+msgstr "Не вдалося запустити службу спільного використання з’єднання"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:88
+msgid "Shared connection service failed"
+msgstr "Критична помилка служби спільного використання з’єднання"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:90
+msgid "Necessary firmware for the device may be missing"
+msgstr "Може бути відсутня необхідна прошивка для пристрою"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:92
+msgid "The device was removed"
+msgstr "Пристрій вилучено"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:94
+msgid "NetworkManager went to sleep"
+msgstr "NetworkManager переведено у режим сну"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:96
+msgid "The device's active connection disappeared"
+msgstr "Активне з’єднання з пристроєм зникло"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:98
+msgid "Device disconnected by user or client"
+msgstr "Пристрій роз’єднано з боку користувача або клієнта"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:100
+msgid "The device's existing connection was assumed"
+msgstr ""
+"Зроблено припущення щодо використання вже встановленого з’єднання з пристроєм"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:102
+msgid "The supplicant is now available"
+msgstr "Відкрито доступ до допоміжної програми"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:104
+msgid "The modem could not be found"
+msgstr "Не вдалося виявити модем"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:106
+msgid "The Bluetooth connection failed or timed out"
+msgstr ""
+"Помилка з’єднання Bluetooth або перевищення часу очікування на передавання "
+"даних з’єднанням"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:108
+msgid "A dependency of the connection failed"
+msgstr "Не вдалося використати залежність з’єднання"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:110
+msgid "ModemManager is unavailable"
+msgstr "ModemManager недоступний"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:112
+msgid "The Wi-Fi network could not be found"
+msgstr "Не вдалося виявити мережу Wi-Fi"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:114
+msgid "A secondary connection of the base connection failed"
+msgstr "Не вдалося встановити вторинне щодо основного з’єднання"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:671
+msgid "Failed to enable hotspot"
+msgstr "Не вдалося увімкнути точку доступу"
+
+#: src/indicator/nmofono/vpn/vpn-manager.cpp:87
+#, qt-format
+msgid "VPN connection %1"
+msgstr "VPN з’єднання %1"
+
+#. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
+#: src/indicator/root-state.cpp:352
+msgid "Network"
+msgstr "Мережа"
+
+#: src/indicator/sections/ethernet-section.cpp:114
+msgid "Ethernet settings…"
+msgstr "Параметри Ethernet…"
+
+#: src/indicator/sections/vpn-section.cpp:146
+msgid "VPN settings…"
+msgstr "Параметри VPN…"
+
+#: src/indicator/sections/wifi-section.cpp:63
+msgid "Wi-Fi settings…"
+msgstr "Параметри Wi-Fi…"
+
+#: src/indicator/sections/wwan-section.cpp:104
+msgid "Cellular settings…"
+msgstr "Параметри стільникової мережі…"
+
+#: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
+msgid "Sorry, incorrect %{1} PIN."
+msgstr "Вибачте, помилковий %{1} PIN-код."
+
+#: src/indicator/sim-unlock-dialog.cpp:149
+#: src/indicator/sim-unlock-dialog.cpp:178
+msgid "This will be your last attempt."
+msgstr "Ця спроба буде останньою."
+
+#: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
+msgid ""
+"If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
+msgstr ""
+"Якщо ви введете неправильний %{1} PIN-код вам буде потрібен PUK-код, щоб "
+"розблокувати."
+
+#: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
+msgid "Sorry, your %{1} is now blocked."
+msgstr "Нажаль ваш %{1} заблоковано."
+
+#: src/indicator/sim-unlock-dialog.cpp:166
+msgid "Please enter your PUK code to unblock SIM card."
+msgstr "Будь ласка, введіть ваш PUK-код для розблокування SIM-картки."
+
+#: src/indicator/sim-unlock-dialog.cpp:168
+msgid "You may need to contact your network provider for PUK code."
+msgstr "Можливо вам доведеться звернутися до провайдера мережі за PUK-кодом."
+
+#: src/indicator/sim-unlock-dialog.cpp:176
+#: src/indicator/sim-unlock-dialog.cpp:190
+msgid "Sorry, incorrect PUK."
+msgstr "Нажаль PUK-код неправильний."
+
+#: src/indicator/sim-unlock-dialog.cpp:180
+msgid ""
+"If PUK code is entered incorrectly, your SIM card will be blocked and needs "
+"replacement."
+msgstr ""
+"Якщо ви введете неправильний PUK-код, ваша SIM-картка буде заблокована і "
+"потребуватиме заміни."
+
+#: src/indicator/sim-unlock-dialog.cpp:182
+msgid "Please contact your network provider."
+msgstr "Будь ласка, зверніться до оператора зв'язку."
+
+#: src/indicator/sim-unlock-dialog.cpp:192
+msgid "Your SIM card is now permanently blocked and needs replacement."
+msgstr "Ваша SIM-картка тепер заблокована назавжди і потребує заміни."
+
+#: src/indicator/sim-unlock-dialog.cpp:194
+msgid "Please contact your service provider."
+msgstr "Будь ласка, зв'яжіться з постачальником послуг."
+
+#: src/indicator/sim-unlock-dialog.cpp:218
+msgid "Sorry, incorrect PIN"
+msgstr "Вибачте, помилковий PIN-код"
+
+#: src/indicator/sim-unlock-dialog.cpp:230
+msgid "Sorry, incorrect PUK"
+msgstr "Вибачте, помилковий PUK-код"
+
+#: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
+msgid "Enter %{1} PIN"
+msgstr "Введіть %{1} PIN-код"
+
+#: src/indicator/sim-unlock-dialog.cpp:300
+msgid "Enter PUK code"
+msgstr "Введіть PUK-код"
+
+#: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
+msgid "Enter PUK code for %{1}"
+msgstr "Ведіть PUK-код для %{1}"
+
+#: src/indicator/sim-unlock-dialog.cpp:315
+#, c-format
+msgid "1 attempt remaining"
+msgid_plural "%d attempts remaining"
+msgstr[0] "Залишилася 1 спроба"
+msgstr[1] "Залишилося %d спроби"
+msgstr[2] "Залишилося %d спроб"
+
+#: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
+msgid "Enter new %{1} PIN"
+msgstr "Введіть новий %{1} PIN-код"
+
+#: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
+msgid "Confirm new %{1} PIN"
+msgstr "Підтвердіть новий %{1} PIN-код"
+
+#: src/indicator/sim-unlock-dialog.cpp:373
+msgid "PIN codes did not match."
+msgstr "PIN-коди не збігаються."
+
+#: src/indicator/vpn-status-notifier.cpp:48
+#, qt-format
+msgid "The VPN connection '%1' failed."
+msgstr "VPN-з’єднання '%1' не вдалося."
+
+#: src/indicator/vpn-status-notifier.cpp:50
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the network connection was "
+"interrupted."
+msgstr ""
+"VPN-з'єднання '%1' не вдалося, оскільки мережеве з'єднання було перервано."
+
+#: src/indicator/vpn-status-notifier.cpp:51
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service stopped unexpectedly."
+msgstr ""
+"VPN-з'єднання '%1' не вдалося, оскільки послуга VPN несподівано припинила "
+"роботу."
+
+#: src/indicator/vpn-status-notifier.cpp:52
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service returned invalid "
+"configuration."
+msgstr ""
+"VPN-з'єднання '%1' не вдалося, оскільки послуга VPN повернула неприпустиму "
+"конфігурацію."
+
+#: src/indicator/vpn-status-notifier.cpp:53
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the connection attempt timed out."
+msgstr ""
+"VPN-з'єднання '%1' не вдалося, оскільки час очікування під’єднання вийшов."
+
+#: src/indicator/vpn-status-notifier.cpp:54
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service did not start in time."
+msgstr ""
+"Помилка VPN-з’єднання \"%1\", оскільки служба VPN не стартувала вчасно."
+
+#: src/indicator/vpn-status-notifier.cpp:55
+#, qt-format
+msgid "The VPN connection '%1' failed because the VPN service failed to start."
+msgstr ""
+"Помилка VPN-з’єднання \"%1\", оскільки службу VPN не вдалося запустити."
+
+#: src/indicator/vpn-status-notifier.cpp:56
+#, qt-format
+msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
+msgstr ""
+"Спроба встановити з’єднання VPN \"%1\" зазнала невдачі через відсутність "
+"дійсних ключів VPN."
+
+#: src/indicator/vpn-status-notifier.cpp:57
+#, qt-format
+msgid "The VPN connection '%1' failed because of invalid VPN secrets."
+msgstr ""
+"Спроба встановити з’єднання VPN \"%1\" зазнала невдачі через некоректність "
+"ключів VPN."
+
+#: src/indicator/vpn-status-notifier.cpp:68
+msgid "VPN Connection Failed"
+msgstr "Помилка підключення VPN"
+
+#: src/vpn-editor/DialogFile/DialogFile.qml:164
+msgid "Accept"
+msgstr "Прийняти"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
+#: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
+#: src/vpn-editor/Pptp/Editor.qml:92
+msgid "Advanced"
+msgstr "Додатково"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
+#: src/vpn-editor/Pptp/Advanced.qml:44
+msgid "Only use connection for VPN resources"
+msgstr "Використовувати з'єднання лише для ресурсів VPN"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
+msgid "Use custom gateway port:"
+msgstr "Використовувати власний порт шлюзу:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
+msgid "Use renegotiation interval:"
+msgstr "Використовувати інтервал для повторних спроб:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
+msgid "Use LZO data compression"
+msgstr "Використовувати стискання даних LZO"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
+msgid "Use a TCP connection"
+msgstr "Використовувати TCP-з'єднання"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
+msgid "Use custom virtual device type:"
+msgstr "Використовувати власний тип віртуального пристрою:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
+msgid "TUN"
+msgstr "TUN"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
+msgid "TAP"
+msgstr "TAP"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
+msgid "(automatic)"
+msgstr "(автоматично)"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
+msgid "and name:"
+msgstr "і назва:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
+msgid "Use custom tunnel MTU:"
+msgstr "Використовувати власний тунельний MTU:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
+msgid "Use custom UDP fragment size:"
+msgstr "Використовувати власний розмір фрагмента UDP:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
+msgid "Restrict tunnel TCP MSS"
+msgstr "Обмеження тунельного TCP MSS"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
+msgid "Randomize remote hosts"
+msgstr "Випадкові віддалені комп'ютери"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
+#: src/vpn-editor/Openvpn/Editor.qml:132
+msgid "Proxies"
+msgstr "Проксі-сервери"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
+msgid "Proxy type:"
+msgstr "Тип проксі:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
+msgid "Not required"
+msgstr "Не обов'язково"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
+msgid "HTTP"
+msgstr "HTTP"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
+msgid "SOCKS"
+msgstr "SOCKS"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
+msgid "Server address:"
+msgstr "Адреса сервера:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
+msgid "Port:"
+msgstr "Порт:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
+msgid "Retry indefinitely:"
+msgstr "Повторювати нескінченно:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
+msgid "Proxy username:"
+msgstr "Користувач проксі-сервера:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
+msgid "Proxy password:"
+msgstr "Пароль проксі-сервера:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
+#: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
+msgid "Security"
+msgstr "Безпека"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
+msgid "Cipher:"
+msgstr "Шифрування:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
+msgid "Default"
+msgstr "Типовий"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
+msgid "DES-CBC"
+msgstr "DES-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
+msgid "RC2-CBC"
+msgstr "RC2-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
+msgid "DES-EDE-CBC"
+msgstr "DES-EDE-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
+msgid "DES-EDE3-CBC"
+msgstr "DES-EDE3-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:46
+msgid "DESX-CBC"
+msgstr "DESX-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:47
+msgid "RC2-40-CBC"
+msgstr "RC2-40-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:48
+msgid "CAST5-CBC"
+msgstr "CAST5-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:49
+msgid "AES-128-CBC"
+msgstr "AES-128-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:50
+msgid "AES-192-CBC"
+msgstr "AES-192-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:51
+msgid "AES-256-CBC"
+msgstr "AES-256-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:52
+msgid "CAMELLIA-128-CBC"
+msgstr "CAMELLIA-128-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:53
+msgid "CAMELLIA-192-CBC"
+msgstr "CAMELLIA-192-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:54
+msgid "CAMELLIA-256-CBC"
+msgstr "CAMELLIA-256-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:55
+msgid "SEED-CBC"
+msgstr "SEED-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:56
+msgid "AES-128-CBC-HMAC-SHA1"
+msgstr "AES-128-CBC-HMAC-SHA1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:57
+msgid "AES-256-CBC-HMAC-SHA1"
+msgstr "AES-256-CBC-HMAC-SHA1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
+msgid "Use cipher key size:"
+msgstr "Використовувати розмір ключа шифрування:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
+msgid "HMAC authentication:"
+msgstr "Авторизація HMAC:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:86
+#: src/vpn-editor/Openvpn/StaticKey.qml:37
+msgid "None"
+msgstr "Нічого"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
+msgid "RSA MD-4"
+msgstr "RSA MD-4"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:86
+msgid "MD-5"
+msgstr "MD-5"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:87
+msgid "SHA-1"
+msgstr "SHA-1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:88
+msgid "SHA-224"
+msgstr "SHA-224"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:89
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:90
+msgid "SHA-384"
+msgstr "SHA-384"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:91
+msgid "SHA-512"
+msgstr "SHA-512"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:92
+msgid "RIPEMD-160"
+msgstr "RIPEMD-160"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:25
+msgid "TLS authentication:"
+msgstr "TLS-аутентифікація:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:46
+msgid "Subject match:"
+msgstr "Відповідність теми:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:50
+msgid "Verify peer certificate:"
+msgstr "Перевірка серверного сертифіката:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:57
+msgid "Peer certificate TLS type:"
+msgstr "Тип TLS сертифіката вузла:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:59
+msgid "Server"
+msgstr "Сервер"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:60
+msgid "Client"
+msgstr "Клієнт"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:68
+msgid "Use additional TLS authentication:"
+msgstr "Використовувати додаткове розпізнавання за TLS:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:75
+msgid "Key file:"
+msgstr "Файл ключа:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:84
+#: src/vpn-editor/Openvpn/StaticKey.qml:35
+msgid "Key direction:"
+msgstr "Напрямок ключа:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:87
+#: src/vpn-editor/Openvpn/StaticKey.qml:38
+msgid "0"
+msgstr "0"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:88
+#: src/vpn-editor/Openvpn/StaticKey.qml:39
+msgid "1"
+msgstr "1"
+
+#: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
+msgid "General"
+msgstr "Загальне"
+
+#: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
+msgid "ID:"
+msgstr "ID:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:77
+msgid "Authentication"
+msgstr "Аутентифікація"
+
+#: src/vpn-editor/Openvpn/Editor.qml:86
+msgid "Remote:"
+msgstr "Віддалений:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:91
+msgid "Certificates (TLS)"
+msgstr "Сертифікати (TLS)"
+
+#: src/vpn-editor/Openvpn/Editor.qml:92
+msgid "Password"
+msgstr "Пароль"
+
+#: src/vpn-editor/Openvpn/Editor.qml:93
+msgid "Password with certificates (TLS)"
+msgstr "Пароль із сертифікатами (TLS)"
+
+#: src/vpn-editor/Openvpn/Editor.qml:94
+msgid "Static key"
+msgstr "Статичний ключ"
+
+#: src/vpn-editor/Openvpn/Editor.qml:98
+msgid "Type:"
+msgstr "Тип:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:125
+msgid "TLS"
+msgstr "TLS"
+
+#: src/vpn-editor/Openvpn/Password.qml:32
+#: src/vpn-editor/Openvpn/PasswordTls.qml:32
+msgid "Username:"
+msgstr "Ім'я користувача:"
+
+#: src/vpn-editor/Openvpn/Password.qml:42
+#: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
+msgid "Password:"
+msgstr "Пароль:"
+
+#: src/vpn-editor/Openvpn/Password.qml:51
+#: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
+msgid "CA certificate:"
+msgstr "Сертифікат CA:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
+msgid "User certificate:"
+msgstr "Сертифікат користувача:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
+msgid "Private key:"
+msgstr "Закритий ключ:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
+msgid "Key password:"
+msgstr "Пароль ключа:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:31
+msgid "Static key:"
+msgstr "Статичний ключ:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:52
+msgid "Remote IP:"
+msgstr "Віддалена IP-адреса:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:62
+msgid "Local IP:"
+msgstr "Локальна IP-адреса:"
+
+#: src/vpn-editor/Pptp/Advanced.qml:47
+msgid "Authentication methods"
+msgstr "Методи аутентифікації"
+
+#: src/vpn-editor/Pptp/Advanced.qml:55
+msgid "PAP"
+msgstr "PAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:65
+msgid "CHAP"
+msgstr "CHAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:75
+msgid "MSCHAP"
+msgstr "MSCHAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:84
+msgid "MSCHAPv2"
+msgstr "MSCHAPv2"
+
+#: src/vpn-editor/Pptp/Advanced.qml:93
+msgid "EAP"
+msgstr "EAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:105
+msgid "Use Point-to-Point encryption"
+msgstr "Використовувати шифрування \"точка-точка\""
+
+#: src/vpn-editor/Pptp/Advanced.qml:110
+msgid "All available (default)"
+msgstr "Усі доступні (типово)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:111
+msgid "128-bit (most secure)"
+msgstr "128-бітний (найбільш безпечний)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:112
+msgid "40-bit (less secure)"
+msgstr "40-бітний (менш безпечний)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:125
+msgid "Allow stateful encryption"
+msgstr "Дозволити шифрування з урахуванням стану"
+
+#: src/vpn-editor/Pptp/Advanced.qml:128
+msgid "Compression"
+msgstr "Компресія"
+
+#: src/vpn-editor/Pptp/Advanced.qml:136
+msgid "Allow BSD data compression"
+msgstr "Дозволити стискання даних BSD"
+
+#: src/vpn-editor/Pptp/Advanced.qml:145
+msgid "Allow Deflate data compression"
+msgstr "Дозволити стискання даних Deflate"
+
+#: src/vpn-editor/Pptp/Advanced.qml:154
+msgid "Use TCP header compression"
+msgstr "Використовувати стискання заголовка TCP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:157
+msgid "Echo"
+msgstr "Echo"
+
+#: src/vpn-editor/Pptp/Advanced.qml:165
+msgid "Send PPP echo packets"
+msgstr "Надсилання echo-пакетів PPP"
+
+#: src/vpn-editor/Pptp/Editor.qml:54
+msgid "Gateway:"
+msgstr "Шлюз:"
+
+#: src/vpn-editor/Pptp/Editor.qml:57
+msgid "Optional"
+msgstr "Додатково"
+
+#: src/vpn-editor/Pptp/Editor.qml:66
+msgid "User name:"
+msgstr "Ім'я користувача:"
+
+#: src/vpn-editor/Pptp/Editor.qml:86
+msgid "NT Domain:"
+msgstr "NT-домен:"
+
+#: src/vpn-editor/VpnEditor.qml:25
+#, qt-format
+msgid "Editing: %1"
+msgstr "Редагування: %1"
+
+#: src/vpn-editor/VpnList.qml:26
+msgid "VPN configurations"
+msgstr "Конфігурації VPN"
+
+#: src/vpn-editor/VpnList.qml:40
+msgid "OpenVPN"
+msgstr "OpenVPN"
+
+#: src/vpn-editor/VpnList.qml:45
+msgid "PPTP"
+msgstr "PPTP"
+
+#: src/vpn-editor/VpnList.qml:86
+msgid "Delete configuration"
+msgstr "Видалити конфігурацію"
+
+#: src/vpn-editor/VpnList.qml:100
+msgid "No VPN connections"
+msgstr "Немає VPN-з'єднань"

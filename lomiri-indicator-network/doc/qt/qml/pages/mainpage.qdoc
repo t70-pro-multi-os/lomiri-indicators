@@ -1,0 +1,20 @@
+/*!
+\page index.html overview
+\title Lomiri Connectivity API
+
+\contentspage {Lomiri Connectivity API} {Contents}
+
+\section1 Introduction
+
+Lomiri Connectivity API offers a way to access the connectivity related information of the system.
+Qt C++ API version of this API also exists (see the C++ documentation).
+
+\section1 Components
+Available through:
+\code
+    import Lomiri.Connectivity 1.0
+\endcode
+
+\section1 Items
+\annotatedlist connectivity
+*/

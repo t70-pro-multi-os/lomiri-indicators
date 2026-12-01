@@ -1,0 +1,932 @@
+# Catalan translation for lomiri-indicator-network
+# Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
+# This file is distributed under the same license as the lomiri-indicator-network package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-indicator-network\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-19 00:08+0200\n"
+"PO-Revision-Date: 2026-07-04 19:01+0000\n"
+"Last-Translator: Walter Garcia-Fontes <walter.garcia@upf.edu>\n"
+"Language-Team: Catalan <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"indicator-network/ca/>\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.7.1.dev0\n"
+"X-Launchpad-Export-Date: 2016-10-21 07:05+0000\n"
+
+#: doc/qt/qml/examples/example_networking_status.qml:46
+msgid "Networking Status"
+msgstr "Estat de la xarxa"
+
+#: src/agent/SecretRequest.cpp:61
+#, qt-format
+msgid "Connect to “%1”"
+msgstr "Connecta't a «%1»"
+
+#: src/agent/SecretRequest.cpp:66
+msgid "WPA"
+msgstr "WPA"
+
+#: src/agent/SecretRequest.cpp:68
+msgid "WEP"
+msgstr "WEP"
+
+#: src/agent/SecretRequest.cpp:70
+msgid "WPA3"
+msgstr "WPA3"
+
+#: src/agent/SecretRequest.cpp:76
+msgid "Connect"
+msgstr "Connecta"
+
+#: src/agent/SecretRequest.cpp:77 src/vpn-editor/DialogFile/DialogFile.qml:156
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#: src/indicator/factory.cpp:210
+msgid "Wi-Fi"
+msgstr "Sense fil"
+
+#: src/indicator/factory.cpp:221
+msgid "Flight Mode"
+msgstr "Mode d'avió"
+
+#: src/indicator/factory.cpp:231
+msgid "Cellular data"
+msgstr "Dades mòbils"
+
+#: src/indicator/factory.cpp:244
+msgid "Hotspot"
+msgstr "Punt d'accés Wi-Fi"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:39
+msgid "Connected"
+msgstr "Connectat"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:40
+msgid "Connecting"
+msgstr "S'està connectant"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:41
+msgid "Disabled"
+msgstr "Desactivat"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:42
+msgid "Disconnected"
+msgstr "Desconnectat"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:43
+msgid "Online"
+msgstr "En línia"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:44
+msgid "Failed"
+msgstr "Ha fallat"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:56
+#, qt-format
+msgid "Ethernet (%1)"
+msgstr "Ethernet (%1)"
+
+#: src/indicator/menuitems/ethernet-link-item.cpp:60
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: src/indicator/menuitems/wifi-link-item.cpp:109
+msgid "Other network…"
+msgstr "Una altra xarxa…"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:90
+msgid "No SIM"
+msgstr "Sense SIM"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:98
+msgid "SIM Error"
+msgstr "Error de la SIM"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:107
+msgid "SIM Locked"
+msgstr "SIM blocada"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:121
+msgid "Unregistered"
+msgstr "No registrat"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:126
+#: src/indicator/nmofono/hotspot-manager.cpp:116
+msgid "Unknown"
+msgstr "Desconegut"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:132
+msgid "Denied"
+msgstr "Denegat"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:138
+msgid "Searching"
+msgstr "S'està cercant"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:151
+msgid "No Signal"
+msgstr "Sense senyal"
+
+#: src/indicator/menuitems/wwan-link-item.cpp:170
+#: src/indicator/menuitems/wwan-link-item.cpp:178
+msgid "Offline"
+msgstr "Fora de línia"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:56
+msgid "Unknown error"
+msgstr "Error desconegut"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:58
+msgid "No reason given"
+msgstr "No s'ha indicat cap motiu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:60
+msgid "Device is now managed"
+msgstr "El dispositiu ara és gestionat"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:62
+msgid "Device is now unmanaged"
+msgstr "El dispositiu ara no és gestionat"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:64
+msgid "The device could not be readied for configuration"
+msgstr "No s'ha pogut posar a punt el dispositiu per configurar-lo"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:66
+msgid ""
+"IP configuration could not be reserved (no available address, timeout, etc.)"
+msgstr ""
+"No s'ha pogut reservar la configuració de l'adreça IP (potser no hi havia "
+"adreces disponibles, o bé s'ha excedit el temps d'espera, etc.)"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:68
+msgid "The IP configuration is no longer valid"
+msgstr "La configuració de l'adreça IP ja no és vàlida"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:70
+msgid "Your authentication details were incorrect"
+msgstr "Els detalls d'autenticació no són correctes"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:72
+msgid "802.1X supplicant disconnected"
+msgstr "S'ha desconnectat el suplicant de protocol 802.1X"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:74
+msgid "802.1X supplicant configuration failed"
+msgstr "Ha fallat la configuració del suplicant de protocol 802.1X"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:76
+msgid "802.1X supplicant failed"
+msgstr "Ha fallat el suplicant de protocol 802.1X"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:78
+msgid "802.1X supplicant took too long to authenticate"
+msgstr "L'autenticació del suplicant de protocol 802.1X ha trigat massa"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:80
+msgid "DHCP client failed to start"
+msgstr "No s'ha pogut iniciar el client DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:82
+msgid "DHCP client error"
+msgstr "S'ha produït un error en el client DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:84
+msgid "DHCP client failed"
+msgstr "Ha fallat el client DHCP"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:86
+msgid "Shared connection service failed to start"
+msgstr "No s'ha pogut iniciar el servei de connexió compartida"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:88
+msgid "Shared connection service failed"
+msgstr "Ha fallat el servei de connexió compartida"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:90
+msgid "Necessary firmware for the device may be missing"
+msgstr "Pot ser que manqui el microprogramari requerit per al dispositiu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:92
+msgid "The device was removed"
+msgstr "S'ha suprimit el dispositiu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:94
+msgid "NetworkManager went to sleep"
+msgstr "El NetworkManager s'ha aturat temporalment"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:96
+msgid "The device's active connection disappeared"
+msgstr "Ha desaparegut la connexió activa del dispositiu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:98
+msgid "Device disconnected by user or client"
+msgstr "El dispositiu l'ha desconnectat l'usuari o un client"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:100
+msgid "The device's existing connection was assumed"
+msgstr "S'ha assumit la connexió existent del dispositiu"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:102
+msgid "The supplicant is now available"
+msgstr "El suplicant està disponible"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:104
+msgid "The modem could not be found"
+msgstr "No s'ha trobat el mòdem"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:106
+msgid "The Bluetooth connection failed or timed out"
+msgstr ""
+"La connexió del Bluetooth ha fallat o bé s'ha superat el temps d'espera"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:108
+msgid "A dependency of the connection failed"
+msgstr "Ha fallat una dependència de la connexió"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:110
+msgid "ModemManager is unavailable"
+msgstr "El ModemManager no està disponible"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:112
+msgid "The Wi-Fi network could not be found"
+msgstr "No s'ha trobat la xarxa sense fil"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:114
+msgid "A secondary connection of the base connection failed"
+msgstr "Ha fallat una connexió secundària de la connexió principal"
+
+#: src/indicator/nmofono/hotspot-manager.cpp:671
+msgid "Failed to enable hotspot"
+msgstr "No s'ha pogut habilitar el punt d'accés Wi-Fi"
+
+#: src/indicator/nmofono/vpn/vpn-manager.cpp:87
+#, qt-format
+msgid "VPN connection %1"
+msgstr "Connexió VPN %1"
+
+#. TRANSLATORS: this is the indicator title shown on the top header of the indicator area
+#: src/indicator/root-state.cpp:352
+msgid "Network"
+msgstr "Xarxa"
+
+#: src/indicator/sections/ethernet-section.cpp:114
+msgid "Ethernet settings…"
+msgstr "Paràmetres d'Ethernet…"
+
+#: src/indicator/sections/vpn-section.cpp:146
+msgid "VPN settings…"
+msgstr "Configuració de VPN…"
+
+#: src/indicator/sections/wifi-section.cpp:63
+msgid "Wi-Fi settings…"
+msgstr "Paràmetres del sense fil…"
+
+#: src/indicator/sections/wwan-section.cpp:104
+msgid "Cellular settings…"
+msgstr "Paràmetres de la xarxa mòbil…"
+
+#: src/indicator/sim-unlock-dialog.cpp:144
+#, c++-format
+msgid "Sorry, incorrect %{1} PIN."
+msgstr "El codi PIN per a %{1} és incorrecte."
+
+#: src/indicator/sim-unlock-dialog.cpp:149
+#: src/indicator/sim-unlock-dialog.cpp:178
+msgid "This will be your last attempt."
+msgstr "Aquest serà el darrer intent."
+
+#: src/indicator/sim-unlock-dialog.cpp:151
+#, c++-format
+msgid ""
+"If %{1} PIN is entered incorrectly you will require your PUK code to unlock."
+msgstr ""
+"Si introduïu el codi PIN per a %{1} de manera incorrecta, us caldrà "
+"utilitzar el codi PUK per desbloquejar la targeta SIM."
+
+#: src/indicator/sim-unlock-dialog.cpp:161
+#, c++-format
+msgid "Sorry, your %{1} is now blocked."
+msgstr "S'ha bloquejat %{1}."
+
+#: src/indicator/sim-unlock-dialog.cpp:166
+msgid "Please enter your PUK code to unblock SIM card."
+msgstr "Introduïu el codi PUK per desbloquejar la targeta SIM."
+
+#: src/indicator/sim-unlock-dialog.cpp:168
+msgid "You may need to contact your network provider for PUK code."
+msgstr ""
+"Pot ser que hàgiu de contactar el vostre proveïdor de xarxa mòbil per "
+"obtenir el codi PUK."
+
+#: src/indicator/sim-unlock-dialog.cpp:176
+#: src/indicator/sim-unlock-dialog.cpp:190
+msgid "Sorry, incorrect PUK."
+msgstr "El codi PUK és incorrecte."
+
+#: src/indicator/sim-unlock-dialog.cpp:180
+msgid ""
+"If PUK code is entered incorrectly, your SIM card will be blocked and needs "
+"replacement."
+msgstr ""
+"Si introduïu el codi PUK de manera incorrecta, es bloquejarà la targeta SIM "
+"i caldrà reemplaçar-la."
+
+#: src/indicator/sim-unlock-dialog.cpp:182
+msgid "Please contact your network provider."
+msgstr "Contacteu el proveïdor mòbil."
+
+#: src/indicator/sim-unlock-dialog.cpp:192
+msgid "Your SIM card is now permanently blocked and needs replacement."
+msgstr ""
+"La targeta SIM està bloquejada permanentment i requereix ésser reemplaçada."
+
+#: src/indicator/sim-unlock-dialog.cpp:194
+msgid "Please contact your service provider."
+msgstr "Contacteu el vostre proveïdor de serveis."
+
+#: src/indicator/sim-unlock-dialog.cpp:218
+msgid "Sorry, incorrect PIN"
+msgstr "El codi PIN no és correcte"
+
+#: src/indicator/sim-unlock-dialog.cpp:230
+msgid "Sorry, incorrect PUK"
+msgstr "El codi PUK no és correcte"
+
+#: src/indicator/sim-unlock-dialog.cpp:292
+#, c++-format
+msgid "Enter %{1} PIN"
+msgstr "Introduïu el codi PIN de %{1}"
+
+#: src/indicator/sim-unlock-dialog.cpp:300
+msgid "Enter PUK code"
+msgstr "Introduïu el codi PUK"
+
+#: src/indicator/sim-unlock-dialog.cpp:304
+#, c++-format
+msgid "Enter PUK code for %{1}"
+msgstr "Introduïu el codi PUK per a %{1}"
+
+#: src/indicator/sim-unlock-dialog.cpp:315
+#, c-format
+msgid "1 attempt remaining"
+msgid_plural "%d attempts remaining"
+msgstr[0] "Manca un intent"
+msgstr[1] "Manquen %d intents"
+
+#: src/indicator/sim-unlock-dialog.cpp:326
+#, c++-format
+msgid "Enter new %{1} PIN"
+msgstr "Introduïu el PIN nou per a %{1}"
+
+#: src/indicator/sim-unlock-dialog.cpp:334
+#, c++-format
+msgid "Confirm new %{1} PIN"
+msgstr "Confirmeu el PIN nou per a %{1}"
+
+#: src/indicator/sim-unlock-dialog.cpp:373
+msgid "PIN codes did not match."
+msgstr "Els codis PIN no concorden."
+
+#: src/indicator/vpn-status-notifier.cpp:48
+#, qt-format
+msgid "The VPN connection '%1' failed."
+msgstr "Ha fallat la connexió VPN '%1'."
+
+#: src/indicator/vpn-status-notifier.cpp:50
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the network connection was "
+"interrupted."
+msgstr ""
+"La connexió VPN «%1» ha fallat perquè s'ha interromput la connexió de xarxa."
+
+#: src/indicator/vpn-status-notifier.cpp:51
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service stopped unexpectedly."
+msgstr ""
+"La connexió VPN '%1' ha fallat perquè el servei VPN s'ha aturat de manera "
+"inesperada."
+
+#: src/indicator/vpn-status-notifier.cpp:52
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service returned invalid "
+"configuration."
+msgstr ""
+"La connexió VPN '%1' ha fallat perquè el servei VPN retornava una "
+"configuració no vàlida."
+
+#: src/indicator/vpn-status-notifier.cpp:53
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the connection attempt timed out."
+msgstr ""
+"La connexió VPN '%1' ha fallat perquè s'ha esgotat el temps de l'intent de "
+"connexió."
+
+#: src/indicator/vpn-status-notifier.cpp:54
+#, qt-format
+msgid ""
+"The VPN connection '%1' failed because the VPN service did not start in time."
+msgstr ""
+"La connexió VPN '%1' ha fallat perquè el servei VPN no ha començat a temps."
+
+#: src/indicator/vpn-status-notifier.cpp:55
+#, qt-format
+msgid "The VPN connection '%1' failed because the VPN service failed to start."
+msgstr ""
+"La connexió VPN '%1' ha fallat perquè el servei VPN no s'ha pogut iniciar."
+
+#: src/indicator/vpn-status-notifier.cpp:56
+#, qt-format
+msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
+msgstr ""
+"La connexió VPN '%1' ha fallat perquè no s'han trobat secrets de la VPN "
+"vàlids."
+
+#: src/indicator/vpn-status-notifier.cpp:57
+#, qt-format
+msgid "The VPN connection '%1' failed because of invalid VPN secrets."
+msgstr ""
+"La connexió VPN '%1' ha fallat perquè els secrets de la VPN no són vàlids."
+
+#: src/indicator/vpn-status-notifier.cpp:68
+msgid "VPN Connection Failed"
+msgstr "Ha fallat la connexió VPN"
+
+#: src/vpn-editor/DialogFile/DialogFile.qml:164
+msgid "Accept"
+msgstr "Accepta"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:24
+#: src/vpn-editor/Openvpn/Editor.qml:113 src/vpn-editor/Pptp/Advanced.qml:24
+#: src/vpn-editor/Pptp/Editor.qml:92
+msgid "Advanced"
+msgstr "Avançat"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:44
+#: src/vpn-editor/Pptp/Advanced.qml:44
+msgid "Only use connection for VPN resources"
+msgstr "Utilitza només la connexió per als recursos VPN"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:48
+msgid "Use custom gateway port:"
+msgstr "Usa un port de passarel·la personalitzat:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:64
+msgid "Use renegotiation interval:"
+msgstr "Usa l'interval de renegociació:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:85
+msgid "Use LZO data compression"
+msgstr "Usa la compressió de dades LZO"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:94
+msgid "Use a TCP connection"
+msgstr "Connexió VPN %1"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:98
+msgid "Use custom virtual device type:"
+msgstr "Usa un tipus de dispositiu virtual personalitzat:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:105
+msgid "TUN"
+msgstr "TUN"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:106
+msgid "TAP"
+msgstr "TAP"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:117
+msgid "(automatic)"
+msgstr "(automàtic)"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:121
+msgid "and name:"
+msgstr "i nom:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:125
+msgid "Use custom tunnel MTU:"
+msgstr "Utilitza MTU de túnel personalitzat:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:142
+msgid "Use custom UDP fragment size:"
+msgstr "Usa la mida del fragment UDP personalitzat:"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:164
+msgid "Restrict tunnel TCP MSS"
+msgstr "Restringeix el túnel TCP MSS"
+
+#: src/vpn-editor/Openvpn/AdvancedGeneral.qml:173
+msgid "Randomize remote hosts"
+msgstr "Aleatoritza els servidors remots"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:28
+#: src/vpn-editor/Openvpn/Editor.qml:132
+msgid "Proxies"
+msgstr "Proxies"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:43
+msgid "Proxy type:"
+msgstr "Tipus de servidor intermediari:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:45
+msgid "Not required"
+msgstr "No és necessari"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:46
+msgid "HTTP"
+msgstr "HTTP"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:47
+msgid "SOCKS"
+msgstr "SOCKS"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:54
+msgid "Server address:"
+msgstr "Adreça del servidor:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:65
+msgid "Port:"
+msgstr "Port:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:77
+msgid "Retry indefinitely:"
+msgstr "Torna a intentar indefinidament:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:87
+msgid "Proxy username:"
+msgstr "Nom d'usuari del servidor intermediari:"
+
+#: src/vpn-editor/Openvpn/AdvancedProxies.qml:98
+msgid "Proxy password:"
+msgstr "Contrasenya del servidor intermediari:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:24
+#: src/vpn-editor/Openvpn/Editor.qml:119 src/vpn-editor/Pptp/Advanced.qml:97
+msgid "Security"
+msgstr "Seguretat"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:39
+msgid "Cipher:"
+msgstr "Xifratge:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:41
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:83
+msgid "Default"
+msgstr "Per defecte"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:42
+msgid "DES-CBC"
+msgstr "DES-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:43
+msgid "RC2-CBC"
+msgstr "RC2-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:44
+msgid "DES-EDE-CBC"
+msgstr "DES-EDE-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:45
+msgid "DES-EDE3-CBC"
+msgstr "DES-EDE3-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:46
+msgid "DESX-CBC"
+msgstr "DESX-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:47
+msgid "RC2-40-CBC"
+msgstr "RC2-40-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:48
+msgid "CAST5-CBC"
+msgstr "CAST5-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:49
+msgid "AES-128-CBC"
+msgstr "AES-128-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:50
+msgid "AES-192-CBC"
+msgstr "AES-192-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:51
+msgid "AES-256-CBC"
+msgstr "AES-256-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:52
+msgid "CAMELLIA-128-CBC"
+msgstr "CAMELLIA-128-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:53
+msgid "CAMELLIA-192-CBC"
+msgstr "CAMELLIA-192-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:54
+msgid "CAMELLIA-256-CBC"
+msgstr "CAMELLIA-256-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:55
+msgid "SEED-CBC"
+msgstr "SEED-CBC"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:56
+msgid "AES-128-CBC-HMAC-SHA1"
+msgstr "AES-128-CBC-HMAC-SHA1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:57
+msgid "AES-256-CBC-HMAC-SHA1"
+msgstr "AES-256-CBC-HMAC-SHA1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:64
+msgid "Use cipher key size:"
+msgstr "Usa la mida de la clau de xifratge:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:81
+msgid "HMAC authentication:"
+msgstr "Autenticació HMAC:"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:84
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:86
+#: src/vpn-editor/Openvpn/StaticKey.qml:37
+msgid "None"
+msgstr "Cap"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:85
+msgid "RSA MD-4"
+msgstr "RSA MD-4"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:86
+msgid "MD-5"
+msgstr "MD-5"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:87
+msgid "SHA-1"
+msgstr "SHA-1"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:88
+msgid "SHA-224"
+msgstr "SHA-224"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:89
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:90
+msgid "SHA-384"
+msgstr "SHA-384"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:91
+msgid "SHA-512"
+msgstr "SHA-512"
+
+#: src/vpn-editor/Openvpn/AdvancedSecurity.qml:92
+msgid "RIPEMD-160"
+msgstr "RIPEMD-160"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:25
+msgid "TLS authentication:"
+msgstr "Autenticació TLS:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:46
+msgid "Subject match:"
+msgstr "Coincidència de l'assumpte:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:50
+msgid "Verify peer certificate:"
+msgstr "Verifica el certificat del parell:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:57
+msgid "Peer certificate TLS type:"
+msgstr "Tipus TLS del certificat de parell:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:59
+msgid "Server"
+msgstr "Servidor"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:60
+msgid "Client"
+msgstr "Client"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:68
+msgid "Use additional TLS authentication:"
+msgstr "Usa l'autenticació TLS addicional:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:75
+msgid "Key file:"
+msgstr "Fitxer de clau:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:84
+#: src/vpn-editor/Openvpn/StaticKey.qml:35
+msgid "Key direction:"
+msgstr "Direcció de la clau:"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:87
+#: src/vpn-editor/Openvpn/StaticKey.qml:38
+msgid "0"
+msgstr "0"
+
+#: src/vpn-editor/Openvpn/AdvancedTls.qml:88
+#: src/vpn-editor/Openvpn/StaticKey.qml:39
+msgid "1"
+msgstr "1"
+
+#: src/vpn-editor/Openvpn/Editor.qml:65 src/vpn-editor/Pptp/Editor.qml:35
+msgid "General"
+msgstr "General"
+
+#: src/vpn-editor/Openvpn/Editor.qml:74 src/vpn-editor/Pptp/Editor.qml:44
+msgid "ID:"
+msgstr "ID:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:77
+msgid "Authentication"
+msgstr "Autenticació"
+
+#: src/vpn-editor/Openvpn/Editor.qml:86
+msgid "Remote:"
+msgstr "Remot:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:91
+msgid "Certificates (TLS)"
+msgstr "Certificats (TLS)"
+
+#: src/vpn-editor/Openvpn/Editor.qml:92
+msgid "Password"
+msgstr "Contrasenya"
+
+#: src/vpn-editor/Openvpn/Editor.qml:93
+msgid "Password with certificates (TLS)"
+msgstr "Contrasenya amb certificats (TLS)"
+
+#: src/vpn-editor/Openvpn/Editor.qml:94
+msgid "Static key"
+msgstr "Clau estàtica"
+
+#: src/vpn-editor/Openvpn/Editor.qml:98
+msgid "Type:"
+msgstr "Tipus:"
+
+#: src/vpn-editor/Openvpn/Editor.qml:125
+msgid "TLS"
+msgstr "TLS"
+
+#: src/vpn-editor/Openvpn/Password.qml:32
+#: src/vpn-editor/Openvpn/PasswordTls.qml:32
+msgid "Username:"
+msgstr "Nom d'usuari:"
+
+#: src/vpn-editor/Openvpn/Password.qml:42
+#: src/vpn-editor/Openvpn/PasswordTls.qml:42 src/vpn-editor/Pptp/Editor.qml:76
+msgid "Password:"
+msgstr "Contrasenya:"
+
+#: src/vpn-editor/Openvpn/Password.qml:51
+#: src/vpn-editor/Openvpn/PasswordTls.qml:60 src/vpn-editor/Openvpn/Tls.qml:40
+msgid "CA certificate:"
+msgstr "Certificat CA:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:51 src/vpn-editor/Openvpn/Tls.qml:31
+msgid "User certificate:"
+msgstr "Certificat d'usuari:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:69 src/vpn-editor/Openvpn/Tls.qml:49
+msgid "Private key:"
+msgstr "Clau privada:"
+
+#: src/vpn-editor/Openvpn/PasswordTls.qml:79 src/vpn-editor/Openvpn/Tls.qml:58
+msgid "Key password:"
+msgstr "Contrasenya de la clau:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:31
+msgid "Static key:"
+msgstr "Clau estàtica:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:52
+msgid "Remote IP:"
+msgstr "IP remota:"
+
+#: src/vpn-editor/Openvpn/StaticKey.qml:62
+msgid "Local IP:"
+msgstr "IP local:"
+
+#: src/vpn-editor/Pptp/Advanced.qml:47
+msgid "Authentication methods"
+msgstr "Mètodes d'autenticació"
+
+#: src/vpn-editor/Pptp/Advanced.qml:55
+msgid "PAP"
+msgstr "PAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:65
+msgid "CHAP"
+msgstr "CHAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:75
+msgid "MSCHAP"
+msgstr "MSCHAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:84
+msgid "MSCHAPv2"
+msgstr "MSCHAPv2"
+
+#: src/vpn-editor/Pptp/Advanced.qml:93
+msgid "EAP"
+msgstr "EAP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:105
+msgid "Use Point-to-Point encryption"
+msgstr "Utilitza l'encriptatge punt a punt"
+
+#: src/vpn-editor/Pptp/Advanced.qml:110
+msgid "All available (default)"
+msgstr "Tot disponible (predeterminat)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:111
+msgid "128-bit (most secure)"
+msgstr "128 bits (més segur)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:112
+msgid "40-bit (less secure)"
+msgstr "40 bits (menys segur)"
+
+#: src/vpn-editor/Pptp/Advanced.qml:125
+msgid "Allow stateful encryption"
+msgstr "Permet xifratge d'estat"
+
+#: src/vpn-editor/Pptp/Advanced.qml:128
+msgid "Compression"
+msgstr "Compressió"
+
+#: src/vpn-editor/Pptp/Advanced.qml:136
+msgid "Allow BSD data compression"
+msgstr "Permet la compressió de dades BSD"
+
+#: src/vpn-editor/Pptp/Advanced.qml:145
+msgid "Allow Deflate data compression"
+msgstr "Permet la compressió de dades de desinflat"
+
+#: src/vpn-editor/Pptp/Advanced.qml:154
+msgid "Use TCP header compression"
+msgstr "Usa la compressió de la capçalera TCP"
+
+#: src/vpn-editor/Pptp/Advanced.qml:157
+msgid "Echo"
+msgstr "Echo"
+
+#: src/vpn-editor/Pptp/Advanced.qml:165
+msgid "Send PPP echo packets"
+msgstr "Envia paquets d'eco PPP"
+
+#: src/vpn-editor/Pptp/Editor.qml:54
+msgid "Gateway:"
+msgstr "Passarel·la:"
+
+#: src/vpn-editor/Pptp/Editor.qml:57
+msgid "Optional"
+msgstr "Opcional"
+
+#: src/vpn-editor/Pptp/Editor.qml:66
+msgid "User name:"
+msgstr "Nom d'usuari:"
+
+#: src/vpn-editor/Pptp/Editor.qml:86
+msgid "NT Domain:"
+msgstr "Domini NT:"
+
+#: src/vpn-editor/VpnEditor.qml:25
+#, qt-format
+msgid "Editing: %1"
+msgstr "S'està editant: %1"
+
+#: src/vpn-editor/VpnList.qml:26
+msgid "VPN configurations"
+msgstr "Connexió VPN %1"
+
+#: src/vpn-editor/VpnList.qml:40
+msgid "OpenVPN"
+msgstr "OpenVPN"
+
+#: src/vpn-editor/VpnList.qml:45
+msgid "PPTP"
+msgstr "PPTP"
+
+#: src/vpn-editor/VpnList.qml:86
+msgid "Delete configuration"
+msgstr "Suprimeix la configuració"
+
+#: src/vpn-editor/VpnList.qml:100
+msgid "No VPN connections"
+msgstr "Connexió VPN %1"

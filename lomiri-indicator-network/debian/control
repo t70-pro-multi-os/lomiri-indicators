@@ -1,0 +1,185 @@
+Source: lomiri-indicator-network
+Standards-Version: 4.7.4
+Maintainer: UBports Developers <developers@ubports.com>
+Uploaders: Mike Gabriel <sunweaver@debian.org>,
+           Marius Gripsgard <mariogrip@debian.org>,
+Section: misc
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               cmake-extras,
+               dbus-daemon <!nocheck>,
+               doxygen,
+               googletest <!nocheck>,
+               graphviz,
+               intltool,
+               libglib2.0-dev,
+               libgmenuharness-dev,
+               libgtest-dev <!nocheck>,
+               liblomiri-api-dev,
+               liblomiri-url-dispatcher-dev,
+               libnm-dev,
+               libqofono-dev,
+               libqofono-qt5-0,
+               libqtdbusmock1-dev <!nocheck>,
+               libqtdbustest1-dev <!nocheck>,
+               libsecret-1-dev,
+               network-manager-openvpn <!nocheck>,
+               ofono-dev,
+               pkgconf,
+               python3-all:native,
+               python3-dbusmock,
+               qml6-module-qtquick,
+               qt6-base-dev,
+               qt6-declarative-dev,
+               qtbase5-dev,
+               qtbase5-dev-tools,
+               qtdeclarative5-dev,
+               qtdeclarative5-dev-tools,
+               qttools5-dev-tools,
+               systemd-dev [linux-any],
+               valgrind-if-available,
+Vcs-Browser: https://gitlab.com/ubports/core/lomiri-indicator-network
+Vcs-Git: https://gitlab.com/ubports/core/lomiri-indicator-network.git
+Homepage: https://gitlab.com/ubports/development/core/lomiri-indicator-network
+
+Package: lomiri-indicator-network
+Architecture: any
+Multi-Arch: foreign
+Depends: ayatana-indicator-common,
+         network-manager,
+         network-manager-openvpn,
+         network-manager-pptp,
+         suru-icon-theme (>= 2024.10.13~),
+         urfkill,
+         ${mechanicd:Depends},
+         ${misc:Depends},
+         ${shlibs:Depends},
+Recommends: wl-clipboard,
+Suggests: ofono,
+          tailscale,
+Conflicts: chewie,
+           indicator-network-autopilot,
+           indicator-network-tools,
+           indicators-client-plugin-network,
+Provides: indicator-network-autopilot,
+          indicator-network-tools,
+Replaces: indicator-network-autopilot,
+          indicator-network-tools,
+Description: Systems settings menu service - Network indicator
+ The Lomiri-indicator-network service is responsible for exporting the system
+ settings menu through D-Bus.
+ .
+ This indicator is basically an Ayatana system indicator, but it has been
+ specifically been designed for the Lomiri Operating Environment. If you
+ try using it with another desktop environment, note that you are on
+ unexplored territory.
+
+Package: liblomiri-connectivity-qt1-1
+Architecture: any
+Multi-Arch: same
+Section: libs
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+Recommends: lomiri-indicator-network (>= ${source:Version}),
+Breaks: liblomiri-connectivity-qt1 (<< 1.99.0~),
+Replaces: liblomiri-connectivity-qt1 (<< 1.99.0~),
+Description: Lomiri Connectivity Qt 5 API
+ Lomiri Connectivity API - Qt 5 bindings
+ .
+ This package contains the shared library.
+
+Package: liblomiri-connectivity-qt1
+Architecture: all
+Section: oldlibs
+Depends: ${misc:Depends},
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
+Description: Lomiri Connectivity Qt 5 API (transitional package)
+ Lomiri Connectivity API - Qt 5 bindings
+ .
+ This package is a transitional package and can safely be removed.
+
+Package: liblomiri-connectivity-qt1-dev
+Architecture: any
+Multi-Arch: same
+Section: libdevel
+Depends: liblomiri-api-dev,
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
+         qtbase5-dev,
+         ${misc:Depends},
+Suggests: lomiri-connectivity-doc,
+Description: Lomiri Connectivity Qt 5 API - development files
+ Lomiri Connectivity API - Qt 5 bindings
+ .
+ This package contains development files to develop against the
+ Qt 5 library.
+
+Package: qml-module-lomiri-connectivity
+Architecture: any
+Multi-Arch: same
+Depends: liblomiri-connectivity-qt1-1 (= ${binary:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends},
+Description: Lomiri Connectivity API Qt 5 QML Components
+ Lomiri Connectivity API - Qt 5 QML bindings
+ .
+ This package contains the Qt 5 QML bindings for the Lomiri connectivity
+ API.
+
+Package: liblomiri-connectivity-qt6-1
+Architecture: any
+Multi-Arch: same
+Section: libs
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+Recommends: lomiri-indicator-network (>= ${source:Version}),
+Description: Lomiri Connectivity Qt 6 API
+ Lomiri Connectivity API - Qt 6 bindings
+
+Package: liblomiri-connectivity-qt6-dev
+Architecture: any
+Multi-Arch: same
+Section: libdevel
+Depends: liblomiri-api-dev,
+         liblomiri-connectivity-qt6-1 (= ${binary:Version}),
+         qt6-base-dev,
+         ${misc:Depends},
+#Suggests: lomiri-connectivity-doc,
+Description: Lomiri Connectivity Qt 6 API - development files
+ Lomiri Connectivity API - Qt 6 bindings
+ .
+ This package contains development files to develop against the
+ Qt 6 library.
+
+Package: qml6-module-lomiri-connectivity
+Architecture: any
+Multi-Arch: same
+Depends: liblomiri-connectivity-qt6-1 (= ${binary:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends},
+Description: Lomiri Connectivity API Qt 6 QML Components
+ Lomiri Connectivity API - Qt 6 QML bindings
+ .
+ This package contains the Qt 6 QML bindings for the Lomiri connectivity
+ API.
+
+Package: lomiri-connectivity-doc
+Architecture: all
+Multi-Arch: foreign
+Section: doc
+Depends: ${misc:Depends},
+Description: Lomiri Connectivity API - documentation
+ Lomiri Connectivity API.
+ .
+ This package contains developer documentation.
+
+Package: qml-module-ubuntu-connectivity
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Multi-Arch: same
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         liblomiri-connectivity-qt1-1 (= ${binary:Version}),
+Description: Ubuntu Connectivity API QML Components
+ Ubuntu Connectivity API - QML bindings
+ .
+ This package contains the qtdeclarative bindings for Ubuntu connectivity API.

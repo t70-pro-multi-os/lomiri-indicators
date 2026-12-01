@@ -1,0 +1,14 @@
+/*!
+\mainpage Lomiri Connectivity API
+
+\tableofcontents
+
+\section sec_introduction Introduction
+
+Lomiri Connectivity API offers a way to access the connectivity related information of the system.
+
+\section sec_general General Topics
+
+ - \ref using-cpp "Using this C++ API"
+ - \ref networking-status "Getting the networking status."
+*/
