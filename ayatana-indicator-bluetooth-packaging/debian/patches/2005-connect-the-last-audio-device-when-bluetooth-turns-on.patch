@@ -1,0 +1,204 @@
+Description: Connect the last used audio device when Bluetooth turns on
+ Nothing connected a paired headset or speaker unless System Settings was
+ open (its page connects trusted devices) or the device reconnected by
+ itself. As Android does when Bluetooth turns on, connect the paired audio
+ device that connected most recently (up to three tries, in order), also
+ when the session starts with Bluetooth on. Devices that connect are kept
+ in the new recent-devices setting.
+Author: lexia lim <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-30
+---
+diff --git a/data/org.ayatana.indicator.bluetooth.gschema.xml b/data/org.ayatana.indicator.bluetooth.gschema.xml
+index 7862d03..feb271e 100644
+--- a/data/org.ayatana.indicator.bluetooth.gschema.xml
++++ b/data/org.ayatana.indicator.bluetooth.gschema.xml
+@@ -5,5 +5,10 @@
+       <summary>Bluetooth indicator in the menu bar.</summary>
+       <description>Whether or not to show the Bluetooth indicator in the menu bar.</description>
+     </key>
++    <key name="recent-devices" type="as">
++      <default>[]</default>
++      <summary>Bluetooth devices that connected, most recent first.</summary>
++      <description>Addresses of the Bluetooth devices that connected, most recent first. When Bluetooth turns on, the most recent paired audio device among them is connected.</description>
++    </key>
+   </schema>
+ </schemalist>
+diff --git a/src/bluez.vala b/src/bluez.vala
+index 74549ff..9d9ad22 100644
+--- a/src/bluez.vala
++++ b/src/bluez.vala
+@@ -33,9 +33,25 @@ public class Bluez: Bluetooth, Object
+ 
+   private bool powered {
+     get { return _powered; }
+-    set { _powered = value; update_enabled(); }
++    set {
++      var turned_on = value && !_powered;
++      _powered = value;
++      update_enabled();
++      if (turned_on)
++        schedule_auto_connect ();
++    }
+   }
+ 
++  /* addresses of the devices that connected, most recent first */
++  private Settings settings = new Settings ("org.ayatana.indicator.bluetooth");
++  private const int RECENT_DEVICES_KEPT = 8;
++  private uint auto_connect_timeout_id = 0;
++
++  /* for each org.bluez.Device1 path: connected at its last update,
++     and whether it offers a headset or speaker profile */
++  private HashTable<ObjectPath,bool> path_was_connected;
++  private HashTable<ObjectPath,bool> path_is_audio;
++
+   private KillSwitch killswitch = new RfKillSwitch ();
+ 
+   private DBusConnection bus = null;
+@@ -108,6 +124,8 @@ public class Bluez: Bluetooth, Object
+     path_to_adapter_proxy = new HashTable<ObjectPath,BluezAdapter> (str_hash, str_equal);
+     path_to_device_proxy = new HashTable<ObjectPath,BluezDevice> (str_hash, str_equal);
+     path_to_battery_proxy = new HashTable<ObjectPath,DBusProxy> (str_hash, str_equal);
++    path_was_connected = new HashTable<ObjectPath,bool> (str_hash, str_equal);
++    path_is_audio = new HashTable<ObjectPath,bool> (str_hash, str_equal);
+   }
+ 
+   private void reset_bluez ()
+@@ -260,6 +278,19 @@ public class Bluez: Bluetooth, Object
+     return false;
+   }
+ 
++  // A device to play to: an A2DP sink, a hands-free unit or a headset
++  private bool device_is_audio_output (uint16[] uuids)
++  {
++    foreach (var uuid16 in uuids)
++      if (uuid16 == 0x110b    // AudioSink
++          || uuid16 == 0x111e // Handsfree
++          || uuid16 == 0x1108 // Headset
++          || uuid16 == 0x1131) // Headset - HS
++        return true;
++
++    return false;
++  }
++
+   // A device supports browsing if OBEXFileTransfer is in its uuid list
+   private bool device_supports_browsing (uint16[] uuids)
+   {
+@@ -363,6 +394,12 @@ public class Bluez: Bluetooth, Object
+     }
+     var supports_browsing = device_supports_browsing (uuids);
+     var supports_file_transfer = device_supports_file_transfer (uuids);
++    path_is_audio.insert (object_path, device_is_audio_output (uuids));
++
++    // remember the devices that connect, most recent first
++    if (is_connected && !path_was_connected.lookup (object_path) && address != null)
++      remember_recent_device (address);
++    path_was_connected.insert (object_path, is_connected);
+ 
+     // the charge BlueZ reports for it (headsets, keyboards, mice), if any
+     var battery = -1;
+@@ -391,6 +428,104 @@ public class Bluez: Bluetooth, Object
+     update_connected ();
+   }
+ 
++  private void remember_recent_device (string address)
++  {
++    string[] recent = { address };
++    foreach (var a in settings.get_strv ("recent-devices"))
++      if (a != address && recent.length < RECENT_DEVICES_KEPT)
++        recent += a;
++    settings.set_strv ("recent-devices", recent);
++  }
++
++  /* When Bluetooth turns on, or the session starts with it on, connect the
++     audio device used last, as Android does; keyboards, mice and devices
++     that reconnect by themselves need nothing (their bond is trusted). Wait
++     a moment for BlueZ to list the devices. */
++  private void schedule_auto_connect ()
++  {
++    if (auto_connect_timeout_id != 0)
++      Source.remove (auto_connect_timeout_id);
++
++    auto_connect_timeout_id = Timeout.add_seconds (3, () => {
++        auto_connect_timeout_id = 0;
++        auto_connect ();
++        return Source.REMOVE;
++    });
++  }
++
++  private void auto_connect ()
++  {
++    if (!enabled || have_connected_audio_device ())
++      {
++        debug (@"auto-connect: nothing to do (enabled $enabled)");
++        return;
++      }
++
++    var recent = settings.get_strv ("recent-devices");
++    ObjectPath[] candidates = {};
++    foreach (var address in recent)
++      {
++        var iter = HashTableIter<uint,Device> (id_to_device);
++        Device device;
++        uint id;
++        while (iter.next (out id, out device))
++          {
++            var path = id_to_path.lookup (id);
++            debug (@"auto-connect: $(device.address) paired $(device.is_paired) connected $(device.is_connected) audio $(path != null && path_is_audio.lookup (path))");
++            // bonded is enough, as on Android: at session start its trust
++            // may still be on its way (see trust_bonded_device)
++            if (device.address == address && device.is_paired
++                && !device.is_connected && path != null && path_is_audio.lookup (path))
++              candidates += path;
++          }
++      }
++
++    debug (@"auto-connect: $(candidates.length) candidates among $(recent.length) recent devices");
++    try_connect (candidates, 0);
++  }
++
++  private bool have_connected_audio_device ()
++  {
++    var iter = HashTableIter<uint,Device> (id_to_device);
++    Device device;
++    uint id;
++    while (iter.next (out id, out device))
++      {
++        var path = id_to_path.lookup (id);
++        if (device.is_connected && path != null && path_is_audio.lookup (path))
++          return true;
++      }
++    return false;
++  }
++
++  /* the candidates in turn, up to three, until one connects */
++  private void try_connect (ObjectPath[] candidates, int index)
++  {
++    if (index >= candidates.length || index >= 3 || !enabled)
++      return;
++
++    var path = candidates[index];
++    var proxy = path_to_device_proxy.lookup (path);
++    if (proxy == null)
++      {
++        try_connect (candidates, index + 1);
++        return;
++      }
++
++    debug (@"auto-connecting $path");
++    proxy.call.begin ("Connect", null, DBusCallFlags.NONE, 60000, null, (obj, res) => {
++        try
++          {
++            proxy.call.end (res);
++          }
++        catch (Error e)
++          {
++            debug (@"auto-connecting $path failed: $(e.message)");
++            try_connect (candidates, index + 1);
++          }
++    });
++  }
++
+   private void update_battery (ObjectPath object_path)
+   {
+     if (path_to_battery_proxy.lookup (object_path) == null)

@@ -1,0 +1,69 @@
+Description: Export the pairing agent on the system bus without its well-known name
+ BlueZ calls an agent at the connection that registered it. The agent object
+ was exported only once the service owned org.ayatana.indicator.bluetooth on
+ the system bus, which needs a bus policy that is not shipped, so the agent
+ was registered with BlueZ but never exported: AuthorizeService and pairing
+ requests from devices failed whenever System Settings (the other agent) was
+ closed.
+Author: lexia lim <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-30
+---
+diff --git a/src/service.vala b/src/service.vala
+index f5b33be..4562d88 100644
+--- a/src/service.vala
++++ b/src/service.vala
+@@ -36,6 +36,7 @@ public class Service: Object
+ 
+   private uint exported_agent_action_id;
+   private uint exported_agent_menu_id;
++  private uint registered_agent_id;
+ 
+   private const string OBJECT_PATH = "/org/ayatana/indicator/bluetooth";
+   private const string AGENT_OBJECT_PATH = "/org/ayatana/indicator/bluetooth/agent";
+@@ -105,6 +106,14 @@ public class Service: Object
+                                        null,
+                                        null);
+ 
++    // BlueZ calls the agent at the connection that registered it, so export
++    // it there whether or not we get the well-known name: without a system
++    // bus policy that lets the session user own it, the agent was registered
++    // with BlueZ but never exported, every AuthorizeService and pairing
++    // request from a device failed, and bonded devices could only reconnect
++    // while another agent (System Settings) was up.
++    register_agent_object ();
++
+     bluetooth.agent_manager_ready.connect (() => {
+         bluetooth.add_agent (AGENT_OBJECT_PATH);
+     });
+@@ -119,18 +128,27 @@ public class Service: Object
+     return Posix.EXIT_SUCCESS;
+   }
+ 
+-  void on_system_bus_acquired (DBusConnection connection, string name)
++  void register_agent_object ()
+   {
++    if (registered_agent_id != 0)
++      return;
++
+     try
+     {
+-        connection.register_object (AGENT_OBJECT_PATH, agent);
++        var system_bus = Bus.get_sync (BusType.SYSTEM);
++        registered_agent_id = system_bus.register_object (AGENT_OBJECT_PATH, agent);
+     }
+-    catch (GLib.IOError pError)
++    catch (GLib.Error pError)
+     {
+         warning ("Panic: Failed registering pairing agent: %s", pError.message);
+     }
+   }
+ 
++  void on_system_bus_acquired (DBusConnection connection, string name)
++  {
++    register_agent_object ();
++  }
++
+   void on_bus_acquired (DBusConnection connection, string name)
+   {
+     debug (@"bus acquired: $name");

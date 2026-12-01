@@ -1,0 +1,110 @@
+Description: Trust bonded devices, as Android lets them connect without asking
+ BlueZ lets a trusted device connect again on its own; an untrusted one
+ needs an agent to authorize every incoming connection. System Settings
+ marked a device trusted only after it connected from there, so devices
+ that were paired but never connected that way could reconnect only while
+ Settings was open. Mark paired, unblocked devices trusted, and let the
+ agent authorize a bonded device without a prompt.
+Author: lexia lim <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-30
+---
+diff --git a/src/agent.vala b/src/agent.vala
+index 7f517f0..35fe8cc 100644
+--- a/src/agent.vala
++++ b/src/agent.vala
+@@ -111,6 +111,14 @@ public class Agent: Object
+         bool authorized = false;
+         bool trusted = false;
+ 
++        // A device we are bonded with connects without asking, as on
++        // Android; trust it so that BlueZ stops asking for it.
++        Device? bonded = bluetooth.get_device (object);
++        if (bonded != null && bonded.is_paired) {
++            bluetooth.set_device_trusted (bonded.id, true);
++            return;
++        }
++
+         string header = (_("Allow %s to connect?").printf (bluetooth.get_device_name (object)));
+         string body = (_("Allow the Bluetooth device to access a Bluetooth service?"));
+ 
+diff --git a/src/bluez.vala b/src/bluez.vala
+index 353b1a2..80f33f3 100644
+--- a/src/bluez.vala
++++ b/src/bluez.vala
+@@ -329,6 +329,19 @@ public class Bluez: Bluetooth, Object
+     v = device_proxy.get_cached_property ("Trusted");
+     var is_trusted = (v != null) && v.get_boolean ();
+ 
++    // look up whether the device is paired (bonded) or blocked
++    v = device_proxy.get_cached_property ("Paired");
++    var is_paired = (v != null) && v.get_boolean ();
++    v = device_proxy.get_cached_property ("Blocked");
++    var is_blocked = (v != null) && v.get_boolean ();
++
++    // A bonded device may connect again without asking, as on Android:
++    // BlueZ lets a trusted device's incoming connections through, and an
++    // untrusted one needs an agent to authorize each of them, so headsets,
++    // keyboards and mice could reconnect only while System Settings was open.
++    if (is_paired && !is_trusted && !is_blocked)
++      trust_bonded_device (device_proxy, object_path);
++
+     // derive the uuid-related attributes we care about
+     v = device_proxy.get_cached_property ("UUIDs");
+     uint16[] uuids = {};
+@@ -349,6 +362,7 @@ public class Bluez: Bluetooth, Object
+                                          true,
+                                          is_connected,
+                                          is_trusted,
++                                         is_paired,
+                                          supports_browsing,
+                                          supports_file_transfer));
+ 
+@@ -356,6 +370,14 @@ public class Bluez: Bluetooth, Object
+     update_connected ();
+   }
+ 
++  private void trust_bonded_device (BluezDevice proxy, ObjectPath path)
++  {
++    debug (@"$path is paired but not trusted: trusting it");
++    proxy.call.begin ("org.freedesktop.DBus.Properties.Set",
++                      new Variant ("(ssv)", "org.bluez.Device1", "Trusted", new Variant.boolean (true)),
++                      DBusCallFlags.NONE, -1);
++  }
++
+   private void device_removed (ObjectPath path)
+   {
+     var id = path_to_id.lookup (path);
+diff --git a/src/device.vala b/src/device.vala
+index e984a35..0ca62b5 100644
+--- a/src/device.vala
++++ b/src/device.vala
+@@ -47,10 +47,11 @@ public class Device: Object
+   public bool is_connectable { get; construct; }
+   public bool is_connected { get; construct; }
+   public bool is_trusted { get; construct; }
++  public bool is_paired { get; construct; }
+   public bool supports_browsing { get; construct; }
+   public bool supports_file_transfer { get; construct; }
+   public string print() {
+-    return @"{id:$id, name:$name, address:$address, icon:$(icon.to_string()), device_type:$device_type, is_connectable:$is_connectable, is_connected:$is_connected, is_trusted:$is_trusted, supports_browsing:$supports_browsing, supports_file_transfer:$supports_file_transfer}";
++    return @"{id:$id, name:$name, address:$address, icon:$(icon.to_string()), device_type:$device_type, is_connectable:$is_connectable, is_connected:$is_connected, is_trusted:$is_trusted, is_paired:$is_paired, supports_browsing:$supports_browsing, supports_file_transfer:$supports_file_transfer}";
+   }
+ 
+   public Device (uint id,
+@@ -61,6 +62,7 @@ public class Device: Object
+                  bool is_connectable,
+                  bool is_connected,
+                  bool is_trusted,
++                 bool is_paired,
+                  bool supports_browsing,
+                  bool supports_file_transfer)
+   {
+@@ -72,6 +74,7 @@ public class Device: Object
+             is_connectable: is_connectable,
+             is_connected: is_connected,
+             is_trusted: is_trusted,
++            is_paired: is_paired,
+             supports_browsing: supports_browsing,
+             supports_file_transfer: supports_file_transfer);
+   }

@@ -1,0 +1,84 @@
+Description: Korean: the pairing and authorization prompts
+ The 13 agent strings (pairing confirmation, PIN entry, authorization)
+ had no Korean, so the prompts showed in English. Wording follows Android.
+Author: lexia lim <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-30
+---
+diff --git a/po/ko.po b/po/ko.po
+index e019247..0129fff 100644
+--- a/po/ko.po
++++ b/po/ko.po
+@@ -30,59 +30,59 @@ msgstr "메뉴 표시줄에 블루투스 표시도구를 표시할지 여부입
+ #: src/agent.vala:45
+ #, c-format
+ msgid "Pair with %s?"
+-msgstr ""
++msgstr "%s 기기와 페어링하시겠습니까?"
+ 
+ #: src/agent.vala:78
+ msgid "Yes"
+-msgstr ""
++msgstr "예"
+ 
+ #: src/agent.vala:83
+ msgid "No"
+-msgstr ""
++msgstr "아니요"
+ 
+ #: src/agent.vala:114
+ #, c-format
+ msgid "Allow %s to connect?"
+-msgstr ""
++msgstr "%s 기기의 연결을 허용하시겠습니까?"
+ 
+ #: src/agent.vala:115
+ msgid "Allow the Bluetooth device to access a Bluetooth service?"
+-msgstr ""
++msgstr "블루투스 기기가 블루투스 서비스에 접근하도록 허용하시겠습니까?"
+ 
+ #: src/agent.vala:131
+ msgid "Trust and authorize"
+-msgstr ""
++msgstr "신뢰하고 허용"
+ 
+ #: src/agent.vala:139
+ msgid "Authorize"
+-msgstr ""
++msgstr "허용"
+ 
+ #: src/agent.vala:146
+ msgid "Do not authorize"
+-msgstr ""
++msgstr "허용 안함"
+ 
+ #: src/agent.vala:173
+ #, c-format
+ msgid "Are you sure you want to pair with PIN %06u?"
+-msgstr ""
++msgstr "PIN %06u(으)로 페어링하시겠습니까?"
+ 
+ #: src/agent.vala:183
+ msgid "Are you sure you want to pair with this device?"
+-msgstr ""
++msgstr "이 기기와 페어링하시겠습니까?"
+ 
+ #: src/agent.vala:192 src/agent.vala:209
+ msgid "Enter PIN for this device"
+-msgstr ""
++msgstr "이 기기의 PIN 입력"
+ 
+ #: src/agent.vala:203
+ #, c-format
+ msgid "Enter the PIN code %s on the other device"
+-msgstr ""
++msgstr "다른 기기에서 PIN 코드 %s 입력"
+ 
+ #: src/agent.vala:220
+ #, c-format
+ msgid "Enter the PIN %06u on the other device"
+-msgstr ""
++msgstr "다른 기기에서 PIN %06u 입력"
+ 
+ #: src/bluez.vala:314
+ msgid "Unknown"

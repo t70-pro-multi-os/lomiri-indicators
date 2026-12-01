@@ -1,0 +1,340 @@
+Description: Phone menu: paired devices to connect in one tap, with their battery
+ The phone profile (Lomiri) had only the Bluetooth switch and a link to
+ System Settings, so connecting a paired device meant opening Settings.
+ List the paired devices, connected first, each with a switch that connects
+ or disconnects it, and the charge org.bluez.Battery1 reports, as Android
+ Quick Settings and GNOME do. Connect and Disconnect run asynchronously: the
+ synchronous calls froze every menu of the service while BlueZ paged an
+ absent device.
+Author: lexia lim <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-30
+---
+diff --git a/po/ko.po b/po/ko.po
+index 8fb04a9..e019247 100644
+--- a/po/ko.po
++++ b/po/ko.po
+@@ -128,3 +128,8 @@ msgstr "블루투스"
+ #: src/profile.vala:180
+ msgid "Bluetooth status & device connections"
+ msgstr "블루투스 상태 및 장치 연결"
++
++#: src/phone.vala:139
++#, c-format
++msgid "Battery %d%%"
++msgstr "배터리 %d%%"
+diff --git a/src/bluez.vala b/src/bluez.vala
+index 80f33f3..74549ff 100644
+--- a/src/bluez.vala
++++ b/src/bluez.vala
+@@ -55,6 +55,9 @@ public class Bluez: Bluetooth, Object
+   /* maps our arbitrary unique id to a Bluetooth.Device struct for public consumption */
+   private HashTable<uint,Device> id_to_device;
+ 
++  /* maps an org.bluez.Battery1's object_path (a device's) to its proxy */
++  private HashTable<ObjectPath,DBusProxy> path_to_battery_proxy;
++
+   private BluezAgentManager agent_manager;
+ 
+   public Bluez (KillSwitch? killswitch)
+@@ -104,6 +107,7 @@ public class Bluez: Bluetooth, Object
+     path_to_id = new HashTable<ObjectPath,uint> (str_hash, str_equal);
+     path_to_adapter_proxy = new HashTable<ObjectPath,BluezAdapter> (str_hash, str_equal);
+     path_to_device_proxy = new HashTable<ObjectPath,BluezDevice> (str_hash, str_equal);
++    path_to_battery_proxy = new HashTable<ObjectPath,DBusProxy> (str_hash, str_equal);
+   }
+ 
+   private void reset_bluez ()
+@@ -134,6 +138,8 @@ public class Bluez: Bluetooth, Object
+                 update_adapter (object_path);
+               if (name == "org.bluez.Device1")
+                 update_device (object_path);
++              if (name == "org.bluez.Battery1")
++                update_battery (object_path);
+             }
+         });
+         manager.interfaces_removed.connect ((object_path, interfaces) => {
+@@ -142,6 +148,8 @@ public class Bluez: Bluetooth, Object
+                 adapter_removed (object_path);
+               if (interface == "org.bluez.Device1")
+                 device_removed (object_path);
++              if (interface == "org.bluez.Battery1")
++                battery_removed (object_path);
+             }
+         });
+         var objects = manager.get_managed_objects ();
+@@ -157,6 +165,8 @@ public class Bluez: Bluetooth, Object
+                 update_adapter (object_path);
+               if (name == "org.bluez.Device1")
+                 update_device (object_path);
++              if (name == "org.bluez.Battery1")
++                update_battery (object_path);
+             }
+           }
+       }
+@@ -354,6 +364,16 @@ public class Bluez: Bluetooth, Object
+     var supports_browsing = device_supports_browsing (uuids);
+     var supports_file_transfer = device_supports_file_transfer (uuids);
+ 
++    // the charge BlueZ reports for it (headsets, keyboards, mice), if any
++    var battery = -1;
++    var battery_proxy = path_to_battery_proxy.lookup (object_path);
++    if (battery_proxy != null)
++      {
++        v = battery_proxy.get_cached_property ("Percentage");
++        if (v != null)
++          battery = (int) v.get_byte ();
++      }
++
+     id_to_device.insert (id, new Device (id,
+                                          type,
+                                          name,
+@@ -364,12 +384,43 @@ public class Bluez: Bluetooth, Object
+                                          is_trusted,
+                                          is_paired,
+                                          supports_browsing,
+-                                         supports_file_transfer));
++                                         supports_file_transfer,
++                                         battery));
+ 
+     devices_changed ();
+     update_connected ();
+   }
+ 
++  private void update_battery (ObjectPath object_path)
++  {
++    if (path_to_battery_proxy.lookup (object_path) == null)
++      {
++        try {
++          var proxy = new DBusProxy.sync (bus, DBusProxyFlags.NONE, null,
++                                          BLUEZ_BUSNAME, object_path,
++                                          "org.bluez.Battery1", null);
++          path_to_battery_proxy.insert (object_path, proxy);
++          proxy.g_properties_changed.connect (() => {
++              if (path_to_device_proxy.lookup (object_path) != null)
++                update_device (object_path);
++          });
++        } catch (Error e) {
++          warning (@"$(e.message)");
++          return;
++        }
++      }
++
++    if (path_to_device_proxy.lookup (object_path) != null)
++      update_device (object_path);
++  }
++
++  private void battery_removed (ObjectPath object_path)
++  {
++    path_to_battery_proxy.remove (object_path);
++    if (path_to_device_proxy.lookup (object_path) != null)
++      update_device (object_path);
++  }
++
+   private void trust_bonded_device (BluezDevice proxy, ObjectPath path)
+   {
+     debug (@"$path is paired but not trusted: trusting it");
+@@ -423,22 +474,25 @@ public class Bluez: Bluetooth, Object
+     var path = id_to_path.lookup (id);
+     var proxy = (path != null) ? path_to_device_proxy.lookup (path) : null;
+ 
+-    if ((device != null)
++    if ((device != null) && (proxy != null)
+         && (device.is_connected != connected))
+       {
+-        try
+-          {
+-            if (connected)
+-              proxy.connect_ ();
+-            else
+-              proxy.disconnect_ ();
+-          }
+-        catch (Error e)
+-          {
+-            debug (@"$path org.bluez.Device1 connect/disconnect failed: $(e.message)");
+-          }
+-
+-        update_connected ();
++        // Asynchronously: BlueZ may page an absent device for many seconds,
++        // and a synchronous call froze every menu of this service meanwhile.
++        var method = connected ? "Connect" : "Disconnect";
++        proxy.call.begin (method, null, DBusCallFlags.NONE, 60000, null, (obj, res) => {
++            try
++              {
++                proxy.call.end (res);
++              }
++            catch (Error e)
++              {
++                debug (@"$path org.bluez.Device1.$method failed: $(e.message)");
++              }
++
++            if (path_to_device_proxy.lookup (path) != null)
++              update_device (path);
++        });
+       }
+   }
+ 
+diff --git a/src/device.vala b/src/device.vala
+index 0ca62b5..a9d9e33 100644
+--- a/src/device.vala
++++ b/src/device.vala
+@@ -50,8 +50,10 @@ public class Device: Object
+   public bool is_paired { get; construct; }
+   public bool supports_browsing { get; construct; }
+   public bool supports_file_transfer { get; construct; }
++  /* charge in percent from org.bluez.Battery1, or -1 */
++  public int battery { get; construct; }
+   public string print() {
+-    return @"{id:$id, name:$name, address:$address, icon:$(icon.to_string()), device_type:$device_type, is_connectable:$is_connectable, is_connected:$is_connected, is_trusted:$is_trusted, is_paired:$is_paired, supports_browsing:$supports_browsing, supports_file_transfer:$supports_file_transfer}";
++    return @"{id:$id, name:$name, address:$address, icon:$(icon.to_string()), device_type:$device_type, is_connectable:$is_connectable, is_connected:$is_connected, is_trusted:$is_trusted, is_paired:$is_paired, supports_browsing:$supports_browsing, supports_file_transfer:$supports_file_transfer, battery:$battery}";
+   }
+ 
+   public Device (uint id,
+@@ -64,7 +66,8 @@ public class Device: Object
+                  bool is_trusted,
+                  bool is_paired,
+                  bool supports_browsing,
+-                 bool supports_file_transfer)
++                 bool supports_file_transfer,
++                 int battery = -1)
+   {
+     Object (id: id,
+             device_type: device_type,
+@@ -76,7 +79,8 @@ public class Device: Object
+             is_trusted: is_trusted,
+             is_paired: is_paired,
+             supports_browsing: supports_browsing,
+-            supports_file_transfer: supports_file_transfer);
++            supports_file_transfer: supports_file_transfer,
++            battery: battery);
+   }
+ 
+   public static Type class_to_device_type (uint32 c)
+diff --git a/src/phone.vala b/src/phone.vala
+index 075096f..f19a7bf 100644
+--- a/src/phone.vala
++++ b/src/phone.vala
+@@ -22,6 +22,8 @@
+ class Phone: Profile
+ {
+   SimpleActionGroup action_group;
++  Menu device_section;
++  HashTable<uint,SimpleAction> device_actions;
+ 
+   public Phone (Bluetooth bluetooth, SimpleActionGroup action_group)
+   {
+@@ -30,6 +32,7 @@ class Phone: Profile
+ 
+     this.bluetooth = bluetooth;
+     this.action_group = action_group;
++    device_actions = new HashTable<uint,SimpleAction> (direct_hash, direct_equal);
+ 
+     // build the static actions
+     Action[] actions = {};
+@@ -42,10 +45,23 @@ class Phone: Profile
+ 
+     var section = new Menu ();
+     section.append_item (create_enabled_menuitem ());
+-    section.append (_("Bluetooth settings…"),
+-                    "indicator.phone-show-settings::bluetooth");
+     menu.append_section (null, section);
+ 
++    // The paired devices, each with a switch that connects or disconnects
++    // it in one tap, as Android's Quick Settings and GNOME's Bluetooth menu
++    // have them; pairing and the rest stay in System Settings.
++    device_section = new Menu ();
++    menu.append_section (null, device_section);
++
++    var settings_section = new Menu ();
++    settings_section.append (_("Bluetooth settings…"),
++                             "indicator.phone-show-settings::bluetooth");
++    menu.append_section (null, settings_section);
++
++    bluetooth.devices_changed.connect (() => rebuild_device_section ());
++    bluetooth.notify["enabled"].connect (() => rebuild_device_section ());
++    rebuild_device_section ();
++
+     // know when to show the indicator & when to hide it
+     bluetooth.notify.connect (() => update_visibility());
+     update_visibility ();
+@@ -53,6 +69,80 @@ class Phone: Profile
+     bluetooth.notify.connect (() => update_root_action_state());
+   }
+ 
++  static int compare_devices (Device a, Device b)
++  {
++    if (a.is_connected != b.is_connected)
++      return a.is_connected ? -1 : 1;
++
++    return a.name.collate (b.name);
++  }
++
++  void rebuild_device_section ()
++  {
++    device_section.remove_all ();
++
++    var paired = new List<Device> ();
++    if (bluetooth.enabled)
++      foreach (var device in bluetooth.get_devices ())
++        if (device.is_paired)
++          paired.insert_sorted (device, compare_devices);
++
++    var shown = new GenericSet<uint> (direct_hash, direct_equal);
++    foreach (var device in paired)
++      {
++        shown.add (device.id);
++        device_section.append_item (create_device_menuitem (device));
++      }
++
++    // drop the switches of devices that are gone or no longer paired
++    uint[] gone = {};
++    foreach (var id in device_actions.get_keys ())
++      if (!shown.contains (id))
++        gone += id;
++    foreach (var id in gone)
++      {
++        action_group.remove_action (@"phone-device-$(id)-connected");
++        device_actions.remove (id);
++      }
++  }
++
++  MenuItem create_device_menuitem (Device device)
++  {
++    var id = device.id;
++    var action_name = @"phone-device-$(id)-connected";
++
++    if (!device_actions.contains (id))
++      {
++        var a = new SimpleAction.stateful (action_name,
++                                           VariantType.BOOLEAN,
++                                           new Variant.boolean (device.is_connected));
++
++        // the menu item has a target, so Lomiri passes the switch's state
++        a.activate.connect ((act, param)
++          => a.change_state (param));
++
++        a.change_state.connect ((act, requested)
++          => bluetooth.set_device_connected (id, requested.get_boolean ()));
++
++        action_group.add_action (a);
++        device_actions.insert (id, a);
++      }
++    else
++      {
++        device_actions.lookup (id).set_state (new Variant.boolean (device.is_connected));
++      }
++
++    var label = device.name;
++    if (device.battery >= 0)
++      label = "%s · %s".printf (device.name, _("Battery %d%%").printf (device.battery));
++
++    var item = new MenuItem (label, @"indicator.$(action_name)(true)");
++    item.set_attribute ("x-ayatana-type", "s", "org.ayatana.indicator.switch");
++    item.set_attribute_value ("icon", device.icon.serialize ());
++
++    return item;
++  }
++
+   void update_visibility ()
+   {
+     visible = bluetooth.enabled;

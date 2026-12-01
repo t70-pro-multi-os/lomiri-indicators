@@ -1,0 +1,230 @@
+Description: Phone menu: forget a paired device in two taps
+ Each paired device in the phone menu (2003) gets a "Forget" button under
+ its switch (Lomiri's button section). The first tap arms it for 4 s and
+ the button reads "Tap again to forget"; a second tap within that time calls
+ org.bluez.Adapter1.RemoveDevice, which drops the bond and disconnects the
+ device, and BlueZ's InterfacesRemoved takes it out of the menu. The buttons
+ are left out, and refused, while Lomiri's lock screen is up
+ (com.lomiri.LomiriGreeter IsActive); the lock screen itself shows the
+ phone_greeter menu, which has no devices.
+Author: lexia lim <limlexia@gmail.com>
+Forwarded: no
+Last-Update: 2026-11-30
+---
+--- a/po/ko.po
++++ b/po/ko.po
+@@ -133,3 +133,11 @@ msgstr "블루투스 상태 및 장치 �
+ #, c-format
+ msgid "Battery %d%%"
+ msgstr "배터리 %d%%"
++
++#: src/phone.vala
++msgid "Forget"
++msgstr "페어링 해제"
++
++#: src/phone.vala
++msgid "Tap again to forget"
++msgstr "다시 눌러 페어링 해제"
+--- a/src/bluetooth.vala
++++ b/src/bluetooth.vala
+@@ -59,6 +59,9 @@ public interface Bluetooth: Object
+   /* Sets whether or not a device is trusted (allowed to connect without authorization) */
+   public abstract void set_device_trusted (uint device_key, bool trusted);
+ 
++  /* Unpairs a device: BlueZ drops its bond and record, disconnecting it */
++  public abstract void remove_device (uint device_key);
++
+   public abstract string get_device_name (ObjectPath path);
+ 
+   public signal void agent_manager_ready ();
+--- a/src/bluez.vala
++++ b/src/bluez.vala
+@@ -603,6 +603,37 @@ public class Bluez: Bluetooth, Object
+   ////  Public API
+   ////
+ 
++  public void remove_device (uint id)
++  {
++    var path = id_to_path.lookup (id);
++    var proxy = (path != null) ? path_to_device_proxy.lookup (path) : null;
++    if (proxy == null)
++      return;
++
++    // the adapter the device belongs to (org.bluez.Device1.Adapter)
++    var v = proxy.get_cached_property ("Adapter");
++    if (v == null)
++      return;
++    var adapter_path = (ObjectPath) v.get_string ();
++    var adapter = path_to_adapter_proxy.lookup (adapter_path);
++    if (adapter == null)
++      return;
++
++    debug (@"removing $path");
++    // BlueZ then reports the device's interfaces removed, and the menus drop it
++    adapter.call.begin ("RemoveDevice", new Variant ("(o)", path),
++                        DBusCallFlags.NONE, 10000, null, (obj, res) => {
++        try
++          {
++            adapter.call.end (res);
++          }
++        catch (Error e)
++          {
++            warning (@"$path: org.bluez.Adapter1.RemoveDevice failed: $(e.message)");
++          }
++    });
++  }
++
+   public void set_device_connected (uint id, bool connected)
+   {
+     var device = id_to_device.lookup (id);
+--- a/src/phone.vala
++++ b/src/phone.vala
+@@ -25,6 +25,15 @@ class Phone: Profile
+   Menu device_section;
+   HashTable<uint,SimpleAction> device_actions;
+ 
++  /* "Forget": a first tap arms it for a few seconds, a second unpairs */
++  const uint FORGET_CONFIRM_SECONDS = 4;
++  HashTable<uint,SimpleAction> forget_actions;
++  HashTable<uint,uint> forget_armed;
++
++  /* Lomiri's lock screen (com.lomiri.LomiriGreeter IsActive): no forgetting */
++  DBusProxy? greeter = null;
++  bool greeter_active = false;
++
+   public Phone (Bluetooth bluetooth, SimpleActionGroup action_group)
+   {
+     const string profile_name = "phone";
+@@ -33,6 +42,8 @@ class Phone: Profile
+     this.bluetooth = bluetooth;
+     this.action_group = action_group;
+     device_actions = new HashTable<uint,SimpleAction> (direct_hash, direct_equal);
++    forget_actions = new HashTable<uint,SimpleAction> (direct_hash, direct_equal);
++    forget_armed = new HashTable<uint,uint> (direct_hash, direct_equal);
+ 
+     // build the static actions
+     Action[] actions = {};
+@@ -61,6 +72,7 @@ class Phone: Profile
+     bluetooth.devices_changed.connect (() => rebuild_device_section ());
+     bluetooth.notify["enabled"].connect (() => rebuild_device_section ());
+     rebuild_device_section ();
++    watch_greeter.begin ();
+ 
+     // know when to show the indicator & when to hide it
+     bluetooth.notify.connect (() => update_visibility());
+@@ -92,6 +104,10 @@ class Phone: Profile
+       {
+         shown.add (device.id);
+         device_section.append_item (create_device_menuitem (device));
++        // under each device its "Forget" button, as Android's Quick Settings
++        // device page has it; not while the screen is locked
++        if (!greeter_active)
++          device_section.append_item (create_forget_menuitem (device));
+       }
+ 
+     // drop the switches of devices that are gone or no longer paired
+@@ -104,6 +120,104 @@ class Phone: Profile
+         action_group.remove_action (@"phone-device-$(id)-connected");
+         device_actions.remove (id);
+       }
++
++    // and their "Forget" buttons
++    uint[] gone_forget = {};
++    foreach (var id in forget_actions.get_keys ())
++      if (!shown.contains (id) || greeter_active)
++        gone_forget += id;
++    foreach (var id in gone_forget)
++      {
++        disarm_forget (id);
++        action_group.remove_action (@"phone-device-$(id)-forget");
++        forget_actions.remove (id);
++      }
++  }
++
++  MenuItem create_forget_menuitem (Device device)
++  {
++    var id = device.id;
++    var action_name = @"phone-device-$(id)-forget";
++
++    if (!forget_actions.contains (id))
++      {
++        var a = new SimpleAction (action_name, null);
++        a.activate.connect (() => forget_activated (id));
++        action_group.add_action (a);
++        forget_actions.insert (id, a);
++      }
++
++    // a button at the end of the row (Lomiri's button section)
++    var item = new MenuItem ("", @"indicator.$(action_name)");
++    item.set_attribute ("x-ayatana-type", "s", "org.ayatana.indicator.button-section");
++    item.set_attribute ("x-ayatana-extra-label", "s",
++                        forget_armed.contains (id) ? _("Tap again to forget") : _("Forget"));
++
++    return item;
++  }
++
++  void forget_activated (uint id)
++  {
++    if (greeter_active)
++      return;
++
++    if (forget_armed.contains (id))
++      {
++        disarm_forget (id);
++        bluetooth.remove_device (id);
++      }
++    else
++      {
++        forget_armed.insert (id, Timeout.add_seconds (FORGET_CONFIRM_SECONDS, () => {
++            forget_armed.remove (id);
++            rebuild_device_section ();
++            return Source.REMOVE;
++        }));
++      }
++
++    rebuild_device_section ();
++  }
++
++  void disarm_forget (uint id)
++  {
++    uint source;
++    if (forget_armed.lookup_extended (id, null, out source))
++      {
++        Source.remove (source);
++        forget_armed.remove (id);
++      }
++  }
++
++  async void watch_greeter ()
++  {
++    try
++      {
++        greeter = yield new DBusProxy.for_bus (BusType.SESSION,
++                                               DBusProxyFlags.DO_NOT_AUTO_START,
++                                               null,
++                                               "com.lomiri.LomiriGreeter",
++                                               "/com/lomiri/LomiriGreeter",
++                                               "com.lomiri.LomiriGreeter",
++                                               null);
++        greeter.g_properties_changed.connect (() => update_greeter_active ());
++        greeter.notify["g-name-owner"].connect (() => update_greeter_active ());
++        update_greeter_active ();
++      }
++    catch (Error e)
++      {
++        debug (@"no com.lomiri.LomiriGreeter proxy: $(e.message)");
++      }
++  }
++
++  void update_greeter_active ()
++  {
++    var v = (greeter != null) ? greeter.get_cached_property ("IsActive") : null;
++    var active = (v != null) && v.is_of_type (VariantType.BOOLEAN) && v.get_boolean ();
++    if (active == greeter_active)
++      return;
++
++    greeter_active = active;
++    rebuild_device_section ();
+   }
+ 
+   MenuItem create_device_menuitem (Device device)

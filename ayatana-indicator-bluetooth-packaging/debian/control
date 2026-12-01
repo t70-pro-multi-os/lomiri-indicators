@@ -1,0 +1,40 @@
+Source: ayatana-indicator-bluetooth
+Section: misc
+Maintainer: UBports Developers <developers@ubports.com>
+Uploaders:
+ Mike Gabriel <sunweaver@debian.org>,
+ Debian UBports Team <team+ubports@tracker.debian.org>,
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               cmake-extras (>= 0.10),
+               intltool,
+               libayatana-common-dev (>= 0.9.3),
+               libglib2.0-dev (>= 2.32.0),
+               libnotify-dev,
+               systemd-dev [linux-any],
+               valac (>= 0.20),
+Standards-Version: 4.7.4
+Rules-Requires-Root: no
+Homepage: https://github.com/AyatanaIndicators/ayatana-indicator-bluetooth
+Vcs-Git: https://gitlab.com/ubports/core/packaging/ayatana-indicators/ayatana-indicator-bluetooth.git
+Vcs-Browser: https://gitlab.com/ubports/core/packaging/ayatana-indicators/ayatana-indicator-bluetooth
+
+Package: ayatana-indicator-bluetooth
+Architecture: any
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+         bluez (>= 5),
+         ayatana-indicator-common,
+Suggests: unity-control-center | mate-control-center | gnome-control-center | lomiri-system-settings,
+          blueman | blueman-manager | lomiri-system-settings | gnome-bluetooth,
+Replaces: gnome-bluetooth (<< 3.6.1-0ubuntu2),
+          indicator-bluetooth,
+Breaks: gnome-bluetooth (<< 3.6.1-0ubuntu2),
+        indicator-bluetooth,
+Description: Ayatana Indicator for managing Bluetooth devices
+ This Ayatana Indicator exposes bluetooth functionality via the system
+ indicator API and provides fast user controls for Bluetooth devices.
+ .
+ Ayatana Indicators are only available on desktop environments that
+ provide a renderer for system indicators (such as MATE, Xfce, Lomiri,
+ etc.).
